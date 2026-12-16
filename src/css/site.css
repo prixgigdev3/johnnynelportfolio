@@ -151,7 +151,10 @@ a { color: inherit; }
 }
 .plate > picture { display: contents; }
 .plate > img, .plate > picture > img, .plate > .lens { position: absolute; inset: 0; width: 100%; height: 100%; }
-.plate--front { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+/* Fade the face's side edges. The mask sits on the face alone: a mask on the
+   whole plate also clips anything outside the plate's box, which hid the
+   glasses on phones, where the plate starts low and the glasses rise above it. */
+.cover__face { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
   mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%); }
 .cover__glow { opacity: calc(1 - var(--e) * 0.65); }
 .cover__face { transform: translateY(calc(var(--e) * 1.6%)); }
@@ -225,6 +228,8 @@ a { color: inherit; }
   .stat > span { font-size: .75rem; }
 }
 @media (max-aspect-ratio: 4/5) and (max-height: 740px) { .cover__sub { display: none; } }
+/* Phones: the links pill sits at the bottom, so lift the stats clear of it. */
+@media (max-aspect-ratio: 4/5) and (max-width: 760px) { .stats { bottom: calc(max(.8rem, env(safe-area-inset-bottom)) + 3rem + .8rem); } }
 @media (prefers-reduced-motion: reduce) { .cover [data-sc-stage] { --g: 0; --e: 0; } }
 
 /* -------------------------------------------------------- shared sections -- */
