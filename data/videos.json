@@ -1,0 +1,390 @@
+{
+ "source": "vidIQ channel read, December 16, 2026 (seed). scripts/refresh-youtube.mjs replaces this from YouTube.",
+ "updated": "2026-12-16",
+ "videos": [
+  {
+   "id": "KNDJzPoXZhg",
+   "title": "Why Everyone's Buying a Mac Mini for Clawdbot (Watch This First Before Buying & Installing)",
+   "views": 136000,
+   "length": "21:02",
+   "ageDays": 300,
+   "publishedAt": null
+  },
+  {
+   "id": "CLiH1xFMqWI",
+   "title": "Don't Pick the Wrong One (Grok Bot vs Muse vs Dots)",
+   "views": 36000,
+   "length": "15:03",
+   "ageDays": 60,
+   "publishedAt": null
+  },
+  {
+   "id": "EPvyX_MGlTM",
+   "title": "Why Clawdbot Users Are Waking Up to Banned Accounts (And How to Protect Yourself)",
+   "views": 16000,
+   "length": "16:00",
+   "ageDays": 300,
+   "publishedAt": null
+  },
+  {
+   "id": "fB9oU1L9cxg",
+   "title": "I Built The Same Website on Replit, Bolt & Lovable So You Don't Have To (Shocking Results!)",
+   "views": 15000,
+   "length": "10:33",
+   "ageDays": 365,
+   "publishedAt": null
+  },
+  {
+   "id": "M5BEaM_JY7w",
+   "title": "I Tested Google Antigravity vs Replit vs Google AI Studio (Here's What Actually Works For Beginners)",
+   "views": 12000,
+   "length": "14:29",
+   "ageDays": 365,
+   "publishedAt": null
+  },
+  {
+   "id": "Y5T466SP1tI",
+   "title": "The Clawdbot Setup Nobody's Talking About (Secure Installation Guide)",
+   "views": 9700,
+   "length": "15:12",
+   "ageDays": 300,
+   "publishedAt": null
+  },
+  {
+   "id": "beEMSta8VJI",
+   "title": "Before you try Hark AI watch this first! (Don't say I didn't WARN YOU!)",
+   "views": 8200,
+   "length": "21:19",
+   "ageDays": 60,
+   "publishedAt": null
+  },
+  {
+   "id": "i1b4PBWBHmk",
+   "title": "GPT-6 Astra vs 26-Agent Grok Bot Team",
+   "views": 6700,
+   "length": "11:00",
+   "ageDays": 60,
+   "publishedAt": null
+  },
+  {
+   "id": "Ad4B80_U3J8",
+   "title": "Don't choose the wrong one! (Claude Duet vs Grok Bot vs Hermes Agent vs Meta Muse)",
+   "views": 5800,
+   "length": "23:41",
+   "ageDays": 30,
+   "publishedAt": null
+  },
+  {
+   "id": "0hWIgxEdehQ",
+   "title": "Hermes Agent's Biggest Update Yet (All 9 Changes Explained)",
+   "views": 5600,
+   "length": "13:49",
+   "ageDays": 11,
+   "publishedAt": null
+  },
+  {
+   "id": "zazESn3PAg4",
+   "title": "Stop Building Agents. Anthropic Says Do This Instead (Claude Fable 5.2)",
+   "views": 5500,
+   "length": "18:33",
+   "ageDays": 30,
+   "publishedAt": null
+  },
+  {
+   "id": "9SRwtle66lE",
+   "title": "ChatGPT's Latest Update Is Insane (11 Changes Explained)",
+   "views": 5500,
+   "length": "18:24",
+   "ageDays": 11,
+   "publishedAt": null
+  },
+  {
+   "id": "Ncw24jkPKmU",
+   "title": "Grok Bot VS Hermes Agent (Choose wisely...)",
+   "views": 4600,
+   "length": "18:12",
+   "ageDays": 30,
+   "publishedAt": null
+  },
+  {
+   "id": "TNOpaIC1GtM",
+   "title": "Before You Install Hermes Agent, Watch This First (Major Security Risks!)",
+   "views": 4600,
+   "length": "14:16",
+   "ageDays": 180,
+   "publishedAt": null
+  },
+  {
+   "id": "C08vRzfEQoU",
+   "title": "5 Things to Run Through Fable 5 Before July 12th (then it's pay-per-token)",
+   "views": 4500,
+   "length": "13:37",
+   "ageDays": 150,
+   "publishedAt": null
+  },
+  {
+   "id": "INdHCLYXSRw",
+   "title": "Stop Building a Dumb OpenClaw Agent (Fix It With 4 Secret Files)",
+   "views": 4000,
+   "length": "10:57",
+   "ageDays": 270,
+   "publishedAt": null
+  },
+  {
+   "id": "gD3hj7-nCMk",
+   "title": "I Plugged ChatGPT-5.6 Into Hermes Agent And Everything Changed (Full Config Walkthrough)",
+   "views": 3900,
+   "length": "12:28",
+   "ageDays": 120,
+   "publishedAt": null
+  },
+  {
+   "id": "qIYZxt9T2Rw",
+   "title": "Claude 4 Opus vs Replit: Who Actually BUILDS Better? (Same Prompt, Same Site)",
+   "views": 3400,
+   "length": "18:14",
+   "ageDays": 365,
+   "publishedAt": null
+  },
+  {
+   "id": "-auv4MvchD4",
+   "title": "I Tested GenSpark and Manus AI So You Don't Have To (Clear Winner)",
+   "views": 3300,
+   "length": "21:18",
+   "ageDays": 365,
+   "publishedAt": null
+  },
+  {
+   "id": "J6Xcz_vgZ70",
+   "title": "Full Walkthrough of my 28+ AI Agent Team on Grok Bot (might take this off YouTube...)",
+   "views": 2700,
+   "length": "15:08",
+   "ageDays": 60,
+   "publishedAt": null
+  },
+  {
+   "id": "WIohglNlyuI",
+   "title": "ChatGPT 6.3 Astra Is INSANE! (All New Features Revealed)",
+   "views": 2700,
+   "length": "22:38",
+   "ageDays": 3,
+   "publishedAt": null
+  },
+  {
+   "id": "CHhZAcwmxR4",
+   "title": "OpenClaw vs Claude Code: Which One Should You Actually Use?",
+   "views": 2500,
+   "length": "20:15",
+   "ageDays": 240,
+   "publishedAt": null
+  },
+  {
+   "id": "5idghu25leQ",
+   "title": "Vibe coding until I make $100K | EP1",
+   "views": 2500,
+   "length": "16:53",
+   "ageDays": 365,
+   "publishedAt": null
+  },
+  {
+   "id": "t-_5GbamQq0",
+   "title": "Before Using ChatGPT 5.6 Watch This First (The Benchmarks Don't Tell You the Real Story)",
+   "views": 2500,
+   "length": "17:27",
+   "ageDays": 150,
+   "publishedAt": null
+  },
+  {
+   "id": "KEwFY0Vwkmg",
+   "title": "The Truth About Y Combinator, Startup Funding, and Building Alone | $100k Vibe Coding Challenge Ep.7",
+   "views": 2500,
+   "length": "54:47",
+   "ageDays": 365,
+   "publishedAt": null
+  },
+  {
+   "id": "yvc4eNxpbbk",
+   "title": "Jack Dorsey's New App \"Buzz\" Has a Secret Agent List (Here's What's On It)",
+   "views": 2300,
+   "length": "11:35",
+   "ageDays": 120,
+   "publishedAt": null
+  },
+  {
+   "id": "H7Rx_FesFEg",
+   "title": "I Run 17 AI Agents with OpenClaw (Here's how I keep my costs under $200/mo)",
+   "views": 2300,
+   "length": "17:19",
+   "ageDays": 240,
+   "publishedAt": null
+  },
+  {
+   "id": "Gw3Wl3fQMXg",
+   "title": "How to Rebuild OpenClaw ENTIRELY inside Claude Code (CHEAPER & MORE SECURE)",
+   "views": 2200,
+   "length": "14:35",
+   "ageDays": 300,
+   "publishedAt": null
+  },
+  {
+   "id": "5mwB__4Mc2U",
+   "title": "7 Hermes Agent Features Nobody Is Talking About (Beginners Guide)",
+   "views": 2100,
+   "length": "11:53",
+   "ageDays": 180,
+   "publishedAt": null
+  },
+  {
+   "id": "8n-2TbpR4jc",
+   "title": "Reverse engineer anything Github Repo (Facts or Hype?)",
+   "views": 2100,
+   "length": "11:21",
+   "ageDays": 60,
+   "publishedAt": null
+  },
+  {
+   "id": "hzCKOPbogDo",
+   "title": "Grok Bot Plans It. Hermes Runs It (Grok Bot + Hermes Agent)",
+   "views": 2000,
+   "length": "9:36",
+   "ageDays": 90,
+   "publishedAt": null
+  },
+  {
+   "id": "QIW-no3gX_A",
+   "title": "Your Clawdbot Setup Is a Lawsuit Waiting to Happen (Watch this Before You Get Sued)",
+   "views": 2000,
+   "length": "18:35",
+   "ageDays": 300,
+   "publishedAt": null
+  },
+  {
+   "id": "4MWnDnl8tmE",
+   "title": "What is graph Engineering?",
+   "views": 1900,
+   "length": "12:45",
+   "ageDays": 120,
+   "publishedAt": null
+  },
+  {
+   "id": "uZh7ystnoiI",
+   "title": "Claude Cowork DESTROYED My Workflow (AI Agent Takes Over Desktop) | Tutorial 2026",
+   "views": 1900,
+   "length": "16:38",
+   "ageDays": 330,
+   "publishedAt": null
+  },
+  {
+   "id": "vjx9cVn20b8",
+   "title": "ChatGPT-5.6 Sol Just Made This Entire Video While I Slept (Full Blueprint Inside)",
+   "views": 1800,
+   "length": "12:38",
+   "ageDays": 150,
+   "publishedAt": null
+  },
+  {
+   "id": "313wyzEXaW4",
+   "title": "I Tried Google's Stitch Against Figma... Then Built the App in Replit (Shocking Results)",
+   "views": 1800,
+   "length": "8:58",
+   "ageDays": 365,
+   "publishedAt": null
+  },
+  {
+   "id": "UnQgJWqU0j4",
+   "title": "Don't Use Grok 4 to build Websites Until You Watch This (Shocking!)",
+   "views": 1800,
+   "length": "12:24",
+   "ageDays": 365,
+   "publishedAt": null
+  },
+  {
+   "id": "gXUHxQOMX-0",
+   "title": "Apple Just Moved the Goalposts on AI. Here's the New Minimum",
+   "views": 1600,
+   "length": "12:16",
+   "ageDays": 180,
+   "publishedAt": null
+  },
+  {
+   "id": "89kB-Xh6AHI",
+   "title": "Before You Build a Grok Bot Team, Check What They Share",
+   "views": 1600,
+   "length": "12:03",
+   "ageDays": 90,
+   "publishedAt": null
+  },
+  {
+   "id": "rk1ggloudD4",
+   "title": "The Man Who Turned Down Meta to Save OpenAI (OpenClaw Sold!?)",
+   "views": 1500,
+   "length": "10:49",
+   "ageDays": 270,
+   "publishedAt": null
+  },
+  {
+   "id": "mCvFsPlmoNY",
+   "title": "OpenDots vs OpenAI's Dots (the rented coworker, and the one you host yourself)",
+   "views": 1300,
+   "length": "16:58",
+   "ageDays": 60,
+   "publishedAt": null
+  },
+  {
+   "id": "k4_5EGi_GpY",
+   "title": "Before You Pay for Grok Bot, Here's the Plan I'd Skip (and Why)",
+   "views": 1300,
+   "length": "17:39",
+   "ageDays": 30,
+   "publishedAt": null
+  },
+  {
+   "id": "912gvsTMI6Q",
+   "title": "Why I cancelled Claude Code (and what I'm using instead)",
+   "views": 1300,
+   "length": "8:50",
+   "ageDays": 60,
+   "publishedAt": null
+  },
+  {
+   "id": "IY9kVwOtlAg",
+   "title": "I Wired Claude Code, Hermes Agent, and GPT-5.6 Into One Stack (Blueprint Inside)",
+   "views": 1300,
+   "length": "16:22",
+   "ageDays": 120,
+   "publishedAt": null
+  },
+  {
+   "id": "0lii2fRK5To",
+   "title": "OpenAI's Agent Builder Just Changed the Game (Full Visual Walkthrough)",
+   "views": 1200,
+   "length": "16:41",
+   "ageDays": 365,
+   "publishedAt": null
+  },
+  {
+   "id": "mPfFsV1GDHk",
+   "title": "Don't Touch Opus 5 Until You Understand This... (And Nobody Is Saying It)",
+   "views": 1000,
+   "length": "11:46",
+   "ageDays": 120,
+   "publishedAt": null
+  },
+  {
+   "id": "Np8UTsHnUV0",
+   "title": "How Harness, Loop & Graph Engineering Actually Work (Every AI failure is one of these three things)",
+   "views": 1000,
+   "length": "16:17",
+   "ageDays": 120,
+   "publishedAt": null
+  },
+  {
+   "id": "5yHvgLJerek",
+   "title": "Why Is Everyone Going On About This New AI Model Called Jev? (Full explanation inside)",
+   "views": 1000,
+   "length": "15:03",
+   "ageDays": 60,
+   "publishedAt": null
+  }
+ ]
+}

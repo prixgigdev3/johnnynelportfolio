@@ -1,0 +1,16 @@
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="liquid-glass" x="0" y="0" width="1" height="1" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+    <feImage x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="map" href="{{glass_map}}"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="0.06" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+<header class="nav">
+  <a class="pill pill--name glass glass--bend" href="/">Johnny Nel</a>
+  <nav class="pill pill--links glass glass--bend" aria-label="Main">
+    <a href="/"{{cur_home}}>Home</a>
+    <a href="/blog/"{{cur_blog}}>Blog</a>
+    <a href="/brand-kit/"{{cur_kit}}>Brand kit</a>
+  </nav>
+  <a class="pill pill--cta" href="{{skool_url}}" rel="noopener">Join Scale Autonomously</a>
+</header>
