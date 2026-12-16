@@ -130,14 +130,15 @@ a { color: inherit; }
 .cover [data-sc-stage] {
   container-type: size; overflow: hidden; height: 100svh;
   background: var(--blue);
-  --S: min(96cqh, 100cqw);
+  --S: min(80cqh, 100cqw);
   --fs: min(20cqw, 26cqh);
   --cap-top: 13cqh;
   /* How far the glasses rise: from the lens centre (40% down the plate) to
      the middle of the capitals of the name, at any screen size. */
   --lift: calc(100cqh - 0.606 * var(--S) - var(--cap-top) - 0.36 * var(--fs));
   --tilt: -6deg;
-  --g: clamp(0, calc(var(--sc-p, 0) / 0.72), 1);
+  /* Glasses start up on the name and settle onto the face as you scroll. */
+  --g: clamp(0, calc(1 - var(--sc-p, 0) / 0.72), 1);
   --e: calc(var(--g) * var(--g) * (3 - 2 * var(--g)));
 }
 .cover__bg {
@@ -213,7 +214,7 @@ a { color: inherit; }
    the numbers along the bottom, and a longer lift up to the name. */
 @media (max-aspect-ratio: 4/5) {
   .cover [data-sc-stage] {
-    --S: min(66cqh, 115cqw);
+    --S: min(58cqh, 100cqw);
     --fs: 20cqw;
     --cap-top: 9cqh;
   }
