@@ -386,7 +386,7 @@ a { color: inherit; }
 
 .points { list-style: none; padding: 0; margin: clamp(2.5rem, 5vw, 4rem) 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: rgb(11 20 40 / .12); border-radius: var(--radius); overflow: hidden; }
 .points li { background: var(--paper); padding: 2rem 1.8rem; display: grid; gap: .7rem; align-content: start; }
-.points li:first-child { grid-column: 1 / -1; background: #fff; }
+.points li:first-child:nth-last-child(odd) { grid-column: 1 / -1; background: #fff; }
 .points p { margin: 0; color: var(--paper-soft); line-height: 1.6; max-width: 36em; }
 @media (max-width: 760px) { .points { grid-template-columns: 1fr; } }
 
