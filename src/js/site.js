@@ -13,6 +13,28 @@
 
   if (window.ScrollCraft) window.ScrollCraft.mount(document.body);
 
+  // The nav is glass over whatever scrolls under it. Over a light section its
+  // white text would vanish, so it switches to dark text there.
+  var nav = document.querySelector('.nav');
+  if (nav && document.elementsFromPoint) {
+    var pills = nav.querySelectorAll('.glass');
+    var ticking = false;
+    var tone = function () {
+      ticking = false;
+      Array.prototype.forEach.call(pills, function (pill) {
+        var r = pill.getBoundingClientRect();
+        var light = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2).some(function (el) {
+          return !nav.contains(el) && el.closest && el.closest('.paper');
+        });
+        pill.classList.toggle('on-light', light);
+      });
+    };
+    var ask = function () { if (!ticking) { ticking = true; requestAnimationFrame(tone); } };
+    window.addEventListener('scroll', ask, { passive: true });
+    window.addEventListener('resize', ask);
+    tone();
+  }
+
   // A YouTube player loads only when someone presses it, so a page with
   // nineteen videos stays light.
   document.addEventListener('click', function (e) {
