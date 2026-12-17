@@ -10,8 +10,8 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/instrumentserif-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="vendor/scrollcraft.css?v=1797525706">
-<link rel="stylesheet" href="css/site.css?v=1797525706">
+<link rel="stylesheet" href="vendor/scrollcraft.css?v=1797529304">
+<link rel="stylesheet" href="css/site.css?v=1797529304">
 <meta property="og:site_name" content="Johnny Nel">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Johnny Nel | AI agents for founders, brand partnerships and speaking">
@@ -187,12 +187,56 @@
   </section>
 
   <!-- WHAT I DO NOW: flow with three tilting cards. -->
-  <section class="section ink-2" id="now" data-sc-act="flow" data-sc-drift="#0a1631" aria-labelledby="now-h">
-    <div class="wrap">
-      <div class="now__head" data-sc-in>
+  <section class="now" id="now" data-sc-act="pin" data-sc-span="3" data-sc-drift="#0a1631" aria-labelledby="now-h">
+    <div data-sc-stage>
+      <div class="now__head">
         <h2 class="h2" id="now-h">What I do now</h2>
         <p class="lede">My business runs on AI agents, my channel tells founders which tools are worth paying for, and my community is where I hand over the setups I use.</p>
       </div>
+      <div class="board glass" role="img" aria-label="A board of the AI agents that run Johnny's business, each one finishing its job in turn">
+        <div class="board__top" aria-hidden="true">
+          <span class="board__live"></span><span>My agents</span>
+          <span class="board__count"><b class="board__n"><span style="--a:-1.00;--b:0.20">0</span><span style="--a:0.20;--b:0.36">1</span><span style="--a:0.36;--b:0.52">2</span><span style="--a:0.52;--b:0.68">3</span><span style="--a:0.68;--b:0.84">4</span><span style="--a:0.84;--b:9.00">5</span></b> of 5 done</span>
+        </div>
+        <ol class="board__rows" aria-hidden="true">
+          <li class="board__row" style="--at:0.08">
+            <span class="board__dot" aria-hidden="true"></span>
+            <span class="board__who"><b>Agent 01</b><span>Stand-in: your agent's job goes here</span></span>
+            <span class="board__state" aria-hidden="true"><span class="s-wait">Waiting</span><span class="s-run">Running</span><span class="s-done">Done</span></span>
+            <span class="board__bar" aria-hidden="true"><span></span></span>
+          </li>
+          <li class="board__row" style="--at:0.24">
+            <span class="board__dot" aria-hidden="true"></span>
+            <span class="board__who"><b>Agent 02</b><span>Stand-in: your agent's job goes here</span></span>
+            <span class="board__state" aria-hidden="true"><span class="s-wait">Waiting</span><span class="s-run">Running</span><span class="s-done">Done</span></span>
+            <span class="board__bar" aria-hidden="true"><span></span></span>
+          </li>
+          <li class="board__row" style="--at:0.4">
+            <span class="board__dot" aria-hidden="true"></span>
+            <span class="board__who"><b>Agent 03</b><span>Stand-in: your agent's job goes here</span></span>
+            <span class="board__state" aria-hidden="true"><span class="s-wait">Waiting</span><span class="s-run">Running</span><span class="s-done">Done</span></span>
+            <span class="board__bar" aria-hidden="true"><span></span></span>
+          </li>
+          <li class="board__row" style="--at:0.56">
+            <span class="board__dot" aria-hidden="true"></span>
+            <span class="board__who"><b>Agent 04</b><span>Stand-in: your agent's job goes here</span></span>
+            <span class="board__state" aria-hidden="true"><span class="s-wait">Waiting</span><span class="s-run">Running</span><span class="s-done">Done</span></span>
+            <span class="board__bar" aria-hidden="true"><span></span></span>
+          </li>
+          <li class="board__row" style="--at:0.72">
+            <span class="board__dot" aria-hidden="true"></span>
+            <span class="board__who"><b>Agent 05</b><span>Stand-in: your agent's job goes here</span></span>
+            <span class="board__state" aria-hidden="true"><span class="s-wait">Waiting</span><span class="s-run">Running</span><span class="s-done">Done</span></span>
+            <span class="board__bar" aria-hidden="true"><span></span></span>
+          </li>
+        </ol>
+        <div class="board__meter" aria-hidden="true"><span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ink-2 now-cards" aria-label="Where my work happens">
+    <div class="wrap">
       <div class="now__grid" data-sc-in data-sc-stagger="110">
         <article class="now__item"><div class="now__card" data-sc-tilt="5">
           <span class="now__mark" aria-hidden="true"></span>
@@ -310,8 +354,8 @@
 
 </main>
 
-<script src="vendor/scrollcraft.js?v=1797525706" defer></script>
-<script src="js/site.js?v=1797525706" defer></script>
+<script src="vendor/scrollcraft.js?v=1797529304" defer></script>
+<script src="js/site.js?v=1797529304" defer></script>
 
 </body>
 </html>
