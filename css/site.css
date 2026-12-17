@@ -270,7 +270,7 @@ a { color: inherit; }
 }
 
 /* ------------------------------------------------------------------ story -- */
-/* Pinned. One print per chapter drops onto a loose pile as you scroll.
+/* Pinned. Six chapters, twelve prints dropping onto one loose pile drops onto a loose pile as you scroll.
    Each print reads its own window of the act's --sc-p: --at is where it
    starts to fall, --x/--y/--rot where it lands, --fx/--frot where it comes
    from. --k runs 0..1 over that window and --s is the eased version. */
@@ -292,7 +292,7 @@ a { color: inherit; }
 
 .story__table { position: relative; height: min(78svh, 40rem); }
 .print {
-  --k: clamp(0, calc((var(--sc-p, 0) - var(--at)) / .16), 1);
+  --k: clamp(0, calc((var(--sc-p, 0) - var(--at)) / .07), 1);
   --s: calc(var(--k) * var(--k) * (3 - 2 * var(--k)));
   position: absolute; left: 50%; top: 50%; margin: 0;
   width: min(20rem, 62%); padding: .75rem .75rem 0; border-radius: 3px;
@@ -305,7 +305,8 @@ a { color: inherit; }
 }
 .print__img {
   aspect-ratio: 4 / 5; display: grid; place-items: center; overflow: hidden;
-  color: rgb(255 255 255 / .55); font-size: .8rem; letter-spacing: .14em; text-transform: uppercase;
+  color: rgb(255 255 255 / .6); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase;
+  text-align: center; padding: 1rem; line-height: 1.5;
 }
 .print__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .print__img--1 { background: linear-gradient(150deg, #2a1d3d, #0a1631); }
