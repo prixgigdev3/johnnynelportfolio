@@ -42,17 +42,47 @@
     </div>
   </section>
 
-  <!-- BEFORE AI: flow, paper ground. -->
-  <section class="section paper" id="story" data-sc-act="flow" aria-labelledby="story-h">
-    <div class="wrap story__grid">
-      <div class="story__aside" data-sc-in>
+  <!-- HOW I GOT HERE: pin. One print per chapter drops onto a pile as you
+       scroll, and the words for that chapter come up beside it.
+       Prints are placeholders until Johnny sends a photo for each chapter.
+       Chapter labels are working labels; they go through the Copywriter
+       project with the rest of this section's copy. -->
+  <section class="story paper" id="story" data-sc-act="pin" data-sc-span="3.4" aria-labelledby="story-h">
+    <div data-sc-stage class="story__stage">
+      <div class="story__copy">
         <h2 class="h2" id="story-h">How I got here</h2>
-        <p class="story__note">From music and a marketing agency to a business that runs on AI agents.</p>
+        <div class="story__chapters">
+          <div class="story__ch" data-sc-cue="0 0.4 0">
+            <p class="story__label"><span>01</span> Music, then an agency</p>
+            <p>I started out in music, managing artists, and after that I built a digital marketing agency, which is the business I ran before AI changed how I work.</p>
+          </div>
+          <div class="story__ch" data-sc-cue="0.38 0.66">
+            <p class="story__label"><span>02</span> The rebuild</p>
+            <p data-open="Do you want the near-bankruptcy part public? Add one real detail if so, like the year or what went wrong.">The agency grew and then came very close to going bankrupt, so I rebuilt through consulting, one client at a time.</p>
+          </div>
+          <div class="story__ch" data-sc-cue="0.64">
+            <p class="story__label"><span>03</span> All in on AI</p>
+            <p data-open="One proof point only you can give, in your own words: what your agents run today, or how many people you'd need without them.">[Your proof point goes here.]</p>
+          </div>
+        </div>
       </div>
-      <div class="prose" data-sc-in data-sc-stagger="90">
-        <p>I started out in music, managing artists, and after that I built a digital marketing agency, which is the business I ran before AI changed how I work.</p>
-        <p data-open="Do you want the near-bankruptcy part public? Add one real detail if so, like the year or what went wrong.">The agency grew and then came very close to going bankrupt, so I rebuilt through consulting, one client at a time.</p>
-        <p data-open="One proof point only you can give, in your own words: what your agents run today, or how many people you'd need without them.">[Your proof point goes here.]</p>
+      <div class="story__table" aria-hidden="true">
+        <figure class="print" style="--at:-.2; --x:-9%; --y:3%; --rot:-7deg; --fx:-40vw; --frot:-24deg">
+          <div class="print__img print__img--1"><span>Photo 1</span></div>
+          <figcaption>Music</figcaption>
+        </figure>
+        <figure class="print" style="--at:.14; --x:8%; --y:-4%; --rot:5deg; --fx:45vw; --frot:28deg">
+          <div class="print__img print__img--2"><span>Photo 2</span></div>
+          <figcaption>The agency</figcaption>
+        </figure>
+        <figure class="print" style="--at:.4; --x:-4%; --y:-1%; --rot:-3deg; --fx:-35vw; --frot:-30deg">
+          <div class="print__img print__img--3"><span>Photo 3</span></div>
+          <figcaption>The rebuild</figcaption>
+        </figure>
+        <figure class="print" style="--at:.66; --x:3%; --y:2%; --rot:2deg; --fx:30vw; --frot:22deg">
+          <div class="print__img print__img--4"><span>Photo 4</span></div>
+          <figcaption>All in on AI</figcaption>
+        </figure>
       </div>
     </div>
   </section>
