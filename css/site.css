@@ -352,6 +352,8 @@ a { color: inherit; }
   width: min(100%, 78svh, 44rem); aspect-ratio: 1;
 }
 .turn__figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+/* Fade the shirt out at the bottom so the crop doesn't end on a hard edge. */
+.turn__figure img { -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 99%); mask-image: linear-gradient(to bottom, #000 80%, transparent 99%); }
 .turn__human { filter: saturate(.92) contrast(1.03); }
 .turn__robot { clip-path: inset(0 0 calc((1 - var(--scan)) * 100%) 0); }
 /* Code characters near the line, shown only on the figure. */
