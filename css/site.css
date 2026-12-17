@@ -270,7 +270,7 @@ a { color: inherit; }
 }
 
 /* ------------------------------------------------------------------ story -- */
-/* Pinned. Six chapters, twelve prints dropping onto one loose pile drops onto a loose pile as you scroll.
+/* Pinned. Six chapters, twelve prints dropping onto one loose pile as you scroll.
    Each print reads its own window of the act's --sc-p: --at is where it
    starts to fall, --x/--y/--rot where it lands, --fx/--frot where it comes
    from. --k runs 0..1 over that window and --s is the eased version. */
@@ -319,7 +319,9 @@ a { color: inherit; }
 }
 
 @media (max-width: 860px) {
-  .story [data-sc-stage] { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; gap: 1rem; align-items: stretch; }
+  .story [data-sc-stage] { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; gap: 1rem; align-items: stretch;
+    /* the phone nav sits at the bottom, so keep the chapter text clear of it */
+    padding-bottom: calc(var(--nav-h) + 2.25rem); }
   .story__table { order: -1; height: auto; min-height: 0; }
   .story__copy { justify-self: stretch; max-width: none; }
   .story__copy .h2 { font-size: clamp(1.8rem, 1.2rem + 3vw, 2.4rem); }
