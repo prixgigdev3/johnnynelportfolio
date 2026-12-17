@@ -336,14 +336,70 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) { .print { --k: 1; } }
 
 /* ------------------------------------------------------------------- turn -- */
-.turn [data-sc-stage] { display: grid; place-items: center; padding-inline: var(--gutter); background: var(--ink); }
-.turn__lines { position: relative; width: min(56rem, 100%); min-height: 60svh; }
+/* Pinned. A scan line runs down the portrait: above it the wireframe robot,
+   below it the photo. --scan follows the scroll, so scrolling up reverses it. */
+.turn {
+  --scan: clamp(0, calc((var(--sc-p, 0) - .06) / .74), 1);
+  --beam-on: clamp(0, calc(min(var(--scan), 1 - var(--scan)) * 30), 1);
+}
+.turn [data-sc-stage] {
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center; gap: clamp(1.5rem, 4vw, 4.5rem);
+  padding-inline: var(--gutter); background: var(--ink);
+}
+.turn__figure {
+  position: relative; justify-self: end;
+  width: min(100%, 78svh, 44rem); aspect-ratio: 1;
+}
+.turn__figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+.turn__human { filter: saturate(.92) contrast(1.03); }
+.turn__robot { clip-path: inset(0 0 calc((1 - var(--scan)) * 100%) 0); }
+/* Code characters near the line, shown only on the figure. */
+.turn__code {
+  position: absolute; inset: 0; overflow: hidden;
+  font: 500 clamp(.55rem, .4rem + .45vw, .8rem)/1.05 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  letter-spacing: .08em; word-break: break-all; color: var(--amber-hi);
+  opacity: var(--beam-on); text-shadow: 0 0 6px rgb(255 138 31 / .7);
+  -webkit-mask-image: url("../assets/turn/robot.webp"), linear-gradient(to bottom, transparent calc(var(--scan) * 100% - 14%), #000 calc(var(--scan) * 100% - 1%), transparent calc(var(--scan) * 100% + .5%));
+  -webkit-mask-size: 100% 100%; -webkit-mask-composite: source-in;
+  mask-image: url("../assets/turn/robot.webp"), linear-gradient(to bottom, transparent calc(var(--scan) * 100% - 14%), #000 calc(var(--scan) * 100% - 1%), transparent calc(var(--scan) * 100% + .5%));
+  mask-size: 100% 100%; mask-composite: intersect;
+  pointer-events: none;
+}
+.turn__beam {
+  position: absolute; left: -6%; right: -6%; top: calc(var(--scan) * 100%); height: 2px;
+  translate: 0 -1px; opacity: var(--beam-on);
+  background: linear-gradient(90deg, transparent, var(--amber) 18%, #fff3e0 50%, var(--amber) 82%, transparent);
+  box-shadow: 0 0 18px 3px rgb(255 138 31 / .55), 0 0 60px 10px rgb(255 138 31 / .18);
+  pointer-events: none;
+}
+.turn__meter {
+  position: absolute; left: 8%; right: 8%; bottom: -1.4rem; height: 2px;
+  background: rgb(255 255 255 / .1); border-radius: 2px; overflow: hidden;
+}
+.turn__bar { display: block; height: 100%; width: 100%; transform-origin: left; transform: scaleX(var(--scan)); background: var(--amber); }
+.turn__lines { position: relative; width: min(34rem, 100%); min-height: 22rem; }
 .turn__lines p {
   position: absolute; inset: 50% 0 auto; translate: 0 -50%; margin: 0;
-  font-family: var(--sc-font-display); font-size: clamp(1.9rem, 1.1rem + 3vw, 3.9rem);
-  line-height: 1.08; letter-spacing: -.012em; text-align: center; text-wrap: balance;
+  font-family: var(--sc-font-display); font-size: clamp(1.8rem, 1rem + 2.1vw, 3.2rem);
+  line-height: 1.1; letter-spacing: -.012em; text-wrap: balance;
 }
 .turn__lines p em { font-style: normal; color: var(--amber); }
+@media (max-width: 860px) {
+  .turn [data-sc-stage] {
+    grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr);
+    align-content: center; gap: 2.2rem; padding-top: calc(var(--nav-h) + 1rem);
+    padding-bottom: calc(var(--nav-h) + 2.25rem);
+  }
+  .turn__figure { justify-self: center; width: min(100%, 46svh); }
+  .turn__code {
+    -webkit-mask-image: url("../assets/turn/robot-m.webp"), linear-gradient(to bottom, transparent calc(var(--scan) * 100% - 14%), #000 calc(var(--scan) * 100% - 1%), transparent calc(var(--scan) * 100% + .5%));
+    mask-image: url("../assets/turn/robot-m.webp"), linear-gradient(to bottom, transparent calc(var(--scan) * 100% - 14%), #000 calc(var(--scan) * 100% - 1%), transparent calc(var(--scan) * 100% + .5%));
+  }
+  .turn__lines { justify-self: center; min-height: 11rem; align-self: start; }
+  .turn__lines p { inset: 0 0 auto; translate: none; text-align: center; font-size: clamp(1.45rem, 1rem + 2.6vw, 2rem); }
+}
+@media (prefers-reduced-motion: reduce) { .turn { --scan: 1; --beam-on: 0; } }
 
 /* -------------------------------------------------------------------- now -- */
 .now__head { max-width: 46rem; }
