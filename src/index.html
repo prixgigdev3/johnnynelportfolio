@@ -131,14 +131,23 @@
     </div>
   </section>
 
-  <!-- THE TURN: pin, the date and what followed, one line at a time. -->
-  <section class="turn" id="the-turn" data-sc-act="pin" data-sc-span="3" data-sc-drift="#050b1a" aria-label="The turn">
+  <!-- THE TURN: pin. A scan line runs down Johnny's portrait and turns him into
+       the wireframe version as you scroll; scroll back up and he turns human again.
+       The lines change as the scan passes. -->
+  <section class="turn" id="the-turn" data-sc-act="pin" data-sc-span="4" data-sc-drift="#050b1a" aria-label="The turn">
     <div data-sc-stage>
+      <div class="turn__figure">
+        <picture><source media="(max-width: 860px)" srcset="/assets/turn/photo-m.webp"><img class="turn__human" src="/assets/turn/photo.webp" alt="Johnny Nel in orange glasses and a black t-shirt, turned to the side" width="1200" height="1200" loading="lazy"></picture>
+        <picture><source media="(max-width: 860px)" srcset="/assets/turn/robot-m.webp"><img class="turn__robot" src="/assets/turn/robot.webp" alt="" width="1200" height="1200" loading="lazy"></picture>
+        <div class="turn__code" aria-hidden="true">k10esssu0u#0#+e*1}101$uo=ul}egrclg1e/k:*:uaa1sls01n#[esn*%0t]/lwsc[t:0[l0+1:1/ln11useu1e0ttf$}l0:1ok{lue**a00k11/url[folw1*[:k$d*:n*0:oe}rne0ro;acl:t0#ln}*0nl1l1;=[;s*so[1[$ln[nlg$;t%u[01lnre:0{l{l0[;[l%/[el$rku}gla}0d#/un10wd:0dulde$1{/f}101oe#0s]$0a00#f#1[olallu11lsgnd+0$0[r:[1}{lcnu11$$ltf11#*l1r+fssda;klc:gal;l+g*r}0r1;ut1a#1a#0gf{1n/+d%+#}:11$rrl0;t1k]%0a]0tn01]c/dl{0=la0*%aken11l=#e0;agu0lo$}00;lnkosa*lk$0le1of0}us0dn}/0rak**1urce100kawgda0cfl1e%o$o00l1*]tl%t[sss[{u0en=u%ew1+d/11a0}llufrwa{fs:[lt{a10nt#leat0l011%e0k[snus1:nngknw*%$wft]nnnf+sau;/1{f10s:a0#0e10*#0;n}wlc$sc0ta00*wuafr%rnnr1nnl0a1l1t1}dfrt0a]$cl/a%0=]1:10dnokfcel*luwod01eeg0}1al0l=f=e1ss$%nl1rac0c:0wlsl1#tn]]{l#ls;arn1e%]g$=rt111tt001olr[/0leu;s]e]10ntfte0{e%n#a11}]g1n1ak=/e=s{e1s:tkrc*/tdoelgl1tl0s1*#wc/1ul11lse0%elo$l/]0;:0n;cfga#k1]+le0st/sf1ng}0to]nu%ntekl0%1cwus#1c0{0l;%100an0/#ge1lfe1]1}0fco}ra%+0*lnnlt$l/on;wlkswkdc#}/o/k1r0gl1ln10a;gd0orea$n1s;1r+o1]01laac1e[;}o;}#0;{l0l0n0#e100dsaa10{sl:e{o0;%1lfe0011/wrutlt1/rnc#an{1l%%l[*sg0s%e1n}f]a*}d1}}/1lka00]1cgs*1fe$+ss{uge#0;0:kfcr/10saa*1e1%:n*n/01#l1010[}sukdgdou1l:uc1os01lu0%s:t11s$a0o=ru[t:{0d+eef}tgsaaarsd=uk+{%lota%gw:tl$11/}0n0*00=u;n+1[0a#g}0ll/tffg1##0a0lf#]01w111=kga]}ts{k;lt+l%sgs0+#10e*as1$tl/oc11}nldk00;/nal1e]kkns;se{e%#]a1{s%ul1fansknt*s:$#na%c0fan000[a*tngwsn1#asl}0f0es[]00$ltng:uae}sfln0;g0l+=k]=leta#tw:au1$s11*1tr01gr0/ll{l}$r:nk{/t0f[%%=rn01nt+e]*f1+sfn#a0+as0tlu/aelentla%[latgga;01ws#sl#=}1:/aaa0l/r{s%c0[sd1%01a1l}11{lkf{%l0t0:0:k=f1wa0osku;%w0w=0:1dar]1at$[uf%nt%{sta*s1{fk1;00+%ts}1*dnc]0al+nnu0:n/sgd/1lo0fl11tng00:naa:w1ladkt0o%e]$sgc%enrt1snlron0a1t=lg{w:}=$urgle#0}a:g10rn:k1nl]+fa/tnafrl1ak+]+a]lut000c}uws/1$sw+}0w+w1a0#k=$1n$%fc1;dst010n:01=laelf00/11al1a0*0a0/nl01rl:01we*as/1e:0}noga11{ec;s1/f=s1n1%$1:nf%0ne:0lant}cn%asr/1;1+;1];10%00+f/l%tac:u1d1tgf0#tlak{#+us::11gttf1ls%ewawcag1afn0oe0$aatandf+as:1tnt/0gs*+c]a*}010r0:o1#*d0u$n/e#;%[l0}l#etnw00l0a:[s1k$cd0awl0rlef[0end00gaes1l};*0/tsl1#cc0e;ascso0e1l[1uun01t/aotd%dle$kuw+cna111tert000s*n1:0n=}0eu$1+0oglsdr1e1*/n01s0=kaetea11s0n%:w0tl10e0c%lsnf$n%1s]]n]aa0::1=la;0a%]lw+san/%[%;1};nr1kll1el0$sl+la1u$0ww1%snanfsenu/la##1dck0k0d%0+o1#0w;1=00nn=t0ttn1skn1saae00=t1w0saonwu1#$g*%l=cka0110{aa0[0u*1l/r[l%a01%e#skan010a=0lo0oltn]]]a*1}0]/:[ad{go+%==1ntsa*}l#os01110{a$%o0ae0er#;t1%ena1kar11grte10os1rna1l10[sal0*k$wnk1n:aa0ln0e%eta[#{$0an0ae0%g+1c[fs0;g+1rs$rswng0:0n=$s0ead/s{u+1asc=nl1cnaek}[0%tne1nk*l1a10nw1nnt01nwdon0u*0l%fw{n[110n=*0wsa0wda;a/+t10g=0ucf/soaelrw]ncl]$$]0[k]01%tu]rnl1}111anw1f0w=ka1no$1a/01og;++:a11/tl1+d+{*0e0s1#a1cn[asg]w}e**{kstu1{nntgual01u+/}:0l+</div>
+        <div class="turn__beam" aria-hidden="true"></div>
+        <div class="turn__meter" aria-hidden="true"><span class="turn__bar"></span></div>
+      </div>
       <div class="turn__lines">
-        <p data-sc-cue="0 0.3 0">On <em>December 28, 2024</em> I went all in on AI as the way I run my business day to day.</p>
-        <p data-sc-cue="0.26 0.56">That's how I ended up replacing the work of an entire team with AI agents.</p>
-        <p data-sc-cue="0.52 0.82">I'll be straight with you, most of my biggest videos are warnings and head-to-heads, where I tell people what to check before they install something.</p>
-        <p data-sc-cue="0.78">I think that's because founders would rather hear it from someone running the tool than find out on their own account.</p>
+        <p data-sc-cue="0 0.25 0 0.12">On <em>December 28, 2024</em> I went all in on AI as the way I run my business day to day.</p>
+        <p data-sc-cue="0.25 0.5 0.12 0.12">That's how I ended up replacing the work of an entire team with AI agents.</p>
+        <p data-sc-cue="0.5 0.75 0.12 0.12">I'll be straight with you, most of my biggest videos are warnings and head-to-heads, where I tell people what to check before they install something.</p>
+        <p data-sc-cue="0.75">I think that's because founders would rather hear it from someone running the tool than find out on their own account.</p>
       </div>
     </div>
   </section>
