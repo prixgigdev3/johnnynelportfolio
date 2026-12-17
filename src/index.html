@@ -225,13 +225,36 @@
     </div>
   </section>
 
-  <!-- WORK WITH ME: flow on paper, two cards with a pointer light. -->
-  <section class="section paper" id="work-with-me" data-sc-act="flow" aria-labelledby="work-h">
-    <div class="wrap">
-      <div data-sc-reveal="up" data-sc-reveal-at="0.04 0.3">
+  <!-- WORK WITH ME: pinned. A glass door marked Scale Autonomously swings open
+       onto the classroom, and the modules rise inside. The two ways in follow. -->
+  <section class="wwm" id="work-with-me" data-sc-act="pin" data-sc-span="3" data-sc-drift="#150b05" aria-labelledby="work-h">
+    <div data-sc-stage>
+      <div class="wwm__head">
         <h2 class="h2" id="work-h">Work with me</h2>
         <p class="lede">If you want my help with AI agents in your business, start by joining Scale Autonomously, because inside the community there's a way to get hold of me directly.</p>
       </div>
+      <div class="door">
+        <div class="door__room">
+          <p class="door__tag">The classroom</p>
+          <ul class="door__tiles">
+            <li class="door__tile" style="--at:0.22"><img src="assets/work/hermes.webp" width="332" height="170" alt="Hermes Agent module" loading="lazy" decoding="async"></li>
+            <li class="door__tile" style="--at:0.30"><img src="assets/work/claude-code.webp" width="332" height="170" alt="Master Claude Code module" loading="lazy" decoding="async"></li>
+            <li class="door__tile" style="--at:0.38"><img src="assets/work/openclaw.webp" width="332" height="170" alt="OpenClaw module" loading="lazy" decoding="async"></li>
+            <li class="door__tile" style="--at:0.46"><img src="assets/work/agent-vault.webp" width="332" height="170" alt="AI Agent Vault module" loading="lazy" decoding="async"></li>
+            <li class="door__tile" style="--at:0.54"><img src="assets/work/builders.webp" width="332" height="170" alt="The AI Builders Challenge module" loading="lazy" decoding="async"></li>
+            <li class="door__tile" style="--at:0.62"><img src="assets/work/vibe.webp" width="332" height="170" alt="Vibe Marketing module" loading="lazy" decoding="async"></li>
+          </ul>
+        </div>
+        <div class="door__panel" aria-hidden="true">
+          <span class="door__name">Scale Autonomously</span>
+          <span class="door__handle"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section paper work-cards" aria-label="Two ways to work with me">
+    <div class="wrap">
       <div class="work__grid" data-sc-in data-sc-stagger="120">
         <article class="work__card work__card--first" data-sc-spotlight>
           <p class="work__step">Start here</p>
