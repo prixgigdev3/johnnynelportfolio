@@ -649,7 +649,7 @@ a { color: inherit; }
 .door__tile img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 14px 30px rgb(0 0 0 / .45); }
 /* The door itself: hinged on the left, frosted, with the community's name. */
 .door__panel { position: absolute; inset: 0; border-radius: calc(var(--radius) + 4px); transform-origin: left center;
-  transform: rotateY(calc(var(--open) * -104deg)); backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  transform: rotateY(calc(var(--open) * 104deg)); backface-visibility: hidden; -webkit-backface-visibility: hidden;
   display: grid; place-items: center; pointer-events: none;
   background: linear-gradient(115deg, rgb(255 255 255 / .10), rgb(255 255 255 / .02) 40%, rgb(255 255 255 / .06)), rgb(24 13 6 / .78);
   -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%);
