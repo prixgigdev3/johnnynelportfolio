@@ -1,0 +1,12 @@
+run = "npm start"
+entrypoint = "build.mjs"
+modules = ["nodejs-20"]
+
+[deployment]
+build = ["node", "build.mjs"]
+run = ["node", "server.mjs"]
+deploymentTarget = "cloudrun"
+
+[[ports]]
+localPort = 3000
+externalPort = 80

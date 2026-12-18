@@ -1,0 +1,15 @@
+{
+  "name": "johnnynel-com",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Johnny Nel's site: home, blog and brand kit.",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "node build.mjs",
+    "review": "node build.mjs --review && node server.mjs",
+    "start": "node build.mjs && node server.mjs",
+    "refresh": "node scripts/refresh-youtube.mjs && node build.mjs",
+    "check": "node scripts/check.mjs"
+  }
+}

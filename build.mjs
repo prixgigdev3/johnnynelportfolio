@@ -1,0 +1,336 @@
+#!/usr/bin/env node
+// Builds johnnynel.com from src/, posts/ and data/ into dist/.
+// No dependencies: Node 18 or newer is all it needs.
+//
+//   node build.mjs            the public site
+//   node build.mjs --review   the same site with the open copy questions shown
+//
+// Open questions are marked in the HTML with data-open="...". The public build
+// removes every element that carries it, so nothing unconfirmed reaches Google.
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.dirname(fileURLToPath(import.meta.url));
+const SRC = path.join(ROOT, 'src');
+const OUT = path.join(ROOT, 'dist');
+const REVIEW = process.argv.includes('--review');
+
+const site = JSON.parse(fs.readFileSync(path.join(ROOT, 'site.config.json'), 'utf8'));
+const channel = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/channel.json'), 'utf8'));
+const videoData = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/videos.json'), 'utf8'));
+const videos = videoData.videos;
+
+const TOPICS = {
+  'ai-native-business': { name: 'AI native business', blurb: 'What an AI-native business is and how a business becomes one.' },
+  'ai-agents-for-business': { name: 'AI agents for business', blurb: 'Which AI agents are worth paying for, from tools I run in my own business.' },
+  'autonomous-business': { name: 'Autonomous business', blurb: 'Running parts of a business with AI agents.' },
+  'ai-employees-and-automation': { name: 'AI employees and automation', blurb: 'Handing tasks and roles to AI agents and automation.' },
+};
+
+// ---------------------------------------------------------------- helpers --
+const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const short = (n) => {
+  if (n >= 1e6) return { n: +(n / 1e6).toPrecision(3), u: 'M' };
+  if (n >= 1e3) return { n: +(n / 1e3).toPrecision(3), u: 'K' };
+  return { n, u: '' };
+};
+const shortText = (n) => { const s = short(n); return s.n + s.u; };
+const fmtDate = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const write = (rel, content) => {
+  const f = path.join(OUT, rel);
+  fs.mkdirSync(path.dirname(f), { recursive: true });
+  fs.writeFileSync(f, content);
+};
+const copyDir = (from, to, skip = () => false) => {
+  for (const e of fs.readdirSync(from, { withFileTypes: true })) {
+    const a = path.join(from, e.name), b = path.join(to, e.name);
+    if (skip(a, e)) continue;
+    if (e.isDirectory()) { fs.mkdirSync(b, { recursive: true }); copyDir(a, b, skip); }
+    else fs.copyFileSync(a, b);
+  }
+};
+
+// Removes every element that has a data-open attribute, with its contents.
+function stripOpen(html) {
+  const re = /<([a-zA-Z][\w-]*)\b[^>]*\sdata-open=("[^"]*"|'[^']*')[^>]*>/;
+  let m;
+  while ((m = re.exec(html))) {
+    const tag = m[1].toLowerCase();
+    const start = m.index;
+    let i = start + m[0].length, depth = 1;
+    const open = new RegExp(`<${tag}\\b[^>]*>`, 'ig'), close = new RegExp(`</${tag}\\s*>`, 'ig');
+    while (depth > 0) {
+      open.lastIndex = i; close.lastIndex = i;
+      const o = open.exec(html), c = close.exec(html);
+      if (!c) throw new Error(`Unclosed <${tag} data-open> element`);
+      if (o && o.index < c.index) { depth++; i = o.index + o[0].length; }
+      else { depth--; i = c.index + c[0].length; }
+    }
+    html = html.slice(0, start) + html.slice(i);
+  }
+  return html;
+}
+
+// ---------------------------------------------------------------- markdown --
+// A small Markdown converter for blog posts: headings, paragraphs, lists,
+// quotes, code, images, links, bold and italics.
+function inline(s) {
+  s = esc(s);
+  s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+  s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, alt, src) => `<img src="${src}" alt="${alt}" loading="lazy">`);
+  s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, href) => {
+    const ext = /^https?:\/\//.test(href) && !href.includes(new URL(site.url).host);
+    return `<a href="${href}"${ext ? ' rel="noopener"' : ''}>${t}</a>`;
+  });
+  s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  s = s.replace(/(^|[^*])\*([^*]+)\*/g, '$1<em>$2</em>');
+  return s;
+}
+function markdown(md) {
+  const lines = md.replace(/\r/g, '').split('\n');
+  const out = [];
+  let i = 0;
+  while (i < lines.length) {
+    const l = lines[i];
+    if (!l.trim()) { i++; continue; }
+    if (l.startsWith('```')) {
+      const buf = []; i++;
+      while (i < lines.length && !lines[i].startsWith('```')) buf.push(lines[i++]);
+      i++; out.push(`<pre><code>${esc(buf.join('\n'))}</code></pre>`); continue;
+    }
+    const h = l.match(/^(#{2,4})\s+(.*)$/);
+    if (h) {
+      const lvl = h[1].length, text = h[2].trim();
+      const id = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      out.push(`<h${lvl} id="${id}">${inline(text)}</h${lvl}>`); i++; continue;
+    }
+    if (/^---+$/.test(l.trim())) { out.push('<hr>'); i++; continue; }
+    if (l.startsWith('>')) {
+      const buf = [];
+      while (i < lines.length && lines[i].startsWith('>')) buf.push(lines[i++].replace(/^>\s?/, ''));
+      out.push(`<blockquote><p>${inline(buf.join(' '))}</p></blockquote>`); continue;
+    }
+    if (/^\s*([-*]|\d+\.)\s+/.test(l)) {
+      const ordered = /^\s*\d+\./.test(l);
+      const buf = [];
+      while (i < lines.length && /^\s*([-*]|\d+\.)\s+/.test(lines[i])) buf.push(lines[i++].replace(/^\s*([-*]|\d+\.)\s+/, ''));
+      const t = ordered ? 'ol' : 'ul';
+      out.push(`<${t}>${buf.map((x) => `<li>${inline(x)}</li>`).join('')}</${t}>`); continue;
+    }
+    const buf = [];
+    while (i < lines.length && lines[i].trim() && !/^(#{2,4}\s|```|>|\s*([-*]|\d+\.)\s+)/.test(lines[i])) buf.push(lines[i++]);
+    out.push(`<p>${inline(buf.join(' '))}</p>`);
+  }
+  return out.join('\n');
+}
+function frontMatter(raw, file) {
+  const m = raw.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+  if (!m) throw new Error(`${file}: a post must start with front matter between --- lines`);
+  const meta = {};
+  for (const line of m[1].split('\n')) {
+    const kv = line.match(/^(\w+):\s*(.*)$/);
+    if (kv) meta[kv[1]] = kv[2].replace(/^["']|["']$/g, '').trim();
+  }
+  return { meta, body: m[2] };
+}
+
+// ------------------------------------------------------------------- posts --
+const postsDir = path.join(ROOT, 'posts');
+const posts = fs.existsSync(postsDir) ? fs.readdirSync(postsDir).filter((f) => f.endsWith('.md') && !f.startsWith('_')).map((f) => {
+  const { meta, body } = frontMatter(fs.readFileSync(path.join(postsDir, f), 'utf8'), f);
+  for (const k of ['title', 'date', 'topic', 'description']) if (!meta[k]) throw new Error(`posts/${f}: missing "${k}"`);
+  if (!TOPICS[meta.topic]) throw new Error(`posts/${f}: topic must be one of ${Object.keys(TOPICS).join(', ')}`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(meta.date)) throw new Error(`posts/${f}: date must look like 2026-12-16`);
+  const slug = meta.slug || f.replace(/\.md$/, '');
+  return { ...meta, slug, draft: meta.draft === 'true', html: markdown(body), words: body.split(/\s+/).filter(Boolean).length };
+}).filter((p) => REVIEW || !p.draft).sort((a, b) => b.date.localeCompare(a.date)) : [];
+
+// ------------------------------------------------------------------ blocks --
+const vars = {
+  site_url: site.url, email: site.email, skool_url: site.skoolUrl, call_url: site.callUrl,
+  youtube_url: site.youtubeUrl, year: String(new Date().getFullYear()),
+};
+const glassMap = (() => {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><defs><linearGradient id="x"><stop offset="0" stop-color="#000"/><stop offset=".1" stop-color="#800000"/><stop offset=".9" stop-color="#800000"/><stop offset="1" stop-color="#f00"/></linearGradient><linearGradient id="y" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset=".25" stop-color="#008000"/><stop offset=".75" stop-color="#008000"/><stop offset="1" stop-color="#0f0"/></linearGradient></defs><rect width="100" height="100" fill="url(#x)"/><rect width="100" height="100" fill="url(#y)" style="mix-blend-mode:screen"/></svg>`;
+  return 'data:image/svg+xml,' + encodeURIComponent(svg);
+})();
+
+const playIcon = '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2.5v11l9-5.5z"/></svg>';
+function videoCard(v, { lazy = true, cls = 'vcard' } = {}) {
+  const views = shortText(v.views);
+  return `<article class="${cls}">
+  <div class="yt"><button type="button" data-id="${esc(v.id)}" aria-label="Play ${esc(v.title)}">
+    <img src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" width="480" height="360"${lazy ? ' loading="lazy"' : ''}>
+    <span class="yt__play glass">${playIcon}Play</span><span class="yt__views glass">${views} views</span>
+  </button></div>
+  <h3><a class="text-link" href="https://www.youtube.com/watch?v=${esc(v.id)}" rel="noopener" style="text-decoration:none">${esc(v.title)}</a></h3>
+  <p>${v.views.toLocaleString('en-US')} views${v.length ? ` · ${esc(v.length)}` : ''}</p>
+</article>`;
+}
+const byNewest = [...videos].sort((a, b) => (b.publishedAt && a.publishedAt) ? b.publishedAt.localeCompare(a.publishedAt) : (a.ageDays ?? 1e9) - (b.ageDays ?? 1e9));
+const brandVideos = videos.filter((v) => v.views >= site.brandKitMinViews).sort((a, b) => b.views - a.views);
+const topVideo = [...videos].sort((a, b) => b.views - a.views)[0];
+
+function postList(list) {
+  if (!list.length) return `<p class="empty-note">The first posts are on their way.</p>`;
+  return `<ul class="posts">${list.map((p) => `<li class="post-row"><a href="/blog/${p.slug}/">
+    <time datetime="${p.date}">${fmtDate(p.date)}</time>
+    <span class="h3">${esc(p.title)}${p.draft ? ' <small data-open="Draft, not on the public site">(draft)</small>' : ''}</span>
+    <span class="topic">${esc(TOPICS[p.topic].name)}</span></a></li>`).join('')}</ul>`;
+}
+
+const statTiles = (items, cls) => items.map(([n, label, count]) => {
+  const s = short(n);
+  const num = count ? `<b><span data-sc-count="0 ${s.n}">${s.n}</span>${s.u}</b>` : `<b>${s.n}${s.u}</b>`;
+  return `<li class="${cls} glass">${num}<span>${label}</span></li>`;
+}).join('');
+
+const personLd = JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'Person', name: 'Johnny Nel', url: site.url + '/',
+  image: site.url + '/assets/og.jpg', jobTitle: 'Founder',
+  description: 'Johnny Nel runs his business on AI agents and tells founders which ones are worth the money.',
+  sameAs: [site.youtubeUrl, site.skoolUrl],
+  memberOf: { '@type': 'Organization', name: 'Scale Autonomously', url: site.skoolUrl },
+});
+
+const blocks = {
+  'person-jsonld': `<script type="application/ld+json">${personLd}</script>`,
+  'cover-stats': `<ul class="stats" data-sc-cue="0 0.8 0" aria-label="What I've built so far">${[
+    ['29', 'AI agents running my one-person business'],
+    ['25B+', 'tokens of AI work spent building and testing my agents'],
+    ['185+', 'founders helped through the Scale Autonomously community']]
+    .map(([n, l]) => `<li class="stat glass"><b>${n}</b><span>${l}</span></li>`).join('')}</ul>`,
+  'kit-stats': `<ul class="kit-stats" aria-label="YouTube channel">${statTiles([
+    [channel.subscribers, 'YouTube subscribers', 1], [channel.views, 'total views', 1], [channel.videos, 'videos', 1],
+    [topVideo.views, 'views on my top video', 1], [brandVideos.length, `videos past ${site.brandKitMinViews.toLocaleString('en-US')} views`, 1]], 'kit-stat')}</ul>
+    <p class="kit-source">From YouTube's public counts, last updated ${fmtDate(channel.updated)}.</p>`,
+  'latest-videos': byNewest.slice(0, 3).map((v) => videoCard(v)).join('\n'),
+  'brand-videos': `<div class="vgrid">${brandVideos.map((v) => videoCard(v)).join('\n')}</div>`,
+  'latest-posts': postList(posts.slice(0, 3)),
+};
+
+// ------------------------------------------------------------------- pages --
+const partial = (name) => fs.readFileSync(path.join(SRC, 'partials', name + '.html'), 'utf8');
+function render(html, page) {
+  html = html.replace(/<!--#include ([\w-]+)-->/g, (_, n) => partial(n));
+  html = html.replace(/<!--#block ([\w-]+)-->/g, (_, n) => {
+    if (!(n in blocks)) throw new Error(`Unknown block ${n}`);
+    return blocks[n];
+  });
+  const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || 'Johnny Nel';
+  const description = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '';
+  const v = {
+    ...vars, ...page, title, description, glass_map: glassMap,
+    canonical: site.url + page.path, og_type: page.og_type || 'website', og_image: page.og_image || '/assets/og.jpg',
+    cur_home: page.nav === 'home' ? ' aria-current="page"' : '',
+    cur_blog: page.nav === 'blog' ? ' aria-current="page"' : '',
+    cur_kit: page.nav === 'kit' ? ' aria-current="page"' : '',
+  };
+  html = html.replace(/\{\{(\w+)\}\}/g, (m, k) => (k in v ? v[k] : m));
+  const left = html.match(/\{\{\w+\}\}/);
+  if (left) throw new Error(`Unfilled ${left[0]} on ${page.path}`);
+  if (REVIEW) html = html.replace('<html lang="en">', '<html lang="en" class="review">');
+  else html = stripOpen(html);
+  return html;
+}
+
+function shell({ title, description, body, nav, pathName, ogType, extraHead = '', close = 'close' }) {
+  return `<!doctype html>
+<html lang="en">
+<head>
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+<!--#include head-->
+${extraHead}
+</head>
+<body>
+<span data-sc-progress></span>
+<!--#include nav-->
+<main id="main">
+${body}
+<!--#include ${close}-->
+</main>
+<!--#include scripts-->
+</body>
+</html>`;
+}
+
+const invite = `<aside class="invite" aria-label="Scale Autonomously">
+  <h2 class="h3">Use the agents I use</h2>
+  <p>Scale Autonomously is my community, where I give founders the agents and setups I use in my own business and where we compare what's working.</p>
+  <a class="button button--amber" href="${site.skoolUrl}" rel="noopener">Join Scale Autonomously</a>
+</aside>`;
+
+function topicLinks(current) {
+  return `<ul class="topics">
+  <li><a href="/blog/"${current ? '' : ' aria-current="page"'}>All posts</a></li>
+  ${Object.entries(TOPICS).map(([slug, t]) => `<li><a href="/blog/topic/${slug}/"${current === slug ? ' aria-current="page"' : ''}>${esc(t.name)}</a></li>`).join('\n  ')}
+</ul>`;
+}
+function blogIndex({ topic } = {}) {
+  const list = topic ? posts.filter((p) => p.topic === topic) : posts;
+  const t = topic && TOPICS[topic];
+  const head = t
+    ? `<h1 class="h2">${esc(t.name)}</h1><p class="lede">${esc(t.blurb)}</p>`
+    : `<h1 class="h2">Blog</h1><p class="lede">Guides for founders on AI agents, AI-native businesses and handing real work to automation, written from inside a business that runs that way.</p>`;
+  return `<section class="paper blog-head"><div class="wrap">${head}${topicLinks(topic)}</div></section>
+<section class="paper section" style="padding-top:0"><div class="wrap">${postList(list)}</div></section>`;
+}
+function postPage(p) {
+  const related = posts.filter((x) => x.slug !== p.slug && x.topic === p.topic).slice(0, 2);
+  const ld = JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.description,
+    datePublished: p.date, dateModified: p.updated || p.date, mainEntityOfPage: `${site.url}/blog/${p.slug}/`,
+    author: { '@type': 'Person', name: 'Johnny Nel', url: site.url + '/' }, image: site.url + (p.image || '/assets/og.jpg'),
+    wordCount: p.words, articleSection: TOPICS[p.topic].name,
+  });
+  const body = `<article class="paper article"><div class="wrap">
+  <p class="article__meta"><time datetime="${p.date}">${fmtDate(p.date)}</time><a href="/blog/topic/${p.topic}/">${esc(TOPICS[p.topic].name)}</a><span>${Math.max(1, Math.round(p.words / 230))} min read</span></p>
+  <h1>${esc(p.title)}</h1>
+  <div class="article__body">${p.html}</div>
+  ${invite}
+  ${related.length ? `<nav class="related" aria-label="Related posts"><h2>Related posts</h2>${postList(related)}</nav>` : ''}
+</div></article>`;
+  return { body, ld };
+}
+
+// -------------------------------------------------------------------- build --
+fs.rmSync(OUT, { recursive: true, force: true });
+fs.mkdirSync(OUT, { recursive: true });
+copyDir(SRC, OUT, (a, e) => e.isDirectory() ? e.name === 'partials' : a.endsWith('.html'));
+
+const pages = [
+  { file: 'index.html', path: '/', nav: 'home' },
+  { file: 'brand-kit/index.html', path: '/brand-kit/', nav: 'kit' },
+];
+const urls = [];
+for (const p of pages) {
+  write(p.file, render(fs.readFileSync(path.join(SRC, p.file), 'utf8'), p));
+  urls.push({ loc: p.path, lastmod: channel.updated });
+}
+
+write('blog/index.html', render(shell({ title: 'Blog | Johnny Nel', description: 'Guides for founders on AI agents, AI-native businesses and automation, from a founder who runs his business on AI agents.', body: blogIndex() }), { path: '/blog/', nav: 'blog' }));
+urls.push({ loc: '/blog/', lastmod: posts[0]?.date || channel.updated });
+for (const [slug, t] of Object.entries(TOPICS)) {
+  write(`blog/topic/${slug}/index.html`, render(shell({ title: `${t.name} | Johnny Nel`, description: t.blurb, body: blogIndex({ topic: slug }) }), { path: `/blog/topic/${slug}/`, nav: 'blog' }));
+  if (posts.some((p) => p.topic === slug)) urls.push({ loc: `/blog/topic/${slug}/`, lastmod: posts.find((p) => p.topic === slug).date });
+}
+for (const p of posts) {
+  const { body, ld } = postPage(p);
+  const html = shell({ title: `${p.title} | Johnny Nel`, description: p.description, body, extraHead: `<meta property="article:published_time" content="${p.date}"><script type="application/ld+json">${ld}</script>` });
+  write(`blog/${p.slug}/index.html`, render(html, { path: `/blog/${p.slug}/`, nav: 'blog', og_type: 'article', og_image: p.image }));
+  if (!p.draft) urls.push({ loc: `/blog/${p.slug}/`, lastmod: p.updated || p.date });
+}
+write('404.html', render(shell({ title: 'Page not found | Johnny Nel', description: 'This page is not on johnnynel.com, so try the blog or the brand kit instead.', body: `<section class="paper blog-head" style="min-height:60svh"><div class="wrap"><h1 class="h2">That page isn't here</h1><p class="lede">It may have moved. The <a class="text-link" href="/blog/">blog</a> and the <a class="text-link" href="/brand-kit/">brand kit</a> are good places to start.</p></div></section>` }), { path: '/404.html' }).replace('<link rel="canonical"', '<meta name="robots" content="noindex"><link rel="canonical"'));
+
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${site.url}${u.loc}</loc><lastmod>${u.lastmod}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+write('robots.txt', REVIEW ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
+const pub = posts.filter((p) => !p.draft);
+write('blog/feed.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>Johnny Nel</title><link>${site.url}/blog/</link><description>Guides for founders on AI agents and automation.</description>
+${pub.map((p) => `<item><title>${esc(p.title)}</title><link>${site.url}/blog/${p.slug}/</link><guid>${site.url}/blog/${p.slug}/</guid><pubDate>${new Date(p.date + 'T08:00:00Z').toUTCString()}</pubDate><description>${esc(p.description)}</description></item>`).join('\n')}
+</channel></rss>\n`);
+
+console.log(`Built ${REVIEW ? 'review' : 'public'} site: ${pages.length} pages, ${posts.length} posts${REVIEW ? ' (drafts included)' : ''}, ${brandVideos.length} brand kit videos.`);
