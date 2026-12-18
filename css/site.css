@@ -720,8 +720,8 @@ a { color: inherit; }
   .fly [data-sc-stage] { --front: 180deg; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;
     padding-bottom: calc(var(--nav-h) + 2.25rem); }
   .fly__head { align-self: stretch; max-width: none; }
-  .fly__head .lede { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-  .fly__wheel { --W: min(78vw, 20rem, 38svh); margin-bottom: calc(var(--W) * -.04); }
+  .fly__head .lede { font-size: 1rem; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  .fly__wheel { --W: min(74vw, 19rem, 34svh); flex: none; margin: calc(var(--W) * .03) 0 calc(var(--W) * .08); }
   .fly__steps { width: 100%; }
   .fly__step { padding: 1.1rem 1.2rem 1.2rem; }
 }
