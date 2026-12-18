@@ -9,6 +9,8 @@ import * as THREE from '../vendor/three/three.module.min.js';
 import { GLTFLoader } from '../vendor/three/GLTFLoader.js';
 import { RoomEnvironment } from '../vendor/three/RoomEnvironment.js';
 
+const dbg = (m) => window.__dbg && window.__dbg(m);
+dbg('scenes.js loaded');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const small = matchMedia('(max-width: 860px)').matches;
 const DPR = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 1.75);
@@ -231,6 +233,7 @@ function glassesScene(holder, onReady) {
     wrap.scale.setScalar(3.2 / sz.x);
     pivot.add(wrap);
     ready = true;
+    dbg('glasses loaded');
     onReady();
   });
 
@@ -259,12 +262,14 @@ function glassesScene(holder, onReady) {
 
 /* ------------------------------------------------------------------- loop */
 function start() {
+  dbg('start');
   const scenes = [];
   const glassHolder = document.querySelector('[data-scene="glass"]');
   if (glassHolder) scenes.push(glassScene(glassHolder));
   document.querySelectorAll('[data-scene="glasses"]').forEach((h) => {
     scenes.push(glassesScene(h, () => h.classList.add('is-3d')));
   });
+  dbg('scenes: ' + scenes.length);
   if (!scenes.length) return;
   if (glassHolder) glassHolder.classList.add('is-3d');
 
@@ -286,10 +291,11 @@ function start() {
   requestAnimationFrame(frame);
 }
 
+dbg('webgl: ' + hasWebGL());
 if (hasWebGL()) {
   // The glass bends the community's name, so wait for the display font.
   const fonts = document.fonts && document.fonts.load ? document.fonts.load('400 120px "Instrument Serif"') : Promise.resolve();
-  Promise.race([fonts, new Promise((r) => setTimeout(r, 1500))]).then(start, start);
+  Promise.race([fonts, new Promise((r) => setTimeout(r, 1500))]).then(() => { try { start(); } catch (e) { dbg('start failed: ' + e.message); } }, start);
 } else {
   document.documentElement.classList.add('no-webgl');
 }

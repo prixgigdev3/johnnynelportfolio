@@ -1,3 +1,13 @@
+/* QC only: ?debug3d shows what the 3D scenes did. Remove before launch. */
+(function () {
+  if (location.search.indexOf('debug3d') < 0) return;
+  var b = document.createElement('pre');
+  b.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:9999;max-width:90vw;white-space:pre-wrap;font:12px/1.4 monospace;background:#000c;color:#7fff9f;padding:8px;border-radius:6px;pointer-events:none';
+  document.addEventListener('DOMContentLoaded', function () { document.body.appendChild(b); });
+  window.__dbg = function (m) { b.textContent += m + '\n'; };
+  addEventListener('error', function (e) { window.__dbg('ERR ' + (e.message || (e.target && (e.target.src || e.target.href)) || e)); }, true);
+  addEventListener('unhandledrejection', function (e) { window.__dbg('REJ ' + (e.reason && (e.reason.stack || e.reason.message) || e.reason)); });
+})();
 /* johnnynel.com: the small amount of script the pages need.
    The scroll effects are the scrollcraft engine; this file mounts it and adds
    the click-to-load YouTube players and the PDF button. */
