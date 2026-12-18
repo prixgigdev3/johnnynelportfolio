@@ -885,3 +885,45 @@ body.home { background: transparent; }
   .help__man { height: 150%; }
 }
 @media (prefers-reduced-motion: reduce) { .help [data-sc-stage] { --w: 1; --r: 1; } }
+
+/* ================================================================= proof ==
+   Twelve real quotes in two rows that slide in opposite directions. Each
+   track holds its cards twice and moves by half its width, so the loop never
+   jumps. Edges fade out with a mask; hovering a row pauses it. */
+.proof { overflow: clip; }
+.proof__head { text-align: center; margin-bottom: clamp(2rem, 5vh, 3.5rem); }
+.proof__head .h2 { margin-inline: auto; max-width: 14ch; text-wrap: balance; }
+.proof__row { --gap: clamp(.9rem, 1.4vw, 1.4rem); overflow: hidden; padding-block: calc(var(--gap) / 2);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.proof__track { display: flex; gap: var(--gap); width: max-content; margin: 0; padding: 0; list-style: none;
+  animation: proof-slide 70s linear infinite; }
+.proof__row--right .proof__track { animation-direction: reverse; animation-duration: 80s; }
+.proof__row:hover .proof__track { animation-play-state: paused; }
+@keyframes proof-slide { to { transform: translateX(calc(-50% - var(--gap) / 2)); } }
+.proof__card { flex: 0 0 auto; width: clamp(17rem, 26vw, 23rem); min-height: 13rem; box-sizing: border-box;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 1.4rem;
+  padding: clamp(1.2rem, 1.8vw, 1.6rem); border-radius: var(--radius);
+  background: linear-gradient(160deg, rgb(10 20 44 / .72), rgb(6 12 28 / .82));
+  border: 1px solid rgb(255 138 31 / .38);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .08), 0 18px 40px -22px rgb(0 0 0 / .7); }
+.proof__q { margin: 0; font-size: clamp(1rem, 1.1vw, 1.12rem); line-height: 1.5; font-weight: 500; color: var(--white); }
+.proof__who { display: flex; align-items: center; gap: .8rem; }
+.proof__who b { display: block; font-size: .95rem; font-weight: 600; }
+.proof__who small { display: block; font-size: .78rem; color: var(--amber); margin-top: .1rem; }
+.proof__av { flex: 0 0 auto; width: 2.6rem; height: 2.6rem; border-radius: 50%; display: grid; place-items: center;
+  font-size: .82rem; font-weight: 600; letter-spacing: .02em; color: var(--white);
+  background: radial-gradient(circle at 30% 25%, rgb(255 179 92 / .35), rgb(18 34 74 / .9) 70%);
+  border: 1.5px solid var(--amber); }
+.proof__stars { margin-left: auto; color: var(--amber); font-size: .8rem; letter-spacing: .1em; white-space: nowrap; }
+.proof__note { margin-top: clamp(1.8rem, 4vh, 2.8rem); text-align: center; font-size: .74rem; line-height: 1.5; color: var(--white-soft); opacity: .75; max-width: 46rem; }
+@media (max-width: 860px) {
+  .proof__card { width: min(80vw, 19rem); min-height: 12rem; }
+  .proof__track { animation-duration: 55s; }
+  .proof__row--right .proof__track { animation-duration: 62s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .proof__track { animation: none; }
+  .proof__row { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .proof__track > [aria-hidden="true"] { display: none; }
+}
