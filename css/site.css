@@ -748,7 +748,7 @@ body.home { background: transparent; }
     var(--atmos-a);
 }
 .home .story [data-sc-stage], .home .turn [data-sc-stage], .home .vids [data-sc-stage], .home .close [data-sc-stage] { background: transparent; }
-.home .now [data-sc-stage] { background: radial-gradient(70% 60% at 75% 50%, rgb(255 138 31 / .07), transparent 70%); }
+.home .now [data-sc-stage] { background: radial-gradient(70% 60% at 75% 50%, rgb(255 138 31 / .07), transparent 70%); overflow: visible; }
 
 /* How I got here, in the dark: the prints become frosted glass frames. */
 .home .story__ch p { color: var(--white-soft); }
