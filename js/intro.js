@@ -34,7 +34,7 @@
     var hs = new SplitText(h1, { type: 'lines', mask: 'lines', linesClass: 'intro-line' }); splits.push(hs); lines = hs.lines;
   }
 
-  /* Numbers count up from 0 to what the tile says (6.58K, 418K, 301). */
+  /* Numbers count up from 0 to what the tile says (29, 25B+, 185+). */
   var counters = [];
   stats.forEach(function (s) {
     var b = s.querySelector('b'); if (!b) return;
