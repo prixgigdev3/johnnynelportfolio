@@ -10,8 +10,8 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/instrumentserif-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="vendor/scrollcraft.css?v=1797534835">
-<link rel="stylesheet" href="css/site.css?v=1797534835">
+<link rel="stylesheet" href="vendor/scrollcraft.css?v=1797577055">
+<link rel="stylesheet" href="css/site.css?v=1797577055">
 <meta property="og:site_name" content="Johnny Nel">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Page not found | Johnny Nel">
@@ -45,10 +45,13 @@
 
 <main id="main">
 <section class="paper blog-head" style="min-height:60svh"><div class="wrap"><h1 class="h2">That page isn't here</h1><p class="lede">It may have moved. The <a class="text-link" href="blog/index.html">blog</a> and the <a class="text-link" href="brand-kit/index.html">brand kit</a> are good places to start.</p></div></section>
-<section class="close" id="contact" data-sc-act="pin" data-sc-span="1.15" data-sc-drift="#050b1a" aria-label="Get in touch">
+<section class="close" id="contact" data-sc-act="pin" data-sc-span="1.15" data-tone="#050b1a #0b3470" aria-label="Get in touch">
   <div data-sc-stage>
     <div class="close__inner">
-      <img class="close__object" src="assets/glasses-object.webp" width="650" height="270" alt="" data-sc-tilt="9" loading="lazy">
+      <div class="close__object" data-scene="glasses" aria-hidden="true">
+        <canvas></canvas>
+        <img src="assets/glasses-object.webp" width="650" height="270" alt="" loading="lazy">
+      </div>
       <p class="close__line" data-sc-cue="0.06">I built this site with AI agents, the same way I run the rest of my business.</p>
       <a class="button button--amber" href="https://www.skool.com/scaleautonomously" rel="noopener" data-sc-magnet="0.26" data-sc-cue="0.06" data-sc-rise="0">Join Scale Autonomously</a>
     </div>
@@ -66,8 +69,9 @@
 </section>
 
 </main>
-<script src="vendor/scrollcraft.js?v=1797534835" defer></script>
-<script src="js/site.js?v=1797534835" defer></script>
+<script src="vendor/scrollcraft.js?v=1797577055" defer></script>
+<script src="js/site.js?v=1797577055" defer></script>
+<script type="module" src="js/scenes.js?v=1797577055"></script>
 
 </body>
 </html>

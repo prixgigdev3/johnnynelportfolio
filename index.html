@@ -10,8 +10,8 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/instrumentserif-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="vendor/scrollcraft.css?v=1797534835">
-<link rel="stylesheet" href="css/site.css?v=1797534835">
+<link rel="stylesheet" href="vendor/scrollcraft.css?v=1797577055">
+<link rel="stylesheet" href="css/site.css?v=1797577055">
 <meta property="og:site_name" content="Johnny Nel">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Johnny Nel | AI agents for founders, brand partnerships and speaking">
@@ -24,7 +24,8 @@
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Johnny Nel","url":"https://johnnynel.com/","image":"https://johnnynel.com/assets/og.jpg","jobTitle":"Founder","description":"Johnny Nel runs his business on AI agents and tells founders which ones are worth the money.","sameAs":["https://www.youtube.com/@johnnynelofficial","https://www.skool.com/scaleautonomously"],"memberOf":{"@type":"Organization","name":"Scale Autonomously","url":"https://www.skool.com/scaleautonomously"}}</script>
 </head>
-<body>
+<body class="home">
+<div class="atmos" aria-hidden="true"></div>
 <span data-sc-progress></span>
 <a class="skip" href="#main">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -48,7 +49,7 @@
 
   <!-- COVER: one pinned act. The glasses lift off as the reader scrolls and
        settle back on the way up. Everything is driven by --sc-p in site.css. -->
-  <section class="cover" data-sc-act="pin" data-sc-span="2.2" data-sc-drift="#050b1a" aria-label="Johnny Nel">
+  <section class="cover" data-sc-act="pin" data-sc-span="2.2" data-tone="#050b1a #0b4f9c" aria-label="Johnny Nel">
     <div data-sc-stage>
       <picture>
         <source media="(max-aspect-ratio: 4/5)" srcset="assets/hero/background-m.webp">
@@ -81,7 +82,7 @@
        Prints are placeholders until Johnny sends a photo for each chapter.
        Chapter labels are working labels; they go through the Copywriter
        project with the rest of this section's copy. -->
-  <section class="story paper" id="story" data-sc-act="pin" data-sc-span="6.5" aria-labelledby="story-h">
+  <section class="story" id="story" data-sc-act="pin" data-sc-span="6.5" data-tone="#050b1a #0a3a78" aria-labelledby="story-h">
     <div data-sc-stage class="story__stage">
       <div class="story__copy">
         <h2 class="h2" id="story-h">How I got here</h2>
@@ -168,7 +169,7 @@
   <!-- THE TURN: pin. A scan line runs down Johnny's portrait and turns him into
        the wireframe version as you scroll; scroll back up and he turns human again.
        The lines change as the scan passes. -->
-  <section class="turn" id="the-turn" data-sc-act="pin" data-sc-span="4" data-sc-drift="#050b1a" aria-label="The turn">
+  <section class="turn" id="the-turn" data-sc-act="pin" data-sc-span="4" data-tone="#04091a #0b2a5c" aria-label="The turn">
     <div data-sc-stage>
       <div class="turn__figure">
         <picture><source media="(max-width: 860px)" srcset="assets/turn/photo-m.webp"><img class="turn__human" src="assets/turn/photo.webp" alt="Johnny Nel in orange glasses and a black t-shirt, turned to the side" width="1200" height="1200" loading="lazy"></picture>
@@ -187,7 +188,7 @@
   </section>
 
   <!-- WHAT I DO NOW: flow with three tilting cards. -->
-  <section class="now" id="now" data-sc-act="pin" data-sc-span="3" data-sc-drift="#0a1631" aria-labelledby="now-h">
+  <section class="now" id="now" data-sc-act="pin" data-sc-span="3" data-tone="#071430 #0d3d82" aria-labelledby="now-h">
     <div data-sc-stage>
       <div class="now__head">
         <h2 class="h2" id="now-h">What I do now</h2>
@@ -235,7 +236,7 @@
     </div>
   </section>
 
-  <section class="section ink-2 now-cards" aria-label="Where my work happens">
+  <section class="section now-cards" data-tone="#0a2654 #1d6cc4" aria-label="Where my work happens">
     <div class="wrap">
       <div class="now__grid" data-sc-in data-sc-stagger="110">
         <article class="now__item"><div class="now__card" data-sc-tilt="5">
@@ -259,41 +260,30 @@
     </div>
   </section>
 
-  <!-- WORK WITH ME: pinned. A glass door marked Scale Autonomously swings open
-       onto the classroom, and the modules rise inside. The two ways in follow. -->
-  <section class="wwm" id="work-with-me" data-sc-act="pin" data-sc-span="3" data-sc-drift="#150b05" aria-labelledby="work-h">
+  <!-- WORK WITH ME: pinned. The page turns back to blue, and a liquid glass
+       form (three.js, js/scenes.js) morphs as you scroll and bends the
+       community's name behind it. The two ways in follow on the same blue. -->
+  <section class="wwm" id="work-with-me" data-sc-act="pin" data-sc-span="2.4" data-tone="#0568c4 #3a9cf0" aria-labelledby="work-h">
     <div data-sc-stage>
+      <div class="wwm__glass" data-scene="glass" aria-hidden="true">
+        <canvas></canvas>
+        <div class="wwm__poster"><span>Scale<br>Autonomously</span><i></i></div>
+      </div>
       <div class="wwm__head">
         <h2 class="h2" id="work-h">Work with me</h2>
         <p class="lede">If you want my help with AI agents in your business, start by joining Scale Autonomously, because inside the community there's a way to get hold of me directly.</p>
       </div>
-      <div class="door">
-        <div class="door__room">
-          <p class="door__tag">The classroom</p>
-          <ul class="door__tiles">
-            <li class="door__tile" style="--at:0.22"><img src="assets/work/hermes.webp" width="332" height="170" alt="Hermes Agent module" loading="lazy" decoding="async"></li>
-            <li class="door__tile" style="--at:0.30"><img src="assets/work/claude-code.webp" width="332" height="170" alt="Master Claude Code module" loading="lazy" decoding="async"></li>
-            <li class="door__tile" style="--at:0.38"><img src="assets/work/openclaw.webp" width="332" height="170" alt="OpenClaw module" loading="lazy" decoding="async"></li>
-            <li class="door__tile" style="--at:0.46"><img src="assets/work/agent-vault.webp" width="332" height="170" alt="AI Agent Vault module" loading="lazy" decoding="async"></li>
-            <li class="door__tile" style="--at:0.54"><img src="assets/work/builders.webp" width="332" height="170" alt="The AI Builders Challenge module" loading="lazy" decoding="async"></li>
-            <li class="door__tile" style="--at:0.62"><img src="assets/work/vibe.webp" width="332" height="170" alt="Vibe Marketing module" loading="lazy" decoding="async"></li>
-          </ul>
-        </div>
-        <div class="door__panel" aria-hidden="true">
-          <span class="door__name">Scale Autonomously</span>
-          <span class="door__handle"></span>
-        </div>
-      </div>
     </div>
   </section>
 
-  <section class="section paper work-cards" aria-label="Two ways to work with me">
+  <section class="section work-cards" data-tone="#0560b8 #3a9cf0" aria-label="Two ways to work with me">
     <div class="wrap">
       <div class="work__grid" data-sc-in data-sc-stagger="120">
         <article class="work__card work__card--first" data-sc-spotlight>
           <p class="work__step">Start here</p>
           <h3 class="h3">Join Scale Autonomously</h3>
           <p>You get the agents and setups I use in my own business, alongside founders who are working through the same problems, and it's the first place to reach me.</p>
+          <div class="work__mods" aria-label="Some of the modules inside"><img src="assets/work/hermes.webp" width="332" height="170" alt="Hermes Agent module" loading="lazy" decoding="async"><img src="assets/work/claude-code.webp" width="332" height="170" alt="Master Claude Code module" loading="lazy" decoding="async"><img src="assets/work/openclaw.webp" width="332" height="170" alt="OpenClaw module" loading="lazy" decoding="async"><img src="assets/work/agent-vault.webp" width="332" height="170" alt="AI Agent Vault module" loading="lazy" decoding="async"><img src="assets/work/builders.webp" width="332" height="170" alt="The AI Builders Challenge module" loading="lazy" decoding="async"><img src="assets/work/vibe.webp" width="332" height="170" alt="Vibe Marketing module" loading="lazy" decoding="async"></div>
           <a class="button button--amber" href="https://www.skool.com/scaleautonomously" rel="noopener">Join Scale Autonomously</a>
         </article>
         <article class="work__card work__card--call" data-sc-spotlight>
@@ -307,7 +297,7 @@
   </section>
 
   <!-- LATEST VIDEOS: pan rail. -->
-  <section class="vids" id="videos" data-sc-act="pan" data-sc-span="2.2" data-sc-drift="#0a1631" aria-labelledby="vids-h">
+  <section class="vids" id="videos" data-sc-act="pan" data-sc-span="2.2" data-tone="#043a7a #0e6fd0" aria-labelledby="vids-h">
     <div data-sc-stage>
       <div class="rail" data-sc-pan="0.08">
         <div class="rail__lead">
@@ -344,7 +334,7 @@
   </section>
 
   <!-- LATEST POSTS: flow on paper with a reveal. -->
-  <section class="section paper" id="blog" data-sc-act="flow" aria-labelledby="posts-h">
+  <section class="section blog-strip" id="blog" data-sc-act="flow" data-tone="#071a3c #0b4a94" aria-labelledby="posts-h">
     <div class="wrap">
       <div data-sc-in>
         <h2 class="h2" id="posts-h">From the blog</h2>
@@ -355,10 +345,13 @@
     </div>
   </section>
 
-  <section class="close" id="contact" data-sc-act="pin" data-sc-span="1.15" data-sc-drift="#050b1a" aria-label="Get in touch">
+  <section class="close" id="contact" data-sc-act="pin" data-sc-span="1.15" data-tone="#050b1a #0b3470" aria-label="Get in touch">
   <div data-sc-stage>
     <div class="close__inner">
-      <img class="close__object" src="assets/glasses-object.webp" width="650" height="270" alt="" data-sc-tilt="9" loading="lazy">
+      <div class="close__object" data-scene="glasses" aria-hidden="true">
+        <canvas></canvas>
+        <img src="assets/glasses-object.webp" width="650" height="270" alt="" loading="lazy">
+      </div>
       <p class="close__line" data-sc-cue="0.06">I built this site with AI agents, the same way I run the rest of my business.</p>
       <a class="button button--amber" href="https://www.skool.com/scaleautonomously" rel="noopener" data-sc-magnet="0.26" data-sc-cue="0.06" data-sc-rise="0">Join Scale Autonomously</a>
     </div>
@@ -377,8 +370,9 @@
 
 </main>
 
-<script src="vendor/scrollcraft.js?v=1797534835" defer></script>
-<script src="js/site.js?v=1797534835" defer></script>
+<script src="vendor/scrollcraft.js?v=1797577055" defer></script>
+<script src="js/site.js?v=1797577055" defer></script>
+<script type="module" src="js/scenes.js?v=1797577055"></script>
 
 </body>
 </html>
