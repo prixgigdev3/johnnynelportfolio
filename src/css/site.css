@@ -852,3 +852,5 @@ body.home { background: transparent; }
 .intro-curtain__line { width: min(40vw, 22rem); height: 1px; background: linear-gradient(90deg, transparent, var(--amber-hi), transparent); transform-origin: 50% 50%; }
 .cover__name .intro-line, .cover h1 .intro-line { display: block; }
 .fly__node .fly__ico--yt path { fill: #FF0000; stroke: none; }
+/* agents circle: solid black behind the logo so it never shows empty blue */
+.fly__node--agents { background: #000; }
