@@ -893,15 +893,10 @@ body.home { background: transparent; }
 .proof { overflow: clip; }
 .proof__head { text-align: center; margin-bottom: clamp(2rem, 5vh, 3.5rem); }
 .proof__head .h2 { margin-inline: auto; max-width: 14ch; text-wrap: balance; }
-.proof__row { --gap: clamp(1rem, 1.6vw, 1.6rem); --fade: clamp(3rem, 16vw, 16rem); position: relative; overflow: hidden;
+.proof__row { --gap: clamp(1rem, 1.6vw, 1.6rem); --fade: clamp(3.5rem, 18vw, 18rem); position: relative; overflow: hidden;
   padding-block: calc(var(--gap) * .9) calc(var(--gap) * 1.6);
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
           mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent); }
-/* Soft blur over both edges, so cards melt out as they leave, like Samsoe's rows. */
-.proof__row::before, .proof__row::after { content: ""; position: absolute; top: 0; bottom: 0; width: var(--fade); z-index: 2; pointer-events: none;
-  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-.proof__row::before { left: 0; -webkit-mask-image: linear-gradient(90deg, #000, transparent); mask-image: linear-gradient(90deg, #000, transparent); }
-.proof__row::after { right: 0; -webkit-mask-image: linear-gradient(270deg, #000, transparent); mask-image: linear-gradient(270deg, #000, transparent); }
 .proof__track { display: flex; gap: var(--gap); width: max-content; margin: 0; padding: 0; list-style: none;
   animation: proof-slide 70s linear infinite; }
 .proof__row--right .proof__track { animation-direction: reverse; animation-duration: 80s; }
@@ -934,6 +929,5 @@ body.home { background: transparent; }
 @media (prefers-reduced-motion: reduce) {
   .proof__track { animation: none; }
   .proof__row { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
-  .proof__row::before, .proof__row::after { display: none; }
   .proof__track > [aria-hidden="true"] { display: none; }
 }
