@@ -116,3 +116,18 @@
   addEventListener('load', measure);
   measure();
 })();
+
+/* Flywheel: which step is at the front, so only its links take clicks. */
+(function () {
+  var fly = document.querySelector('.fly');
+  if (!fly) return;
+  var last = -1, queued = false;
+  function check() {
+    queued = false;
+    var p = parseFloat(getComputedStyle(fly).getPropertyValue('--sc-p')) || 0;
+    var i = p < .28 ? 0 : p < .72 ? 1 : 2;
+    if (i !== last) { last = i; fly.dataset.active = i; }
+  }
+  addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(check); } }, { passive: true });
+  check();
+})();
