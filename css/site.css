@@ -662,15 +662,16 @@ a { color: inherit; }
 }
 
 /* ============================================================== flywheel ==
-   Agents -> channel -> community -> agents, on a glass ring that turns with
-   --sc-p. --turn takes each node to the front in turn; --on (per node and per
-   step) is 1 for the one at the front and fades to 0 either side. */
-.fly [data-sc-stage] { --front: 270deg; --turn: calc(clamp(0, (var(--sc-p, 0) - .12) / .76, 1) * 240deg);
+   Agents -> channel -> community -> agents, clockwise round a glass ring.
+   --q (0-1 over the pin) draws the amber line clockwise from node to node,
+   and the whole wheel drifts clockwise by --spin. --on (per node and per
+   step) is 1 for the node the line has just reached. */
+.fly [data-sc-stage] { --q: clamp(0, (var(--sc-p, 0) - .1) / .8, 1); --spin: calc(var(--q) * 50deg);
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-rows: auto auto; column-gap: clamp(2rem, 5vw, 5rem); row-gap: 1.6rem;
   align-content: center; padding: calc(var(--nav-h) + 1.5rem) var(--gutter) 1.5rem; overflow: hidden; }
 .fly__head { grid-column: 1; grid-row: 1; align-self: end; justify-self: end; max-width: 30rem; }
 .fly__steps { grid-column: 1; grid-row: 2; justify-self: end; width: min(100%, 30rem); list-style: none; margin: 0; padding: 0; display: grid; }
-.fly__step { grid-area: 1 / 1; --on: clamp(0, calc((.22 - max(var(--sc-p, 0) - var(--c), var(--c) - var(--sc-p, 0))) / .08), 1);
+.fly__step { grid-area: 1 / 1; --on: clamp(0, calc((.2 - max(var(--sc-p, 0) - var(--c), var(--c) - var(--sc-p, 0))) / .06), 1);
   opacity: var(--on); transform: translateY(calc((1 - var(--on)) * .9rem)); pointer-events: none;
   padding: 1.4rem 1.5rem 1.5rem; border-radius: 1.6rem; display: flex; flex-direction: column; gap: .55rem;
   background: linear-gradient(160deg, rgb(255 255 255 / .1), rgb(255 255 255 / .03)); box-shadow: inset 0 1px 0 rgb(255 255 255 / .14), 0 30px 60px -30px rgb(0 0 0 / .6);
@@ -687,21 +688,21 @@ a { color: inherit; }
 .fly__wheel::before { content: ""; position: absolute; inset: 6%; border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, rgb(255 255 255 / .12), rgb(255 255 255 / .02) 55%, transparent 70%);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / .12), inset 0 0 60px rgb(58 156 240 / .18); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-.fly__ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transform: rotate(calc(var(--front) - var(--turn))); }
+.fly__ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transform: rotate(var(--spin)); }
 .fly__track { fill: none; stroke: rgb(255 255 255 / .16); stroke-width: 1.5; }
 .fly__fill { fill: none; stroke: url(#flyGlow); stroke-width: 3; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 200px 200px;
-  stroke-dasharray: calc(clamp(0, (var(--sc-p, 0) - .12) / .76, 1) * 240 + 1) 400; filter: drop-shadow(0 0 6px rgb(255 138 31 / .7)); }
+  stroke-dasharray: calc(var(--q) * 240 + 1) 400; filter: drop-shadow(0 0 6px rgb(255 138 31 / .7)); }
 .fly__comet { transform-origin: 200px 200px; animation: fly-spin 5s linear infinite; }
 .fly__tail { fill: none; stroke: rgb(255 214 160 / .95); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 28 400; transform: rotate(-90deg); transform-origin: 200px 200px; filter: drop-shadow(0 0 8px rgb(255 179 92 / .9)); }
 .fly__arrows path { fill: none; stroke: rgb(255 255 255 / .5); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 @keyframes fly-spin { to { transform: rotate(360deg); } }
 
-.fly__hub { position: absolute; left: 50%; top: 50%; width: calc(var(--W) * .22); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; padding: .35rem;
+.fly__hub { position: absolute; left: 50%; top: 50%; width: calc(var(--W) * .22); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; display: grid; place-items: center;
   background: linear-gradient(160deg, rgb(255 255 255 / .2), rgb(255 255 255 / .04)); box-shadow: inset 0 1px 0 rgb(255 255 255 / .3), 0 20px 50px -20px rgb(0 0 0 / .7); }
-.fly__hub img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+.fly__hub span { font-family: var(--sc-font-display, serif); font-size: calc(var(--W) * .075); line-height: 1; color: var(--white); letter-spacing: .02em; }
 
-.fly__node { --ang: calc(var(--front) + var(--i) * 120deg - var(--turn));
-  --on: clamp(0, calc((.19 - max(var(--sc-p, 0) - var(--c), var(--c) - var(--sc-p, 0))) / .12), 1);
+.fly__node { --ang: calc(var(--i) * 120deg + var(--spin));
+  --on: clamp(0, calc((.22 - max(var(--sc-p, 0) - var(--c), var(--c) - var(--sc-p, 0))) / .1), 1);
   position: absolute; left: 50%; top: 50%; width: calc(var(--W) * .25); aspect-ratio: 1; margin: calc(var(--W) * -.125) 0 0 calc(var(--W) * -.125);
   transform: rotate(var(--ang)) translateY(calc(var(--R) * -1)) rotate(calc(var(--ang) * -1)) scale(calc(.74 + var(--on) * .26));
   display: grid; place-items: center; align-content: center; gap: .4rem; border-radius: 50%; text-align: center;
@@ -709,15 +710,13 @@ a { color: inherit; }
   box-shadow: inset 0 1px 0 rgb(255 255 255 / .28), 0 0 0 calc(var(--on) * 2px) rgb(255 138 31 / .85), 0 0 calc(var(--on) * 40px) rgb(255 138 31 / .35), 0 24px 50px -24px rgb(0 0 0 / .8);
   opacity: calc(.55 + var(--on) * .45); }
 .fly__node b { font-size: clamp(.62rem, calc(var(--W) * .026), .82rem); font-weight: 500; color: var(--white); line-height: 1.2; padding: 0 .4rem; }
-.fly__faces { display: flex; }
-.fly__faces img { width: calc(var(--W) * .065); aspect-ratio: 1; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px rgb(10 22 49 / .9); }
-.fly__faces img + img { margin-left: calc(var(--W) * -.02); }
-.fly__play { width: calc(var(--W) * .08); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: var(--amber); color: var(--ink); }
-.fly__play svg { width: 55%; height: 55%; margin-left: 8%; }
-.fly__sa { font-family: var(--sc-font-display, serif); font-size: calc(var(--W) * .06); line-height: 1; color: var(--amber-hi); }
+.fly__ico { width: calc(var(--W) * .085); aspect-ratio: 1; color: rgb(255 255 255 / calc(.7 + var(--on) * .3)); }
+.fly__ico svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; display: block; }
+.fly__node--channel .fly__ico path { fill: currentColor; stroke: none; }
+.fly__node .fly__ico { color: color-mix(in srgb, var(--amber-hi) calc(var(--on) * 100%), rgb(255 255 255 / .75)); }
 
 @media (max-width: 860px) {
-  .fly [data-sc-stage] { --front: 180deg; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;
+  .fly [data-sc-stage] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;
     padding-bottom: calc(var(--nav-h) + 2.25rem); }
   .fly__head { align-self: stretch; max-width: none; }
   .fly__head .lede { font-size: 1rem; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
@@ -726,7 +725,7 @@ a { color: inherit; }
   .fly__step { padding: 1.1rem 1.2rem 1.2rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fly [data-sc-stage] { --turn: 0deg; }
+  .fly [data-sc-stage] { --q: 1; --spin: 0deg; }
   .fly__comet { animation: none; display: none; }
   .fly__node { --on: 1; }
   .fly__step { --on: 1; grid-area: auto; pointer-events: auto; margin-bottom: .8rem; }
