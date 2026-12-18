@@ -44,6 +44,8 @@ function makeRenderer(canvas, alpha) {
   r.outputColorSpace = THREE.SRGBColorSpace;
   r.toneMapping = THREE.ACESFilmicToneMapping;
   r.toneMappingExposure = 1.05;
+  r.__failed = false;
+  r.debug.onShaderError = () => { r.__failed = true; dbg('shader error'); };
   return r;
 }
 function envFor(renderer) {
@@ -51,6 +53,14 @@ function envFor(renderer) {
   const tex = pm.fromScene(new RoomEnvironment(), 0.04).texture;
   pm.dispose();
   return tex;
+}
+
+
+/* The still poster only steps aside once a frame has really drawn. If WebGL
+   fails part way (a shader that won't compile, a lost context), it comes back. */
+function shown(holder, r) {
+  if (r.__failed) { holder.classList.remove('is-3d'); holder.dataset.sceneFailed = '1'; return; }
+  if (!holder.classList.contains('is-3d') && !holder.dataset.sceneFailed) { holder.classList.add('is-3d'); dbg('drawn: ' + holder.dataset.scene); }
 }
 
 /* ------------------------------------------------------------ liquid glass */
@@ -183,6 +193,7 @@ function glassScene(holder) {
       uniforms.uAmp.value = .1 + .26 * Math.sin(Math.PI * clamp01(p * 1.1)) ;
       uniforms.uFreq.value = lerp(.9, 1.7, p);
       renderer.render(scene, camera);
+      shown(holder, renderer);
     },
   };
 }
@@ -256,6 +267,7 @@ function glassesScene(holder, onReady) {
       pivot.rotation.z = lerp(-.25, 0, turn);
       pivot.position.y = lerp(-.6, 0, turn) + (reduce ? 0 : Math.sin(t * .0011) * .05);
       renderer.render(scene, camera);
+      shown(holder, renderer);
     },
   };
 }
@@ -267,11 +279,10 @@ function start() {
   const glassHolder = document.querySelector('[data-scene="glass"]');
   if (glassHolder) scenes.push(glassScene(glassHolder));
   document.querySelectorAll('[data-scene="glasses"]').forEach((h) => {
-    scenes.push(glassesScene(h, () => h.classList.add('is-3d')));
+    scenes.push(glassesScene(h, () => {}));
   });
   dbg('scenes: ' + scenes.length);
   if (!scenes.length) return;
-  if (glassHolder) glassHolder.classList.add('is-3d');
 
   const live = new Set();
   const io = new IntersectionObserver((es) => es.forEach((e) => {
@@ -285,7 +296,7 @@ function start() {
   const frame = (t) => {
     pointer.x += (pointer.tx - pointer.x) * .06;
     pointer.y += (pointer.ty - pointer.y) * .06;
-    live.forEach((s) => s.draw(t));
+    live.forEach((s) => { try { s.draw(t); } catch (e) { s.holder.classList.remove('is-3d'); s.holder.dataset.sceneFailed = '1'; live.delete(s); dbg('draw failed: ' + e.message); } });
     requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);
