@@ -722,3 +722,16 @@ body.home { background: transparent; }
 .home .blog-strip .lede, .home .blog-strip .empty-note { color: var(--white-soft); }
 .home .blog-strip .post-row { border-color: rgb(255 255 255 / .14); }
 .home .blog-strip .post-row time, .home .blog-strip .post-row .topic { color: var(--white-soft); }
+
+/* Hero exit: the picture layers fade out at the bottom of the hero into the
+   shared ground, so the turtleneck melts into the next section with no edge
+   and no hairline where the pinned hero ends. The copy and the numbers sit
+   outside .cover__art and are not faded. */
+.cover__art { position: absolute; inset: 0; }
+.home .cover [data-sc-stage] { background: transparent; }
+.home .cover__art {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 74%, rgb(0 0 0 / .55) 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0, #000 74%, rgb(0 0 0 / .55) 88%, transparent 100%);
+}
+.home .cover__shade { bottom: -2px; background: linear-gradient(to bottom, transparent, rgb(5 11 26 / .5) 50%, rgb(5 11 26 / .85)); }
+.home .turn [data-sc-stage] { background: transparent; }
