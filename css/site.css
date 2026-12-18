@@ -898,10 +898,15 @@ body.home { background: transparent; }
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
           mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent); }
 .proof__track { display: flex; gap: var(--gap); width: max-content; margin: 0; padding: 0; list-style: none;
-  animation: proof-slide 70s linear infinite; }
-.proof__row--right .proof__track { animation-direction: reverse; animation-duration: 80s; }
-.proof__row:hover .proof__track { animation-play-state: paused; }
-@keyframes proof-slide { to { transform: translateX(calc(-50% - var(--gap) / 2)); } }
+  will-change: transform; -webkit-backface-visibility: hidden; backface-visibility: hidden;
+  -webkit-animation: proof-slide-left 70s linear infinite; animation: proof-slide-left 70s linear infinite; }
+.proof__row--right .proof__track { -webkit-animation: proof-slide-right 80s linear infinite; animation: proof-slide-right 80s linear infinite; }
+/* Pause on hover only with a real mouse: on phones a tap leaves :hover stuck and froze the row. */
+@media (hover: hover) and (pointer: fine) { .proof__row:hover .proof__track { animation-play-state: paused; } }
+@-webkit-keyframes proof-slide-left { from { -webkit-transform: translate3d(0,0,0); } to { -webkit-transform: translate3d(calc(-50% - var(--gap) / 2),0,0); } }
+@keyframes proof-slide-left { from { transform: translate3d(0,0,0); } to { transform: translate3d(calc(-50% - var(--gap) / 2),0,0); } }
+@-webkit-keyframes proof-slide-right { from { -webkit-transform: translate3d(calc(-50% - var(--gap) / 2),0,0); } to { -webkit-transform: translate3d(0,0,0); } }
+@keyframes proof-slide-right { from { transform: translate3d(calc(-50% - var(--gap) / 2),0,0); } to { transform: translate3d(0,0,0); } }
 /* Card: a frosted glass plate holding a light inner card. */
 .proof__card.glass { flex: 0 0 auto; width: clamp(18rem, 26vw, 23rem); box-sizing: border-box; display: flex;
   position: relative; overflow: hidden; padding: 0; border-radius: 1.1rem;
@@ -926,11 +931,11 @@ body.home { background: transparent; }
 @media (max-width: 860px) {
   .proof__card.glass { width: min(78vw, 19rem); }
   .proof__row { --fade: 2.8rem; }
-  .proof__track { animation-duration: 55s; }
-  .proof__row--right .proof__track { animation-duration: 62s; }
+  .proof__track { -webkit-animation-duration: 55s; animation-duration: 55s; }
+  .proof__row--right .proof__track { -webkit-animation-duration: 62s; animation-duration: 62s; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .proof__track { animation: none; }
+  .proof__track, .proof__row--right .proof__track { -webkit-animation: none; animation: none; }
   .proof__row { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
   .proof__track > [aria-hidden="true"] { display: none; }
 }
