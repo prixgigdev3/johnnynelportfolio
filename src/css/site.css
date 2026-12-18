@@ -204,11 +204,11 @@ a { color: inherit; }
 .cover__sub { margin: 1.1rem 0 0; color: var(--white-soft); font-size: var(--sc-t-base); line-height: 1.55; max-width: 34em; }
 .stats {
   position: absolute; right: var(--gutter); bottom: 8cqh; z-index: 2;
-  display: grid; gap: .6rem; margin: 0; padding: 0; list-style: none; width: 14.5rem;
+  display: grid; gap: .6rem; margin: 0; padding: 0; list-style: none; width: 17rem;
 }
-.stat { border-radius: 18px; padding: .85rem 1.1rem; display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.stat { border-radius: 18px; padding: .8rem 1.1rem; display: flex; flex-direction: column; align-items: flex-start; gap: .3rem; }
 .stat b { font-family: var(--sc-font-display); font-weight: 400; font-size: 2rem; line-height: 1; letter-spacing: -.01em; }
-.stat > span { color: var(--white-soft); font-size: .85rem; }
+.stat > span { color: var(--white-soft); font-size: .82rem; line-height: 1.35; }
 
 /* Portrait screens: a closer crop, the name and headline above the head,
    the numbers along the bottom, and a longer lift up to the name. */
@@ -226,7 +226,7 @@ a { color: inherit; }
   .stats { left: var(--gutter); right: var(--gutter); width: auto; bottom: 5cqh; grid-template-columns: repeat(3, 1fr); gap: .45rem; }
   .stat { flex-direction: column; align-items: flex-start; gap: .2rem; padding: .7rem .8rem; border-radius: 16px; }
   .stat b { font-size: 1.55rem; }
-  .stat > span { font-size: .75rem; }
+  .stat > span { font-size: .68rem; line-height: 1.3; }
 }
 @media (max-aspect-ratio: 4/5) and (max-height: 740px) { .cover__sub { display: none; } }
 /* Phones: the links pill sits at the bottom, so lift the stats clear of it. */
@@ -893,32 +893,36 @@ body.home { background: transparent; }
 .proof { overflow: clip; }
 .proof__head { text-align: center; margin-bottom: clamp(2rem, 5vh, 3.5rem); }
 .proof__head .h2 { margin-inline: auto; max-width: 14ch; text-wrap: balance; }
-.proof__row { --gap: clamp(.9rem, 1.4vw, 1.4rem); overflow: hidden; padding-block: calc(var(--gap) / 2);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-          mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.proof__row { --gap: clamp(1rem, 1.6vw, 1.6rem); --fade: clamp(3.5rem, 18vw, 18rem); position: relative; overflow: hidden;
+  padding-block: calc(var(--gap) * .9) calc(var(--gap) * 1.6);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent); }
 .proof__track { display: flex; gap: var(--gap); width: max-content; margin: 0; padding: 0; list-style: none;
   animation: proof-slide 70s linear infinite; }
 .proof__row--right .proof__track { animation-direction: reverse; animation-duration: 80s; }
 .proof__row:hover .proof__track { animation-play-state: paused; }
 @keyframes proof-slide { to { transform: translateX(calc(-50% - var(--gap) / 2)); } }
-.proof__card { flex: 0 0 auto; width: clamp(17rem, 26vw, 23rem); min-height: 13rem; box-sizing: border-box;
-  display: flex; flex-direction: column; justify-content: space-between; gap: 1.4rem;
-  padding: clamp(1.2rem, 1.8vw, 1.6rem); border-radius: var(--radius);
-  background: linear-gradient(160deg, rgb(10 20 44 / .72), rgb(6 12 28 / .82));
-  border: 1px solid rgb(255 138 31 / .38);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / .08), 0 18px 40px -22px rgb(0 0 0 / .7); }
-.proof__q { margin: 0; font-size: clamp(1rem, 1.1vw, 1.12rem); line-height: 1.5; font-weight: 500; color: var(--white); }
-.proof__who { display: flex; align-items: center; gap: .8rem; }
-.proof__who b { display: block; font-size: .95rem; font-weight: 600; }
-.proof__who small { display: block; font-size: .78rem; color: var(--amber); margin-top: .1rem; }
-.proof__av { flex: 0 0 auto; width: 2.6rem; height: 2.6rem; border-radius: 50%; display: grid; place-items: center;
-  font-size: .82rem; font-weight: 600; letter-spacing: .02em; color: var(--white);
-  background: radial-gradient(circle at 30% 25%, rgb(255 179 92 / .35), rgb(18 34 74 / .9) 70%);
-  border: 1.5px solid var(--amber); }
-.proof__stars { margin-left: auto; color: var(--amber); font-size: .8rem; letter-spacing: .1em; white-space: nowrap; }
+/* Card: a frosted glass plate holding a light inner card. */
+.proof__card.glass { flex: 0 0 auto; width: clamp(18rem, 26vw, 23rem); box-sizing: border-box; display: flex;
+  padding: .9rem; border-radius: 1.1rem;
+  background: linear-gradient(rgb(255 255 255 / .14), rgb(255 255 255 / .03));
+  border: 1px solid rgb(255 255 255 / .16);
+  box-shadow: 0 25px 25px -6px rgb(0 0 0 / .28), inset 0 1px 0 rgb(255 255 255 / .18);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.proof__inner { flex: 1; display: flex; flex-direction: column; padding: clamp(1.1rem, 1.6vw, 1.5rem); border-radius: .8rem;
+  background: rgb(255 255 255 / .9); color: #15171c;
+  box-shadow: 0 18px 30px -16px rgb(0 0 0 / .45), 0 0 0 1px rgb(0 0 0 / .05); }
+.proof__badge { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: .55rem; margin-bottom: 1rem;
+  background: #f1f2f4; color: #3c4049; box-shadow: 0 0 0 1px rgb(0 0 0 / .06); }
+.proof__q { margin: 0 0 1.2rem; flex: 1; font-size: clamp(.95rem, 1.02vw, 1.05rem); line-height: 1.55; font-weight: 500; color: #15171c; }
+.proof__who { display: flex; align-items: center; gap: .8rem; padding-top: .85rem; border-top: 1px solid #e3e5e9; }
+.proof__who b { display: block; font-size: .88rem; font-weight: 600; color: #15171c; }
+.proof__who small { display: block; font-size: .76rem; color: #6b7080; margin-top: .1rem; }
+.proof__stars { margin-left: auto; color: #f5a524; font-size: .8rem; letter-spacing: .08em; white-space: nowrap; }
 .proof__note { margin-top: clamp(1.8rem, 4vh, 2.8rem); text-align: center; font-size: .74rem; line-height: 1.5; color: var(--white-soft); opacity: .75; max-width: 46rem; }
 @media (max-width: 860px) {
-  .proof__card { width: min(80vw, 19rem); min-height: 12rem; }
+  .proof__card.glass { width: min(78vw, 19rem); }
+  .proof__row { --fade: 2.8rem; }
   .proof__track { animation-duration: 55s; }
   .proof__row--right .proof__track { animation-duration: 62s; }
 }
