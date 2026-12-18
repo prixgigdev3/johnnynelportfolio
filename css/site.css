@@ -841,3 +841,11 @@ body.home { background: transparent; }
 }
 .home .cover__shade { bottom: -2px; background: linear-gradient(to bottom, transparent, rgb(5 11 26 / .5) 50%, rgb(5 11 26 / .85)); }
 .home .turn [data-sc-stage] { background: transparent; }
+
+/* GSAP intro (js/intro.js): hide the hero bits until the timeline takes them,
+   with a 4s fallback in the head script if the scripts never run. */
+.js-intro .home .cover__art, .js-intro .home .cover__name, .js-intro .home .cover__kicker,
+.js-intro .home .cover h1, .js-intro .home .cover__sub, .js-intro .home .stat, .js-intro .home .nav > * { visibility: hidden; }
+.intro-curtain { position: fixed; inset: 0; z-index: 90; background: var(--ink); display: grid; place-items: center; pointer-events: none; clip-path: inset(0 0 0 0); }
+.intro-curtain__line { width: min(40vw, 22rem); height: 1px; background: linear-gradient(90deg, transparent, var(--amber-hi), transparent); transform-origin: 50% 50%; }
+.cover__name .intro-line, .cover h1 .intro-line { display: block; }
