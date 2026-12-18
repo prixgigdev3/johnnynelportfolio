@@ -582,7 +582,7 @@ a { color: inherit; }
 
 /* ------------------------------------------------------------ agent chat list -- */
 /* Pinned stage for What I do now.
-   --at is where a row starts, --k runs 0..1 over its window. */
+   The chat list sits on the right; see .agents below. */
 .now [data-sc-stage] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; gap: clamp(2rem, 5vw, 5.5rem);
   padding: calc(var(--nav-h) + 1.5rem) var(--gutter) 1.5rem; background: radial-gradient(70% 60% at 75% 50%, rgb(255 138 31 / .08), transparent 70%), var(--ink-2); overflow: hidden; }
 .now .now__head { justify-self: end; max-width: 30rem; }
@@ -611,7 +611,7 @@ a { color: inherit; }
 .b-done { color: var(--amber-hi); opacity: clamp(0, (var(--sc-p, 0) - .8) * 1000, 1); }
 .agents__list { flex: 1 1 auto; min-height: 0; overflow: hidden; position: relative;
   -webkit-mask-image: linear-gradient(#000 85%, transparent); mask-image: linear-gradient(#000 85%, transparent); }
-.agents__rows { list-style: none; margin: 0; padding: 0; transform: translateY(calc(var(--shift, 0px) * -1 * clamp(0, (var(--sc-p, 0) - .3) / .5, 1))); }
+.agents__rows { list-style: none; margin: 0; padding: 0; transform: translateY(calc(var(--shift, 0px) * -1 * clamp(0, (var(--sc-p, 0) - .48) / .3, 1))); }
 .agents__row { --in: clamp(0, calc((var(--sc-p, 0) - var(--at) + .05) / .05), 1);
   --type: calc(clamp(0, (var(--sc-p, 0) - var(--at)) * 1000, 1) * clamp(0, (var(--at) + .035 - var(--sc-p, 0)) * 1000, 1));
   --said: clamp(0, calc((var(--sc-p, 0) - var(--at) - .035) * 1000), 1);
@@ -632,14 +632,13 @@ a { color: inherit; }
 .agents__typing i:nth-child(2) { animation-delay: .15s; } .agents__typing i:nth-child(3) { animation-delay: .3s; }
 @keyframes agents-dot { 0%, 100% { opacity: .3; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-2px); } }
 .agents__text { font-size: .86rem; color: rgb(255 255 255 / calc(.5 + var(--new) * .4)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: var(--said); }
-.agents__ic { width: .95em; height: .95em; vertical-align: -.12em; margin-right: .35em; }
+.agents__ic { display: inline-block; width: .95em; height: .95em; vertical-align: -.12em; margin-right: .35em; }
 .agents__new { width: .55rem; height: .55rem; border-radius: 50%; background: var(--amber); opacity: var(--new); grid-column: 2; }
 .agents__search { display: flex; gap: .6rem; align-items: center; padding-top: .6rem; }
 .agents__grid { flex: none; width: 2.9rem; height: 2.9rem; border-radius: 50%; background: rgb(255 255 255 / .07); box-shadow: inset 0 1px 0 rgb(255 255 255 / .08);
   background-image: radial-gradient(circle, transparent 0) ; position: relative; }
-.agents__grid::before { content: ""; position: absolute; inset: 32%; border: 2px solid rgb(255 255 255 / .8); border-radius: 3px;
-  -webkit-mask: linear-gradient(#000 0 0) 0 0/40% 40% no-repeat, linear-gradient(#000 0 0) 100% 0/40% 40% no-repeat, linear-gradient(#000 0 0) 0 100%/40% 40% no-repeat;
-  mask: linear-gradient(#000 0 0) 0 0/40% 40% no-repeat, linear-gradient(#000 0 0) 100% 0/40% 40% no-repeat, linear-gradient(#000 0 0) 0 100%/40% 40% no-repeat; }
+.agents__grid { display: grid; place-items: center; color: rgb(255 255 255 / .85); }
+.agents__grid svg { width: 1.2rem; height: 1.2rem; }
 .agents__find { flex: 1; display: flex; align-items: center; gap: .55rem; height: 2.9rem; padding: 0 1rem; border-radius: 999px; font-size: .95rem;
   color: rgb(255 255 255 / .45); background: rgb(255 255 255 / .07); box-shadow: inset 0 1px 0 rgb(255 255 255 / .08); }
 .agents__find svg { width: 1.15rem; height: 1.15rem; color: var(--white); }
