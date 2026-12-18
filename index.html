@@ -10,8 +10,8 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/instrumentserif-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="vendor/scrollcraft.css?v=1797581888">
-<link rel="stylesheet" href="css/site.css?v=1797581888">
+<link rel="stylesheet" href="vendor/scrollcraft.css?v=1797584247">
+<link rel="stylesheet" href="css/site.css?v=1797584247">
 <meta property="og:site_name" content="Johnny Nel">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Johnny Nel | AI agents for founders, brand partnerships and speaking">
@@ -196,44 +196,24 @@
         <h2 class="h2" id="now-h">What I do now</h2>
         <p class="lede">My business runs on AI agents, my channel tells founders which tools are worth paying for, and my community is where I hand over the setups I use.</p>
       </div>
-      <div class="board glass" role="img" aria-label="A board of the AI agents that run Johnny's business, each one finishing its job in turn">
-        <div class="board__top" aria-hidden="true">
-          <span class="board__live"></span><span>My agents</span>
-          <span class="board__count"><b class="board__n"><span style="--a:-1.00;--b:0.20">0</span><span style="--a:0.20;--b:0.36">1</span><span style="--a:0.36;--b:0.52">2</span><span style="--a:0.52;--b:0.68">3</span><span style="--a:0.68;--b:0.84">4</span><span style="--a:0.84;--b:9.00">5</span></b> of 5 done</span>
+      <div class="agents glass" role="img" aria-label="Johnny's agents as a chat list: Hale, his Chief of Staff, at the top, and eight agents under her, each reporting what they finished this morning">
+        <div class="agents__bar" aria-hidden="true"><img class="agents__me" src="assets/agents/johnny.webp" width="128" height="128" alt="" loading="lazy" decoding="async"><span class="agents__plus"></span></div>
+        <div class="agents__lead" aria-hidden="true">
+          <span class="agents__ring"><img src="assets/agents/hale.webp" width="256" height="256" alt="" loading="lazy" decoding="async"><span class="agents__star"><svg viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9L12 3.5Z" fill="currentColor"/></svg></span></span>
+          <b>Hale &middot; Chief of Staff</b>
+          <span class="agents__brief"><span class="b-wait">Waiting on the team&hellip;</span><span class="b-done">Johnny&rsquo;s morning brief is ready</span></span>
         </div>
-        <ol class="board__rows" aria-hidden="true">
-          <li class="board__row" style="--at:0.08">
-            <span class="board__dot" aria-hidden="true"></span>
-            <span class="board__who"><b>Agent 01</b><span>Stand-in: your agent's job goes here</span></span>
-            <span class="board__state" aria-hidden="true"><span class="s-wait">Waiting</span><span class="s-run">Running</span><span class="s-done">Done</span></span>
-            <span class="board__bar" aria-hidden="true"><span></span></span>
-          </li>
-          <li class="board__row" style="--at:0.24">
-            <span class="board__dot" aria-hidden="true"></span>
-            <span class="board__who"><b>Agent 02</b><span>Stand-in: your agent's job goes here</span></span>
-            <span class="board__state" aria-hidden="true"><span class="s-wait">Waiting</span><span class="s-run">Running</span><span class="s-done">Done</span></span>
-            <span class="board__bar" aria-hidden="true"><span></span></span>
-          </li>
-          <li class="board__row" style="--at:0.4">
-            <span class="board__dot" aria-hidden="true"></span>
-            <span class="board__who"><b>Agent 03</b><span>Stand-in: your agent's job goes here</span></span>
-            <span class="board__state" aria-hidden="true"><span class="s-wait">Waiting</span><span class="s-run">Running</span><span class="s-done">Done</span></span>
-            <span class="board__bar" aria-hidden="true"><span></span></span>
-          </li>
-          <li class="board__row" style="--at:0.56">
-            <span class="board__dot" aria-hidden="true"></span>
-            <span class="board__who"><b>Agent 04</b><span>Stand-in: your agent's job goes here</span></span>
-            <span class="board__state" aria-hidden="true"><span class="s-wait">Waiting</span><span class="s-run">Running</span><span class="s-done">Done</span></span>
-            <span class="board__bar" aria-hidden="true"><span></span></span>
-          </li>
-          <li class="board__row" style="--at:0.72">
-            <span class="board__dot" aria-hidden="true"></span>
-            <span class="board__who"><b>Agent 05</b><span>Stand-in: your agent's job goes here</span></span>
-            <span class="board__state" aria-hidden="true"><span class="s-wait">Waiting</span><span class="s-run">Running</span><span class="s-done">Done</span></span>
-            <span class="board__bar" aria-hidden="true"><span></span></span>
-          </li>
-        </ol>
-        <div class="board__meter" aria-hidden="true"><span></span></div>
+        <div class="agents__list" aria-hidden="true"><ol class="agents__rows">
+          <li class="agents__row" style="--at:0.1"><img class="agents__face" src="assets/agents/keel.webp" width="128" height="128" alt="" loading="lazy" decoding="async"><span class="agents__top"><b>Keel <i>&middot;</i> Head of Pipeline</b><time>09:35</time></span><span class="agents__msg"><span class="agents__typing"><i></i><i></i><i></i></span><span class="agents__text"><svg class="agents__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10.5l7.5 2.6L13 21l8-18Zm-10.5 10.1L21 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Messaged Herald: two new members asked how to book a call, so I&rsquo;ve added them to the pipeline</span><span class="agents__new"></span></span></li>
+          <li class="agents__row" style="--at:0.185"><img class="agents__face" src="assets/agents/pulse.webp" width="128" height="128" alt="" loading="lazy" decoding="async"><span class="agents__top"><b>Pulse <i>&middot;</i> Open Loops Operator</b><time>08:43</time></span><span class="agents__msg"><span class="agents__typing"><i></i><i></i><i></i></span><span class="agents__text">Two replies have been waiting since Tuesday, so I&rsquo;ve put them at the top of today&rsquo;s list</span><span class="agents__new"></span></span></li>
+          <li class="agents__row" style="--at:0.27"><img class="agents__face" src="assets/agents/cutter.webp" width="128" height="128" alt="" loading="lazy" decoding="async"><span class="agents__top"><b>Cutter <i>&middot;</i> Head of Longform Video</b><time>08:19</time></span><span class="agents__msg"><span class="agents__typing"><i></i><i></i><i></i></span><span class="agents__text"><svg class="agents__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10.5l7.5 2.6L13 21l8-18Zm-10.5 10.1L21 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Messaged Pulse: the edit for Friday&rsquo;s video is finished and waiting for Johnny to watch it</span><span class="agents__new"></span></span></li>
+          <li class="agents__row" style="--at:0.355"><img class="agents__face" src="assets/agents/clark.webp" width="128" height="128" alt="" loading="lazy" decoding="async"><span class="agents__top"><b>Clark <i>&middot;</i> COO &middot; Forward Engineer</b><time>07:56</time></span><span class="agents__msg"><span class="agents__typing"><i></i><i></i><i></i></span><span class="agents__text"><svg class="agents__ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="16.5" cy="7" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 19c0-3 2.2-5 5-5s5 2 5 5M14 13.5c.8-.4 1.6-.5 2.5-.5 2.5 0 4.5 1.8 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Message from Forge: the new outreach agent passed its tests, so it&rsquo;s ready to switch on</span><span class="agents__new"></span></span></li>
+          <li class="agents__row" style="--at:0.44"><img class="agents__face" src="assets/agents/forge.webp" width="128" height="128" alt="" loading="lazy" decoding="async"><span class="agents__top"><b>Forge <i>&middot;</i> Head of Outbound</b><time>07:15</time></span><span class="agents__msg"><span class="agents__typing"><i></i><i></i><i></i></span><span class="agents__text">This week&rsquo;s outreach is drafted and it&rsquo;s waiting for Johnny to send it</span><span class="agents__new"></span></span></li>
+          <li class="agents__row" style="--at:0.525"><img class="agents__face" src="assets/agents/nova.webp" width="128" height="128" alt="" loading="lazy" decoding="async"><span class="agents__top"><b>Nova <i>&middot;</i> Content Creation</b><time>07:00</time></span><span class="agents__msg"><span class="agents__typing"><i></i><i></i><i></i></span><span class="agents__text"><svg class="agents__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 7.5 9 15a2.1 2.1 0 0 0 3 3l7.5-7.5a4.2 4.2 0 0 0-6-6L6 12a6.4 6.4 0 0 0 9 9l6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Attachment: the script for next week&rsquo;s video</span><span class="agents__new"></span></span></li>
+          <li class="agents__row" style="--at:0.61"><img class="agents__face" src="assets/agents/donna.webp" width="128" height="128" alt="" loading="lazy" decoding="async"><span class="agents__top"><b>Donna <i>&middot;</i> Brand Manager</b><time>06:45</time></span><span class="agents__msg"><span class="agents__typing"><i></i><i></i><i></i></span><span class="agents__text">The reply to a brand enquiry went out from support, and I&rsquo;ve logged it in the brand kit</span><span class="agents__new"></span></span></li>
+          <li class="agents__row" style="--at:0.695"><span class="agents__face agents__face--mono">H</span><span class="agents__top"><b>Herald <i>&middot;</i> Head of Community</b><time>06:42</time></span><span class="agents__msg"><span class="agents__typing"><i></i><i></i><i></i></span><span class="agents__text"><svg class="agents__ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="16.5" cy="7" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 19c0-3 2.2-5 5-5s5 2 5 5M14 13.5c.8-.4 1.6-.5 2.5-.5 2.5 0 4.5 1.8 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Message from Keel: the welcome posts are up for everyone who joined Scale Autonomously today</span><span class="agents__new"></span></span></li>
+        </ol></div>
+        <div class="agents__search" aria-hidden="true"><span class="agents__grid"></span><span class="agents__find"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Search</span></div>
       </div>
     </div>
   </section>
@@ -372,9 +352,9 @@
 
 </main>
 
-<script src="vendor/scrollcraft.js?v=1797581888" defer></script>
-<script src="js/site.js?v=1797581888" defer></script>
-<script type="module" src="js/scenes.js?v=1797581888"></script>
+<script src="vendor/scrollcraft.js?v=1797584247" defer></script>
+<script src="js/site.js?v=1797584247" defer></script>
+<script type="module" src="js/scenes.js?v=1797584247"></script>
 
 </body>
 </html>

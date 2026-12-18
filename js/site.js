@@ -98,3 +98,21 @@
   addEventListener('resize', ask);
   paint();
 })();
+
+/* Agent chat list: how far the rows scroll inside the panel, so the last
+   agent's message is in view by the end of the pinned section. */
+(function () {
+  var lists = [].slice.call(document.querySelectorAll('.agents__list'));
+  if (!lists.length) return;
+  function measure() {
+    lists.forEach(function (box) {
+      var rows = box.querySelector('.agents__rows');
+      if (!rows) return;
+      var shift = Math.max(0, rows.scrollHeight - box.clientHeight + 12);
+      rows.style.setProperty('--shift', shift + 'px');
+    });
+  }
+  addEventListener('resize', measure);
+  addEventListener('load', measure);
+  measure();
+})();
