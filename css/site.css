@@ -958,7 +958,7 @@ body.home { background: transparent; }
 .path__steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--cg); row-gap: clamp(3rem, 10vh, 7rem); }
 .path__step { position: relative; }
 .path__step--1 { grid-column: 1; }
-.path__step--2 { grid-column: 2; margin-top: clamp(4rem, 14vh, 9rem); }
+.path__step--2 { grid-column: 2; grid-row: 1; margin-top: clamp(15rem, 36vh, 23rem); }
 .path__node { position: absolute; top: 0; z-index: 2; width: var(--node); height: var(--node); border-radius: 50%;
   display: grid; place-items: center; font-weight: 600; font-size: 1rem; color: rgb(255 255 255 / .6);
   background: rgb(5 11 26 / .55); border: 1px solid rgb(255 255 255 / .28);
