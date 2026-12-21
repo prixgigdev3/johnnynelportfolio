@@ -265,22 +265,34 @@
     </div>
   </section>
 
-  <section class="section work-cards" data-tone="#0560b8 #3a9cf0" aria-label="Two ways to work with me">
+  <!-- Work with me, as a path: a glowing line fills as you scroll and lights
+       step 1 (join Scale Autonomously) and then step 2 (the paid call).
+       js/path.js drives the fill; without it both steps show lit. -->
+  <section class="section work-path" data-tone="#0560b8 #3a9cf0" aria-label="Two ways to work with me">
     <div class="wrap">
-      <div class="work__grid" data-sc-in data-sc-stagger="120">
-        <article class="work__card work__card--first" data-sc-spotlight>
-          <p class="work__step">Start here</p>
-          <h3 class="h3">Join Scale Autonomously</h3>
-          <p>You get the agents and setups I use in my own business, alongside founders who are working through the same problems, and it's the first place to reach me.</p>
-          <div class="work__mods" aria-label="Some of the modules inside"><img src="assets/work/hermes.webp" width="332" height="170" alt="Hermes Agent module" loading="lazy" decoding="async"><img src="assets/work/claude-code.webp" width="332" height="170" alt="Master Claude Code module" loading="lazy" decoding="async"><img src="assets/work/openclaw.webp" width="332" height="170" alt="OpenClaw module" loading="lazy" decoding="async"><img src="assets/work/agent-vault.webp" width="332" height="170" alt="AI Agent Vault module" loading="lazy" decoding="async"><img src="assets/work/builders.webp" width="332" height="170" alt="The AI Builders Challenge module" loading="lazy" decoding="async"><img src="assets/work/vibe.webp" width="332" height="170" alt="Vibe Marketing module" loading="lazy" decoding="async"></div>
-          <a class="button button--amber" href="{{skool_url}}" rel="noopener">Join Scale Autonomously</a>
-        </article>
-        <article class="work__card work__card--call" data-sc-spotlight>
-          <p class="work__step">For established businesses</p>
-          <h3 class="h3">Book a paid call with me</h3>
-          <p>If your business is established and you already have a budget set aside for this, you can book a call with me directly, and payment is taken when you book.</p>
-          <a class="button button--line" href="{{call_url}}" rel="noopener">Book a paid call</a>
-        </article>
+      <div class="path" data-path>
+        <div class="path__rail" aria-hidden="true"><i class="path__fill"></i><i class="path__spark"></i></div>
+        <ol class="path__steps">
+          <li class="path__step path__step--1">
+            <span class="path__node" aria-hidden="true">1</span>
+            <article class="path__card">
+              <p class="path__label">Step 1 · Start here</p>
+              <h3 class="h3">Join Scale Autonomously</h3>
+              <p>You get the agents and setups I use in my own business, alongside founders who are working through the same problems, and it's the first place to reach me.</p>
+              <div class="work__mods" aria-label="Some of the modules inside"><img src="assets/work/hermes.webp" width="332" height="170" alt="Hermes Agent module" loading="lazy" decoding="async"><img src="assets/work/claude-code.webp" width="332" height="170" alt="Master Claude Code module" loading="lazy" decoding="async"><img src="assets/work/openclaw.webp" width="332" height="170" alt="OpenClaw module" loading="lazy" decoding="async"><img src="assets/work/agent-vault.webp" width="332" height="170" alt="AI Agent Vault module" loading="lazy" decoding="async"><img src="assets/work/builders.webp" width="332" height="170" alt="The AI Builders Challenge module" loading="lazy" decoding="async"><img src="assets/work/vibe.webp" width="332" height="170" alt="Vibe Marketing module" loading="lazy" decoding="async"></div>
+              <a class="button button--amber" href="{{skool_url}}" rel="noopener">Join Scale Autonomously</a>
+            </article>
+          </li>
+          <li class="path__step path__step--2">
+            <span class="path__node" aria-hidden="true">2</span>
+            <article class="path__card">
+              <p class="path__label">Step 2 · For established businesses</p>
+              <h3 class="h3">Book a paid call with me</h3>
+              <p>If your business is established and you already have a budget set aside for this, you can book a call with me directly, and payment is taken when you book.</p>
+              <a class="button button--line" href="{{call_url}}" rel="noopener">Book a paid call</a>
+            </article>
+          </li>
+        </ol>
       </div>
     </div>
   </section>
