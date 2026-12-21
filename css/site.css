@@ -1016,3 +1016,50 @@ body.home { background: transparent; }
 .close [data-sc-stage] { grid-template-rows: auto auto; }
 .close__inner { padding: clamp(4.5rem, 10vw, 7rem) var(--gutter) clamp(3rem, 6vw, 4.5rem); }
 .close [data-sc-stage] { min-height: 0; }
+
+/* ============================================================== outcome ==
+   Four before and after rows on glass. The old way is crossed out as the
+   row reaches the middle of the screen, and the outcome lights up. */
+.out__head { max-width: 52rem; margin: 0 auto clamp(2.5rem, 6vw, 4.5rem); text-align: center; }
+.out__eyebrow { margin: 0 0 1rem; font-size: .82rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--amber-hi); }
+.out__head .h2 { margin-inline: auto; text-wrap: balance; }
+.out__list { list-style: none; margin: 0 auto; padding: 0; max-width: 76rem; display: grid; gap: clamp(1rem, 2vw, 1.4rem); }
+.out__row { position: relative; overflow: hidden; display: grid; align-items: start; color: #fff;
+  grid-template-columns: 4.5rem minmax(8rem, 11rem) minmax(0, 1fr) 2.5rem minmax(0, 1fr); column-gap: clamp(1rem, 2vw, 1.8rem);
+  padding: clamp(1.4rem, 2.4vw, 2.1rem) clamp(1.4rem, 2.6vw, 2.4rem); border-radius: 1.2rem;
+  background: linear-gradient(135deg, rgb(255 255 255 / .15) 0%, rgb(255 255 255 / .05) 42%, rgb(255 255 255 / .02) 60%, rgb(255 255 255 / .08) 100%);
+  border: 1px solid rgb(255 255 255 / .18);
+  box-shadow: 0 25px 35px -18px rgb(0 0 0 / .35), inset 0 1px 0 rgb(255 255 255 / .26);
+  -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); }
+.out__row::before { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: radial-gradient(120% 70% at 0% 0%, rgb(255 255 255 / .12), transparent 55%); }
+.out__row > * { position: relative; }
+.out__n { font-size: .95rem; font-variant-numeric: tabular-nums; color: rgb(255 255 255 / .6); padding-top: .15rem; }
+.out__label { margin: 0; font-size: .95rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; line-height: 1.4; }
+.out__before, .out__after { margin: 0; line-height: 1.55; font-size: clamp(.95rem, 1.05vw, 1.05rem); }
+.out__tag { display: block; margin-bottom: .45rem; font-size: .7rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.out__before { color: rgb(232 241 255 / .55); }
+.out__before .out__tag { color: rgb(232 241 255 / .45); }
+.out__before s { text-decoration: line-through; text-decoration-color: rgb(255 138 31 / .85); text-decoration-thickness: 1.5px; }
+.out__after { color: #fff; }
+.out__after .out__tag { color: var(--amber-hi); }
+.out__arrow { color: var(--amber-hi); padding-top: 1.45rem; display: grid; justify-items: center; }
+/* With the script: the row waits, then the strike draws across and the outcome lights up. */
+.js-out .out__before s { text-decoration: none; background: linear-gradient(rgb(255 138 31 / .9), rgb(255 138 31 / .9)) no-repeat 0 58% / 0% 1.5px;
+  transition: background-size .9s cubic-bezier(.6,.1,.2,1), color .6s; }
+.js-out .out__before { color: rgb(232 241 255 / .9); transition: color .6s; }
+.js-out .out__after, .js-out .out__arrow { opacity: .18; transform: translateX(-10px); transition: opacity .6s .45s, transform .6s .45s; }
+.js-out .out__row { transition: border-color .6s, box-shadow .6s; }
+.js-out .out__row.is-done .out__before { color: rgb(232 241 255 / .5); }
+.js-out .out__row.is-done .out__before s { background-size: 100% 1.5px; }
+.js-out .out__row.is-done .out__after, .js-out .out__row.is-done .out__arrow { opacity: 1; transform: none; }
+.js-out .out__row.is-done { border-color: rgb(255 179 92 / .4); box-shadow: 0 25px 35px -18px rgb(0 0 0 / .35), 0 0 40px -14px rgb(255 138 31 / .45), inset 0 1px 0 rgb(255 255 255 / .26); }
+@media (max-width: 900px) {
+  .out__row { grid-template-columns: 2.8rem minmax(0, 1fr); row-gap: .9rem; }
+  .out__n { grid-column: 1; }
+  .out__label { grid-column: 2; }
+  .out__before, .out__after { grid-column: 1 / -1; }
+  .out__arrow { grid-column: 1 / -1; justify-items: start; padding-top: 0; transform: rotate(90deg); width: 22px; }
+  .js-out .out__arrow { transform: rotate(90deg) translateX(-8px); }
+  .js-out .out__row.is-done .out__arrow { transform: rotate(90deg); }
+}
