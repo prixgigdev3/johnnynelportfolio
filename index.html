@@ -11,8 +11,8 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/instrumentserif-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="vendor/scrollcraft.css?v=1797835080">
-<link rel="stylesheet" href="css/site.css?v=1797835080">
+<link rel="stylesheet" href="vendor/scrollcraft.css?v=1797868550">
+<link rel="stylesheet" href="css/site.css?v=1797868550">
 <meta property="og:site_name" content="Johnny Nel">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Johnny Nel | AI agents for founders, brand partnerships and speaking">
@@ -284,27 +284,15 @@
     <p class="wrap proof__note">Disclaimer: All testimonials provided are individual experiences only. Results &amp; experience is not typical. Some individuals may have received a minimum consideration for their testimonial participation.</p>
   </section>
 
-  <!-- WORK WITH ME: pinned. The page turns back to blue, and a liquid glass
-       form (three.js, js/scenes.js) morphs as you scroll and bends the
-       community's name behind it. The two ways in follow on the same blue. -->
-  <section class="wwm" id="work-with-me" data-sc-act="pin" data-sc-span="2.4" data-tone="#0568c4 #3a9cf0" aria-labelledby="work-h">
-    <div data-sc-stage>
-      <div class="wwm__glass" data-scene="glass" aria-hidden="true">
-        <canvas></canvas>
-        <div class="wwm__poster"><span>Scale<br>Autonomously</span><i></i></div>
-      </div>
-      <div class="wwm__head">
+    <!-- Work with me, as a path: a glowing line fills as you scroll and lights
+       step 1 (join Scale Autonomously) and then step 2 (the paid call).
+       js/path.js drives the fill; without it both steps show lit. -->
+  <section class="section work-path" id="work-with-me" data-tone="#0560b8 #3a9cf0" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="path__head">
         <h2 class="h2" id="work-h">Work with me</h2>
         <p class="lede">If you want my help with AI agents in your business, start by joining Scale Autonomously, because inside the community there's a way to get hold of me directly.</p>
       </div>
-    </div>
-  </section>
-
-  <!-- Work with me, as a path: a glowing line fills as you scroll and lights
-       step 1 (join Scale Autonomously) and then step 2 (the paid call).
-       js/path.js drives the fill; without it both steps show lit. -->
-  <section class="section work-path" data-tone="#0560b8 #3a9cf0" aria-label="Two ways to work with me">
-    <div class="wrap">
       <div class="path" data-path>
         <div class="path__rail" aria-hidden="true"><i class="path__fill"></i><i class="path__spark"></i></div>
         <ol class="path__steps">
@@ -381,15 +369,11 @@
     </div>
   </section>
 
-  <section class="close" id="contact" data-sc-act="pin" data-sc-span="1.15" data-tone="#050b1a #0b3470" aria-label="Get in touch">
+  <section class="close" id="contact" data-tone="#050b1a #0b3470" aria-label="Get in touch">
   <div data-sc-stage>
     <div class="close__inner">
-      <div class="close__object" data-scene="glasses" aria-hidden="true">
-        <canvas></canvas>
-        <img src="assets/glasses-object.webp" width="650" height="270" alt="" loading="lazy">
-      </div>
-      <p class="close__line" data-sc-cue="0.06">I built this site with AI agents, the same way I run the rest of my business.</p>
-      <a class="button button--amber" href="https://www.skool.com/scaleautonomously" rel="noopener" data-sc-magnet="0.26" data-sc-cue="0.06" data-sc-rise="0">Join Scale Autonomously</a>
+      <p class="close__line">I built this site with AI agents, the same way I run the rest of my business.</p>
+      <a class="button button--amber" href="https://www.skool.com/scaleautonomously" rel="noopener" data-sc-magnet="0.26">Join Scale Autonomously</a>
     </div>
     <footer class="foot">
       <span>© 2026 Johnny Nel</span>
@@ -406,14 +390,14 @@
 
 </main>
 
-<script src="vendor/scrollcraft.js?v=1797835080" defer></script>
-<script src="js/site.js?v=1797835080" defer></script>
-<script src="js/path.js?v=1797835080" defer></script>
-<script src="vendor/gsap/gsap.min.js?v=1797835080" defer></script>
-<script src="vendor/gsap/ScrollTrigger.min.js?v=1797835080" defer></script>
-<script src="vendor/gsap/SplitText.min.js?v=1797835080" defer></script>
-<script src="js/intro.js?v=1797835080" defer></script>
-<script type="module" src="js/scenes.js?v=1797835080"></script>
+<script src="vendor/scrollcraft.js?v=1797868550" defer></script>
+<script src="js/site.js?v=1797868550" defer></script>
+<script src="js/path.js?v=1797868550" defer></script>
+<script src="vendor/gsap/gsap.min.js?v=1797868550" defer></script>
+<script src="vendor/gsap/ScrollTrigger.min.js?v=1797868550" defer></script>
+<script src="vendor/gsap/SplitText.min.js?v=1797868550" defer></script>
+<script src="js/intro.js?v=1797868550" defer></script>
+<script type="module" src="js/scenes.js?v=1797868550"></script>
 
 </body>
 </html>
