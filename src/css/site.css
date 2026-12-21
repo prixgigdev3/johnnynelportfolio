@@ -1007,3 +1007,12 @@ body.home { background: transparent; }
   .path__node { font-size: .9rem; }
 }
 @media (prefers-reduced-motion: reduce) { .path__card, .path__node { transition: none; } }
+
+/* Work with me heading now sits on the path section itself; the close has no
+   glasses and no pin, so it is just the line, the button and the footer. */
+.path__head { max-width: 40rem; margin: 0 auto clamp(3rem, 7vw, 5rem); text-align: center; }
+.path__head .lede { color: rgb(232 241 255 / .88); margin-inline: auto; }
+.work-path { padding-top: clamp(4rem, 9vw, 7rem); }
+.close [data-sc-stage] { grid-template-rows: auto auto; }
+.close__inner { padding: clamp(4.5rem, 10vw, 7rem) var(--gutter) clamp(3rem, 6vw, 4.5rem); }
+.close [data-sc-stage] { min-height: 0; }
