@@ -1001,7 +1001,7 @@ body.home { background: transparent; }
   .path { --cg: 0px; --node: 2.4rem; }
   .path__rail { left: calc(var(--node) / 2); }
   .path__steps { grid-template-columns: 1fr; row-gap: 2.6rem; padding-left: calc(var(--node) + 1.1rem); }
-  .path__step--1, .path__step--2 { grid-column: 1; margin-top: 0; }
+  .path__step--1, .path__step--2 { grid-column: 1; grid-row: auto; margin-top: 0; }
   .path__step--1 .path__node, .path__step--2 .path__node { left: calc((var(--node) + 1.1rem) * -1); right: auto; transform: none; }
   .path__step::before { display: none; }
   .path__node { font-size: .9rem; }
