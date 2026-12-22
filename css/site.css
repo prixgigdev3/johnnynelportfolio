@@ -1121,4 +1121,5 @@ body.home { background: transparent; }
   .js-c3 .bk__way p:not(.bk__label) { margin-bottom: .8rem; font-size: var(--t-small); }
   .js-c3 .c3__card { width: 44vw; padding: .75rem .8rem; border-radius: 14px; }
   .js-c3 .c3__card p { font-size: 12px; }
+  .js-c3 .c3__thumbs { display: none; }
 }
