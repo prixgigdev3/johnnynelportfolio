@@ -298,38 +298,62 @@
     </div>
   </section>
 
-  <!-- Work with me, as a path: a glowing line fills as you scroll and lights
-       step 1 (join Scale Autonomously) and then step 2 (the paid call).
-       js/path.js drives the fill; without it both steps show lit. -->
-  <section class="section work-path" id="work-with-me" data-tone="#0560b8 #3a9cf0" aria-labelledby="work-h">
-    <div class="wrap">
-      <div class="path__head">
+  <!-- Work with me, as a book: the section pins, the Scale Autonomously book
+       opens, the classroom modules lift out of it, and the two ways to work
+       with Johnny settle in at the end. GSAP (js/book.js) scrubs it with the
+       scroll. Without the script, or with reduced motion, the modules and the
+       two steps show as a plain layout and the book stays hidden. -->
+  <section class="bk" id="work-with-me" data-tone="#0560b8 #3a9cf0" aria-labelledby="work-h">
+    <div class="bk__stage">
+      <div class="bk__head">
         <h2 class="h2" id="work-h">Work with me</h2>
         <p class="lede">If you want my help with AI agents in your business, start by joining Scale Autonomously, because inside the community there's a way to get hold of me directly.</p>
       </div>
-      <div class="path" data-path>
-        <div class="path__rail" aria-hidden="true"><i class="path__fill"></i><i class="path__spark"></i></div>
-        <ol class="path__steps">
-          <li class="path__step path__step--1">
-            <span class="path__node" aria-hidden="true">1</span>
-            <article class="path__card">
-              <p class="path__label">Step 1 · Start here</p>
-              <h3 class="h3">Join Scale Autonomously</h3>
-              <p>You get the agents and setups I use in my own business, alongside founders who are working through the same problems, and it's the first place to reach me.</p>
-              <div class="work__mods" aria-label="Some of the modules inside"><img src="assets/work/hermes.webp" width="332" height="170" alt="Hermes Agent module" loading="lazy" decoding="async"><img src="assets/work/claude-code.webp" width="332" height="170" alt="Master Claude Code module" loading="lazy" decoding="async"><img src="assets/work/openclaw.webp" width="332" height="170" alt="OpenClaw module" loading="lazy" decoding="async"><img src="assets/work/agent-vault.webp" width="332" height="170" alt="AI Agent Vault module" loading="lazy" decoding="async"><img src="assets/work/builders.webp" width="332" height="170" alt="The AI Builders Challenge module" loading="lazy" decoding="async"><img src="assets/work/vibe.webp" width="332" height="170" alt="Vibe Marketing module" loading="lazy" decoding="async"></div>
-              <a class="button button--amber" href="{{skool_url}}" rel="noopener">Join Scale Autonomously</a>
-            </article>
-          </li>
-          <li class="path__step path__step--2">
-            <span class="path__node" aria-hidden="true">2</span>
-            <article class="path__card">
-              <p class="path__label">Step 2 · For established businesses</p>
-              <h3 class="h3">Book a paid call with me</h3>
-              <p>If your business is established and you already have a budget set aside for this, you can book a call with me directly, and payment is taken when you book.</p>
-              <a class="button button--line" href="{{call_url}}" rel="noopener">Book a paid call</a>
-            </article>
-          </li>
-        </ol>
+      <ol class="bk__rail" aria-hidden="true">
+        <li class="is-on"><span>01</span>One community</li>
+        <li><span>02</span>Opened</li>
+        <li><span>03</span>What's inside</li>
+        <li><span>04</span>Work with me</li>
+      </ol>
+      <div class="bk__scene" aria-hidden="true">
+        <div class="bk__book">
+          <div class="bk__back"></div>
+          <div class="bk__edge bk__edge--front"></div>
+          <div class="bk__edge bk__edge--side"></div>
+          <div class="bk__page">
+            <p class="bk__page-k">The classroom</p>
+            <p class="bk__page-t">Agents, setups and the files I use, ready for your business</p>
+          </div>
+          <div class="bk__cover">
+            <div class="bk__cover-front">
+              <img src="assets/fly/scale-autonomously.webp" width="320" height="320" alt="" decoding="async">
+              <b>Scale Autonomously</b>
+              <small>by Johnny Nel</small>
+            </div>
+            <div class="bk__cover-in"><p>What's inside</p></div>
+          </div>
+          <i class="bk__ribbon"></i>
+        </div>
+      </div>
+      <div class="bk__mods" aria-label="Some of the modules inside Scale Autonomously"><img class="bk__mod" src="assets/work/hermes.webp" width="332" height="170" alt="Hermes Agent module" loading="lazy" decoding="async"><img class="bk__mod" src="assets/work/claude-code.webp" width="332" height="170" alt="Master Claude Code module" loading="lazy" decoding="async"><img class="bk__mod" src="assets/work/openclaw.webp" width="332" height="170" alt="OpenClaw module" loading="lazy" decoding="async"><img class="bk__mod" src="assets/work/agent-vault.webp" width="332" height="170" alt="AI Agent Vault module" loading="lazy" decoding="async"><img class="bk__mod" src="assets/work/builders.webp" width="332" height="170" alt="The AI Builders Challenge module" loading="lazy" decoding="async"><img class="bk__mod" src="assets/work/vibe.webp" width="332" height="170" alt="Vibe Marketing module" loading="lazy" decoding="async"></div>
+      <div class="bk__caps" aria-hidden="true">
+        <div class="bk__cap"><h3 class="h3">One community</h3><p>Everything I hand over sits in one place, inside the Scale Autonomously community on Skool.</p></div>
+        <div class="bk__cap"><h3 class="h3">Opened</h3><p>Open it and you get the agents and setups I use in my own business, alongside founders working through the same problems.</p></div>
+        <div class="bk__cap"><h3 class="h3">What's inside</h3><p>The classroom holds the modules, from Hermes Agent and Claude Code to OpenClaw, the AI Agent Vault and Vibe Marketing.</p></div>
+      </div>
+      <div class="bk__ways">
+        <article class="bk__way">
+          <p class="bk__label">Step 1 · Start here</p>
+          <h3 class="h3">Join Scale Autonomously</h3>
+          <p>You get the agents and setups I use in my own business, alongside founders who are working through the same problems, and it's the first place to reach me.</p>
+          <a class="button button--amber" href="{{skool_url}}" rel="noopener">Join Scale Autonomously</a>
+        </article>
+        <article class="bk__way">
+          <p class="bk__label">Step 2 · For established businesses</p>
+          <h3 class="h3">Book a paid call with me</h3>
+          <p>If your business is established and you already have a budget set aside for this, you can book a call with me directly, and payment is taken when you book.</p>
+          <a class="button button--line" href="{{call_url}}" rel="noopener">Book a paid call</a>
+        </article>
       </div>
     </div>
   </section>
