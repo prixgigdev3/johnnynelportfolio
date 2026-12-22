@@ -96,13 +96,13 @@ function petalShape() {
 
 stage({ length: 640, setup(ctx) {
   const { scene } = ctx;
-  scene.environmentIntensity = 0.55;
+  scene.environmentIntensity = 0.32;
   const key = new THREE.DirectionalLight(0xfff1e0, 1.15); key.position.set(4, 6, 8); scene.add(key);
   const rim = new THREE.DirectionalLight(0x3a9cf0, 3.2); rim.position.set(-6, 2, -5); scene.add(rim);
   const fill = new THREE.PointLight(0xff8a1f, 6, 20, 1.5); fill.position.set(0, -2, 4); scene.add(fill);
   const geo = new THREE.ExtrudeGeometry(petalShape(), { depth: 0.34, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.06, bevelSegments: 8, curveSegments: 24 });
   geo.translate(0, 0.23, -0.17);
-  const mat = new THREE.MeshPhysicalMaterial({ color: 0xff3a00, roughness: 0.3, metalness: 0.0, clearcoat: 0.6, clearcoatRoughness: 0.2,
+  const mat = new THREE.MeshPhysicalMaterial({ color: 0xff3a00, roughness: 0.3, metalness: 0.0, clearcoat: 0.35, clearcoatRoughness: 0.3,
     sheen: 0.15, sheenColor: new THREE.Color(0xff8a1f),  });
   const logo = new THREE.Group(); scene.add(logo);
   const petals = [0, 1, 2, 3].map((i) => {
