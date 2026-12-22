@@ -22,7 +22,7 @@ stage({ length: 620, setup(ctx) {
   geo.setAttribute('aSeed', new THREE.BufferAttribute(seed, 1));
   const mat = new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-    uniforms: { uMix: { value: 0 }, uTime: { value: 0 }, uPR: { value: 1 }, uMap: { value: glowTex(THREE) }, uSize: { value: 26 } },
+    uniforms: { uMix: { value: 0 }, uTime: { value: 0 }, uPR: { value: 1 }, uMap: { value: glowTex(THREE) }, uSize: { value: 300 } },
     vertexShader: `
       attribute vec3 aStart; attribute vec3 aTarget; attribute float aSeed;
       uniform float uMix, uTime, uPR, uSize; varying float vMix; varying float vSeed;
@@ -68,14 +68,14 @@ stage({ length: 620, setup(ctx) {
     for (let y = 0; y < S; y += 2) for (let xx = 0; xx < S; xx += 2) { const k = (y * S + xx) * 4; if (d[k] > 200 && d[k + 1] < 140) hits.push([xx, y]); }
     for (let i = hits.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [hits[i], hits[j]] = [hits[j], hits[i]]; }
     const pick = hits.slice(0, N), scale = 4.6 / S;
-    pick.forEach(([px, py], i) => { target[i * 3] = (px - S / 2) * scale; target[i * 3 + 1] = -(py - S / 2) * scale; target[i * 3 + 2] = (Math.random() - .5) * .3; });
+    pick.forEach(([px, py], i) => { target[i * 3] = (px - S / 2) * scale; target[i * 3 + 1] = -(py - S / 2) * scale + .55; target[i * 3 + 2] = (Math.random() - .5) * .3; });
     geo.attributes.aTarget.needsUpdate = true;
     const seg2 = [];
     for (let i = 0; i < N; i++) {
       const near = [];
       for (let j = 0; j < N; j++) if (j !== i) { const dx = target[i * 3] - target[j * 3], dy = target[i * 3 + 1] - target[j * 3 + 1]; near.push([dx * dx + dy * dy, j]); }
       near.sort((a, b) => a[0] - b[0]);
-      for (const [dd, j] of near.slice(0, 2)) if (j > i && dd < .3) seg2.push(...target.slice(i * 3, i * 3 + 3), ...target.slice(j * 3, j * 3 + 3));
+      for (const [dd, j] of near.slice(0, 1)) if (j > i && dd < .06) seg2.push(...target.slice(i * 3, i * 3 + 3), ...target.slice(j * 3, j * 3 + 3));
     }
     lineGeo.setAttribute('position', new THREE.Float32BufferAttribute(seg2, 3));
   });
@@ -94,7 +94,7 @@ stage({ length: 620, setup(ctx) {
   pts.rotation.y = (1 - ease(form)) * Math.sin(time * .1) * .4 + Math.sin(time * .35) * .04 * ease(form);
   lines.rotation.copy(pts.rotation);
   dust.rotation.y = time * .01;
-  lines.material.opacity = ease(seg(p, .6, .7)) * .55 * (1 - out * .7);
+  lines.material.opacity = ease(seg(p, .6, .7)) * .22 * (1 - out * .7);
   const s = ease(seg(p, .62, .7)) * (1 - ease(seg(p, .78, .84)));
   stat.style.opacity = s; stat.style.transform = `translate(-50%, ${(1 - s) * 16}px)`;
   ctx.renderer.domElement.style.opacity = 1 - out * .55;

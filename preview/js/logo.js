@@ -6,7 +6,7 @@ import { THREE, stage, seg, ease, lerp, small } from './common.js';
 
 function petalShape() {
   // Rounded triangle: wide end out, rounded point toward the centre.
-  const P = [[-0.52, 0.95], [0.52, 0.95], [0, 0]], R = [0.3, 0.3, 0.14];
+  const P = [[-0.52, 0.95], [0.52, 0.95], [0, 0]], R = [0.4, 0.4, 0.22];
   const s = new THREE.Shape();
   const corner = (i) => {
     const p = P[i], a = P[(i + 2) % 3], b = P[(i + 1) % 3], r = R[i];
@@ -21,14 +21,14 @@ function petalShape() {
 
 stage({ length: 640, setup(ctx) {
   const { scene } = ctx;
-  scene.environmentIntensity = 0.9;
-  const key = new THREE.DirectionalLight(0xfff1e0, 2.4); key.position.set(4, 6, 8); scene.add(key);
+  scene.environmentIntensity = 0.55;
+  const key = new THREE.DirectionalLight(0xfff1e0, 1.6); key.position.set(4, 6, 8); scene.add(key);
   const rim = new THREE.DirectionalLight(0x3a9cf0, 3.2); rim.position.set(-6, 2, -5); scene.add(rim);
   const fill = new THREE.PointLight(0xff8a1f, 6, 20, 1.5); fill.position.set(0, -2, 4); scene.add(fill);
   const geo = new THREE.ExtrudeGeometry(petalShape(), { depth: 0.34, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.06, bevelSegments: 8, curveSegments: 24 });
   geo.translate(0, 0.23, -0.17);
-  const mat = new THREE.MeshPhysicalMaterial({ color: 0xff4a0a, roughness: 0.18, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.06,
-    sheen: 0.4, sheenColor: new THREE.Color(0xffb35c), transmission: 0.25, thickness: 0.8, attenuationColor: new THREE.Color(0xff5a00), attenuationDistance: 0.6, iridescence: 0.15 });
+  const mat = new THREE.MeshPhysicalMaterial({ color: 0xff3a00, roughness: 0.22, metalness: 0.0, clearcoat: 1, clearcoatRoughness: 0.05,
+    sheen: 0.15, sheenColor: new THREE.Color(0xff8a1f), transmission: 0.08, thickness: 0.8, attenuationColor: new THREE.Color(0xff5a00), attenuationDistance: 0.6, iridescence: 0.15 });
   const logo = new THREE.Group(); scene.add(logo);
   const petals = [0, 1, 2, 3].map((i) => {
     const hold = new THREE.Group(); hold.rotation.z = -i * Math.PI / 2;
@@ -48,7 +48,7 @@ stage({ length: 640, setup(ctx) {
   logo.position.y = (small() ? 1.1 : 0) * open + away * 1.6 - (1 - into) * .6;
   logo.scale.setScalar(lerp(.55, 1, into) * lerp(1, .7, away));
   logo.rotation.set(lerp(.9, 0, into) + Math.sin(time * .5) * .05, lerp(-2.2, 0, into) + open * Math.sin(time * .4) * .25, lerp(.6, 0, into));
-  const d = open * (small() ? 1.05 : 1.6);
+  const d = open * (small() ? .8 : 1.05);
   petals.forEach(({ hold, m }, i) => {
     m.position.y = d;
     m.rotation.x = open * .35 * Math.sin(time * .7 + i);

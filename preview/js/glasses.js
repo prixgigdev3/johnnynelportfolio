@@ -32,8 +32,8 @@ stage({ length: 680, setup(ctx) {
     model.updateMatrixWorld(true);
     const acetate = new THREE.MeshPhysicalMaterial({ color: new THREE.Color('#e2560c'), roughness: .16, clearcoat: 1, clearcoatRoughness: .06,
       sheen: .4, sheenColor: new THREE.Color('#ffb35c'), transmission: .18, thickness: .6, attenuationColor: new THREE.Color('#ff7a1a'), attenuationDistance: .8 });
-    const lens = new THREE.MeshPhysicalMaterial({ color: new THREE.Color('#ff9a4a'), roughness: .02, transmission: 1, thickness: .05, ior: 1.5,
-      transparent: true, opacity: .85, attenuationColor: new THREE.Color('#ff7a1a'), attenuationDistance: .3, envMapIntensity: 1.4 });
+    const lens = new THREE.MeshPhysicalMaterial({ color: new THREE.Color('#ff8a2a'), roughness: .04, clearcoat: 1, clearcoatRoughness: .02,
+      emissive: new THREE.Color('#ff5a00'), emissiveIntensity: .35, transparent: true, opacity: .82, envMapIntensity: 1.4 });
     const lenses = [];
     model.traverse((o) => { if (!o.isMesh) return; const isLens = /lens/i.test(o.name + (o.material && o.material.name)); o.material = isLens ? lens : acetate; if (isLens) lenses.push(o); });
     const box = new THREE.Box3().setFromObject(model), c = box.getCenter(new THREE.Vector3()), sz = box.getSize(new THREE.Vector3());

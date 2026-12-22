@@ -14,7 +14,7 @@ body { background: var(--ink); }
 .c3__head .lede { margin: .9rem auto 0; color: var(--white-soft); max-width: 40rem; }
 .c3 .bk__ways { position: absolute; z-index: 4; left: 50%; bottom: 7svh; width: min(52rem, 100% - 2 * var(--gutter)); margin: 0; visibility: hidden; opacity: 0; }
 .c3__over { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
-.c3__stat { position: absolute; left: 50%; bottom: 14svh; transform: translateX(-50%); text-align: center; opacity: 0; width: min(30rem, 90%); }
+.c3__stat { position: absolute; left: 50%; bottom: 7svh; transform: translateX(-50%); text-align: center; opacity: 0; width: min(30rem, 90%); }
 .c3__stat b { display: block; font-family: var(--sc-font-display); font-weight: 400; font-size: clamp(3.5rem, 2rem + 6vw, 7rem); line-height: 1; color: var(--white); }
 .c3__stat span { display: block; margin-top: .4rem; color: var(--white-soft); }
 .c3__card { position: absolute; width: min(17rem, 42vw); padding: 1rem 1.1rem; border-radius: 18px; opacity: 0;
