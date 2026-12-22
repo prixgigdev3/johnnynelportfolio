@@ -79,13 +79,13 @@
      blocks of the plain sections (ledes, cards, rows) lift and sharpen in. */
   if (window.ScrollTrigger && window.SplitText) {
     ScrollTrigger.config({ ignoreMobileResize: true });
-    document.querySelectorAll('.home main section:not(.cover) h2').forEach(function (h) {
+    document.querySelectorAll('.home main section:not(.cover):not(.bk) h2').forEach(function (h) {
       SplitText.create(h, { type: 'lines', mask: 'lines', autoSplit: true, onSplit: function (self) {
         return g.from(self.lines, { yPercent: 115, rotation: 2.5, transformOrigin: '0% 100%', ease: 'none', stagger: .12,
           scrollTrigger: { trigger: h, start: 'top 96%', end: 'top 62%', scrub: .6 } });
       } });
     });
-    var blocks = '.home main .section .lede, .proof__row, .out__row, .post-row, .blog-strip .lede, .vids .lede, .bk__head .lede, .bk__way';
+    var blocks = '.home main .section .lede, .proof__row, .out__row, .post-row, .blog-strip .lede, .vids .lede';
     g.utils.toArray(blocks).forEach(function (el) {
       g.from(el, { y: 70, autoAlpha: 0, scale: .96, filter: 'blur(6px)', ease: 'none',
         scrollTrigger: { trigger: el, start: 'top 98%', end: 'top 72%', scrub: .6 } });
