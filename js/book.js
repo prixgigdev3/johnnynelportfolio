@@ -79,7 +79,7 @@ function start() {
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 0.55;
+  scene.environmentIntensity = 0.35;
   const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 100);
 
   const W = 3, H = 4, T = 0.62, BOARD = 0.075;
@@ -224,7 +224,7 @@ function start() {
   ribbon.geometry.translate(0, -0.5, 0); ribbon.position.set(0.55, -H / 2 + 0.25, blockD / 2 + 0.05); ribbon.rotation.x = -0.25; book.add(ribbon);
 
   // Light, shadow, glow, dust.
-  scene.add(new THREE.HemisphereLight(0x9ec8ff, 0x020611, 0.35));
+  scene.add(new THREE.HemisphereLight(0x9ec8ff, 0x020611, 0.18));
   const key = new THREE.SpotLight(0xfff1dc, 170, 40, 0.42, 0.65, 1.6);
   key.position.set(4, 7, 9); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.bias = -0.0004; key.shadow.radius = 6;
   scene.add(key); scene.add(key.target);
@@ -232,8 +232,8 @@ function start() {
   const warm = new THREE.PointLight(AMBER, 0, 8, 1.4); scene.add(warm);
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ opacity: 0.12 }));
   floor.receiveShadow = true; scene.add(floor);
-  const halo = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: tex(radial('rgba(150,205,255,.95)', 'rgba(20,80,180,0)')), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 }));
-  scene.add(halo);
+  const halo = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: tex(radial('rgba(150,205,255,.95)', 'rgba(20,80,180,0)')), transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, opacity: 0 }));
+  halo.renderOrder = 5; scene.add(halo);
   const N = small() ? 160 : 320, pos = new Float32Array(N * 3), spd = new Float32Array(N);
   for (let i = 0; i < N; i++) { pos[i * 3] = (Math.random() - .5) * 16; pos[i * 3 + 1] = (Math.random() - .5) * 10; pos[i * 3 + 2] = (Math.random() - .5) * 8; spd[i] = .1 + Math.random() * .3; }
   const dustGeo = new THREE.BufferGeometry(); dustGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
@@ -297,9 +297,9 @@ function start() {
     ribbon.rotation.x = -0.25 - op * 0.2 + Math.sin(time * 1.1) * 0.03;
     const gl = st.glow * (1 - sk * .4);
     glowMat.opacity = 0.2 + gl * 0.6;
-    warm.intensity = gl * 22; warm.position.set(root.position.x, root.position.y + 1.2, root.position.z + 1.5);
-    halo.material.opacity = gl * 0.75; halo.position.set(root.position.x + 0.2, root.position.y + .2, root.position.z + 0.6);
-    halo.scale.setScalar(5.5 + gl * 2);
+    warm.intensity = gl * 7; warm.position.set(root.position.x, root.position.y + 1.2, root.position.z + 1.5);
+    halo.material.opacity = gl * 0.4; halo.position.set(root.position.x + 0.2, root.position.y + .2, root.position.z + 0.6);
+    halo.scale.setScalar(3.2 + gl * 1.4);
     floor.position.set(root.position.x, root.position.y - 2.6, root.position.z - 1.5); floor.rotation.x = -Math.PI / 2;
     key.target.position.copy(root.position);
     const a = dustGeo.attributes.position.array;
