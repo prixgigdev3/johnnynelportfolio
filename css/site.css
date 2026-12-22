@@ -1079,16 +1079,46 @@ body.home { background: transparent; }
   .js-out .out__row.is-done .out__arrow { transform: rotate(90deg); }
 }
 
-/* ---------- Work with me: heading and the two ways in ---------- */
+/* ---------- Work with me: the logo that splits open ----------
+   Default (no WebGL, no GSAP or reduced motion): heading, the four community
+   cards in a grid and the two ways in. With js/wm-logo.js (html.js-c3) the
+   stage pins and a three.js Scale Autonomously mark turns, splits into its
+   four petals around the cards, closes again and hands over to the two ways in. */
 .bk { position: relative; padding-block: clamp(5rem, 3rem + 8vw, 10rem);
   background: radial-gradient(60% 50% at 50% 55%, #0b2a5c 0%, transparent 70%), var(--ink); }
-.bk__stage { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: var(--gutter); box-sizing: border-box; position: relative; }
-.bk__head { text-align: center; max-width: 46rem; margin: 0 auto; }
-.bk__head .lede { margin: .9rem auto 0; color: var(--white-soft); max-width: 40rem; }
-.bk__ways { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); max-width: 52rem; margin: clamp(2.5rem, 5vw, 4rem) auto 0; }
+.c3__stage { position: relative; width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: var(--gutter); box-sizing: border-box; }
+.c3__gl { display: none; }
+.c3__head { text-align: center; max-width: 46rem; margin: 0 auto; }
+.c3__head .lede { margin: .9rem auto 0; color: var(--white-soft); max-width: 40rem; }
+.c3__over { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); margin: clamp(2.5rem, 5vw, 4rem) auto 0; max-width: 60rem; }
+.c3__card { padding: 1rem 1.1rem; border-radius: 18px;
+  background: linear-gradient(160deg, rgb(255 255 255 / .1), rgb(255 255 255 / .03)); border: 1px solid rgb(255 255 255 / .14);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .16), 0 30px 70px -30px rgb(0 0 0 / .8); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+.c3__card .bk__label { margin-bottom: .35rem; }
+.c3__card p { margin: 0; color: var(--white-soft); font-size: var(--t-small); line-height: 1.4; }
+.c3__card p b { color: var(--white); font-weight: 600; }
+.c3__thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: .6rem; }
+.c3__thumbs img { width: 100%; height: auto; border-radius: 5px; display: block; }
+.bk__ways { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); max-width: 52rem; margin: 1.5rem auto 0; }
 .bk__way { padding: clamp(1.4rem, 1rem + 1vw, 2rem); border-radius: 22px;
   background: linear-gradient(160deg, rgb(255 255 255 / .1), rgb(255 255 255 / .03)); border: 1px solid rgb(255 255 255 / .14);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / .16), 0 30px 70px -30px rgb(0 0 0 / .8); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); }
 .bk__way .h3 { margin: .3rem 0 .5rem; }
 .bk__way p:not(.bk__label) { color: var(--white-soft); margin: 0 0 1.2rem; }
 .bk__label { margin: 0; font-size: var(--t-micro); letter-spacing: .1em; text-transform: uppercase; color: var(--amber-hi); }
+
+/* Pinned, scripted version. */
+.js-c3 .bk { padding-block: 0; }
+.js-c3 .c3__stage { max-width: none; height: 100svh; overflow: hidden; padding: 0; }
+.js-c3 .c3__gl { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.js-c3 .c3__head { position: absolute; z-index: 3; left: 50%; transform: translateX(-50%); top: calc(var(--nav-h) + 1.6rem); width: min(46rem, 100% - 2 * var(--gutter)); pointer-events: none; }
+.js-c3 .c3__over { display: block; position: absolute; inset: 0; z-index: 2; margin: 0; max-width: none; pointer-events: none; }
+.js-c3 .c3__card { position: absolute; width: min(17rem, 42vw); opacity: 0; }
+.js-c3 .bk__ways { position: absolute; z-index: 4; left: 50%; bottom: 7svh; width: min(52rem, 100% - 2 * var(--gutter)); margin: 0; visibility: hidden; opacity: 0; }
+@media (max-width: 900px) {
+  .js-c3 .bk__ways { grid-template-columns: 1fr; gap: .7rem; bottom: 5.6rem; }
+  .js-c3 .bk__way { padding: 1.1rem 1.2rem; }
+  .js-c3 .bk__way p:not(.bk__label) { margin-bottom: .8rem; font-size: var(--t-small); }
+  .js-c3 .c3__card { width: 44vw; padding: .75rem .8rem; border-radius: 14px; }
+  .js-c3 .c3__card p { font-size: 12px; }
+}
