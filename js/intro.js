@@ -73,15 +73,22 @@
     .to(counters, { v: 1, duration: 1.4, ease: 'power3.out', stagger: .1,
       onUpdate: function () { counters.forEach(function (c) { c.el.textContent = (c.target * c.v).toFixed(c.dec) + c.suf; }); } }, '<');
 
-  /* Scroll: each section's heading rises in when the section reaches the view.
-     Triggered by the section (not the pinned stage) so pins don't confuse it. */
+  /* Scroll (GSAP ScrollTrigger, scrubbed so it moves with your thumb or
+     wheel and runs on phone and desktop alike): every section heading rises
+     line by line out of a mask as it comes up the screen, and the main
+     blocks of the plain sections (ledes, cards, rows) lift and sharpen in. */
   if (window.ScrollTrigger && window.SplitText) {
-    document.querySelectorAll('.home main > section:not(.cover)').forEach(function (sec) {
-      var h = sec.querySelector('h2'); if (!h) return;
-      var sp = new SplitText(h, { type: 'lines', mask: 'lines' });
-      g.from(sp.lines, { yPercent: 110, duration: 1.1, ease: 'expo.out', stagger: .08,
-        onComplete: function () { sp.revert(); },
-        scrollTrigger: { trigger: sec, start: 'top 75%', once: true } });
+    ScrollTrigger.config({ ignoreMobileResize: true });
+    document.querySelectorAll('.home main section:not(.cover) h2').forEach(function (h) {
+      SplitText.create(h, { type: 'lines', mask: 'lines', autoSplit: true, onSplit: function (self) {
+        return g.from(self.lines, { yPercent: 115, rotation: 2.5, transformOrigin: '0% 100%', ease: 'none', stagger: .12,
+          scrollTrigger: { trigger: h, start: 'top 96%', end: 'top 62%', scrub: .6 } });
+      } });
+    });
+    var blocks = '.home main .section .lede, .proof__row, .out__row, .post-row, .blog-strip .lede, .vids .lede';
+    g.utils.toArray(blocks).forEach(function (el) {
+      g.from(el, { y: 70, autoAlpha: 0, scale: .96, filter: 'blur(6px)', ease: 'none',
+        scrollTrigger: { trigger: el, start: 'top 98%', end: 'top 72%', scrub: .6 } });
     });
     window.addEventListener('load', function () { ScrollTrigger.refresh(); });
   }
