@@ -22,7 +22,7 @@ stage({ length: 620, setup(ctx) {
   geo.setAttribute('aSeed', new THREE.BufferAttribute(seed, 1));
   const mat = new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-    uniforms: { uMix: { value: 0 }, uTime: { value: 0 }, uPR: { value: 1 }, uMap: { value: glowTex(THREE) }, uSize: { value: 300 } },
+    uniforms: { uMix: { value: 0 }, uTime: { value: 0 }, uPR: { value: 1 }, uMap: { value: glowTex(THREE) }, uSize: { value: 240 } },
     vertexShader: `
       attribute vec3 aStart; attribute vec3 aTarget; attribute float aSeed;
       uniform float uMix, uTime, uPR, uSize; varying float vMix; varying float vSeed;
@@ -35,7 +35,7 @@ stage({ length: 620, setup(ctx) {
         p += vec3(0., sin(uTime * 1.2 + aSeed * 12.) * .02, 0.) * m;
         vec4 mv = modelViewMatrix * vec4(p, 1.);
         gl_Position = projectionMatrix * mv;
-        gl_PointSize = uSize * (.7 + aSeed * .7) * uPR / -mv.z;
+        gl_PointSize = uSize * (.7 + aSeed * .7) * uPR / -mv.z * mix(1., .5, m);
         vMix = m; vSeed = aSeed;
       }`,
     fragmentShader: `
@@ -67,8 +67,8 @@ stage({ length: 620, setup(ctx) {
     const d = x.getImageData(0, 0, S, S).data, hits = [];
     for (let y = 0; y < S; y += 2) for (let xx = 0; xx < S; xx += 2) { const k = (y * S + xx) * 4; if (d[k] > 200 && d[k + 1] < 140) hits.push([xx, y]); }
     for (let i = hits.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [hits[i], hits[j]] = [hits[j], hits[i]]; }
-    const pick = hits.slice(0, N), scale = 4.6 / S;
-    pick.forEach(([px, py], i) => { target[i * 3] = (px - S / 2) * scale; target[i * 3 + 1] = -(py - S / 2) * scale + .55; target[i * 3 + 2] = (Math.random() - .5) * .3; });
+    const pick = hits.slice(0, N), scale = 4.0 / S;
+    pick.forEach(([px, py], i) => { target[i * 3] = (px - S / 2) * scale; target[i * 3 + 1] = -(py - S / 2) * scale + .2; target[i * 3 + 2] = (Math.random() - .5) * .3; });
     geo.attributes.aTarget.needsUpdate = true;
     const seg2 = [];
     for (let i = 0; i < N; i++) {

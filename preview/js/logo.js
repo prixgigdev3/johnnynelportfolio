@@ -44,11 +44,11 @@ stage({ length: 640, setup(ctx) {
   const { logo, petals, disc, cards } = ctx.k, cam = ctx.camera;
   const into = ease(seg(p, 0, .22)), open = ease(seg(p, .26, .46)) * (1 - ease(seg(p, .68, .8))), away = ease(seg(p, .8, .9));
   const fit = Math.max(9, 3.6 / (2 * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)) * cam.aspect));
-  cam.position.set(0, 0, fit + open * (small() ? 3 : 1.5)); cam.lookAt(0, 0, 0);
-  logo.position.y = (small() ? 1.1 : 0) * open + away * 1.6 - (1 - into) * .6;
+  cam.position.set(0, 0, fit + open * (small() ? 3 : 2.6)); cam.lookAt(0, 0, 0);
+  logo.position.y = (small() ? 1.1 : -.25) * open + away * 1.6 - (1 - into) * .6 - .15;
   logo.scale.setScalar(lerp(.55, 1, into) * lerp(1, .7, away));
   logo.rotation.set(lerp(.9, 0, into) + Math.sin(time * .5) * .05, lerp(-2.2, 0, into) + open * Math.sin(time * .4) * .25, lerp(.6, 0, into));
-  const d = open * (small() ? .8 : 1.05);
+  const d = open * (small() ? .75 : .85);
   petals.forEach(({ hold, m }, i) => {
     m.position.y = d;
     m.rotation.x = open * .35 * Math.sin(time * .7 + i);
