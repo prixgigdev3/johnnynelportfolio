@@ -97,7 +97,7 @@ function petalShape() {
 stage({ length: 640, setup(ctx) {
   const { scene } = ctx;
   scene.environmentIntensity = 0.55;
-  const key = new THREE.DirectionalLight(0xfff1e0, 1.6); key.position.set(4, 6, 8); scene.add(key);
+  const key = new THREE.DirectionalLight(0xfff1e0, 1.15); key.position.set(4, 6, 8); scene.add(key);
   const rim = new THREE.DirectionalLight(0x3a9cf0, 3.2); rim.position.set(-6, 2, -5); scene.add(rim);
   const fill = new THREE.PointLight(0xff8a1f, 6, 20, 1.5); fill.position.set(0, -2, 4); scene.add(fill);
   const geo = new THREE.ExtrudeGeometry(petalShape(), { depth: 0.34, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.06, bevelSegments: 8, curveSegments: 24 });
