@@ -35,4 +35,5 @@ body { background: var(--ink); }
   .c3 .bk__way p:not(.bk__label) { margin-bottom: .8rem; font-size: var(--t-small); }
   .c3__card { width: 44vw; padding: .75rem .8rem; border-radius: 14px; }
   .c3__card p { font-size: 12px; }
+  .c3__stat { bottom: 13svh; }
 }
