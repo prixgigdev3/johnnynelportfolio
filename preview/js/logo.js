@@ -45,8 +45,8 @@ stage({ length: 640, setup(ctx) {
   const into = ease(seg(p, 0, .22)), open = ease(seg(p, .26, .46)) * (1 - ease(seg(p, .68, .8))), away = ease(seg(p, .8, .9));
   const fit = Math.max(9, 3.6 / (2 * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)) * cam.aspect));
   cam.position.set(0, 0, fit + open * (small() ? 3 : 2.6)); cam.lookAt(0, 0, 0);
-  logo.position.y = (small() ? 1.1 : -.25) * open + away * 1.6 - (1 - into) * .6 - .15;
-  logo.scale.setScalar(lerp(.55, 1, into) * lerp(1, .7, away));
+  logo.position.y = (small() ? 1.45 : -.25) * open + away * 1.6 - (1 - into) * .6 - .15;
+  logo.scale.setScalar(lerp(.55, 1, into) * lerp(1, .7, away) * (small() ? lerp(1, .68, open) : 1));
   logo.rotation.set(lerp(.9, 0, into) + Math.sin(time * .5) * .05, lerp(-2.2, 0, into) + open * Math.sin(time * .4) * .25, lerp(.6, 0, into));
   const d = open * (small() ? .75 : .85);
   petals.forEach(({ hold, m }, i) => {
@@ -55,7 +55,7 @@ stage({ length: 640, setup(ctx) {
     m.rotation.y = open * (i % 2 ? -.5 : .5);
   });
   disc.material.opacity = .55 * (1 - open);
-  ctx.renderer.domElement.style.opacity = 1 - away * .6;
+  ctx.renderer.domElement.style.opacity = 1 - away * .85;
   // Cards sit in four slots around the mark.
   const W = ctx.w, H = ctx.h, sm = small();
   const slots = sm ? [[.04, .56], [.52, .56], [.04, .76], [.52, .76]] : [[.07, .3], [.69, .3], [.07, .6], [.69, .6]];

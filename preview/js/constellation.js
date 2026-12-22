@@ -97,5 +97,5 @@ stage({ length: 620, setup(ctx) {
   lines.material.opacity = ease(seg(p, .6, .7)) * .22 * (1 - out * .7);
   const s = ease(seg(p, .62, .7)) * (1 - ease(seg(p, .78, .84)));
   stat.style.opacity = s; stat.style.transform = `translate(-50%, ${(1 - s) * 16}px)`;
-  ctx.renderer.domElement.style.opacity = 1 - out * .55;
+  ctx.renderer.domElement.style.opacity = 1 - out * .85;
 } });

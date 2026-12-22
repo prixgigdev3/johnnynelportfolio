@@ -97,5 +97,5 @@ stage({ length: 680, setup(ctx) {
   // The flash carries the cut from the lens into the tunnel.
   const f = Math.sin(Math.PI * Math.min(1, Math.max(0, thru)));
   flash.style.opacity = f;
-  ctx.renderer.domElement.style.opacity = 1 - out * .55;
+  ctx.renderer.domElement.style.opacity = 1 - out * .85;
 } });
