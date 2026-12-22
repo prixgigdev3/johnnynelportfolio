@@ -43,7 +43,11 @@ function start() {
   };
   const cls = (el) => el.className.split(' ').find((c) => /^pg-/.test(c));
   let live = [];
+  const capsBox = sec.querySelector('.bk__caps');
   function layout() {
+    // The frame fills the space between the heading and the caption card.
+    const hb = head.offsetTop + head.offsetHeight, ct = capsBox.offsetTop;
+    frame.style.top = hb + 18 + 'px'; frame.style.bottom = (stage.clientHeight - ct) + 14 + 'px';
     const L = small() ? MOB : DESK;
     const railW = (!small() && innerWidth > 1100) ? 230 : 0;
     const bw = frame.clientWidth - railW - 40, bh = frame.clientHeight - 40;
@@ -69,7 +73,7 @@ function start() {
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = 0.95;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   const scene = new THREE.Scene();
@@ -79,7 +83,7 @@ function start() {
   const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 100);
 
   const W = 3, H = 4, T = 0.62, BOARD = 0.075;
-  const NAVY = 0x0c2150, AMBER = 0xff8a1f;
+  const NAVY = 0x091a3f, AMBER = 0xff8a1f;
 
   const tex = (c, rep) => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; if (rep) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep); } return t; };
   const raw = (c, rep) => { const t = tex(c, rep); t.colorSpace = THREE.NoColorSpace; return t; };
@@ -90,7 +94,7 @@ function start() {
   { const d = gx.createImageData(512, 512); for (let i = 0; i < d.data.length; i += 4) { const v = 128 + (Math.random() - .5) * 90; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } gx.putImageData(d, 0, 0); gx.filter = 'blur(1.2px)'; gx.drawImage(grain, 0, 0); }
 
   const leather = new THREE.MeshPhysicalMaterial({ color: NAVY, roughness: 0.62, metalness: 0, clearcoat: 0.35, clearcoatRoughness: 0.45,
-    sheen: 0.5, sheenColor: new THREE.Color(0x3a9cf0), sheenRoughness: 0.6, bumpMap: raw(grain, 3), bumpScale: 0.6 });
+    sheen: 0.22, sheenColor: new THREE.Color(0x3a9cf0), sheenRoughness: 0.6, bumpMap: raw(grain, 3), bumpScale: 0.6 });
   const gilt = new THREE.MeshPhysicalMaterial({ color: 0xf0a24c, metalness: 0.85, roughness: 0.32, clearcoat: 0.2 });
 
   // Page stripes for the gilt edges.
@@ -226,7 +230,7 @@ function start() {
   scene.add(key); scene.add(key.target);
   const rim = new THREE.DirectionalLight(0x3a9cf0, 2.6); rim.position.set(-6, 3, -6); scene.add(rim);
   const warm = new THREE.PointLight(AMBER, 0, 8, 1.4); scene.add(warm);
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ opacity: 0.45 }));
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ opacity: 0.28 }));
   floor.receiveShadow = true; scene.add(floor);
   const halo = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: tex(radial('rgba(150,205,255,.95)', 'rgba(20,80,180,0)')), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 }));
   scene.add(halo);
@@ -247,7 +251,7 @@ function start() {
     const fr = frame.getBoundingClientRect(), sr = stage.getBoundingClientRect();
     const fw = fr.width, fh = fr.height, t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     // Fit the closed book's height to ~70% of the frame and the open spread to ~62% of its width.
-    const dH = H / (0.7 * fh / h) / (2 * t), dW = (2 * W + 0.4) / (0.62 * fw / w) / (2 * t * camera.aspect);
+    const dH = H / (0.95 * fh / h) / (2 * t), dW = (2 * W + 0.4) / (0.78 * fw / w) / (2 * t * camera.aspect);
     fitD = Math.max(dH, dW);
     camera.position.set(0, fitD * 0.22, fitD); camera.lookAt(0, 0, 0);
     camera.updateProjectionMatrix();
@@ -334,7 +338,7 @@ function start() {
     }, { autoAlpha: 1, scale: 1, rotationX: 0, rotationZ: 0, x: 0, y: 0, filter: 'blur(0px)', duration: 1.5, ease: 'power3.out' }, at);
   });
   tl.to(st, { sink: 1, duration: 2.0, ease: 'power1.in' }, 4.9);
-  tl.to(canvas, { autoAlpha: 0.35, duration: 1.4 }, 5.4);
+  tl.to(canvas, { autoAlpha: 0.16, duration: 1.4 }, 5.4);
   // 04: the pages step back and the two ways in come forward.
   swap(2, null, 7.0);
   tl.to(board, small() ? { autoAlpha: 0, y: -30, duration: .9 } : { scale: 0.62, y: '-26%', autoAlpha: 0.32, filter: 'blur(2px)', duration: 1.1, ease: 'power2.inOut' }, 7.1);
