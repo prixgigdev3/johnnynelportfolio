@@ -251,7 +251,7 @@ function start() {
     const fr = frame.getBoundingClientRect(), sr = stage.getBoundingClientRect();
     const fw = fr.width, fh = fr.height, t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     // Fit the closed book's height to ~70% of the frame and the open spread to ~62% of its width.
-    const dH = H / (1.3 * fh / h) / (2 * t), dW = (2 * W + 0.4) / (0.86 * fw / w) / (2 * t * camera.aspect);
+    const dH = H / (1.3 * fh / h) / (2 * t), dW = (2 * W + 0.4) / ((small() ? 1.02 : 0.86) * fw / w) / (2 * t * camera.aspect);
     fitD = Math.max(dH, dW);
     camera.position.set(0, fitD * 0.22, fitD); camera.lookAt(0, 0, 0);
     camera.updateProjectionMatrix();
