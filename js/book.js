@@ -46,7 +46,7 @@ function start() {
   const capsBox = sec.querySelector('.bk__caps');
   function layout() {
     // The frame fills the space between the heading and the caption card.
-    const hb = head.offsetTop + head.offsetHeight, ct = capsBox.offsetTop;
+    const h2 = head.querySelector('.h2'), hb = head.offsetTop + h2.offsetTop + h2.offsetHeight, ct = capsBox.offsetTop;
     frame.style.top = hb + 18 + 'px'; frame.style.bottom = (stage.clientHeight - ct) + 14 + 'px';
     const L = small() ? MOB : DESK;
     const railW = (!small() && innerWidth > 1100) ? 230 : 0;
@@ -251,7 +251,7 @@ function start() {
     const fr = frame.getBoundingClientRect(), sr = stage.getBoundingClientRect();
     const fw = fr.width, fh = fr.height, t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     // Fit the closed book's height to ~70% of the frame and the open spread to ~62% of its width.
-    const dH = H / (0.95 * fh / h) / (2 * t), dW = (2 * W + 0.4) / (0.78 * fw / w) / (2 * t * camera.aspect);
+    const dH = H / (1.3 * fh / h) / (2 * t), dW = (2 * W + 0.4) / (0.86 * fw / w) / (2 * t * camera.aspect);
     fitD = Math.max(dH, dW);
     camera.position.set(0, fitD * 0.22, fitD); camera.lookAt(0, 0, 0);
     camera.updateProjectionMatrix();
@@ -321,6 +321,8 @@ function start() {
   // 01: the closed book turns into view.
   tl.fromTo(st, { turn: 0 }, { turn: 1, duration: 1.6, ease: 'power1.inOut' }, 0);
   tl.fromTo(canvas, { autoAlpha: 0 }, { autoAlpha: 1, duration: .5 }, 0);
+  // The lede is read as the section scrolls in; it clears the frame once the book turns.
+  tl.to(lede, { autoAlpha: 0, y: -12, duration: .6 }, 0.25);
   // 02: the cover opens, the pages riffle and the page underneath lights up.
   swap(0, 1, 1.7);
   tl.to(st, { open: 1, duration: 1.5, ease: 'power2.inOut' }, 1.8);
@@ -344,7 +346,6 @@ function start() {
   tl.to(board, small() ? { autoAlpha: 0, y: -30, duration: .9 } : { scale: 0.62, y: '-26%', autoAlpha: 0.32, filter: 'blur(2px)', duration: 1.1, ease: 'power2.inOut' }, 7.1);
   tl.to(canvas, { autoAlpha: 0, duration: .8 }, 7.1);
   tl.to(marks, { autoAlpha: 0, duration: .6 }, 7.1);
-  if (small()) tl.to(lede, { autoAlpha: 0, duration: .5 }, 7.0);
   tl.fromTo(ways, { autoAlpha: 0, y: 80 }, { autoAlpha: 1, y: 0, duration: 1.0, ease: 'power2.out' }, 7.6);
   tl.to({}, { duration: .9 }, 8.6);
 
