@@ -24,14 +24,14 @@
     var cols = small() ? 2 : 3, c = i % cols, r = Math.floor(i / cols), rows = Math.ceil(mods.length / cols);
     if (axis === 'x') return (c - (cols - 1) / 2) * (w + gap);
     var y = (r - (rows - 1) / 2) * (h + gap);
-    return small() ? y - stage.clientHeight * .04 : y;
+    return y - stage.clientHeight * (small() ? .04 : .035);
   }
   function strip(i, axis) {
     var w = mods[0].offsetWidth * .5, gap = 10;
     if (axis === 'x') return (i - (mods.length - 1) / 2) * (w + gap);
-    var sr = stage.getBoundingClientRect(), hb = head.getBoundingClientRect().bottom - sr.top,
-        wt = ways.getBoundingClientRect().top - sr.top;
-    return (hb + wt) / 2 - stage.clientHeight * .54;
+    var H = stage.clientHeight, hb = head.offsetTop + head.offsetHeight,
+        wt = H * .6 - ways.offsetHeight / 2;
+    return (hb + wt) / 2 - H * .54;
   }
 
   g.set(caps, { autoAlpha: 0, y: 24 });
@@ -50,11 +50,11 @@
 
   tl.to(book, { rotationX: 56, rotationZ: -32, scale: 1, y: 0, duration: 2, ease: 'power2.out' }, 0)
     /* 02 Opened */
-    .to(cover, { rotationY: -168, duration: 2.4, ease: 'power2.inOut' }, 2)
+    .to(cover, { rotationY: -128, duration: 2.4, ease: 'power2.inOut' }, 2)
     .to(caps[0], { autoAlpha: 0, y: -24, duration: .5 }, 2.1)
     .to(caps[1], { autoAlpha: 1, y: 0, duration: .5 }, 2.5)
     /* 03 What's inside: the book lies back and the modules lift out */
-    .to(book, { rotationX: 34, rotationZ: -14, scale: small() ? .7 : .78, y: function () { return small() ? 30 : 60; }, autoAlpha: .55, duration: 2.4, ease: 'power2.inOut' }, 4.5)
+    .to(book, { rotationX: 34, rotationZ: -14, scale: small() ? .7 : .78, y: function () { return small() ? 30 : 60; }, autoAlpha: .3, duration: 2.4, ease: 'power2.inOut' }, 4.5)
     .to(mods, { autoAlpha: 1, scale: 1, rotation: 0, duration: 2.2, ease: 'power3.out', stagger: .12,
       x: function (i) { return grid(i, 'x'); }, y: function (i) { return grid(i, 'y'); } }, 4.7)
     .to(caps[1], { autoAlpha: 0, y: -24, duration: .5 }, 4.6)

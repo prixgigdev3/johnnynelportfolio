@@ -1155,9 +1155,9 @@ body.home { background: transparent; }
   background: rgb(4 14 40 / .55); border: 1px solid rgb(255 255 255 / .14); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
 .bk__cap .h3 { color: var(--white); }
 .bk__cap p { margin: .4rem 0 0; color: rgb(232 241 255 / .82); line-height: 1.47; }
-.js-book .bk__ways { position: absolute; left: 50%; top: 58%; translate: -50% -50%; width: min(60rem, calc(100% - 2 * var(--gutter))); margin: 0; z-index: 3; }
+.js-book .bk__ways { position: absolute; left: 50%; top: 60%; translate: -50% -50%; width: min(52rem, calc(100% - 2 * var(--gutter))); margin: 0; z-index: 3; }
+@media (max-width: 1360px) { .js-book .bk__rail { display: none; } }
 @media (max-width: 900px) {
-  .js-book .bk__rail { display: none; }
   .bk__book { --w: min(70vw, 20rem); top: 52%; }
   .js-book .bk__mod { width: min(38vw, 10rem); }
   .js-book .bk__caps { height: 10rem; }
