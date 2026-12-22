@@ -79,7 +79,7 @@
      blocks of the plain sections (ledes, cards, rows) lift and sharpen in. */
   if (window.ScrollTrigger && window.SplitText) {
     ScrollTrigger.config({ ignoreMobileResize: true });
-    document.querySelectorAll('.home main section:not(.cover) h2').forEach(function (h) {
+    document.querySelectorAll('.home main section:not(.cover):not(.bk) h2').forEach(function (h) {
       SplitText.create(h, { type: 'lines', mask: 'lines', autoSplit: true, onSplit: function (self) {
         return g.from(self.lines, { yPercent: 115, rotation: 2.5, transformOrigin: '0% 100%', ease: 'none', stagger: .12,
           scrollTrigger: { trigger: h, start: 'top 96%', end: 'top 62%', scrub: .6 } });
