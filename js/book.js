@@ -258,7 +258,7 @@ function start() {
     // Put the book at the frame's centre on screen.
     const cy = fr.top - sr.top + fh / 2, cx = fr.left - sr.left + fw / 2;
     const visH = 2 * fitD * t;
-    frameC = { x: (cx / w - .5) * visH * camera.aspect, y: -(cy / h - .5) * visH, px: cx, py: cy, fx: fr.left - sr.left, fy: fr.top - sr.top };
+    frameC = { x: (cx / w - .5) * visH * camera.aspect, y: -(cy / h - .5) * visH, px: cx, py: cy, ppu: h / visH, fx: fr.left - sr.left, fy: fr.top - sr.top };
   }
   size();
 
@@ -335,7 +335,7 @@ function start() {
     const at = 4.2 + i * 0.22;
     tl.fromTo(el, {
       autoAlpha: 0, scale: 0.16, rotationX: 62, rotationZ: () => (i % 2 ? 8 : -8),
-      x: () => frameC.px - (frameC.fx + el.offsetLeft + el.offsetWidth / 2),
+      x: () => frameC.px + frameC.ppu * 1.2 - (frameC.fx + el.offsetLeft + el.offsetWidth / 2),
       y: () => frameC.py - (frameC.fy + el.offsetTop + el.offsetHeight / 2) + 10,
       filter: 'blur(4px)'
     }, { autoAlpha: 1, scale: 1, rotationX: 0, rotationZ: 0, x: 0, y: 0, filter: 'blur(0px)', duration: 1.5, ease: 'power3.out' }, at);
