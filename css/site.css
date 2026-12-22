@@ -1160,9 +1160,9 @@ body.home { background: transparent; }
 @media (max-width: 900px) {
   .bk__book { --w: min(70vw, 20rem); top: 52%; }
   .js-book .bk__mod { width: min(38vw, 10rem); }
-  .js-book .bk__caps { height: 10rem; }
+  .js-book .bk__caps { height: 10rem; bottom: 6.2rem; }
   .bk__cap { padding: .9rem 1.1rem; }
-  .js-book .bk__ways { top: auto; bottom: clamp(1rem, 4svh, 2rem); translate: -50% 0; grid-template-columns: 1fr; gap: .8rem; }
+  .js-book .bk__ways { top: auto; bottom: 5.6rem; translate: -50% 0; grid-template-columns: 1fr; gap: .8rem; }
   .js-book .bk__way { padding: 1.05rem 1.2rem; }
   .js-book .bk__way p:not(.bk__label) { margin-bottom: .8rem; font-size: var(--t-small); }
   .js-book .bk__way .h3 { margin: .2rem 0 .35rem; }

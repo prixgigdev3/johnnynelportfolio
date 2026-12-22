@@ -66,6 +66,7 @@
       autoAlpha: function () { return small() ? 0 : .9; }, scale: function () { return small() ? .6 : .5; },
       x: function (i) { return small() ? grid(i, 'x') * .6 : strip(i, 'x'); },
       y: function (i) { return small() ? grid(i, 'y') - 80 : strip(i, 'y'); } }, 7.3)
+    .to(head.querySelector('.lede'), { autoAlpha: function () { return small() ? 0 : 1; }, duration: .8 }, 7.4)
     .to(ways, { autoAlpha: 1, y: 0, duration: 1.6, ease: 'power3.out' }, 8.1)
     .to({}, { duration: .9 });
 
