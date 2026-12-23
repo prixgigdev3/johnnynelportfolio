@@ -1237,8 +1237,10 @@ html.lenis, html.lenis body { height: auto; }
    and the panel share one screen. Plain flow, as on Samsoe's: nothing pinned,
    nothing scripted. Desktop already matched and is unchanged. */
 @media (max-width: 760px) {
-  .close__me { height: clamp(18.5rem, 80vw, 24rem); min-height: 0; }
+  .close__me { height: clamp(17.5rem, 76vw, 23rem); min-height: 0; }
   .close__photo { height: 94%; }
   .close .close__name { top: 30%; font-size: 16vw; }
-  .close .close__inner { gap: 1.25rem; padding: 2.25rem var(--gutter) 1.75rem; }
+  .close .close__inner { gap: 1rem; padding: 1.75rem var(--gutter) 1.25rem; }
+  .close .close__line { font-size: 1.6rem; }
+  .close .foot { padding-top: .75rem; }
 }
