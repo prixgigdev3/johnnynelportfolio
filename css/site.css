@@ -1192,60 +1192,34 @@ html.lenis, html.lenis body { height: auto; }
 }
 
 /* ================================================================ close ==
-   The footer, built around Johnny: a dark panel with rounded top corners, his
-   name huge and faint behind him, his portrait in front. It stays put
-   (sticky, plain CSS, no script) while a light panel with the closing line,
-   the join button and the footer links slides up over it. The portrait is a
-   stand-in until Johnny sends the footer photo (assets/footer/johnny.webp). */
-.close { position: relative; background: none; padding: 0; }
-.close__me { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; place-items: start center; padding-top: calc(var(--nav-h) + 1.5rem); box-sizing: border-box;
-  border-radius: 32px 32px 0 0; background: radial-gradient(70% 60% at 50% 70%, #0b2350 0%, #050b1a 62%, #03060f 100%); }
-.close__name { position: absolute; inset: 0; margin: 0; display: grid; align-content: start; justify-items: center; padding-top: calc(var(--nav-h) + 1rem); pointer-events: none;
-  font-family: var(--sc-font-display); font-weight: 400; text-transform: uppercase; line-height: .82; letter-spacing: -.01em;
-  font-size: clamp(6rem, 21vw, 22rem); color: rgb(232 241 255 / .07); }
-.close__name span { display: block; }
-.close__photo { position: relative; display: block; width: auto; height: calc((100svh - var(--nav-h) - 21rem) * 1.9); min-height: 20rem; max-height: 84svh; max-width: 70vw; object-fit: contain; object-position: top;
-  translate: 4% 0; filter: drop-shadow(0 0 28px rgb(120 175 255 / .38)) drop-shadow(0 0 2px rgb(190 215 255 / .5)); -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent); mask-image: linear-gradient(to bottom, #000 70%, transparent); }
-.close__card { position: relative; z-index: 2; margin-top: -10svh; border-radius: 32px 32px 0 0; }
-.close .close__inner { display: grid; place-items: center; gap: 1.5rem; text-align: center; padding: clamp(2.5rem, 5vw, 3.5rem) var(--gutter) clamp(2rem, 4vw, 3rem); }
+   The footer, modelled on Samsoe's: a near-black panel with rounded top
+   corners, Johnny's profile standing in it, his name in big bold capitals
+   behind him, only just lighter than the black and fading out at both
+   sides. The photo already has its own light, so nothing is added to it: no
+   glow, no rim, no mask, no filter. The panel's black matches his shirt, so
+   his body melts into it, and he stands on the bottom edge, where the light
+   panel with the closing line and the footer links meets him. Plain flow,
+   no sticky, no script. */
+.close { position: relative; padding: 0; background: none; }
+.close__me { position: relative; height: min(88svh, 58rem); min-height: 32rem; overflow: hidden; isolation: isolate;
+  display: flex; justify-content: center; align-items: flex-end; border-radius: 32px 32px 0 0; background: #020203; }
+.close__name { position: absolute; left: 0; right: 0; top: 34%; z-index: 0; margin: 0; display: grid; justify-items: center; pointer-events: none;
+  font-family: var(--sc-font-text); font-weight: 700; text-transform: uppercase; letter-spacing: -.035em; line-height: .86;
+  font-size: min(15vw, 17svh); color: rgb(255 255 255 / .085);
+  -webkit-mask-image: linear-gradient(90deg, transparent 6%, #000 32%, #000 68%, transparent 94%); mask-image: linear-gradient(90deg, transparent 6%, #000 32%, #000 68%, transparent 94%); }
+.close__name span { display: block; white-space: nowrap; }
+.close__photo { position: relative; z-index: 1; display: block; height: 88%; width: auto; max-width: none; translate: 6% 0; }
+.close__card { position: relative; z-index: 2; margin-top: -32px; border-radius: 32px 32px 0 0; }
+.close .close__inner { display: grid; place-items: center; gap: 1.5rem; text-align: center; padding: clamp(3rem, 6vw, 4.5rem) var(--gutter) clamp(2.5rem, 5vw, 3.5rem); }
 .close__line { color: var(--paper-ink); }
 .close__card .foot { color: var(--paper-soft); border-top-color: rgb(11 20 40 / .1); }
 .close__card .foot a:hover { color: var(--paper-ink); }
 @media (max-width: 760px) {
-  .close__me, .close__card { border-radius: 24px 24px 0 0; }
-  .close__name { font-size: 30vw; padding-top: calc(var(--nav-h) + 1.5rem); }
-  .close__photo { height: calc((100svh - var(--nav-h) - 25rem) * 1.9); max-height: 74svh; max-width: 90vw; }
+  .close__me { height: 78svh; min-height: 30rem; border-radius: 24px 24px 0 0; }
+  .close__card { margin-top: -24px; border-radius: 24px 24px 0 0; }
+  .close__name { top: 36%; font-size: 21vw; justify-items: start; padding-left: 6vw;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 60%, transparent 92%); mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 60%, transparent 92%); }
+  .close__photo { height: 80%; translate: 22% 0; }
   .close .foot { padding-top: 1rem; gap: .6rem 1.2rem; }
   .close .foot nav { gap: .3rem 1rem; }
-  .close__card { margin-top: -8svh; }
-}
-
-/* Johnny's footer photo is a near-black silhouette, so a soft backlight sits
-   behind his head and shoulders (amber core, blue edge) and a pale rim glow
-   follows his outline, so he and his name both read on the dark panel. */
-.close__me::before { content: ""; position: absolute; left: 50%; top: calc(var(--nav-h) + 4rem); width: min(56rem, 120vw); aspect-ratio: 1; translate: -46% 0; pointer-events: none;
-  background: radial-gradient(closest-side, rgb(255 150 60 / .42), rgb(255 120 30 / .18) 32%, rgb(40 110 210 / .3) 58%, transparent 100%); filter: blur(10px); }
-.close__name { z-index: 0; color: rgb(232 241 255 / .1); }
-.close__photo { z-index: 1; }
-
-/* Footer name sits BEHIND Johnny (Dec 23, his ask, after Samsoe's footer):
-   the two lines run across his chin, shoulders and chest, wider than he is,
-   his body covers the middle letters and his head rises clear above. The
-   letters are only a little lighter than the panel and fade to nothing at
-   the left and right. The light behind him is now a soft, neutral edge
-   light: just enough for his outline to read, no amber. */
-.close__fig { position: relative; display: grid; justify-items: center; }
-.close .close__name { position: absolute; inset: auto; left: 50%; top: 27%; width: 100vw; padding: 0; translate: -50% 0; z-index: 0;
-  display: grid; justify-items: center; align-content: start; font-size: clamp(6rem, 17vw, 18rem); line-height: .84; color: rgb(220 232 255 / .085);
-  -webkit-mask-image: linear-gradient(90deg, transparent 4%, #000 26%, #000 74%, transparent 96%); mask-image: linear-gradient(90deg, transparent 4%, #000 26%, #000 74%, transparent 96%); }
-.close__me::before { top: calc(var(--nav-h) + 3rem); width: min(44rem, 110vw); translate: -44% 0;
-  background: radial-gradient(closest-side, rgb(150 180 230 / .16), rgb(60 100 170 / .1) 55%, transparent 100%); filter: blur(14px); }
-.close .close__photo { translate: 6% 0; filter: drop-shadow(0 0 16px rgb(200 215 240 / .22)) drop-shadow(0 0 1.5px rgb(225 235 255 / .55)); }
-.close .close__name span:last-child { letter-spacing: .14em; text-indent: .14em; }
-@media (max-width: 760px) {
-  .close .close__name { top: 17%; font-size: 26vw; line-height: .86;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%); }
-  .close .close__name { color: rgb(220 232 255 / .11); }
-  .close .close__name span:last-child { letter-spacing: .62em; text-indent: .62em; }
-  .close .close__photo { max-height: 52svh; }
 }
