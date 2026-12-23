@@ -23,10 +23,14 @@ const videoData = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/videos.json')
 const videos = videoData.videos;
 
 const TOPICS = {
-  'ai-native-business': { name: 'AI native business', blurb: 'What an AI-native business is and how a business becomes one.' },
-  'ai-agents-for-business': { name: 'AI agents for business', blurb: 'Which AI agents are worth paying for, from tools I run in my own business.' },
-  'autonomous-business': { name: 'Autonomous business', blurb: 'Running parts of a business with AI agents.' },
-  'ai-employees-and-automation': { name: 'AI employees and automation', blurb: 'Handing tasks and roles to AI agents and automation.' },
+  'ai-native-business': { name: 'AI native business', blurb: 'What an AI-native business is and how a business becomes one.',
+    invite: "The agents and processes behind my business are inside Scale Autonomously, so you can see how each piece of work gets handed over, and joining is free." },
+  'ai-agents-for-business': { name: 'AI agents for business', blurb: 'Which AI agents are worth paying for, from tools I run in my own business.',
+    invite: "I share the agents I pay for, and how I set each one up, inside Scale Autonomously, and you can join free to see them." },
+  'autonomous-business': { name: 'Autonomous business', blurb: 'Running parts of a business with AI agents.',
+    invite: "Inside Scale Autonomously I show how each part of my business runs on agents, and you can join free and copy the setups that fit yours." },
+  'ai-employees-and-automation': { name: 'AI employees and automation', blurb: 'Handing tasks and roles to AI agents and automation.',
+    invite: "The handover steps I use for each task are inside Scale Autonomously, and you can join free and use them on your own work." },
 };
 
 // ---------------------------------------------------------------- helpers --
@@ -323,10 +327,10 @@ ${body}
 </html>`;
 }
 
-const invite = `<aside class="invite" aria-label="Scale Autonomously">
-  <h2 class="h3">Use the agents I use</h2>
-  <p>Scale Autonomously is my community, where I give founders the agents and setups I use in my own business and where we compare what's working.</p>
-  <a class="button button--amber" href="${site.skoolUrl}" rel="noopener">Join Scale Autonomously</a>
+const invite = (p) => `<aside class="invite" aria-label="Scale Autonomously">
+  <h2 class="h3">Get the setup behind this guide</h2>
+  <p>${esc(p.invite || TOPICS[p.topic].invite)}</p>
+  <a class="button button--amber" href="${site.skoolUrl}" rel="noopener">Join Scale Autonomously free</a>
 </aside>`;
 
 function topicLinks(current) {
@@ -335,14 +339,29 @@ function topicLinks(current) {
   ${Object.entries(TOPICS).map(([slug, t]) => `<li><a href="/blog/topic/${slug}/"${current === slug ? ' aria-current="page"' : ''}>${esc(t.name)}</a></li>`).join('\n  ')}
 </ul>`;
 }
+// Blog index laid out like newsletter issues (Johnny, Dec 23): every post, and the page itself,
+// sends readers to the free Scale Autonomously community, which is the only destination.
+function issueList(list) {
+  if (!list.length) return `<p class="empty-note">The first posts are on their way.</p>`;
+  const total = posts.length;
+  return `<ol class="issues">${list.map((p) => `<li class="issue"><a href="/blog/${p.slug}/">
+    <span class="issue__no">No. ${String(total - posts.indexOf(p)).padStart(2, '0')}</span>
+    <span class="issue__meta"><time datetime="${p.date}">${fmtDate(p.date)}</time><span>${esc(TOPICS[p.topic].name)}</span><span>${Math.max(1, Math.round(p.words / 230))} min read</span></span>
+    <span class="issue__title">${esc(p.title)}${p.draft ? ' <small data-open="Draft, not on the public site">(draft)</small>' : ''}</span>
+    <span class="issue__desc">${esc(p.description)}</span></a></li>`).join('')}</ol>`;
+}
+const joinBar = `<aside class="join-bar" aria-label="Scale Autonomously">
+  <p>Every guide here comes from my own business, and the setups behind them live in Scale Autonomously, which you can join free.</p>
+  <a class="button button--amber" href="${site.skoolUrl}" rel="noopener">Join Scale Autonomously free</a>
+</aside>`;
 function blogIndex({ topic } = {}) {
   const list = topic ? posts.filter((p) => p.topic === topic) : posts;
   const t = topic && TOPICS[topic];
   const head = t
     ? `<h1 class="h2">${esc(t.name)}</h1><p class="lede">${esc(t.blurb)}</p>`
     : `<h1 class="h2">Blog</h1><p class="lede">Guides for founders on AI agents, AI-native businesses and handing real work to automation, written from inside a business that runs that way.</p>`;
-  return `<section class="paper blog-head"><div class="wrap">${head}${topicLinks(topic)}</div></section>
-<section class="paper section" style="padding-top:0"><div class="wrap">${postList(list)}</div></section>`;
+  return `<section class="paper blog-head"><div class="wrap">${head}${joinBar}${topicLinks(topic)}</div></section>
+<section class="paper section" style="padding-top:0"><div class="wrap">${issueList(list)}</div></section>`;
 }
 function postPage(p) {
   const related = posts.filter((x) => x.slug !== p.slug && x.topic === p.topic).slice(0, 2);
@@ -356,7 +375,7 @@ function postPage(p) {
   <p class="article__meta"><time datetime="${p.date}">${fmtDate(p.date)}</time><a href="/blog/topic/${p.topic}/">${esc(TOPICS[p.topic].name)}</a><span>${Math.max(1, Math.round(p.words / 230))} min read</span></p>
   <h1>${esc(p.title)}</h1>
   <div class="article__body">${p.html}</div>
-  ${invite}
+  ${invite(p)}
   ${related.length ? `<nav class="related" aria-label="Related posts"><h2>Related posts</h2>${postList(related)}</nav>` : ''}
 </div></article>`;
   return { body, ld };

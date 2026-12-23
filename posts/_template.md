@@ -4,6 +4,7 @@ date: 2026-12-16
 topic: ai-agents-for-business
 description: One or two sentences for the Google result, about 150 characters.
 draft: true
+invite: Optional. One sentence for the free Scale Autonomously invite at the end of this post. Leave this line out to use the topic's own invite.
 ---
 
 Start with the answer to what the reader searched for, in the first paragraph.
