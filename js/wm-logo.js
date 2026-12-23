@@ -15,8 +15,6 @@ const small = () => innerWidth <= 900;
 const asset = (p) => new URL('../' + p, import.meta.url).href;
 
 function stage({ length = 600, setup, frame }) {
-  const g = window.gsap, ST = window.ScrollTrigger;
-  g.registerPlugin(ST);
   const sec = document.querySelector('.c3'), st = sec.querySelector('.c3__stage'), canvas = sec.querySelector('.c3__gl');
   const lede = sec.querySelector('.c3__head .lede'), ways = sec.querySelector('.bk__ways');
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
@@ -37,14 +35,20 @@ function stage({ length = 600, setup, frame }) {
     api.resize && api.resize(ctx);
   }
   size(); addEventListener('resize', size);
-  const trig = ST.create({ trigger: st, start: 'top top', end: () => '+=' + (small() ? length * .85 : length) + '%', pin: true, scrub: true,
-    onUpdate: (s) => { target = s.progress; } });
+  // No GSAP here (Johnny, Dec 23: GSAP never drives a built animation). The
+  // section is tall and the stage is sticky, like the other scroll acts, and
+  // progress is read straight from where the section sits.
+  const span = () => (small() ? length * .85 : length) / 100;
+  const fitHeight = () => { sec.style.height = `calc(100svh * ${1 + span()})`; };
+  fitHeight(); addEventListener('resize', fitHeight);
+  const read = () => { const r = sec.getBoundingClientRect(), run = r.height - innerHeight; return run > 0 ? Math.min(1, Math.max(0, -r.top / run)) : 0; };
   let target = 0, shown = 0, visible = false, warmFrames = 0;
   const t0 = performance.now();
   // The project matrix helper: world point -> px inside the stage.
   const v = new THREE.Vector3();
   ctx.toScreen = (p3) => { v.copy(p3).project(camera); return { x: (v.x + 1) / 2 * ctx.w, y: (1 - v.y) / 2 * ctx.h, z: v.z }; };
   function loop(now) {
+    target = read();
     shown += (target - shown) * 0.2;
     const p = ctx.p = shown, time = (now - t0) / 1000;
     lede.style.opacity = 1 - seg(p, .03, .1);
@@ -64,7 +68,6 @@ function stage({ length = 600, setup, frame }) {
     renderer.compileAsync ? renderer.compileAsync(scene, camera).then(go, go) : go(); };
   const idle = window.requestIdleCallback || ((f) => setTimeout(f, 300));
   if (document.readyState === 'complete') idle(warm); else addEventListener('load', () => idle(warm));
-  addEventListener('load', () => ST.refresh());
   return ctx;
 }
 
@@ -80,7 +83,7 @@ function loadImage(src) {
   return new Promise((res, rej) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = rej; i.src = src; });
 }
 
-const ok = document.querySelector('#work-with-me.c3') && window.gsap && window.ScrollTrigger
+const ok = document.querySelector('#work-with-me.c3')
   && !matchMedia('(prefers-reduced-motion: reduce)').matches
   && (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } })();
 if (ok) { document.documentElement.classList.add('js-c3'); run(); }
