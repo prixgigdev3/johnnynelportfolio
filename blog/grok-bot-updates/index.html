@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<title>Grok Bot updates: every big change since 1.0 | Johnny Nel</title>
+<meta name="description" content="Grok Bot updates from version 1.0 to 1.12.1, in plain words. Event-based routines, per-tool permissions, Vault payments, web apps, and what to switch on first.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050b1a">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("js-intro");setTimeout(function(){document.documentElement.classList.remove("js-intro")},4000)}</script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/instrumentserif-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../vendor/scrollcraft.css?v=1798045334">
+<link rel="stylesheet" href="../../css/site.css?v=1798045334">
+<meta property="og:site_name" content="Johnny Nel">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Grok Bot updates: every big change since 1.0 | Johnny Nel">
+<meta property="og:description" content="Grok Bot updates from version 1.0 to 1.12.1, in plain words. Event-based routines, per-tool permissions, Vault payments, web apps, and what to switch on first.">
+<meta property="og:url" content="https://johnnynel.com/blog/grok-bot-updates/">
+<meta property="og:image" content="https://johnnynel.com/assets/blog/grok-bot-updates/slide-04.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://johnnynel.com/blog/grok-bot-updates/">
+<link rel="alternate" type="application/rss+xml" title="Johnny Nel blog" href="https://johnnynel.com/blog/feed.xml">
+
+<meta property="article:published_time" content="2026-12-23"><meta property="article:modified_time" content="2026-12-23"><meta property="article:author" content="Johnny Nel"><meta name="author" content="Johnny Nel"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://johnnynel.com/blog/grok-bot-updates/#post","headline":"Grok Bot updates: every big change since 1.0","description":"Grok Bot updates from version 1.0 to 1.12.1, in plain words. Event-based routines, per-tool permissions, Vault payments, web apps, and what to switch on first.","datePublished":"2026-12-23","dateModified":"2026-12-23","mainEntityOfPage":"https://johnnynel.com/blog/grok-bot-updates/","inLanguage":"en","author":{"@type":"Person","@id":"https://johnnynel.com/#johnny","name":"Johnny Nel","url":"https://johnnynel.com/","sameAs":["https://www.youtube.com/@johnnynelofficial"]},"publisher":{"@type":"Person","@id":"https://johnnynel.com/#johnny","name":"Johnny Nel","url":"https://johnnynel.com/","sameAs":["https://www.youtube.com/@johnnynelofficial"]},"image":["https://johnnynel.com/assets/blog/grok-bot-updates/slide-04.webp","https://johnnynel.com/assets/blog/grok-bot-updates/slide-05.webp","https://johnnynel.com/assets/blog/grok-bot-updates/slide-06.webp"],"wordCount":959,"articleSection":"AI agents for business","keywords":"Grok Bot updates, grok bot 1.12.1, grok bot routines, event-based routines, grok bot changelog"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://johnnynel.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://johnnynel.com/blog/"},{"@type":"ListItem","position":3,"name":"AI agents for business","item":"https://johnnynel.com/blog/topic/ai-agents-for-business/"},{"@type":"ListItem","position":4,"name":"Grok Bot updates: every big change since 1.0","item":"https://johnnynel.com/blog/grok-bot-updates/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the latest version of Grok Bot?","acceptedAnswer":{"@type":"Answer","text":"Version 1.12.1, released on December 16, 2026, was the newest in the changelog when I checked on December 23."}},{"@type":"Question","name":"Do event-based routines use credits?","acceptedAnswer":{"@type":"Answer","text":"They use them when they run. Waiting for an event doesn't cost anything, which is the advantage over a timer."}},{"@type":"Question","name":"What tasks can Grok Bot routines do?","acceptedAnswer":{"@type":"Answer","text":"They can sort email, prepare reports, watch prices, answer in Slack or Teams and start other bots. Keep an approval on anything that sends, buys or deletes."}}]}]}</script>
+</head>
+<body>
+<span data-sc-progress></span>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="liquid-glass" x="0" y="0" width="1" height="1" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+    <feImage x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="map" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22x%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23000%22%2F%3E%3Cstop%20offset%3D%22.1%22%20stop-color%3D%22%23800000%22%2F%3E%3Cstop%20offset%3D%22.9%22%20stop-color%3D%22%23800000%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f00%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22y%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23000%22%2F%3E%3Cstop%20offset%3D%22.25%22%20stop-color%3D%22%23008000%22%2F%3E%3Cstop%20offset%3D%22.75%22%20stop-color%3D%22%23008000%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230f0%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22url(%23x)%22%2F%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22url(%23y)%22%20style%3D%22mix-blend-mode%3Ascreen%22%2F%3E%3C%2Fsvg%3E"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="0.06" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+<header class="nav">
+  <a class="pill pill--name glass glass--bend" href="../../index.html">Johnny Nel</a>
+  <nav class="pill pill--links glass glass--bend" aria-label="Main">
+    <a href="../../index.html">Home</a>
+    <a href="../../blog/index.html" aria-current="page">Blog</a>
+    <a href="../../brand-kit/index.html">Brand kit</a>
+  </nav>
+  <a class="pill pill--cta" href="https://www.skool.com/scaleautonomously" rel="noopener">Join Scale Autonomously</a>
+</header>
+
+<main id="main">
+<article class="paper article"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../../blog/index.html">Blog</a></li><li><a href="../../blog/topic/ai-agents-for-business/index.html">AI agents for business</a></li></ol></nav>
+  <h1>Grok Bot updates: every big change since 1.0</h1>
+  <p class="article__meta"><span class="article__by">By <a href="../../index.html" rel="author">Johnny Nel</a></span><time datetime="2026-12-23">December 23, 2026</time><a href="../../blog/topic/ai-agents-for-business/index.html">AI agents for business</a><span>4 min read</span></p>
+  
+  <nav class="toc" aria-label="In this post"><p class="toc__title">In this post</p><ol><li><a href="#what-are-the-biggest-grok-bot-updates">What are the biggest Grok Bot updates?</a></li><li><a href="#what-are-event-based-routines">What are event-based routines?</a></li><li><a href="#how-do-you-switch-a-routine-to-events">How do you switch a routine to events?</a></li><li><a href="#which-updates-give-you-more-control">Which updates give you more control?</a></li><li><a href="#what-about-buying-and-payments">What about buying and payments?</a></li><li><a href="#what-does-grok-bot-cost-after-these-updates">What does Grok Bot cost after these updates?</a></li><li><a href="#what-should-you-switch-on-first">What should you switch on first?</a></li><li><a href="#quick-answers">Quick answers</a></li></ol></nav>
+  <div class="article__body"><p>The Grok Bot updates since version 1.0 have moved it from an assistant you check on to one that starts work when something happens. The biggest change is event-based routines, which arrived on November 30, 2026. The newest version I could find is 1.12.1, from December 16.</p>
+<p>There have been more than a dozen releases in five weeks, and most of the notes are small fixes. These are the ones that change how you'd run a bot in a business, taken from <a href="https://grok.com/product/bot/changelog" rel="noopener">the official changelog</a>.</p>
+<h2 id="what-are-the-biggest-grok-bot-updates">What are the biggest Grok Bot updates?</h2>
+<div class="post-block post-timeline"><p class="post-block__title">Grok Bot from 1.0 to 1.12.1</p><ol><li><span class="post-timeline__when">November 11, version 1.0</span><span>Shared bots, meetings, and work in Slack and Teams.</span></li><li><span class="post-timeline__when">November 18, version 1.2.3</span><span>Permissions for each tool, so you can block one and allow another.</span></li><li><span class="post-timeline__when">November 30, version 1.4.0</span><span>Event-based routines, and routines that can buy within a limit you set.</span></li><li><span class="post-timeline__when">December 1, version 1.6.0</span><span>Routines pause and tell you why when they can't run.</span></li><li><span class="post-timeline__when">December 3, version 1.7.0</span><span>Pages with comments and live data, and saved logins.</span></li><li><span class="post-timeline__when">December 9, version 1.10.0</span><span>Hidden bots and a Do Not Call list.</span></li><li><span class="post-timeline__when">December 10, version 1.10.2</span><span>New settings, standing instructions, and team bots you can share.</span></li><li><span class="post-timeline__when">December 11, version 1.11.1</span><span>Point and Chat in the Mac menu bar, and maps in Pages.</span></li><li><span class="post-timeline__when">December 14, version 1.11.3</span><span>Build and publish web apps, and start a routine from Outlook mail.</span></li><li><span class="post-timeline__when">December 16, version 1.12.1</span><span>Cards for code changes, and more shortcuts.</span></li></ol></div>
+<h2 id="what-are-event-based-routines">What are event-based routines?</h2>
+<p>A normal routine runs on a timer. It wakes up every five minutes, finds nothing new and goes back to sleep, and you pay for each of those checks.</p>
+<p>An event-based routine waits for something to happen. An email from a prospect arrives, a payment fails or somebody opens a pull request, and the bot starts then, so it also answers sooner.</p>
+<figure class="post-fig"><img src="../../assets/blog/grok-bot-updates/slide-04.webp" srcset="../../assets/blog/grok-bot-updates/slide-04-800.webp 800w, /assets/blog/grok-bot-updates/slide-04.webp 1464w" sizes="(max-width: 760px) 92vw, 40rem" alt="Event-based routines before and after: on a timer the bot checked even when nothing had changed, and now it starts when its event comes in" width="1464" height="714" loading="lazy" decoding="async"><figcaption>The bot starts when the event comes in, and stops checking when nothing has changed.</figcaption></figure>
+<p>It can listen to Gmail, Slack, Microsoft Teams, GitHub, Origin, Linear, Sentry, PagerDuty, the bot's own inbox and webhooks, which cover most other tools. Filters keep out the ones you don't care about.</p>
+<figure class="post-fig"><img src="../../assets/blog/grok-bot-updates/slide-05.webp" srcset="../../assets/blog/grok-bot-updates/slide-05-800.webp 800w, /assets/blog/grok-bot-updates/slide-05.webp 1464w" sizes="(max-width: 760px) 92vw, 40rem" alt="The ten places a Grok Bot routine can listen to: Slack, GitHub, Origin, Microsoft Teams, Linear, Sentry, PagerDuty, Gmail, the bot’s own inbox and webhooks" width="1464" height="714" loading="lazy" decoding="async"><figcaption>Everything an event can come from, as of version 1.4.0.</figcaption></figure>
+<p>The Grok Bot team shared one example on X, from an HR intake routine that moved off its timer.</p>
+<p>It used to check 285 times a day, whether or not anything was new. After the switch it ran 12 times and used 94% fewer tokens.</p>
+<figure class="post-fig"><img src="../../assets/blog/grok-bot-updates/slide-06.webp" srcset="../../assets/blog/grok-bot-updates/slide-06-800.webp 800w, /assets/blog/grok-bot-updates/slide-06.webp 1464w" sizes="(max-width: 760px) 92vw, 40rem" alt="One routine after moving from a timer to events: from 285 checks a day to 12 runs, with 94% fewer tokens" width="1464" height="714" loading="lazy" decoding="async"><figcaption>One HR intake routine, before and after it moved off the timer.</figcaption></figure>
+<p>That's their own figure for a single routine, so expect a different number for yours.</p>
+<h2 id="how-do-you-switch-a-routine-to-events">How do you switch a routine to events?</h2>
+<div class="post-block post-steps"><p class="post-block__title">Move one routine off its timer</p><ol><li><strong>Ask for the list</strong><span>Type &quot;show me every routine I have&quot; and look for the ones that usually find nothing.</span></li><li><strong>Pick one</strong><span>Choose a routine that waits for an email or a message.</span></li><li><strong>Ask it to convert</strong><span>Type &quot;update my routines&quot;, or name the one you want and the event it should wait for.</span></li><li><strong>Add a filter</strong><span>Limit it to one sender, one channel or one label.</span></li><li><strong>Test it</strong><span>Send yourself something that should trigger it, and something that shouldn't.</span></li></ol></div>
+<p>They rolled out in stages from December 1, so check that the option is in your app before you plan around it.</p>
+<h2 id="which-updates-give-you-more-control">Which updates give you more control?</h2>
+<p>Permissions now work tool by tool. Each one can be always allowed, checked automatically, held for your approval or blocked, so a bot can read your CRM freely and still need a yes to write to it.</p>
+<p>Routines also stopped failing in silence. If one loses access to Gmail or gets blocked on a page, it pauses and tells you, and you get a card to reconnect it. I'd value that more than most of the bigger features, because a job that quietly stopped is the hardest kind to catch.</p>
+<p>You can also ask the bot to opt you out of data broker sites, and it reports back on each one as done, waiting or blocked.</p>
+<h2 id="what-about-buying-and-payments">What about buying and payments?</h2>
+<p>A routine can now buy something for you up to a price you set. It ships only to an address you saved in the Vault, and if the price is over your limit, it waits for you to press pay.</p>
+<p>There's also a setting that approves purchases automatically. I'd leave it off. Buying is one of the five actions that should always wait for your yes, and I explain the rest in <a href="../../blog/grok-bot-best-practices/index.html">the best practices</a>.</p>
+<h2 id="what-does-grok-bot-cost-after-these-updates">What does Grok Bot cost after these updates?</h2>
+<p>The updates come with every paid plan, from $30 a month for new customers, with higher plans at $100 and $200. A December <a href="https://cellcog.ai/blog/grok-bot-pricing/" rel="noopener">price guide</a> also reports that weekly limits are doubled until January 4. I only found that in one place, so check your own usage page.</p>
+<h2 id="what-should-you-switch-on-first">What should you switch on first?</h2>
+<p>Start with event-based routines, because they save usage and answer faster on the same day. After that, set permissions for each tool, and then look at building pages or web apps.</p>
+<p>If you haven't set up a bot yet, <a href="../../blog/how-to-use-grok-bot/index.html">the tutorial</a> takes you from the download to a small team, and <a href="../../blog/ai-marketing-agents/index.html">the marketing team guide</a> shows what a few of them can do together.</p>
+<h2 id="quick-answers">Quick answers</h2>
+<h3 id="what-is-the-latest-version-of-grok-bot">What is the latest version of Grok Bot?</h3>
+<p>Version 1.12.1, released on December 16, 2026, was the newest in the changelog when I checked on December 23.</p>
+<h3 id="do-event-based-routines-use-credits">Do event-based routines use credits?</h3>
+<p>They use them when they run. Waiting for an event doesn't cost anything, which is the advantage over a timer.</p>
+<h3 id="what-tasks-can-grok-bot-routines-do">What tasks can Grok Bot routines do?</h3>
+<p>They can sort email, prepare reports, watch prices, answer in Slack or Teams and start other bots. Keep an approval on anything that sends, buys or deletes.</p></div>
+  <aside class="invite" aria-label="Scale Autonomously">
+  <h2 class="h3">Get the setup behind this guide</h2>
+  <p>If you're turning your first timer into an event-based routine, join Scale Autonomously free and show other founders how you've set it up.</p>
+  <a class="button button--amber" href="https://www.skool.com/scaleautonomously" rel="noopener">Join Scale Autonomously free</a>
+</aside>
+  <nav class="related" aria-label="Related posts"><h2>Related posts</h2><ul class="posts"><li class="post-row"><a href="../../blog/ai-agents-for-business-by-stage/index.html">
+    <time datetime="2026-12-23">December 23, 2026</time>
+    <span class="h3">AI agents for small business: what to hand off</span>
+    <span class="topic">AI agents for business</span></a></li><li class="post-row"><a href="../../blog/claude-duet/index.html">
+    <time datetime="2026-12-23">December 23, 2026</time>
+    <span class="h3">What is Claude Duet? Price, features and limits</span>
+    <span class="topic">AI agents for business</span></a></li><li class="post-row"><a href="../../blog/grok-bot-best-practices/index.html">
+    <time datetime="2026-12-23">December 23, 2026</time>
+    <span class="h3">10 Grok Bot best practices from Grok University</span>
+    <span class="topic">AI agents for business</span></a></li></ul></nav>
+</div></article>
+<section class="close" id="contact" data-tone="#050b1a #050b1a" aria-label="Get in touch">
+  <div class="close__me">
+    <p class="close__name" aria-hidden="true"><span>Johnny</span><span>Nel</span></p>
+    <img class="close__photo" src="../../assets/footer/johnny.webp" alt="Johnny Nel in profile" width="624" height="1189" loading="lazy" decoding="async">
+  </div>
+  <div class="close__card paper">
+    <div class="close__inner">
+      <p class="close__line">I built this site with AI agents, the same way I run the rest of my business.</p>
+      <a class="button button--amber" href="https://www.skool.com/scaleautonomously" rel="noopener" data-sc-magnet="0.26">Join Scale Autonomously</a>
+    </div>
+    <footer class="foot">
+      <span>© 2026 Johnny Nel</span>
+      <nav aria-label="Elsewhere">
+        <a href="https://www.youtube.com/@johnnynelofficial" rel="noopener">YouTube</a>
+        <a href="https://www.skool.com/scaleautonomously" rel="noopener">Scale Autonomously</a>
+        <a href="../../blog/index.html">Blog</a>
+        <a href="../../brand-kit/index.html">Brand kit</a>
+        <a href="mailto:support@johnnynel.com">support@johnnynel.com</a>
+      </nav>
+    </footer>
+  </div>
+</section>
+
+</main>
+<script src="../../vendor/scrollcraft.js?v=1798045334" defer></script>
+<script src="../../js/site.js?v=1798045334" defer></script>
+<script src="../../js/outcome.js?v=1798045334" defer></script>
+<script src="../../vendor/gsap/gsap.min.js?v=1798045334" defer></script>
+<script src="../../vendor/gsap/ScrollTrigger.min.js?v=1798045334" defer></script>
+<script src="../../vendor/gsap/SplitText.min.js?v=1798045334" defer></script>
+<script src="../../vendor/lenis/lenis.min.js?v=1798045334" defer></script>
+<script src="../../js/smooth.js?v=1798045334" defer></script>
+<script src="../../js/intro.js?v=1798045334" defer></script>
+<script src="../../js/close-lag.js?v=1798045334" defer></script>
+<script src="../../js/nav-hide.js?v=1798045334" defer></script>
+<script type="module" src="../../js/wm-logo.js?v=1798045334"></script>
+<script type="module" src="../../js/scenes.js?v=1798045334"></script>
+
+</body>
+</html>
