@@ -31,6 +31,8 @@ const TOPICS = {
     invite: "Inside Scale Autonomously I show how each part of my business runs on agents, and you can join free and copy the setups that fit yours." },
   'ai-employees-and-automation': { name: 'AI employees and automation', blurb: 'Handing tasks and roles to AI agents and automation.',
     invite: "The handover steps I use for each task are inside Scale Autonomously, and you can join free and use them on your own work." },
+  'ai-tools-and-updates': { name: 'AI tools and updates', blurb: 'What changed in the AI tools founders use, and whether it matters for your business.',
+    invite: "Inside Scale Autonomously I show which of these updates I actually put to work in my business, and you can join free to see the setups." },
 };
 
 // ---------------------------------------------------------------- helpers --
@@ -77,6 +79,45 @@ function stripOpen(html) {
   return html;
 }
 
+// ------------------------------------------------------------ image size --
+// Reads width and height from a PNG, JPEG or WebP under src/, so every image
+// in a post has its size set and the page doesn't jump while it loads.
+function imgSize(src) {
+  if (!src.startsWith('/')) return null;
+  const f = path.join(SRC, src.split('?')[0]);
+  if (!fs.existsSync(f)) return null;
+  const b = fs.readFileSync(f);
+  if (b.readUInt32BE(0) === 0x89504e47) return { w: b.readUInt32BE(16), h: b.readUInt32BE(20) };
+  if (b.toString('ascii', 0, 4) === 'RIFF' && b.toString('ascii', 8, 12) === 'WEBP') {
+    const t = b.toString('ascii', 12, 16);
+    if (t === 'VP8X') return { w: 1 + b.readUIntLE(24, 3), h: 1 + b.readUIntLE(27, 3) };
+    if (t === 'VP8 ') return { w: b.readUInt16LE(26) & 0x3fff, h: b.readUInt16LE(28) & 0x3fff };
+    if (t === 'VP8L') { const n = b.readUInt32LE(21); return { w: (n & 0x3fff) + 1, h: ((n >> 14) & 0x3fff) + 1 }; }
+  }
+  if (b[0] === 0xff && b[1] === 0xd8) {
+    let i = 2;
+    while (i < b.length) {
+      if (b[i] !== 0xff) { i++; continue; }
+      const m = b[i + 1], len = b.readUInt16BE(i + 2);
+      if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) return { w: b.readUInt16BE(i + 7), h: b.readUInt16BE(i + 5) };
+      i += 2 + len;
+    }
+  }
+  return null;
+}
+function figure(alt, src, caption, file, { hero = false } = {}) {
+  if (!alt.trim()) throw new Error(`${file}: the image ${src} needs alt text that says what it shows`);
+  const size = imgSize(src);
+  if (!size && src.startsWith('/')) {
+    if (!REVIEW) throw new Error(`${file}: the image ${src} isn't in src${src}`);
+    return `<figure class="post-fig post-fig--missing"><div><b>Image to add</b>${esc(src)}<br>${esc(alt)}</div>${caption ? `<figcaption>${inline(caption)}</figcaption>` : ''}</figure>`;
+  }
+  const dims = size ? ` width="${size.w}" height="${size.h}"` : '';
+  const load = hero ? ' fetchpriority="high"' : ' loading="lazy"';
+  return `<figure class="post-fig${hero ? ' post-fig--hero' : ''}"><img src="${esc(src)}" alt="${esc(alt)}"${dims}${load} decoding="async">${caption ? `<figcaption>${inline(caption)}</figcaption>` : ''}</figure>`;
+}
+const cells = (row) => row.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
+
 // ---------------------------------------------------------------- markdown --
 // A small Markdown converter for blog posts: headings, paragraphs, lists,
 // quotes, code, images, links, bold and italics.
@@ -92,7 +133,7 @@ function inline(s) {
   s = s.replace(/(^|[^*])\*([^*]+)\*/g, '$1<em>$2</em>');
   return s;
 }
-function markdown(md) {
+function markdown(md, file = 'post') {
   const lines = md.replace(/\r/g, '').split('\n');
   const out = [];
   let i = 0;
@@ -103,6 +144,32 @@ function markdown(md) {
       const buf = []; i++;
       while (i < lines.length && !lines[i].startsWith('```')) buf.push(lines[i++]);
       i++; out.push(`<pre><code>${esc(buf.join('\n'))}</code></pre>`); continue;
+    }
+    // An image on a line of its own becomes a figure: ![alt text](/assets/blog/slug/file.webp "Caption")
+    const fig = l.trim().match(/^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)$/);
+    if (fig) { out.push(figure(fig[1], fig[2], fig[3], file)); i++; continue; }
+    // A table: | head | head | then | --- | --- | then rows.
+    if (l.trim().startsWith('|') && i + 1 < lines.length && /^\s*\|?\s*:?-{3,}/.test(lines[i + 1])) {
+      const head = cells(l); i += 2;
+      const rows = [];
+      while (i < lines.length && lines[i].trim().startsWith('|')) rows.push(cells(lines[i++]));
+      out.push(`<div class="table-wrap" tabindex="0"><table><thead><tr>${head.map((c) => `<th scope="col">${inline(c)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, k) => k === 0 ? `<th scope="row">${inline(c)}</th>` : `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
+      continue;
+    }
+    // Designed sections, written as real text: :::stats, :::timeline, :::steps, :::takeaway Title
+    const dir = l.match(/^:::(stats|timeline|steps|takeaway)\s*(.*)$/);
+    if (dir) {
+      const kind = dir[1], title = dir[2].trim(), buf = []; i++;
+      while (i < lines.length && lines[i].trim() !== ':::') buf.push(lines[i++]);
+      if (i >= lines.length) throw new Error(`${file}: the :::${kind} section needs a closing ::: line`);
+      i++;
+      const items = buf.filter((x) => /^\s*([-*]|\d+\.)\s+/.test(x)).map((x) => x.replace(/^\s*([-*]|\d+\.)\s+/, '')).map((x) => { const k = x.indexOf(' | '); return k < 0 ? [x, ''] : [x.slice(0, k), x.slice(k + 3)]; });
+      const head = title ? `<p class="post-block__title">${inline(title)}</p>` : '';
+      if (kind === 'stats') out.push(`<div class="post-block post-stats">${head}<ul>${items.map(([a, b]) => `<li><strong>${inline(a)}</strong><span>${inline(b)}</span></li>`).join('')}</ul></div>`);
+      if (kind === 'timeline') out.push(`<div class="post-block post-timeline">${head}<ol>${items.map(([a, b]) => `<li><span class="post-timeline__when">${inline(a)}</span><span>${inline(b)}</span></li>`).join('')}</ol></div>`);
+      if (kind === 'steps') out.push(`<div class="post-block post-steps">${head}<ol>${items.map(([a, b]) => `<li><strong>${inline(a)}</strong>${b ? `<span>${inline(b)}</span>` : ''}</li>`).join('')}</ol></div>`);
+      if (kind === 'takeaway') out.push(`<div class="post-block post-takeaway" role="note"><p class="post-block__title">${inline(title || 'The short answer')}</p>${markdown(buf.join('\n'), file)}</div>`);
+      continue;
     }
     const h = l.match(/^(#{2,4})\s+(.*)$/);
     if (h) {
@@ -124,7 +191,7 @@ function markdown(md) {
       out.push(`<${t}>${buf.map((x) => `<li>${inline(x)}</li>`).join('')}</${t}>`); continue;
     }
     const buf = [];
-    while (i < lines.length && lines[i].trim() && !/^(#{2,4}\s|```|>|\s*([-*]|\d+\.)\s+)/.test(lines[i])) buf.push(lines[i++]);
+    while (i < lines.length && lines[i].trim() && !/^(#{2,4}\s|```|>|\s*([-*]|\d+\.)\s+|:::|\s*\||\s*!\[)/.test(lines[i])) buf.push(lines[i++]);
     out.push(`<p>${inline(buf.join(' '))}</p>`);
   }
   return out.join('\n');
@@ -148,7 +215,10 @@ const posts = fs.existsSync(postsDir) ? fs.readdirSync(postsDir).filter((f) => f
   if (!TOPICS[meta.topic]) throw new Error(`posts/${f}: topic must be one of ${Object.keys(TOPICS).join(', ')}`);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(meta.date)) throw new Error(`posts/${f}: date must look like 2026-12-16`);
   const slug = meta.slug || f.replace(/\.md$/, '');
-  return { ...meta, slug, draft: meta.draft === 'true', html: markdown(body), words: body.split(/\s+/).filter(Boolean).length };
+  if (meta.updated && !/^\d{4}-\d{2}-\d{2}$/.test(meta.updated)) throw new Error(`posts/${f}: updated must look like 2026-12-16`);
+  if (meta.image && !meta.image_alt) throw new Error(`posts/${f}: add image_alt to say what the post image shows`);
+  const words = body.replace(/^:::.*$/gm, '').replace(/!\[[^\]]*\]\([^)]*\)/g, '').split(/\s+/).filter(Boolean).length;
+  return { ...meta, slug, file: f, draft: meta.draft === 'true', html: markdown(body, `posts/${f}`), words };
 }).filter((p) => REVIEW || !p.draft).sort((a, b) => b.date.localeCompare(a.date)) : [];
 
 // ------------------------------------------------------------------ blocks --
@@ -363,17 +433,44 @@ function blogIndex({ topic } = {}) {
   return `<section class="paper blog-head"><div class="wrap">${head}${joinBar}${topicLinks(topic)}</div></section>
 <section class="paper section" style="padding-top:0"><div class="wrap">${issueList(list)}</div></section>`;
 }
+function strip(h) { return h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim(); }
+// Questions under a "Quick answers" or "FAQ" heading become FAQ data for search and AI answers.
+function faqs(html) {
+  const m = html.match(/<h2 id="[^"]*">(?:Quick answers|FAQ|Frequently asked questions)[^<]*<\/h2>([\s\S]*?)(?=<h2 |$)/i);
+  if (!m) return [];
+  return m[1].split(/(?=<h3 )/).map((part) => part.match(/^<h3 id="[^"]*">([\s\S]*?)<\/h3>([\s\S]*)$/)).filter(Boolean)
+    .map(([, q, a]) => ({ q: strip(q), a: strip(a) })).filter((x) => x.a);
+}
+function toc(html) {
+  const hs = [...html.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)];
+  if (hs.length < 3) return '';
+  return `<nav class="toc" aria-label="In this post"><p class="toc__title">In this post</p><ol>${hs.map(([, id, t]) => `<li><a href="#${id}">${t}</a></li>`).join('')}</ol></nav>`;
+}
 function postPage(p) {
   const related = posts.filter((x) => x.slug !== p.slug && x.topic === p.topic).slice(0, 2);
-  const ld = JSON.stringify({
-    '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.description,
-    datePublished: p.date, dateModified: p.updated || p.date, mainEntityOfPage: `${site.url}/blog/${p.slug}/`,
-    author: { '@type': 'Person', name: 'Johnny Nel', url: site.url + '/' }, image: site.url + (p.image || '/assets/og.jpg'),
-    wordCount: p.words, articleSection: TOPICS[p.topic].name,
-  });
+  const url = `${site.url}/blog/${p.slug}/`, topic = TOPICS[p.topic];
+  const person = { '@type': 'Person', '@id': `${site.url}/#johnny`, name: 'Johnny Nel', url: site.url + '/', sameAs: [site.youtubeUrl] };
+  const qa = faqs(p.html);
+  const graph = [
+    { '@type': 'BlogPosting', '@id': `${url}#post`, headline: p.title, description: p.description,
+      datePublished: p.date, dateModified: p.updated || p.date, mainEntityOfPage: url, inLanguage: 'en',
+      author: person, publisher: person, image: site.url + (p.image || '/assets/og.jpg'),
+      wordCount: p.words, articleSection: topic.name, ...(p.keywords ? { keywords: p.keywords } : {}) },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: site.url + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: `${site.url}/blog/` },
+      { '@type': 'ListItem', position: 3, name: topic.name, item: `${site.url}/blog/topic/${p.topic}/` },
+      { '@type': 'ListItem', position: 4, name: p.title, item: url }] },
+  ];
+  if (qa.length) graph.push({ '@type': 'FAQPage', mainEntity: qa.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) });
+  const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+  const mins = Math.max(1, Math.round(p.words / 230));
   const body = `<article class="paper article"><div class="wrap">
-  <p class="article__meta"><time datetime="${p.date}">${fmtDate(p.date)}</time><a href="/blog/topic/${p.topic}/">${esc(TOPICS[p.topic].name)}</a><span>${Math.max(1, Math.round(p.words / 230))} min read</span></p>
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li><a href="/blog/topic/${p.topic}/">${esc(topic.name)}</a></li></ol></nav>
   <h1>${esc(p.title)}</h1>
+  <p class="article__meta"><span class="article__by">By <a href="/" rel="author">Johnny Nel</a></span><time datetime="${p.date}">${fmtDate(p.date)}</time>${p.updated && p.updated !== p.date ? `<span>Updated <time datetime="${p.updated}">${fmtDate(p.updated)}</time></span>` : ''}<a href="/blog/topic/${p.topic}/">${esc(topic.name)}</a><span>${mins} min read</span></p>
+  ${p.image ? figure(p.image_alt, p.image, '', `posts/${p.file}`, { hero: true }) : ''}
+  ${toc(p.html)}
   <div class="article__body">${p.html}</div>
   ${invite(p)}
   ${related.length ? `<nav class="related" aria-label="Related posts"><h2>Related posts</h2>${postList(related)}</nav>` : ''}
@@ -404,7 +501,7 @@ for (const [slug, t] of Object.entries(TOPICS)) {
 }
 for (const p of posts) {
   const { body, ld } = postPage(p);
-  const html = shell({ title: `${p.title} | Johnny Nel`, description: p.description, body, extraHead: `<meta property="article:published_time" content="${p.date}"><script type="application/ld+json">${ld}</script>` });
+  const html = shell({ title: `${p.title} | Johnny Nel`, description: p.description, body, extraHead: `<meta property="article:published_time" content="${p.date}"><meta property="article:modified_time" content="${p.updated || p.date}"><meta property="article:author" content="Johnny Nel"><meta name="author" content="Johnny Nel"><script type="application/ld+json">${ld}</script>` });
   write(`blog/${p.slug}/index.html`, render(html, { path: `/blog/${p.slug}/`, nav: 'blog', og_type: 'article', og_image: p.image }));
   if (!p.draft) urls.push({ loc: `/blog/${p.slug}/`, lastmod: p.updated || p.date });
 }
