@@ -11,8 +11,8 @@
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/instrumentserif-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../vendor/scrollcraft.css?v=1798045568">
-<link rel="stylesheet" href="../../css/site.css?v=1798045568">
+<link rel="stylesheet" href="../../vendor/scrollcraft.css?v=1798050036">
+<link rel="stylesheet" href="../../css/site.css?v=1798050036">
 <meta property="og:site_name" content="Johnny Nel">
 <meta property="og:type" content="article">
 <meta property="og:title" content="NVIDIA NOCA explained, plus 6 GitHub repos | Johnny Nel">
@@ -56,17 +56,17 @@
 <h2 id="what-is-noca-used-for">What is NOCA used for?</h2>
 <p>NOCA does work inside software that has no API. An agent that can only call APIs is stuck when it meets an old accounting package or a supplier portal, and an agent that can see the screen and use a mouse isn't.</p>
 <p>NVIDIA's recorded demos include working out where a photo was taken, booking a multi-leg train trip within a budget, rebuilding a 3D part from a video, answering comments in a shared document, and fixing a circuit board design in KiCad. Those are the company's own recordings, sped up, so treat them as a picture of what's possible on a good run.</p>
-<figure class="post-fig"><img src="../../assets/blog/nvidia-noca/slide-08.webp" srcset="../../assets/blog/nvidia-noca/slide-08-800.webp 800w, /assets/blog/nvidia-noca/slide-08.webp 1464w" sizes="(max-width: 760px) 92vw, 40rem" alt="NVIDIA’s recorded NOCA demos, including finding where a photo was taken, booking a train trip and fixing a circuit board" width="1464" height="714" loading="lazy" decoding="async"><figcaption>The demo jobs NVIDIA recorded, sped up for the videos.</figcaption></figure>
+<figure class="post-fig"><a class="post-fig__zoom" href="../../assets/blog/nvidia-noca/slide-08.webp" aria-label="Open the full-size image: NVIDIA’s recorded NOCA demos, including finding where a photo was taken, booking a train trip and fixing a circuit board"><img src="../../assets/blog/nvidia-noca/slide-08.webp" srcset="../../assets/blog/nvidia-noca/slide-08-800.webp 800w, ../../assets/blog/nvidia-noca/slide-08.webp 1464w" sizes="(max-width: 760px) 92vw, 40rem" alt="NVIDIA’s recorded NOCA demos, including finding where a photo was taken, booking a train trip and fixing a circuit board" width="1464" height="714" loading="lazy" decoding="async"></a><figcaption>The demo jobs NVIDIA recorded, sped up for the videos.</figcaption></figure>
 <h2 id="how-does-noca-work">How does NOCA work?</h2>
 <p>There are three separate places involved, and the separation is what makes it interesting.</p>
 <div class="post-block post-steps"><p class="post-block__title">Where each part runs</p><ol><li><strong>Your own machine</strong><span>It runs the NOCA command line tool and holds your passwords and model keys.</span></li><li><strong>A sandbox</strong><span>The agent runs in here, with limited network access, and it can suggest actions but can't see those keys.</span></li><li><strong>A separate virtual machine</strong><span>This holds the apps, and it's where the clicking and typing happens.</span></li></ol></div>
 <p>One part of the agent plans the job, another carries it out, and a third checks the evidence before anything can be marked as done. You bring your own AI model, and any endpoint that follows the OpenAI format works.</p>
-<figure class="post-fig"><img src="../../assets/blog/nvidia-noca/slide-05.webp" srcset="../../assets/blog/nvidia-noca/slide-05-800.webp 800w, /assets/blog/nvidia-noca/slide-05.webp 1464w" sizes="(max-width: 760px) 92vw, 40rem" alt="NOCA architecture: the host machine keeps the keys, the agent runs in a sandbox, and a separate virtual machine holds the apps it controls" width="1464" height="714" loading="lazy" decoding="async"><figcaption>NOCA keeps the keys, the agent and the target apps in three separate places.</figcaption></figure>
+<figure class="post-fig"><a class="post-fig__zoom" href="../../assets/blog/nvidia-noca/slide-05.webp" aria-label="Open the full-size image: NOCA architecture: the host machine keeps the keys, the agent runs in a sandbox, and a separate virtual machine holds the apps it controls"><img src="../../assets/blog/nvidia-noca/slide-05.webp" srcset="../../assets/blog/nvidia-noca/slide-05-800.webp 800w, ../../assets/blog/nvidia-noca/slide-05.webp 1464w" sizes="(max-width: 760px) 92vw, 40rem" alt="NOCA architecture: the host machine keeps the keys, the agent runs in a sandbox, and a separate virtual machine holds the apps it controls" width="1464" height="714" loading="lazy" decoding="async"></a><figcaption>NOCA keeps the keys, the agent and the target apps in three separate places.</figcaption></figure>
 <h2 id="how-does-nvidia-keep-it-under-control">How does NVIDIA keep it under control?</h2>
 <p>NVIDIA <a href="https://research.nvidia.com/ai-security/five-controls-help-keep-computer-use-agents-within-scope" rel="noopener">published five controls</a> that sit outside the model, and I'd use the list to judge any agent that touches a screen.</p>
 <ul><li><strong>Keys stay out of reach.</strong> Model keys, tool logins and SSH credentials never enter the sandbox.</li><li><strong>Clicks expire.</strong> If the screen changed since the agent last looked, the action is refused and it has to look again.</li><li><strong>Nothing gets repeated blindly.</strong> After an interruption it checks what happened, or asks a person, so a form isn't sent twice.</li><li><strong>An approval covers one action.</strong> If the screen changes before the approved step runs, the approval is thrown away.</li><li><strong>Done needs proof.</strong> Every requirement has to point to something recorded during the run.</li></ul>
 <p>The limits are stated just as plainly. The agent has every permission the logged-in account has, and two of the controls only apply when you run it the standard way. So give it a separate account that can't reach your bank, your payroll or your customer list.</p>
-<figure class="post-fig"><img src="../../assets/blog/nvidia-noca/slide-06.webp" srcset="../../assets/blog/nvidia-noca/slide-06-800.webp 800w, /assets/blog/nvidia-noca/slide-06.webp 1464w" sizes="(max-width: 760px) 92vw, 40rem" alt="NOCA’s five safety controls: separation of authority, observation-bound actions, reconciliation, exact-call approvals and evidence-gated completion, plus the limit that it inherits the account’s permissions" width="1464" height="714" loading="lazy" decoding="async"><figcaption>The five controls and the limit that NVIDIA states next to them.</figcaption></figure>
+<figure class="post-fig"><a class="post-fig__zoom" href="../../assets/blog/nvidia-noca/slide-06.webp" aria-label="Open the full-size image: NOCA’s five safety controls: separation of authority, observation-bound actions, reconciliation, exact-call approvals and evidence-gated completion, plus the limit that it inherits the account’s permissions"><img src="../../assets/blog/nvidia-noca/slide-06.webp" srcset="../../assets/blog/nvidia-noca/slide-06-800.webp 800w, ../../assets/blog/nvidia-noca/slide-06.webp 1464w" sizes="(max-width: 760px) 92vw, 40rem" alt="NOCA’s five safety controls: separation of authority, observation-bound actions, reconciliation, exact-call approvals and evidence-gated completion, plus the limit that it inherits the account’s permissions" width="1464" height="714" loading="lazy" decoding="async"></a><figcaption>The five controls and the limit that NVIDIA states next to them.</figcaption></figure>
 <h2 id="are-the-benchmark-scores-any-good">Are the benchmark scores any good?</h2>
 <p>They're strong with a big gap in them, going by <a href="https://arxiv.org/abs/2612.29645" rel="noopener">NVIDIA's paper</a>.</p>
 <div class="post-block post-stats"><p class="post-block__title">NOCA's OSWorld results</p><ul><li><strong>88.1%</strong><span>Tasks fully completed on OSWorld 1.0.</span></li><li><strong>44.4%</strong><span>Tasks fully completed on the harder OSWorld 2.1.</span></li><li><strong>83.0%</strong><span>Partial credit on OSWorld 2.1, for getting most of the way there.</span></li></ul></div>
@@ -77,7 +77,7 @@
 <p>Three of them need a warning. Anyone can contribute to Agentic Awesome Skills, so read a skill before you install it. Harness2 is research code, so skip it unless you have a developer. Vibe-Trading's own README calls its live trading connectors experimental, and I wouldn't connect real money to it.</p>
 <h2 id="which-one-should-you-open-first">Which one should you open first?</h2>
 <p>If you run client calls, start with Anarlog, because you'll use it the same day. If you already work with a coding agent, look through the skills libraries before you write another long prompt.</p>
-<figure class="post-fig"><img src="../../assets/blog/nvidia-noca/slide-16.webp" srcset="../../assets/blog/nvidia-noca/slide-16-800.webp 800w, /assets/blog/nvidia-noca/slide-16.webp 1464w" sizes="(max-width: 760px) 92vw, 40rem" alt="Which repo to open for which job: NOCA, Cinetic, Harness2, Agentic Awesome Skills, Google Skills, Vibe-Trading and Anarlog, each matched to one task" width="1464" height="714" loading="lazy" decoding="async"><figcaption>Match the job first, then open the repo.</figcaption></figure>
+<figure class="post-fig"><a class="post-fig__zoom" href="../../assets/blog/nvidia-noca/slide-16.webp" aria-label="Open the full-size image: Which repo to open for which job: NOCA, Cinetic, Harness2, Agentic Awesome Skills, Google Skills, Vibe-Trading and Anarlog, each matched to one task"><img src="../../assets/blog/nvidia-noca/slide-16.webp" srcset="../../assets/blog/nvidia-noca/slide-16-800.webp 800w, ../../assets/blog/nvidia-noca/slide-16.webp 1464w" sizes="(max-width: 760px) 92vw, 40rem" alt="Which repo to open for which job: NOCA, Cinetic, Harness2, Agentic Awesome Skills, Google Skills, Vibe-Trading and Anarlog, each matched to one task" width="1464" height="714" loading="lazy" decoding="async"></a><figcaption>Match the job first, then open the repo.</figcaption></figure>
 <p>NOCA itself is for the person on your team who enjoys setting up virtual machines. For everyone else, the five controls are the useful bit, and I'd hold any <a href="../../blog/ai-agents-for-business-by-stage/index.html">AI agent you bring into your business</a> to the same list. If you want repos that replace something you're paying for, I keep those in <a href="../../blog/free-open-source-alternatives/index.html">a separate list</a>.</p>
 <h2 id="quick-answers">Quick answers</h2>
 <h3 id="is-nvidia-noca-free">Is NVIDIA NOCA free?</h3>
@@ -126,19 +126,19 @@
 </section>
 
 </main>
-<script src="../../vendor/scrollcraft.js?v=1798045568" defer></script>
-<script src="../../js/site.js?v=1798045568" defer></script>
-<script src="../../js/outcome.js?v=1798045568" defer></script>
-<script src="../../vendor/gsap/gsap.min.js?v=1798045568" defer></script>
-<script src="../../vendor/gsap/ScrollTrigger.min.js?v=1798045568" defer></script>
-<script src="../../vendor/gsap/SplitText.min.js?v=1798045568" defer></script>
-<script src="../../vendor/lenis/lenis.min.js?v=1798045568" defer></script>
-<script src="../../js/smooth.js?v=1798045568" defer></script>
-<script src="../../js/intro.js?v=1798045568" defer></script>
-<script src="../../js/close-lag.js?v=1798045568" defer></script>
-<script src="../../js/nav-hide.js?v=1798045568" defer></script>
-<script type="module" src="../../js/wm-logo.js?v=1798045568"></script>
-<script type="module" src="../../js/scenes.js?v=1798045568"></script>
+<script src="../../vendor/scrollcraft.js?v=1798050036" defer></script>
+<script src="../../js/site.js?v=1798050036" defer></script>
+<script src="../../js/outcome.js?v=1798050036" defer></script>
+<script src="../../vendor/gsap/gsap.min.js?v=1798050036" defer></script>
+<script src="../../vendor/gsap/ScrollTrigger.min.js?v=1798050036" defer></script>
+<script src="../../vendor/gsap/SplitText.min.js?v=1798050036" defer></script>
+<script src="../../vendor/lenis/lenis.min.js?v=1798050036" defer></script>
+<script src="../../js/smooth.js?v=1798050036" defer></script>
+<script src="../../js/intro.js?v=1798050036" defer></script>
+<script src="../../js/close-lag.js?v=1798050036" defer></script>
+<script src="../../js/nav-hide.js?v=1798050036" defer></script>
+<script type="module" src="../../js/wm-logo.js?v=1798050036"></script>
+<script type="module" src="../../js/scenes.js?v=1798050036"></script>
 
 </body>
 </html>
