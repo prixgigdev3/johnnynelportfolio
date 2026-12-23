@@ -10,43 +10,60 @@
 <span data-sc-progress></span>
 <!--#include nav-->
 
-<main id="main">
+<main id="main" class="ytl">
 
-  <section class="kit-hero" aria-labelledby="kit-h">
-    <div class="wrap">
-      <!--#block kit-channel-->
-      <div data-sc-in>
-        <h1 class="h2" id="kit-h">Put your AI tool in front of founders while they're choosing one.</h1>
-        <p class="lede">My audience is non-technical founders and service business owners who watch my head-to-heads before they pay for a tool, and this page has my numbers, my most watched videos and how a partnership works.</p>
-        <div class="kit-hero__actions no-print">
-          <a class="button button--amber" href="mailto:{{email}}?subject=Brand%20partnership">Email me about a partnership</a>
-          <button class="button button--line" type="button" data-print>Download as PDF</button>
+  <header class="ytl-head" aria-labelledby="kit-h">
+    <div class="ytl-banner" aria-hidden="true"><img src="<!--#block kit-yt-banner-->" alt="" width="1280" height="720"></div>
+    <div class="ytl-profile">
+      <img class="ytl-avatar" src="<!--#block kit-yt-avatar-->" alt="Johnny Nel" width="900" height="900">
+      <div class="ytl-info">
+        <h1 class="ytl-name" id="kit-h">Johnny Nel | AI for Founders</h1>
+        <p class="ytl-handle"><b><!--#block kit-yt-handle--></b><span><!--#block kit-yt-subs--></span><span><!--#block kit-yt-vids--></span></p>
+        <p class="ytl-desc" id="ytl-desc"><span>My audience is non-technical founders and service business owners who watch my head-to-heads before they pay for a tool, and this page has my numbers, my most watched videos and how a partnership works.</span><button type="button" class="ytl-more" onclick="document.getElementById('ytl-desc').classList.add('is-open')">...more</button></p>
+        <p class="ytl-links"><!--#block kit-ico-link--><a href="{{skool_url}}" rel="noopener">skool.com/scaleautonomously</a> and <a href="{{youtube_url}}" rel="noopener">youtube.com/<!--#block kit-yt-handle--></a></p>
+        <div class="ytl-actions no-print">
+          <a class="ytl-btn ytl-btn--sub" href="{{youtube_url}}?sub_confirmation=1" rel="noopener">Subscribe</a>
+          <a class="ytl-btn" href="mailto:{{email}}?subject=Brand%20partnership"><!--#block kit-ico-mail-->Email me about a partnership</a>
+          <button class="ytl-btn ytl-btn--pdf" type="button" data-print>Download as PDF</button>
         </div>
       </div>
-      <nav class="yt-chips no-print" aria-label="On this page">
-        <a href="#brands">Brands</a><a href="#what-you-get">What you get</a><a href="#videos">Top videos</a><a href="#partnerships">How it works</a><a href="#questions">Questions</a>
-      </nav>
-      <!--#block kit-stats-->
+    </div>
+    <nav class="ytl-tabs no-print" aria-label="On this page">
+      <a href="#top-video" aria-current="page">Home</a><a href="#videos">Videos</a><a href="#brands">Brands</a><a href="#what-you-get">What you get</a><a href="#partnerships">How it works</a><a href="#questions">Questions</a>
+    </nav>
+  </header>
+
+  <section class="ytl-featured" id="top-video" aria-label="My most watched video">
+    <!--#block kit-yt-top-->
+    <div class="ytl-featured__text">
+      <h2 class="ytl-featured__title"><!--#block kit-yt-top-title--></h2>
+      <p class="ytl-meta"><!--#block kit-yt-top-meta--></p>
+      <p class="ytl-featured__lead">Put your AI tool in front of founders while they're choosing one.</p>
+      <p class="ytl-meta"><!--#block kit-yt-stats--></p>
       <div data-open="Approve each YouTube Studio figure before it goes public, and check the 98% men line in particular.">
-        <p class="kit-source">Audience, from YouTube Studio, September 17 to December 15, 2026: 45.9K engaged views, 87% aged 25 to 54, 98% men, and 53% of views from the US, Canada, the UK and Australia, with the US alone at about 40%.</p>
+        <p class="ytl-meta">Audience, from YouTube Studio, September 17 to December 15, 2026: 45.9K engaged views, 87% aged 25 to 54, 98% men, and 53% of views from the US, Canada, the UK and Australia, with the US alone at about 40%.</p>
       </div>
     </div>
   </section>
 
-  <section class="section kit-brands" id="brands" aria-labelledby="brands-h">
-    <div class="wrap" data-sc-in>
-      <h2 class="h2" id="brands-h">Brands that have reached out to work with me</h2>
-      <p class="lede">Every one of these brands, or an agency working for them, emailed me between July and December 2026 about working together, whether that meant a sponsored video, a review or some other kind of collaboration.</p>
-    </div>
+  <section class="ytl-shelf-wrap" id="videos" aria-labelledby="vids-h">
+    <h2 class="ytl-h" id="vids-h">The videos founders watch before they pay for a tool</h2>
+    <p class="ytl-sub">These are all my videos with more than 3,000 views, with the view count from YouTube, and a new video joins the list once it passes that mark.</p>
+    <!--#block kit-yt-shelf-->
+  </section>
+
+  <section class="ytl-shelf-wrap kit-brands" id="brands" aria-labelledby="brands-h">
+    <h2 class="ytl-h" id="brands-h">Brands that have reached out to work with me</h2>
+    <p class="ytl-sub">Every one of these brands, or an agency working for them, emailed me between July and December 2026 about working together, whether that meant a sponsored video, a review or some other kind of collaboration.</p>
     <div class="brand-strip">
       <!--#block kit-brands-->
     </div>
   </section>
 
-  <section class="section paper" id="what-you-get" data-sc-act="flow" aria-labelledby="get-h">
+  <section class="ytl-shelf-wrap ytl-posts" id="what-you-get" aria-labelledby="get-h">
     <div class="wrap">
-      <h2 class="h2" id="get-h" data-sc-in>What a brand gets from a video with me</h2>
-      <ul class="points" data-sc-in data-sc-stagger="80">
+      <h2 class="ytl-h" id="get-h">What a brand gets from a video with me</h2>
+      <ul class="points">
         <li><h3 class="h3">People about to choose</h3><p>My six most viewed videos are all head-to-heads or checks before you buy or install, so the people watching are usually close to picking a tool, and your product shows up right then.</p></li>
         <li><h3 class="h3">A recommendation they believe</h3><p>I tell my audience when a tool isn't worth the money, so when I recommend yours they have a reason to take it seriously.</p></li>
         <li><h3 class="h3">Your tool doing real work</h3><p>I run your product inside my own business on camera, and viewers watch it handle actual tasks.</p></li>
@@ -56,23 +73,13 @@
     </div>
   </section>
 
-  <section class="section ink" id="videos" data-sc-act="flow" aria-labelledby="vids-h">
+  <section class="ytl-shelf-wrap" id="partnerships" aria-labelledby="how-h">
     <div class="wrap">
-      <div data-sc-reveal="up" data-sc-reveal-at="0.04 0.24">
-        <h2 class="h2" id="vids-h">The videos founders watch before they pay for a tool</h2>
-        <p class="lede">These are all my videos with more than 3,000 views, with the view count from YouTube, and a new video joins the list once it passes that mark.</p>
-      </div>
-      <!--#block brand-videos-->
-    </div>
-  </section>
-
-  <section class="section ink-2" id="partnerships" data-sc-act="flow" aria-labelledby="how-h">
-    <div class="wrap">
-      <div data-sc-in>
-        <h2 class="h2" id="how-h">How a partnership works</h2>
+      <div>
+        <h2 class="ytl-h" id="how-h">How a partnership works</h2>
         <p class="lede">I only feature tools I'd use myself, and I keep the final say on the verdict, which is the reason my audience acts on it.</p>
       </div>
-      <ol class="steps" data-sc-in data-sc-stagger="90">
+      <ol class="steps">
         <li><b>Tell me about the product</b><p>Email {{email}} with what your product does and who it's for.</p></li>
         <li data-open="Confirm this step."><b>I test it first</b><p>If I don't think it fits my audience, I tell you before anything is signed.</p></li>
         <li data-open="Confirm this step."><b>We agree the format and the date</b><p>I send rates and terms by email.</p></li>
@@ -91,9 +98,9 @@
     </div>
   </section>
 
-  <section class="section paper" id="questions" data-sc-act="flow" aria-labelledby="faq-h">
+  <section class="ytl-shelf-wrap" id="questions" aria-labelledby="faq-h">
     <div class="wrap">
-      <h2 class="h2" id="faq-h" data-sc-in>Questions brands ask</h2>
+      <h2 class="ytl-h" id="faq-h">Questions brands ask</h2>
       <div class="faq">
         <details><summary>Do you guarantee a positive review?</summary><p>No. If I don't think your tool fits my audience I'll say so before anything is signed, and the verdict in the video is mine to make.</p></details>
         <details><summary>Who watches?</summary><p>Non-technical founders and service business owners who are choosing AI tools for their business.<span data-open="Studio figures, approve first."> Most are men aged 25 to 54, and over half watch from the US, Canada, the UK and Australia.</span></p></details>

@@ -217,6 +217,21 @@ function brandStrip() {
   }).join('\n');
 }
 
+// YouTube channel layout for the Brand kit page (Johnny, Dec 23: "make it almost a duplicate").
+const ytAvatar = 'https://yt3.googleusercontent.com/Nwi0yZ5F7428_uqxyOnwUOdELE0iNbGoGm4ybEBnwjuXfkeyLFQj_WdsGpQsiHYEDIS3dVB7KzQ=s900-c-k-c0x00ffffff-no-rj';
+const ytBanner = 'https://i.ytimg.com/vi/erh6a0lv39I/maxresdefault.jpg';
+const icoSubs = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0-6a2 2 0 1 1 0 4 2 2 0 0 1 0-4Zm8 6a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm0-4a1 1 0 1 1 0 2 1 1 0 0 1 0-2ZM9 13c-3.3 0-7 1.6-7 4.5V20h14v-2.5C16 14.6 12.3 13 9 13Zm5 5H4v-.5c0-1.3 2.6-2.5 5-2.5s5 1.2 5 2.5v.5Zm3-5c-.6 0-1.2.1-1.8.2.9.8 1.6 1.9 1.8 3.3H22v-.9c0-1.6-2.4-2.6-5-2.6Z"/></svg>';
+const icoVids = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v14h18V5H3Zm16 12H5V7h14v10Zm-9-8v6l5-3-5-3Z"/></svg>';
+const icoLink = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.4 7.6 16 6a4 4 0 1 1 5.7 5.7l-3 3a4 4 0 0 1-5.6 0l1.4-1.4a2 2 0 0 0 2.8 0l3-3A2 2 0 1 0 17.4 7.5l-1.6 1.5-1.4-1.4Zm-4.8 8.8L8 18a2 2 0 1 1-2.8-2.8l3-3a2 2 0 0 1 2.8 0l1.4-1.4a4 4 0 0 0-5.6 0l-3 3A4 4 0 1 0 9.4 19.4l1.6-1.6-1.4-1.4Z"/><path d="m8.5 14.1 5.6-5.6 1.4 1.4-5.6 5.6z"/></svg>';
+const icoMail = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v14h18V5H3Zm16 2v.5l-7 4.4-7-4.4V7h14ZM5 17V9.9l7 4.4 7-4.4V17H5Z"/></svg>';
+function ytShelfCard(v) {
+  return `<li class="ytl-card"><div class="yt"><button type="button" data-id="${esc(v.id)}" aria-label="Play ${esc(v.title)}">
+    <img src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy">
+    ${v.length ? `<span class="ytl-time">${esc(v.length)}</span>` : ''}</button></div>
+    <h3><a href="https://www.youtube.com/watch?v=${esc(v.id)}" rel="noopener">${esc(v.title)}</a></h3>
+    <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>${shortText(v.views)}</p></li>`;
+}
+
 const blocks = {
   'person-jsonld': `<script type="application/ld+json">${personLd}</script>`,
   'cover-stats': `<ul class="stats" data-sc-cue="0 0.8 0" aria-label="What I've built so far">${[
@@ -234,6 +249,19 @@ const blocks = {
     <div class="yt-channel__meta"><p class="yt-channel__name">Johnny Nel</p>
     <p class="yt-channel__line"><span>${esc(channel.handle)}</span><span>${shortText(channel.subscribers)} subscribers</span><span>${channel.videos} videos</span></p></div></div>`,
   'kit-brands': brandStrip(),
+  'kit-yt-avatar': ytAvatar,
+  'kit-yt-banner': ytBanner,
+  'kit-yt-subs': `${icoSubs}<span>${shortText(channel.subscribers).replace('K','K')}</span>`,
+  'kit-yt-vids': `${icoVids}<span>${channel.videos}</span>`,
+  'kit-yt-handle': esc(channel.handle),
+  'kit-ico-link': icoLink,
+  'kit-ico-mail': icoMail,
+  'kit-yt-top': `<div class="yt"><button type="button" data-id="${esc(topVideo.id)}" aria-label="Play ${esc(topVideo.title)}">
+    <img src="https://i.ytimg.com/vi/${esc(topVideo.id)}/maxresdefault.jpg" alt="" width="1280" height="720">${topVideo.length ? `<span class="ytl-time">${esc(topVideo.length)}</span>` : ''}</button></div>`,
+  'kit-yt-top-title': `<a href="https://www.youtube.com/watch?v=${esc(topVideo.id)}" rel="noopener">${esc(topVideo.title)}</a>`,
+  'kit-yt-top-meta': `${topVideo.views.toLocaleString('en-US')} views`,
+  'kit-yt-shelf': `<ul class="ytl-shelf">${brandVideos.map(ytShelfCard).join('')}</ul>`,
+  'kit-yt-stats': `${shortText(channel.subscribers)} subscribers · ${shortText(channel.views)} total views · ${channel.videos} videos · ${brandVideos.length} videos past ${site.brandKitMinViews.toLocaleString('en-US')} views`,
   'kit-brands-count': brandsPublic ? String(brandsPublic.length) : '',
   'brand-videos': `<div class="vgrid">${brandVideos.map((v) => videoCard(v)).join('\n')}</div>`,
   'latest-posts': postList(posts.slice(0, 3)),
