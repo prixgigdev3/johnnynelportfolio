@@ -19,10 +19,13 @@ for (const f of files.filter((x) => x.endsWith('.html'))) {
   const text = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>/g, ' ');
   if (/[–—]/.test(text)) problems.push(`${rel}: has an em or en dash in the copy`);
   for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) { try { JSON.parse(m[1]); } catch { problems.push(`${rel}: structured data does not parse`); } }
-  for (const m of html.matchAll(/\s(?:href|src|srcset)="(\/[^"#?]*)/g)) {
-    let target = path.join(DIST, m[1]);
-    if (m[1].endsWith('/')) target = path.join(target, 'index.html');
-    if (!fs.existsSync(target)) problems.push(`${rel}: ${m[1]} does not exist`);
+  // srcset holds several files, each followed by its width.
+  const refs = [...html.matchAll(/\s(?:href|src)="(\/[^"#?]*)/g)].map((m) => m[1]);
+  for (const m of html.matchAll(/\ssrcset="([^"]*)"/g)) for (const part of m[1].split(',')) { const u = part.trim().split(/\s+/)[0]; if (u.startsWith('/')) refs.push(u.split(/[?#]/)[0]); }
+  for (const ref of refs) {
+    let target = path.join(DIST, ref);
+    if (ref.endsWith('/')) target = path.join(target, 'index.html');
+    if (!fs.existsSync(target)) problems.push(`${rel}: ${ref} does not exist`);
   }
   if (!/<title>[^<]{10,}<\/title>/.test(html)) problems.push(`${rel}: missing a title`);
   if (!/<meta name="description" content="[^"]{40,}"/.test(html)) problems.push(`${rel}: missing a description`);
