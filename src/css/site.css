@@ -1230,3 +1230,17 @@ html.lenis, html.lenis body { height: auto; }
    N and L show either side of him without spacing the letters apart. */
 .close__name span:last-child { font-size: 1.3em; line-height: .84; letter-spacing: -.04em; }
 @media (max-width: 760px) { .close__name span:last-child { font-size: 1.85em; line-height: .82; } .close .close__name { top: 37%; } }
+
+/* White panel pulls up like Samsoe's on phones (Johnny, Dec 23). On his
+   phone layout the black panel is short and fits the figure, so the light
+   panel arrives straight under him and, at the end of the page, he, his name
+   and the panel share one screen. Plain flow, as on Samsoe's: nothing pinned,
+   nothing scripted. Desktop already matched and is unchanged. */
+@media (max-width: 760px) {
+  .close__me { height: clamp(17.5rem, 76vw, 23rem); min-height: 0; }
+  .close__photo { height: 94%; }
+  .close .close__name { top: 30%; font-size: 16vw; }
+  .close .close__inner { gap: 1rem; padding: 1.75rem var(--gutter) 1.25rem; }
+  .close .close__line { font-size: 1.6rem; }
+  .close .foot { padding-top: .75rem; }
+}
