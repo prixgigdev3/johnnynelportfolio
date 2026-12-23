@@ -1424,7 +1424,7 @@ html.lenis, html.lenis body { height: auto; }
 .kit-yt .nav { justify-content: center; }
 @media (min-width: 761px) { .kit-yt .ytl-head { padding-top: calc(var(--nav-h) + 2rem); } }
 /* Brand kit: channel numbers, logo disclaimer, ways to work with us */
-.ytl-stats { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .5rem; }
+.ytl-stats { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; }
 .ytl-stats li { background: var(--y-chip); border-radius: 12px; padding: 1rem 1.1rem; display: grid; gap: .25rem; align-content: start; }
 .ytl-stats b { font-family: "Roboto Condensed", "Roboto", Arial, sans-serif; font-size: 1.75rem; font-weight: 700; line-height: 1.1; color: var(--y-text); }
 .ytl-stats span { font-size: .8125rem; line-height: 1.35; color: var(--y-soft); }
@@ -1441,6 +1441,5 @@ html.lenis, html.lenis body { height: auto; }
 .ytl-btn--red:hover { background: #cc0029; color: #fff; }
 @media (max-width: 760px) {
   .ytl-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ytl-stats li:first-child { grid-column: 1 / -1; }
   .ytl-offers { grid-template-columns: 1fr; }
 }
