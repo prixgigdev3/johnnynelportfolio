@@ -113,8 +113,11 @@ function figure(alt, src, caption, file, { hero = false } = {}) {
     return `<figure class="post-fig post-fig--missing"><div><b>Image to add</b>${esc(src)}<br>${esc(alt)}</div>${caption ? `<figcaption>${inline(caption)}</figcaption>` : ''}</figure>`;
   }
   const dims = size ? ` width="${size.w}" height="${size.h}"` : '';
+  // A phone-sized copy next to the file (name-800.webp) is offered to small screens.
+  const small = src.replace(/(\.\w+)$/, '-800$1');
+  const set = size && size.w > 800 && imgSize(small) ? ` srcset="${esc(small)} 800w, ${esc(src)} ${size.w}w" sizes="(max-width: 760px) 92vw, 40rem"` : '';
   const load = hero ? ' fetchpriority="high"' : ' loading="lazy"';
-  return `<figure class="post-fig${hero ? ' post-fig--hero' : ''}"><img src="${esc(src)}" alt="${esc(alt)}"${dims}${load} decoding="async">${caption ? `<figcaption>${inline(caption)}</figcaption>` : ''}</figure>`;
+  return `<figure class="post-fig${hero ? ' post-fig--hero' : ''}"><img src="${esc(src)}"${set} alt="${esc(alt)}"${dims}${load} decoding="async">${caption ? `<figcaption>${inline(caption)}</figcaption>` : ''}</figure>`;
 }
 const cells = (row) => row.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
 
@@ -157,17 +160,34 @@ function markdown(md, file = 'post') {
       continue;
     }
     // Designed sections, written as real text: :::stats, :::timeline, :::steps, :::takeaway Title
-    const dir = l.match(/^:::(stats|timeline|steps|takeaway)\s*(.*)$/);
+    const dir = l.match(/^:::(stats|timeline|steps|takeaway|callout|cards|compare|bars|flow|checklist)\s*(.*)$/);
     if (dir) {
       const kind = dir[1], title = dir[2].trim(), buf = []; i++;
       while (i < lines.length && lines[i].trim() !== ':::') buf.push(lines[i++]);
       if (i >= lines.length) throw new Error(`${file}: the :::${kind} section needs a closing ::: line`);
       i++;
-      const items = buf.filter((x) => /^\s*([-*]|\d+\.)\s+/.test(x)).map((x) => x.replace(/^\s*([-*]|\d+\.)\s+/, '')).map((x) => { const k = x.indexOf(' | '); return k < 0 ? [x, ''] : [x.slice(0, k), x.slice(k + 3)]; });
+      const items = buf.filter((x) => /^\s*([-*]|\d+\.)\s+/.test(x)).map((x) => x.replace(/^\s*([-*]|\d+\.)\s+/, '')).map((x) => {
+        // An item is "left | right", "**Left:** right", "**Left.** right" or plain text.
+        const k = x.indexOf(' | ');
+        if (k >= 0) return [x.slice(0, k), x.slice(k + 3)];
+        const b = x.match(/^\*\*(.+?)[:.]?\*\*[:.]?\s*(.*)$/);
+        return b ? [b[1], b[2]] : [x, ''];
+      });
       const head = title ? `<p class="post-block__title">${inline(title)}</p>` : '';
       if (kind === 'stats') out.push(`<div class="post-block post-stats">${head}<ul>${items.map(([a, b]) => `<li><strong>${inline(a)}</strong><span>${inline(b)}</span></li>`).join('')}</ul></div>`);
       if (kind === 'timeline') out.push(`<div class="post-block post-timeline">${head}<ol>${items.map(([a, b]) => `<li><span class="post-timeline__when">${inline(a)}</span><span>${inline(b)}</span></li>`).join('')}</ol></div>`);
       if (kind === 'steps') out.push(`<div class="post-block post-steps">${head}<ol>${items.map(([a, b]) => `<li><strong>${inline(a)}</strong>${b ? `<span>${inline(b)}</span>` : ''}</li>`).join('')}</ol></div>`);
+      if (kind === 'cards') out.push(`<div class="post-block post-cards">${head}<ul>${items.map(([a, b]) => `<li>${b ? `<strong>${inline(a)}</strong><span>${inline(b)}</span>` : `<span>${inline(a)}</span>`}</li>`).join('')}</ul></div>`);
+      if (kind === 'compare') out.push(`<div class="post-block post-compare">${head}<ul>${items.map(([a, b]) => `<li><strong>${inline(a)}</strong>${b ? `<span>${inline(b)}</span>` : ''}</li>`).join('')}</ul></div>`);
+      if (kind === 'flow') out.push(`<div class="post-block post-flow">${head}<ol>${items.map(([a, b]) => `<li><strong>${inline(a)}</strong>${b ? `<span>${inline(b)}</span>` : ''}</li>`).join('')}</ol></div>`);
+      if (kind === 'checklist') out.push(`<div class="post-block post-checklist">${head}<ul>${items.map(([a, b]) => `<li>${b ? `<strong>${inline(a)}</strong> ${inline(b)}` : inline(a)}</li>`).join('')}</ul></div>`);
+      if (kind === 'bars') {
+        const nums = items.map(([, b]) => parseFloat(String(b).replace(/,/g, '')) || 0);
+        const pct = items.every(([, b]) => /%\s*$/.test(b));
+        const max = pct ? 100 : Math.max(...nums, 1);
+        out.push(`<div class="post-block post-bars">${head}<ul>${items.map(([a, b], k) => `<li><span class="post-bars__label">${inline(a)}</span><span class="post-bars__track"><span class="post-bars__fill" style="width:${Math.max(2, Math.min(100, nums[k] / max * 100)).toFixed(1)}%"></span></span><span class="post-bars__value">${inline(b)}</span></li>`).join('')}</ul></div>`);
+      }
+      if (kind === 'callout') out.push(`<div class="post-block post-callout" role="note">${head}${markdown(buf.join('\n'), file)}</div>`);
       if (kind === 'takeaway') out.push(`<div class="post-block post-takeaway" role="note"><p class="post-block__title">${inline(title || 'The short answer')}</p>${markdown(buf.join('\n'), file)}</div>`);
       continue;
     }
@@ -218,8 +238,21 @@ const posts = fs.existsSync(postsDir) ? fs.readdirSync(postsDir).filter((f) => f
   if (meta.updated && !/^\d{4}-\d{2}-\d{2}$/.test(meta.updated)) throw new Error(`posts/${f}: updated must look like 2026-12-16`);
   if (meta.image && !meta.image_alt) throw new Error(`posts/${f}: add image_alt to say what the post image shows`);
   const words = body.replace(/^:::.*$/gm, '').replace(/!\[[^\]]*\]\([^)]*\)/g, '').split(/\s+/).filter(Boolean).length;
-  return { ...meta, slug, file: f, draft: meta.draft === 'true', html: markdown(body, `posts/${f}`), words };
+  const html = markdown(body, `posts/${f}`);
+  const images = [...html.matchAll(/<figure class="post-fig"><img src="([^"]+)"/g)].map((m) => m[1]);
+  return { ...meta, slug, file: f, draft: meta.draft === 'true', html, words, images, shareImage: meta.image || images[0] };
 }).filter((p) => REVIEW || !p.draft).sort((a, b) => b.date.localeCompare(a.date)) : [];
+
+// A link to a blog post that isn't live yet keeps its words and loses the link,
+// so a batch of posts can go live without dead links.
+{
+  const live = new Set(posts.map((p) => p.slug));
+  for (const p of posts) p.html = p.html.replace(/<a href="\/blog\/([a-z0-9-]+)\/(#[^"]*)?">([\s\S]*?)<\/a>/g, (m, slug, hash, text) => {
+    if (live.has(slug) || slug === 'topic') return m;
+    console.warn(`posts/${p.file}: the link to /blog/${slug}/ was left as plain text, because that post isn't live`);
+    return text;
+  });
+}
 
 // ------------------------------------------------------------------ blocks --
 const vars = {
@@ -447,14 +480,15 @@ function toc(html) {
   return `<nav class="toc" aria-label="In this post"><p class="toc__title">In this post</p><ol>${hs.map(([, id, t]) => `<li><a href="#${id}">${t}</a></li>`).join('')}</ol></nav>`;
 }
 function postPage(p) {
-  const related = posts.filter((x) => x.slug !== p.slug && x.topic === p.topic).slice(0, 2);
+  const others = posts.filter((x) => x.slug !== p.slug);
+  const related = [...others.filter((x) => x.topic === p.topic), ...others.filter((x) => x.topic !== p.topic)].slice(0, 3);
   const url = `${site.url}/blog/${p.slug}/`, topic = TOPICS[p.topic];
   const person = { '@type': 'Person', '@id': `${site.url}/#johnny`, name: 'Johnny Nel', url: site.url + '/', sameAs: [site.youtubeUrl] };
   const qa = faqs(p.html);
   const graph = [
     { '@type': 'BlogPosting', '@id': `${url}#post`, headline: p.title, description: p.description,
       datePublished: p.date, dateModified: p.updated || p.date, mainEntityOfPage: url, inLanguage: 'en',
-      author: person, publisher: person, image: site.url + (p.image || '/assets/og.jpg'),
+      author: person, publisher: person, image: [...new Set([p.shareImage || '/assets/og.jpg', ...p.images])].map((x) => site.url + x),
       wordCount: p.words, articleSection: topic.name, ...(p.keywords ? { keywords: p.keywords } : {}) },
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: site.url + '/' },
@@ -501,13 +535,14 @@ for (const [slug, t] of Object.entries(TOPICS)) {
 }
 for (const p of posts) {
   const { body, ld } = postPage(p);
-  const html = shell({ title: `${p.title} | Johnny Nel`, description: p.description, body, extraHead: `<meta property="article:published_time" content="${p.date}"><meta property="article:modified_time" content="${p.updated || p.date}"><meta property="article:author" content="Johnny Nel"><meta name="author" content="Johnny Nel"><script type="application/ld+json">${ld}</script>` });
-  write(`blog/${p.slug}/index.html`, render(html, { path: `/blog/${p.slug}/`, nav: 'blog', og_type: 'article', og_image: p.image }));
-  if (!p.draft) urls.push({ loc: `/blog/${p.slug}/`, lastmod: p.updated || p.date });
+  const title = p.seo_title || (p.title.length > 47 ? p.title : `${p.title} | Johnny Nel`);
+  const html = shell({ title, description: p.description, body, extraHead: `<meta property="article:published_time" content="${p.date}"><meta property="article:modified_time" content="${p.updated || p.date}"><meta property="article:author" content="Johnny Nel"><meta name="author" content="Johnny Nel"><script type="application/ld+json">${ld}</script>` });
+  write(`blog/${p.slug}/index.html`, render(html, { path: `/blog/${p.slug}/`, nav: 'blog', og_type: 'article', og_image: p.shareImage }));
+  if (!p.draft) urls.push({ loc: `/blog/${p.slug}/`, lastmod: p.updated || p.date, images: p.images });
 }
 write('404.html', render(shell({ title: 'Page not found | Johnny Nel', description: 'This page is not on johnnynel.com, so try the blog or the brand kit instead.', body: `<section class="paper blog-head" style="min-height:60svh"><div class="wrap"><h1 class="h2">That page isn't here</h1><p class="lede">It may have moved. The <a class="text-link" href="/blog/">blog</a> and the <a class="text-link" href="/brand-kit/">brand kit</a> are good places to start.</p></div></section>` }), { path: '/404.html' }).replace('<link rel="canonical"', '<meta name="robots" content="noindex"><link rel="canonical"'));
 
-write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${site.url}${u.loc}</loc><lastmod>${u.lastmod}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls.map((u) => `  <url><loc>${site.url}${u.loc}</loc><lastmod>${u.lastmod}</lastmod>${(u.images || []).map((x) => `<image:image><image:loc>${site.url}${x}</image:loc></image:image>`).join('')}</url>`).join('\n')}\n</urlset>\n`);
 write('robots.txt', REVIEW ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
 const pub = posts.filter((p) => !p.draft);
 write('blog/feed.xml', `<?xml version="1.0" encoding="UTF-8"?>

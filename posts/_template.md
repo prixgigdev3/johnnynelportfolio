@@ -40,6 +40,12 @@ Every word in these is real text on the page, so Google and AI search tools can 
 Two or three sentences that answer the post's question directly. AI search tools tend to quote this.
 :::
 
+:::callout Optional title
+A lighter note box for a warning or an aside, written as normal paragraphs.
+:::
+
+Also available, each closed by a ::: line: :::cards (a grid of short cards), :::compare (two cards side by side, the first one green and the second red), :::bars (- **Label:** 88.1%, bar widths come from the numbers), :::flow (three steps in a row on desktop), :::checklist (ticked lines). List items can be written "Left | right" or "**Left:** right".
+
 | Column | Column | Column |
 | --- | --- | --- |
 | Row name | A cell | A cell |
@@ -50,7 +56,7 @@ Put an image on a line of its own, with alt text and an optional caption in quot
 
 ![What the slide shows, in plain words](/assets/blog/your-post-slug/slide-04.webp "An optional caption under the picture")
 
-Save slides as /assets/blog/<post slug>/slide-<number>.webp, using the slide's number in its deck. Every word on a slide must also be in the text around it, because Google reads the text and not the picture. Until a slide is saved there, the review build shows a box in its place and the public build stops with an error.
+Save slides as /assets/blog/<post slug>/slide-<number>.webp, with a copy 800 pixels wide named slide-<number>-800.webp for phones, using the slide's number in its deck. Every word on a slide must also be in the text around it, because Google reads the text and not the picture. Until a slide is saved there, the review build shows a box in its place and the public build stops with an error.
 
 ## Quick answers
 
@@ -61,4 +67,5 @@ A direct answer in one or two sentences. The questions under this heading become
 Files that start with an underscore, like this one, are never published.
 Delete the draft line, or set it to false, when the post is ready to go live.
 The topic must be one of: ai-native-business, ai-agents-for-business, autonomous-business, ai-employees-and-automation, ai-tools-and-updates.
+A post with no image uses its first slide as the picture when it's shared. Titles over 47 characters drop " | Johnny Nel" from the browser tab title, or set seo_title to choose it. A link to a blog post that isn't live yet shows as plain text until that post goes live.
 Posts show "By Johnny Nel", breadcrumbs and the article data for Google by themselves, so they don't need writing in.
