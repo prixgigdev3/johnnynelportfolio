@@ -1354,7 +1354,10 @@ html.lenis, html.lenis body { height: auto; }
 .ytl .points { list-style: none; padding: 0 0 .5rem; margin: 1rem 0 0; display: flex; gap: .5rem; background: none; border-radius: 0; overflow-x: auto; scroll-snap-type: x mandatory; }
 .ytl .points li, .ytl .points li:first-child:nth-last-child(odd) { flex: 0 0 min(27rem, 82vw); scroll-snap-align: start; grid-column: auto; background: var(--y-bg); color: var(--y-text); border: 1px solid var(--y-line); border-radius: 12px; padding: 1rem 1.25rem 1.25rem; display: block; }
 .ytl .points li::before { content: "Johnny Nel | AI for Founders"; display: flex; align-items: center; gap: .6rem; margin-bottom: .8rem; font-size: .75rem; color: var(--y-soft);
-  padding-left: 2.1rem; min-height: 1.5rem; background: url("https://yt3.googleusercontent.com/Nwi0yZ5F7428_uqxyOnwUOdELE0iNbGoGm4ybEBnwjuXfkeyLFQj_WdsGpQsiHYEDIS3dVB7KzQ=s88-c-k-c0x00ffffff-no-rj") 0 50% / 1.5rem 1.5rem no-repeat; border-radius: 0; }
+  padding-left: 2.1rem; min-height: 1.5rem; }
+/* His photo in a round frame, as on a YouTube post */
+.ytl .points li { position: relative; }
+.ytl .points li::after { content: ""; position: absolute; left: 1.25rem; top: 1rem; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: url("https://yt3.googleusercontent.com/Nwi0yZ5F7428_uqxyOnwUOdELE0iNbGoGm4ybEBnwjuXfkeyLFQj_WdsGpQsiHYEDIS3dVB7KzQ=s88-c-k-c0x00ffffff-no-rj") 50% 50% / cover no-repeat; }
 .ytl .points .h3 { margin: 0 0 .4rem; font-family: "Roboto", Arial, sans-serif; font-size: .95rem; font-weight: 500; letter-spacing: 0; color: var(--y-text); }
 .ytl .points p { margin: 0; font-size: .875rem; line-height: 1.43; color: var(--y-text); }
 
