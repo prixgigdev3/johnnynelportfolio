@@ -1145,5 +1145,8 @@ body.home { background: transparent; }
   .js-c3 .bk .c3__card { padding: 12px 16px; border-radius: 18px; }
   .js-c3 .bk .c3__card .bk__label { font-size: 12px; margin-bottom: 4px; }
   .js-c3 .bk .c3__card p:not(.bk__label) { font-size: 12px; line-height: 1.33; letter-spacing: -.12px; }
-  .js-c3 .bk .bk__way { padding: 16px 24px; }
+  .js-c3 .bk .bk__way { padding: 16px 20px; }
+  .js-c3 .bk .bk__way .bk__label { font-size: 12px; }
+  .js-c3 .bk .bk__way p:not(.bk__label) { font-size: 14px; line-height: 1.43; letter-spacing: -.224px; margin-bottom: 12px; }
+  .js-c3 .bk .bk__ways { gap: 8px; }
 }
