@@ -219,7 +219,7 @@ function brandStrip() {
 
 // YouTube channel layout for the Brand kit page (Johnny, Dec 23: "make it almost a duplicate").
 const ytAvatar = 'https://yt3.googleusercontent.com/Nwi0yZ5F7428_uqxyOnwUOdELE0iNbGoGm4ybEBnwjuXfkeyLFQj_WdsGpQsiHYEDIS3dVB7KzQ=s900-c-k-c0x00ffffff-no-rj';
-const ytBanner = 'https://i.ytimg.com/vi/erh6a0lv39I/maxresdefault.jpg';
+const ytBanner = '/assets/kit-banner.jpg';
 const icoSubs = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0-6a2 2 0 1 1 0 4 2 2 0 0 1 0-4Zm8 6a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm0-4a1 1 0 1 1 0 2 1 1 0 0 1 0-2ZM9 13c-3.3 0-7 1.6-7 4.5V20h14v-2.5C16 14.6 12.3 13 9 13Zm5 5H4v-.5c0-1.3 2.6-2.5 5-2.5s5 1.2 5 2.5v.5Zm3-5c-.6 0-1.2.1-1.8.2.9.8 1.6 1.9 1.8 3.3H22v-.9c0-1.6-2.4-2.6-5-2.6Z"/></svg>';
 const icoVids = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v14h18V5H3Zm16 12H5V7h14v10Zm-9-8v6l5-3-5-3Z"/></svg>';
 const icoLink = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.4 7.6 16 6a4 4 0 1 1 5.7 5.7l-3 3a4 4 0 0 1-5.6 0l1.4-1.4a2 2 0 0 0 2.8 0l3-3A2 2 0 1 0 17.4 7.5l-1.6 1.5-1.4-1.4Zm-4.8 8.8L8 18a2 2 0 1 1-2.8-2.8l3-3a2 2 0 0 1 2.8 0l1.4-1.4a4 4 0 0 0-5.6 0l-3 3A4 4 0 1 0 9.4 19.4l1.6-1.6-1.4-1.4Z"/><path d="m8.5 14.1 5.6-5.6 1.4 1.4-5.6 5.6z"/></svg>';
