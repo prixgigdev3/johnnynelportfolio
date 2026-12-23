@@ -195,6 +195,28 @@ const personLd = JSON.stringify({
   memberOf: { '@type': 'Organization', name: 'Scale Autonomously', url: site.skoolUrl },
 });
 
+
+// Brands that reached out (Brand kit). The real list lives in data/brands-public.json,
+// which is only added once Johnny has confirmed which brands may be shown. Until then
+// the strip shows numbered stand-in tiles, so no brand name or logo goes public early.
+const brandsFile = path.join(path.dirname(new URL(import.meta.url).pathname), 'data', 'brands-public.json');
+const brandsPublic = fs.existsSync(brandsFile) ? JSON.parse(fs.readFileSync(brandsFile, 'utf8')) : null;
+function brandTile(b) {
+  return b.logo
+    ? `<li class="brand-tile"><img src="/assets/brands/${esc(b.logo)}" alt="${esc(b.name)}" loading="lazy" decoding="async"></li>`
+    : `<li class="brand-tile brand-tile--stand-in" aria-hidden="true"><span>Logo ${b.n}</span></li>`;
+}
+function brandStrip() {
+  const list = brandsPublic || Array.from({ length: 24 }, (_, i) => ({ n: i + 1 }));
+  const half = Math.ceil(list.length / 2);
+  const rows = [list.slice(0, half), list.slice(half)];
+  return rows.map((row, i) => {
+    const tiles = row.map(brandTile).join('');
+    const dup = row.map(brandTile).join('').replace(/<li class="brand-tile"/g, '<li class="brand-tile" aria-hidden="true"').replace(/ alt="[^"]*"/g, ' alt=""');
+    return `<div class="brand-row${i ? ' brand-row--back' : ''}"><ul class="brand-track">${tiles}${dup}</ul></div>`;
+  }).join('\n');
+}
+
 const blocks = {
   'person-jsonld': `<script type="application/ld+json">${personLd}</script>`,
   'cover-stats': `<ul class="stats" data-sc-cue="0 0.8 0" aria-label="What I've built so far">${[
@@ -207,6 +229,12 @@ const blocks = {
     [topVideo.views, 'views on my top video', 1], [brandVideos.length, `videos past ${site.brandKitMinViews.toLocaleString('en-US')} views`, 1]], 'kit-stat')}</ul>
     <p class="kit-source">From YouTube's public counts, last updated ${fmtDate(channel.updated)}.</p>`,
   'latest-videos': byNewest.slice(0, 3).map((v) => videoCard(v)).join('\n'),
+  'kit-channel': `<div class="yt-channel">
+    <img class="yt-channel__avatar" src="/assets/footer/johnny.webp" alt="" width="624" height="1189">
+    <div class="yt-channel__meta"><p class="yt-channel__name">Johnny Nel</p>
+    <p class="yt-channel__line"><span>${esc(channel.handle)}</span><span>${shortText(channel.subscribers)} subscribers</span><span>${channel.videos} videos</span></p></div></div>`,
+  'kit-brands': brandStrip(),
+  'kit-brands-count': brandsPublic ? String(brandsPublic.length) : '',
   'brand-videos': `<div class="vgrid">${brandVideos.map((v) => videoCard(v)).join('\n')}</div>`,
   'latest-posts': postList(posts.slice(0, 3)),
 };

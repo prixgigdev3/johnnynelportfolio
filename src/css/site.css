@@ -1247,3 +1247,97 @@ html.lenis, html.lenis body { height: auto; }
   .close .close__name { top: 27%; font-size: 26vw; }
   .close__me::after { background: linear-gradient(90deg, #020203 0%, rgb(2 2 3 / .9) 7%, rgb(2 2 3 / 0) 26%, rgb(2 2 3 / 0) 74%, rgb(2 2 3 / .9) 93%, #020203 100%); }
 }
+
+/* ============================================================ brand kit ==
+   YouTube look and feel (Johnny, Dec 23): the Brand kit page promotes the
+   channel, so it takes YouTube's dark theme: near-black #0f0f0f ground,
+   #212121 surfaces, white text with #aaa secondary text, Roboto, red pill
+   buttons, filter chips, rounded thumbnails and a black views badge. Only
+   this page changes; the nav and the footer keep their shared structure. */
+@font-face { font-family: "Roboto"; src: url("/assets/fonts/roboto-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+.kit-yt { --yt-bg: #0f0f0f; --yt-raised: #212121; --yt-raised-2: #272727; --yt-line: rgb(255 255 255 / .1); --yt-text: #f1f1f1; --yt-soft: #aaa; --yt-red: #ff0033; --yt-red-hi: #ff3355;
+  background: var(--yt-bg); color: var(--yt-text); font-family: "Roboto", "Helvetica Neue", Arial, sans-serif; }
+.kit-yt main { background: var(--yt-bg); }
+.kit-yt .h2, .kit-yt .h3, .kit-yt h1, .kit-yt h2, .kit-yt h3 { font-family: "Roboto", "Helvetica Neue", Arial, sans-serif; font-weight: 700; letter-spacing: -.02em; }
+.kit-yt .lede, .kit-yt .sc-body { color: var(--yt-soft); }
+.kit-yt .section, .kit-yt .paper, .kit-yt .ink, .kit-yt .ink-2 { background: var(--yt-bg); color: var(--yt-text); --sc-ink: var(--yt-text); --sc-ink-soft: var(--yt-soft); }
+.kit-yt .section { padding-block: clamp(3.5rem, 2rem + 5vw, 6.5rem); border-top: 1px solid var(--yt-line); }
+.kit-yt .button { font-family: "Roboto", "Helvetica Neue", Arial, sans-serif; font-weight: 500; border-radius: 999px; }
+.kit-yt .button--amber { background: var(--yt-red); color: #fff; box-shadow: none; }
+.kit-yt .button--amber:hover { background: var(--yt-red-hi); }
+.kit-yt .button--line { border: 0; background: var(--yt-raised-2); color: var(--yt-text); }
+.kit-yt .button--line:hover { background: #3f3f3f; }
+
+/* Channel header */
+.kit-yt .kit-hero { background: var(--yt-bg); padding-top: calc(var(--nav-h) + clamp(3rem, 6vw, 5rem)); }
+.yt-channel { display: flex; align-items: center; gap: clamp(1rem, 2.5vw, 1.6rem); margin-bottom: clamp(1.8rem, 4vw, 2.6rem); }
+.kit-yt .yt-channel__avatar { flex: none; width: clamp(5.5rem, 12vw, 10rem); height: clamp(5.5rem, 12vw, 10rem); max-width: none; aspect-ratio: 1; border-radius: 50%; object-fit: cover; object-position: 50% 4%; background: #000; box-shadow: 0 0 0 1px var(--yt-line); }
+.yt-channel__name { margin: 0; font-size: clamp(1.8rem, 1.2rem + 2vw, 2.8rem); font-weight: 700; letter-spacing: -.02em; line-height: 1.1; }
+.yt-channel__line { margin: .45rem 0 0; display: flex; flex-wrap: wrap; gap: .2rem .55rem; color: var(--yt-soft); font-size: .95rem; }
+.yt-channel__line span + span::before { content: "·"; margin-right: .55rem; }
+.kit-yt .kit-hero .h2 { font-size: clamp(2rem, 1.2rem + 3.2vw, 3.6rem); line-height: 1.08; max-width: 18em; }
+.kit-yt .kit-hero .lede { max-width: 44em; }
+.yt-chips { display: flex; gap: .6rem; margin-top: 2rem; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-bottom: .2rem; }
+.yt-chips::-webkit-scrollbar { display: none; }
+.yt-chips a { flex: none; padding: .5rem .9rem; border-radius: 8px; background: var(--yt-raised-2); color: var(--yt-text); font-size: .9rem; font-weight: 500; text-decoration: none; }
+.yt-chips a:first-child { background: var(--yt-text); color: var(--yt-bg); }
+.yt-chips a:hover { background: #3f3f3f; color: var(--yt-text); }
+.kit-yt .kit-stat { background: var(--yt-raised); border-radius: 12px; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; border: 0; }
+.kit-yt .kit-stat b { font-family: "Roboto", "Helvetica Neue", Arial, sans-serif; font-weight: 700; letter-spacing: -.02em; }
+.kit-yt .kit-stat > span, .kit-yt .kit-source { color: var(--yt-soft); }
+
+/* Brands that have reached out: two rows of logo tiles drift in opposite
+   directions, CSS only, pausing on hover; the edges fade into the page. */
+.kit-brands .wrap { text-align: center; }
+.kit-brands .h2 { max-width: 20em; margin-inline: auto; }
+.kit-brands .lede { max-width: 40em; margin-inline: auto; }
+.brand-strip { margin-top: clamp(2rem, 4vw, 3rem); display: grid; gap: .9rem; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.brand-track { display: flex; gap: .9rem; width: max-content; list-style: none; margin: 0; padding: 0; animation: brand-drift 70s linear infinite; }
+.brand-row--back .brand-track { animation-direction: reverse; animation-duration: 80s; }
+.brand-strip:hover .brand-track { animation-play-state: paused; }
+.brand-tile { flex: none; width: clamp(9rem, 12vw, 11.5rem); height: clamp(4.6rem, 6vw, 5.6rem); border-radius: 12px; background: #f6f6f6; display: grid; place-items: center; padding: .9rem 1.2rem; }
+.brand-tile img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+.brand-tile--stand-in { background: var(--yt-raised); border: 1px dashed rgb(255 255 255 / .18); }
+.brand-tile--stand-in span { color: var(--yt-soft); font-size: .85rem; font-weight: 500; letter-spacing: .02em; }
+@keyframes brand-drift { to { transform: translateX(calc(-50% - .45rem)); } }
+@media (prefers-reduced-motion: reduce) { .brand-track { animation: none; } .brand-strip { overflow-x: auto; } }
+
+/* What a brand gets */
+.kit-yt .points { background: transparent; gap: .9rem; border-radius: 0; }
+.kit-yt .points li, .kit-yt .points li:first-child:nth-last-child(odd) { background: var(--yt-raised); border-radius: 12px; }
+.kit-yt .points p { color: var(--yt-soft); }
+
+/* Videos as a YouTube grid */
+.kit-yt .vgrid { gap: 2.2rem 1rem; }
+.kit-yt .vcard { gap: .7rem; }
+.kit-yt .yt { border-radius: 12px; }
+.kit-yt .yt__play { display: none; }
+.kit-yt .yt__views { right: .5rem; bottom: .5rem; height: auto; padding: .2rem .45rem; border-radius: 4px; background: rgb(0 0 0 / .8); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; border: 0; font-size: .78rem; font-weight: 500; color: #fff; }
+.kit-yt .vcard h3 { font-size: 1rem; font-weight: 500; line-height: 1.4; letter-spacing: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.kit-yt .vcard p { color: var(--yt-soft); font-size: .88rem; }
+.kit-yt .yt button:focus-visible { outline-color: var(--yt-red); border-radius: 12px; }
+
+/* How a partnership works, as a playlist */
+.kit-yt .steps { gap: .6rem; counter-reset: step; }
+.kit-yt .steps li { border: 0; background: var(--yt-raised); border-radius: 12px; padding: 1.1rem 1.3rem; }
+.kit-yt ol.steps li { counter-increment: step; }
+.kit-yt ol.steps b::before { content: counter(step); display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem; margin-right: .7rem; border-radius: 50%; background: var(--yt-red); color: #fff; font-size: .85rem; font-weight: 700; }
+.kit-yt .steps li p { color: var(--yt-soft); }
+.kit-yt .nda { border-color: var(--yt-line); background: var(--yt-raised); border-radius: 12px; color: var(--yt-soft); }
+
+/* Questions */
+.kit-yt .faq details { background: var(--yt-raised); border: 0; border-radius: 12px; color: var(--yt-text); }
+.kit-yt .faq summary::after { color: var(--yt-red); }
+.kit-yt .faq details p { color: var(--yt-soft); }
+
+/* Footer: same layout as home, YouTube colours. */
+.kit-yt .close__card { background: #f1f1f1; }
+.kit-yt .close__line { font-family: "Roboto", "Helvetica Neue", Arial, sans-serif; font-weight: 700; letter-spacing: -.02em; }
+.kit-yt .close__me, .kit-yt .close::before, .kit-yt .close__me::after { --close-ink: #0f0f0f; }
+@media (max-width: 760px) {
+  .kit-yt .steps li { grid-template-columns: 1fr; gap: .4rem; }
+  .yt-channel__line { font-size: .85rem; }
+}
+.kit-yt .pill--cta { background: var(--yt-red); color: #fff; box-shadow: 0 6px 20px rgb(255 0 51 / .3); }
+.kit-yt .pill--cta:hover { background: var(--yt-red-hi); }
