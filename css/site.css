@@ -1410,3 +1410,10 @@ html.lenis, html.lenis body { height: auto; }
 .kit-yt .button--red:hover { background: #cc0029; color: #fff; }
 /* The footer runs edge to edge, outside the channel page's centred column */
 .ytl > section.close { width: 100%; max-width: none; margin-inline: 0; }
+/* Brand kit: no floating name or Join pills (Johnny, Dec 23). On phones the page
+   links sit at the bottom, so the top needs no room for a menu. */
+.kit-yt .nav .pill--name, .kit-yt .nav .pill--cta { display: none; }
+@media (max-width: 760px) {
+  .kit-yt .ytl-head { padding-top: 1rem; }
+  .ytl [id] { scroll-margin-top: 1rem; }
+}
