@@ -1339,3 +1339,5 @@ html.lenis, html.lenis body { height: auto; }
   .kit-yt .steps li { grid-template-columns: 1fr; gap: .4rem; }
   .yt-channel__line { font-size: .85rem; }
 }
+.kit-yt .pill--cta { background: var(--yt-red); color: #fff; box-shadow: 0 6px 20px rgb(255 0 51 / .3); }
+.kit-yt .pill--cta:hover { background: var(--yt-red-hi); }
