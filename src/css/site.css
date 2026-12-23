@@ -1335,7 +1335,7 @@ html.lenis, html.lenis body { height: auto; }
 /* Brands that have reached out */
 .ytl .brand-strip { margin-top: 1rem; display: grid; gap: .6rem; overflow: hidden;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
-.brand-track { display: flex; gap: .6rem; width: max-content; list-style: none; margin: 0; padding: 0; animation: brand-drift 70s linear infinite; }
+.brand-track { --gap: 3.25rem; display: flex; gap: var(--gap); align-items: center; width: max-content; list-style: none; margin: 0; padding: 0; animation: brand-drift 70s linear infinite; }
 .brand-row--back .brand-track { animation-direction: reverse; animation-duration: 80s; }
 .brand-strip:hover .brand-track { animation-play-state: paused; }
 .brand-tile { flex: none; width: 10rem; height: 5rem; border-radius: 12px; background: #fff; border: 1px solid rgb(0 0 0 / .1); display: grid; place-items: center; padding: .8rem 1.1rem; box-sizing: border-box; }
@@ -1343,7 +1343,11 @@ html.lenis, html.lenis body { height: auto; }
 .brand-tile img { position: absolute; left: 1.1rem; top: .8rem; display: block; width: calc(100% - 2.2rem); height: calc(100% - 1.6rem); max-width: none; object-fit: contain; }
 .brand-tile--stand-in { background: var(--y-chip); border: 1px dashed var(--y-line); }
 .brand-tile--stand-in span { color: var(--y-soft); font-size: .8rem; font-weight: 500; }
-@keyframes brand-drift { to { transform: translateX(calc(-50% - .3rem)); } }
+/* Logos sit straight on the page: no box, border or shadow */
+.brand-logo { --lg: 1; flex: none; width: calc(var(--cw) * var(--lg) * 1rem); height: 3.5rem; display: flex; align-items: center; }
+.brand-logo span { position: relative; display: block; width: 100%; height: calc(var(--ch) * var(--lg) * 1rem); }
+.brand-logo img { position: absolute; left: calc(var(--ix) * var(--lg) * 1rem); top: calc(var(--iy) * var(--lg) * 1rem); width: calc(var(--iw) * var(--lg) * 1rem); height: calc(var(--ih) * var(--lg) * 1rem); max-width: none; display: block; object-fit: fill; }
+@keyframes brand-drift { to { transform: translateX(calc(-50% - var(--gap) / 2)); } }
 @media (prefers-reduced-motion: reduce) { .brand-track { animation: none; } .ytl .brand-strip { overflow-x: auto; } }
 
 /* What a brand gets, as channel posts */
@@ -1395,6 +1399,12 @@ html.lenis, html.lenis body { height: auto; }
   .ytl-shelf-wrap { padding: 1.75rem 0 0; }
   .ytl-card { flex-basis: 13.125rem; }
   .brand-tile { width: 8.5rem; height: 4.25rem; }
+  .brand-track { --gap: 2.25rem; }
+  .brand-logo { --lg: .82; height: 3rem; }
 }
 /* Tabs and #links on the Brand kit page land with the heading clear of the floating menu. */
 .ytl [id] { scroll-margin-top: calc(var(--nav-h) + 1.25rem); }
+/* Brand kit footer: white panel, YouTube-red call to action (Johnny, Dec 23) */
+.kit-yt .close__card { background: #fff; }
+.kit-yt .button--red { background: var(--y-red); color: #fff; box-shadow: none; }
+.kit-yt .button--red:hover { background: #cc0029; color: #fff; }

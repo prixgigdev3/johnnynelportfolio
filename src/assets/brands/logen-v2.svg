@@ -1,4 +1,4 @@
-<svg stroke="#111111" xmlns="http://www.w3.org/2000/svg" id="site-header-logo" viewbox="0 0 48 48" class="lg2-logo w-full h-full" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<svg stroke="#111111" xmlns="http://www.w3.org/2000/svg" id="site-header-logo" viewBox="0 0 48 48" width="48" height="48" class="lg2-logo w-full h-full" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
   
   <path d="M17 14L8 24L17 34" stroke-width="4.5"></path>
   <path d="M31 14L40 24L31 34" stroke-width="4.5"></path>

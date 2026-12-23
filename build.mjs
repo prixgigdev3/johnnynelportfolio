@@ -202,9 +202,19 @@ const personLd = JSON.stringify({
 const brandsFile = path.join(path.dirname(new URL(import.meta.url).pathname), 'data', 'brands-public.json');
 const brandsPublic = fs.existsSync(brandsFile) ? JSON.parse(fs.readFileSync(brandsFile, 'utf8')) : null;
 function brandTile(b) {
-  return b.logo
-    ? `<li class="brand-tile"><img src="/assets/brands/${esc(b.logo)}" alt="${esc(b.name)}" loading="lazy" decoding="async"></li>`
-    : `<li class="brand-tile brand-tile--stand-in" aria-hidden="true"><span>Logo ${b.n}</span></li>`;
+  if (!b.logo) return `<li class="brand-tile brand-tile--stand-in" aria-hidden="true"><span>Logo ${b.n}</span></li>`;
+  // Even out how big each logo looks: wide wordmarks get less height, symbols more,
+  // sized from the logo's own drawn area (empty margins in the file are cut off).
+  const [x0, y0, x1, y1] = b.box || [0, 0, 1, 1];
+  const ar = b.ar || 3;
+  const A = ar * (x1 - x0) / (y1 - y0);
+  let ch = Math.min(2.3, Math.max(1.05, 2.4 * Math.pow(A, -0.55)));
+  let cw = ch * A;
+  if (cw > 9.5) { cw = 9.5; ch = cw / A; }
+  const iw = cw / (x1 - x0), ih = ch / (y1 - y0);
+  const r = n => +n.toFixed(3);
+  const st = `--cw:${r(cw)};--ch:${r(ch)};--iw:${r(iw)};--ih:${r(ih)};--ix:${r(-x0 * iw)};--iy:${r(-y0 * ih)}`;
+  return `<li class="brand-logo" style="${st}"><span><img src="/assets/brands/${esc(b.logo)}" alt="${esc(b.name)}" loading="lazy" decoding="async"></span></li>`;
 }
 function brandStrip() {
   const list = brandsPublic || Array.from({ length: 24 }, (_, i) => ({ n: i + 1 }));
@@ -212,7 +222,7 @@ function brandStrip() {
   const rows = [list.slice(0, half), list.slice(half)];
   return rows.map((row, i) => {
     const tiles = row.map(brandTile).join('');
-    const dup = row.map(brandTile).join('').replace(/<li class="brand-tile"/g, '<li class="brand-tile" aria-hidden="true"').replace(/ alt="[^"]*"/g, ' alt=""');
+    const dup = row.map(brandTile).join('').replace(/<li class="(brand-[a-z-]+[^"]*)"/g, '<li class="$1" aria-hidden="true"').replace(/ alt="[^"]*"/g, ' alt=""');
     return `<div class="brand-row${i ? ' brand-row--back' : ''}"><ul class="brand-track">${tiles}${dup}</ul></div>`;
   }).join('\n');
 }
