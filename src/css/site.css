@@ -1402,3 +1402,5 @@ html.lenis, html.lenis body { height: auto; }
   .ytl-card { flex-basis: 13.125rem; }
   .brand-tile { width: 8.5rem; height: 4.25rem; }
 }
+/* Tabs and #links on the Brand kit page land with the heading clear of the floating menu. */
+.ytl [id] { scroll-margin-top: calc(var(--nav-h) + 1.25rem); }
