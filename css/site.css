@@ -1123,3 +1123,27 @@ body.home { background: transparent; }
   .js-c3 .c3__card p { font-size: 12px; }
   .js-c3 .c3__thumbs { display: none; }
 }
+
+/* Work with me, Apple rules (from Apple's DESIGN.md): cards are flat glass
+   with a hairline and no drop shadow, an 8px grid, 18px card radius, 8px
+   radius on inline images, sentence-case 14px/600 labels, 14px/1.43 captions
+   with tight tracking, pill buttons that press in to 95%. The amber accent,
+   serif headings and blue glow stay, as chosen for the site. */
+.bk .c3__card, .bk .bk__way { background: rgb(255 255 255 / .06); border: 1px solid rgb(255 255 255 / .12);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .14); }
+.bk .c3__card { padding: 16px 24px 20px; border-radius: 18px; }
+.bk .bk__way { padding: 32px; border-radius: 18px; }
+.bk .bk__label { font-size: 14px; font-weight: 600; line-height: 1.29; letter-spacing: -.224px; text-transform: none; color: var(--amber-hi); }
+.bk .c3__card .bk__label { margin-bottom: 8px; }
+.bk .c3__card p:not(.bk__label) { font-size: 14px; line-height: 1.43; letter-spacing: -.224px; }
+.bk .c3__thumbs { gap: 8px; margin-top: 12px; }
+.bk .c3__thumbs img { border-radius: 8px; }
+.bk .bk__way p:not(.bk__label) { line-height: 1.47; letter-spacing: -.374px; }
+.bk .button { transition: background-color .2s, color .2s, border-color .2s, transform .12s; }
+.bk .button:active { transform: scale(.95); }
+@media (max-width: 900px) {
+  .js-c3 .bk .c3__card { padding: 12px 16px; border-radius: 18px; }
+  .js-c3 .bk .c3__card .bk__label { font-size: 12px; margin-bottom: 4px; }
+  .js-c3 .bk .c3__card p:not(.bk__label) { font-size: 12px; line-height: 1.33; letter-spacing: -.12px; }
+  .js-c3 .bk .bk__way { padding: 16px 24px; }
+}
