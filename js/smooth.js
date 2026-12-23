@@ -22,7 +22,7 @@
     var t = document.getElementById(a.getAttribute('href').slice(1));
     if (!t) return;
     e.preventDefault();
-    if (lenis) lenis.scrollTo(t, { offset: 0, duration: 1.2 });
+    if (lenis) lenis.scrollTo(t, { offset: -(parseFloat(getComputedStyle(t).scrollMarginTop) || 0), duration: 1.2 });
     else t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     history.replaceState(null, '', a.getAttribute('href'));
   });
