@@ -1467,3 +1467,17 @@ a.pill::after { top: 50%; bottom: auto; height: max(100%, 44px); transform: tran
   .nav--hidden .pill--links { transform: translateY(calc(100% + 1.5rem)); }
 }
 @media (prefers-reduced-motion: reduce) { .nav.nav--ready > *, .nav.nav--ready > .glass { transition: opacity .2s ease; } }
+
+/* ---------------------------------------------------------------- blog --
+   Posts listed like newsletter issues; the only call to action on the blog is
+   the free Scale Autonomously community (Johnny, Dec 23). */
+.join-bar { margin-top: 1.6rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; padding: 1.2rem 1.4rem; border-radius: calc(var(--radius) - 4px); background: var(--ink); color: var(--white); max-width: 52rem; }
+.join-bar p { margin: 0; flex: 1 1 22rem; color: var(--white-soft); line-height: 1.55; }
+.issues { list-style: none; margin: clamp(2rem, 4vw, 3rem) 0 0; padding: 0; display: grid; gap: 1rem; max-width: 52rem; }
+.issue a { display: grid; gap: .45rem; padding: clamp(1.3rem, 3vw, 1.8rem); border-radius: calc(var(--radius) - 4px); background: #fff; border: 1px solid rgb(11 20 40 / .1); text-decoration: none; color: var(--paper-ink); transition: border-color .2s, transform .2s; }
+.issue a:hover { border-color: rgb(11 20 40 / .28); transform: translateY(-2px); }
+.issue__no { font-family: var(--sc-font-display); font-size: 1.05rem; color: #c25f00; }
+.issue__meta { display: flex; flex-wrap: wrap; gap: .25rem 1rem; font-size: var(--t-small); color: var(--paper-soft); }
+.issue__title { font-family: var(--sc-font-display); font-size: clamp(1.6rem, 3.2vw, 2.2rem); line-height: 1.08; letter-spacing: -.01em; }
+.issue__desc { color: var(--paper-soft); line-height: 1.6; max-width: 40rem; }
+@media (max-width: 760px) { .join-bar .button { width: 100%; justify-content: center; } }
