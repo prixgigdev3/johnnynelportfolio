@@ -39,7 +39,7 @@ function stage({ length = 600, setup, frame }) {
   size(); addEventListener('resize', size);
   const trig = ST.create({ trigger: st, start: 'top top', end: () => '+=' + (small() ? length * .85 : length) + '%', pin: true, scrub: true,
     onUpdate: (s) => { target = s.progress; } });
-  let target = 0, shown = 0, visible = false;
+  let target = 0, shown = 0, visible = false, warmFrames = 0;
   const t0 = performance.now();
   // The project matrix helper: world point -> px inside the stage.
   const v = new THREE.Vector3();
@@ -54,12 +54,12 @@ function stage({ length = 600, setup, frame }) {
     ways.style.transform = `translate(-50%, ${(1 - wy) * 70}px)`;
     frame(p, time, ctx);
     renderer.render(scene, camera);
-    if (visible) requestAnimationFrame(loop);
+    if (visible || warmFrames-- > 0) requestAnimationFrame(loop);
   }
   new IntersectionObserver((es) => { const on = es[0].isIntersecting; if (on && !visible) { visible = true; requestAnimationFrame(loop); } visible = on; }, { rootMargin: '60% 0px' }).observe(sec);
   // Build the shaders and draw one frame while the page is idle, long before
   // the section arrives, so scrolling into it never stalls on the first frame.
-  const warm = () => { frame(0, 0, ctx); const go = () => { try { renderer.render(scene, camera); } catch (e) {} };
+  const warm = () => { const go = () => { if (!visible) { warmFrames = 4; requestAnimationFrame(loop); } };
     renderer.compileAsync ? renderer.compileAsync(scene, camera).then(go, go) : go(); };
   const idle = window.requestIdleCallback || ((f) => setTimeout(f, 300));
   if (document.readyState === 'complete') idle(warm); else addEventListener('load', () => idle(warm));
