@@ -1408,3 +1408,5 @@ html.lenis, html.lenis body { height: auto; }
 .kit-yt .close__card { background: #fff; }
 .kit-yt .button--red { background: var(--y-red); color: #fff; box-shadow: none; }
 .kit-yt .button--red:hover { background: #cc0029; color: #fff; }
+/* The footer runs edge to edge, outside the channel page's centred column */
+.ytl > section.close { width: 100%; max-width: none; margin-inline: 0; }
