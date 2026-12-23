@@ -1571,6 +1571,9 @@ a.pill::after { top: 50%; bottom: auto; height: max(100%, 44px); transform: tran
   .table-wrap table { min-width: 0; }
   .table-wrap th, .table-wrap td { padding: .6rem .7rem; }
   .table-wrap--c2 tbody th { width: 38%; }
-  .table-wrap--c4 table, .table-wrap--c5 table { min-width: 34rem; }
-  .table-wrap--c4, .table-wrap--c5 { background: linear-gradient(90deg, #fff 30%, transparent) left / 2rem 100% no-repeat local, linear-gradient(270deg, #fff 30%, transparent) right / 2rem 100% no-repeat local, radial-gradient(farthest-side at 100% 50%, rgb(11 20 40 / .14), transparent) right / .8rem 100% no-repeat scroll, #fff; }
+  .table-wrap--c4 table { font-size: .8125rem; }
+  .table-wrap--c4 th, .table-wrap--c4 td { padding: .55rem .5rem; }
+  .table-wrap--c4 tbody th { width: 34%; }
+  .table-wrap--c5 table { min-width: 34rem; }
+  .table-wrap--c5 { background: linear-gradient(90deg, #fff 30%, transparent) left / 2rem 100% no-repeat local, linear-gradient(270deg, #fff 30%, transparent) right / 2rem 100% no-repeat local, radial-gradient(farthest-side at 100% 50%, rgb(11 20 40 / .14), transparent) right / .8rem 100% no-repeat scroll, #fff; }
 }
