@@ -1204,8 +1204,8 @@ html.lenis, html.lenis body { height: auto; }
   font-family: var(--sc-font-display); font-weight: 400; text-transform: uppercase; line-height: .82; letter-spacing: -.01em;
   font-size: clamp(6rem, 21vw, 22rem); color: rgb(232 241 255 / .07); }
 .close__name span { display: block; }
-.close__photo { position: relative; display: block; width: auto; height: calc(100svh - var(--nav-h) - 21rem); min-height: 15rem; max-width: 70vw; object-fit: contain; object-position: top;
-  filter: brightness(.82) contrast(1.05); -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent); mask-image: linear-gradient(to bottom, #000 70%, transparent); }
+.close__photo { position: relative; display: block; width: auto; height: calc((100svh - var(--nav-h) - 21rem) * 1.9); min-height: 20rem; max-height: 84svh; max-width: 70vw; object-fit: contain; object-position: top;
+  translate: 4% 0; filter: drop-shadow(0 0 28px rgb(120 175 255 / .38)) drop-shadow(0 0 2px rgb(190 215 255 / .5)); -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent); mask-image: linear-gradient(to bottom, #000 70%, transparent); }
 .close__card { position: relative; z-index: 2; margin-top: -10svh; border-radius: 32px 32px 0 0; }
 .close .close__inner { display: grid; place-items: center; gap: 1.5rem; text-align: center; padding: clamp(2.5rem, 5vw, 3.5rem) var(--gutter) clamp(2rem, 4vw, 3rem); }
 .close__line { color: var(--paper-ink); }
@@ -1214,8 +1214,16 @@ html.lenis, html.lenis body { height: auto; }
 @media (max-width: 760px) {
   .close__me, .close__card { border-radius: 24px 24px 0 0; }
   .close__name { font-size: 30vw; padding-top: calc(var(--nav-h) + 1.5rem); }
-  .close__photo { height: calc(100svh - var(--nav-h) - 25rem); max-width: 96vw; }
+  .close__photo { height: calc((100svh - var(--nav-h) - 25rem) * 1.9); max-height: 74svh; max-width: 90vw; }
   .close .foot { padding-top: 1rem; gap: .6rem 1.2rem; }
   .close .foot nav { gap: .3rem 1rem; }
   .close__card { margin-top: -8svh; }
 }
+
+/* Johnny's footer photo is a near-black silhouette, so a soft backlight sits
+   behind his head and shoulders (amber core, blue edge) and a pale rim glow
+   follows his outline, so he and his name both read on the dark panel. */
+.close__me::before { content: ""; position: absolute; left: 50%; top: calc(var(--nav-h) + 4rem); width: min(56rem, 120vw); aspect-ratio: 1; translate: -46% 0; pointer-events: none;
+  background: radial-gradient(closest-side, rgb(255 150 60 / .42), rgb(255 120 30 / .18) 32%, rgb(40 110 210 / .3) 58%, transparent 100%); filter: blur(10px); }
+.close__name { z-index: 0; color: rgb(232 241 255 / .1); }
+.close__photo { z-index: 1; }
