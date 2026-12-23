@@ -1417,3 +1417,6 @@ html.lenis, html.lenis body { height: auto; }
   .kit-yt .ytl-head { padding-top: 1rem; }
   .ytl [id] { scroll-margin-top: 1rem; }
 }
+/* Brand kit desktop: the page menu sits centred at the top with clear space above the banner */
+.kit-yt .nav { justify-content: center; }
+@media (min-width: 761px) { .kit-yt .ytl-head { padding-top: calc(var(--nav-h) + 2rem); } }
