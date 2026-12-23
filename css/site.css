@@ -1241,8 +1241,10 @@ html.lenis, html.lenis body { height: auto; }
 .close__me::before { top: calc(var(--nav-h) + 3rem); width: min(44rem, 110vw); translate: -44% 0;
   background: radial-gradient(closest-side, rgb(150 180 230 / .16), rgb(60 100 170 / .1) 55%, transparent 100%); filter: blur(14px); }
 .close .close__photo { translate: 6% 0; filter: drop-shadow(0 0 16px rgb(200 215 240 / .22)) drop-shadow(0 0 1.5px rgb(225 235 255 / .55)); }
+.close .close__name span:last-child { letter-spacing: .14em; text-indent: .14em; }
 @media (max-width: 760px) {
   .close .close__name { top: 30%; font-size: 26vw; line-height: .86;
     -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%); }
-  .close .close__name span:last-child { letter-spacing: .06em; }
+  .close .close__name { color: rgb(220 232 255 / .11); }
+  .close .close__name span:last-child { letter-spacing: .42em; text-indent: .42em; }
 }
