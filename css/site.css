@@ -1228,4 +1228,5 @@ html.lenis, html.lenis body { height: auto; }
    both name lines are centred behind him, fading evenly at both sides.
    NEL is set larger so its line is about as wide as JOHNNY, which lets its
    N and L show either side of him without spacing the letters apart. */
-.close__name span:last-child { font-size: 1.85em; line-height: .82; letter-spacing: -.04em; }
+.close__name span:last-child { font-size: 1.3em; line-height: .84; letter-spacing: -.04em; }
+@media (max-width: 760px) { .close__name span:last-child { font-size: 1.85em; line-height: .82; } .close .close__name { top: 37%; } }
