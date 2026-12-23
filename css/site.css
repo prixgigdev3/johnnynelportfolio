@@ -1344,7 +1344,8 @@ html.lenis, html.lenis body { height: auto; }
 .brand-row--back .brand-track { animation-direction: reverse; animation-duration: 80s; }
 .brand-strip:hover .brand-track { animation-play-state: paused; }
 .brand-tile { flex: none; width: 10rem; height: 5rem; border-radius: 12px; background: #fff; border: 1px solid rgb(0 0 0 / .1); display: grid; place-items: center; padding: .8rem 1.1rem; box-sizing: border-box; }
-.brand-tile img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.brand-tile { position: relative; }
+.brand-tile img { position: absolute; left: 1.1rem; top: .8rem; display: block; width: calc(100% - 2.2rem); height: calc(100% - 1.6rem); max-width: none; object-fit: contain; }
 .brand-tile--stand-in { background: var(--y-chip); border: 1px dashed var(--y-line); }
 .brand-tile--stand-in span { color: var(--y-soft); font-size: .8rem; font-weight: 500; }
 @keyframes brand-drift { to { transform: translateX(calc(-50% - .3rem)); } }
