@@ -1449,7 +1449,8 @@ html.lenis, html.lenis body { height: auto; }
    Hides on scroll down, returns on scroll up (js/nav-hide.js). Pills are
    smaller, closer to Samsoe's, but every link keeps a 44px tap area, which is
    Apple's minimum for something you tap. */
-.pill { position: relative; height: 2.5rem; padding: 0 1rem; font-size: .875rem; }
+a.pill { position: relative; }
+.pill { height: 2.5rem; padding: 0 1rem; font-size: .875rem; }
 .pill--name { font-size: 1.2rem; }
 .pill--links { padding: 0 .25rem; }
 .pill--links a { position: relative; padding: .4rem .8rem; }
