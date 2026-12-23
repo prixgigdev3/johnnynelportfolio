@@ -29,9 +29,10 @@ draft: true
 ---
 ```
 
-3. `topic` must be one of: `ai-native-business`, `ai-agents-for-business`, `autonomous-business`, `ai-employees-and-automation`.
-4. While `draft: true` is set, the post shows only in `npm run review`. Remove that line to publish.
-5. Optional fields: `slug`, `image`, `updated`.
+3. `topic` must be one of: `ai-native-business`, `ai-agents-for-business`, `autonomous-business`, `ai-employees-and-automation`, `ai-tools-and-updates`.
+4. While `draft: true` is set, the post shows only in `npm run review`. Set it to `draft: false`, or remove the line, to publish.
+5. Optional fields: `slug`, `image` with `image_alt`, `updated`, `keywords`, `seo_title`, `invite`. `posts/_template.md` shows every designed section (stats, bars, steps, tables, slides and more).
+   Slides go in `src/assets/blog/<post slug>/slide-NN.webp`, with an 800 pixel wide copy named `slide-NN-800.webp` for phones.
 6. Every post ends with the Scale Autonomously invite automatically.
 
 The build writes the sitemap, RSS feed (`/blog/feed.xml`) and topic pages for you.
