@@ -117,7 +117,9 @@ function figure(alt, src, caption, file, { hero = false } = {}) {
   const small = src.replace(/(\.\w+)$/, '-800$1');
   const set = size && size.w > 800 && imgSize(small) ? ` srcset="${esc(small)} 800w, ${esc(src)} ${size.w}w" sizes="(max-width: 760px) 92vw, 40rem"` : '';
   const load = hero ? ' fetchpriority="high"' : ' loading="lazy"';
-  return `<figure class="post-fig${hero ? ' post-fig--hero' : ''}"><img src="${esc(src)}"${set} alt="${esc(alt)}"${dims}${load} decoding="async">${caption ? `<figcaption>${inline(caption)}</figcaption>` : ''}</figure>`;
+  // A tap opens the full-size slide, so its small text can be read on a phone.
+  const img = `<img src="${esc(src)}"${set} alt="${esc(alt)}"${dims}${load} decoding="async">`;
+  return `<figure class="post-fig${hero ? ' post-fig--hero' : ''}">${hero ? img : `<a class="post-fig__zoom" href="${esc(src)}" aria-label="Open the full-size image: ${esc(alt)}">${img}</a>`}${caption ? `<figcaption>${inline(caption)}</figcaption>` : ''}</figure>`;
 }
 const cells = (row) => row.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
 
@@ -239,7 +241,7 @@ const posts = fs.existsSync(postsDir) ? fs.readdirSync(postsDir).filter((f) => f
   if (meta.image && !meta.image_alt) throw new Error(`posts/${f}: add image_alt to say what the post image shows`);
   const words = body.replace(/^:::.*$/gm, '').replace(/!\[[^\]]*\]\([^)]*\)/g, '').split(/\s+/).filter(Boolean).length;
   const html = markdown(body, `posts/${f}`);
-  const images = [...html.matchAll(/<figure class="post-fig"><img src="([^"]+)"/g)].map((m) => m[1]);
+  const images = [...html.matchAll(/<figure class="post-fig">(?:<a [^>]*>)?<img src="([^"]+)"/g)].map((m) => m[1]);
   return { ...meta, slug, file: f, draft: meta.draft === 'true', html, words, images, shareImage: meta.image || images[0] };
 }).filter((p) => REVIEW || !p.draft).sort((a, b) => b.date.localeCompare(a.date)) : [];
 

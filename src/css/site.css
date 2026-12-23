@@ -1577,3 +1577,12 @@ a.pill::after { top: 50%; bottom: auto; height: max(100%, 44px); transform: tran
   .table-wrap--c5 table { min-width: 34rem; }
   .table-wrap--c5 { background: linear-gradient(90deg, #fff 30%, transparent) left / 2rem 100% no-repeat local, linear-gradient(270deg, #fff 30%, transparent) right / 2rem 100% no-repeat local, radial-gradient(farthest-side at 100% 50%, rgb(11 20 40 / .14), transparent) right / .8rem 100% no-repeat scroll, #fff; }
 }
+/* Slides in posts: edge to edge on phones, and a tap opens the full-size file. */
+.post-fig__zoom { display: block; position: relative; cursor: zoom-in; border-radius: 16px; }
+.post-fig__zoom::after { content: ""; position: absolute; right: .6rem; bottom: .6rem; width: 2rem; height: 2rem; border-radius: 50%; background: rgb(11 20 40 / .72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7'/%3E%3C/svg%3E") center / 1rem no-repeat; }
+.post-fig__zoom:focus-visible { outline: 2px solid #c25f00; outline-offset: 3px; }
+@media (max-width: 760px) {
+  .article__body .post-fig { margin-inline: calc(var(--gutter) * -1); }
+  .article__body .post-fig img, .article__body .post-fig__zoom { border-radius: 0; border-left: 0; border-right: 0; }
+  .article__body .post-fig figcaption { padding-inline: var(--gutter); }
+}
