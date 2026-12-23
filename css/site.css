@@ -1170,3 +1170,23 @@ html.lenis, html.lenis body { height: auto; }
     -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
   .proof__card, .out__row, .c3__card, .bk__way, .fly__step, .stat { background-color: rgb(14 26 54 / .72); }
 }
+
+/* Work with me ends on one card: the community, with the classroom shown on
+   every device. Wide card on desktop (picture left, words right), stacked on
+   phones. The picture is the product, so it carries Apple's one product
+   shadow, and it lifts and grows slightly as the card opens. */
+.bk .bk__ways { grid-template-columns: 1fr; max-width: 60rem; }
+.bk .bk__way--join { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 32px; padding: 32px; }
+.bk__shot { display: block; width: 100%; height: auto; filter: drop-shadow(rgba(0, 0, 0, .22) 3px 5px 30px);
+  transform: translateY(calc((1 - var(--wy, 1)) * 24px)) scale(calc(.94 + var(--wy, 1) * .06)); transform-origin: 50% 70%; }
+.bk__copy .h3 { margin: 8px 0 12px; }
+.bk__copy p:not(.bk__label) { margin: 0 0 24px; }
+.js-c3 .bk .bk__ways { width: min(60rem, 100% - 2 * var(--gutter)); }
+@media (max-width: 900px) {
+  .bk .bk__way--join { grid-template-columns: 1fr; gap: 16px; padding: 16px 20px 20px; }
+  .js-c3 .bk .bk__ways { bottom: 5.4rem; }
+  .bk__shot { width: 100%; margin: 0 auto; }
+  .bk__copy .h3 { margin: 4px 0 8px; }
+  .js-c3 .bk .bk__copy p:not(.bk__label) { margin-bottom: 16px; }
+  .bk__copy .button { width: 100%; }
+}

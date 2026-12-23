@@ -52,6 +52,7 @@ function stage({ length = 600, setup, frame }) {
     const wy = ease(seg(p, .78, .88));
     ways.style.opacity = wy; ways.style.visibility = wy > .01 ? 'visible' : 'hidden';
     ways.style.transform = `translate(-50%, ${(1 - wy) * 70}px)`;
+    ways.style.setProperty('--wy', wy.toFixed(3));
     frame(p, time, ctx);
     renderer.render(scene, camera);
     if (visible || warmFrames-- > 0) requestAnimationFrame(loop);
