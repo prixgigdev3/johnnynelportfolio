@@ -1423,3 +1423,24 @@ html.lenis, html.lenis body { height: auto; }
 /* Brand kit desktop: the page menu sits centred at the top with clear space above the banner */
 .kit-yt .nav { justify-content: center; }
 @media (min-width: 761px) { .kit-yt .ytl-head { padding-top: calc(var(--nav-h) + 2rem); } }
+/* Brand kit: channel numbers, logo disclaimer, ways to work with us */
+.ytl-stats { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .5rem; }
+.ytl-stats li { background: var(--y-chip); border-radius: 12px; padding: 1rem 1.1rem; display: grid; gap: .25rem; align-content: start; }
+.ytl-stats b { font-family: "Roboto Condensed", "Roboto", Arial, sans-serif; font-size: 1.75rem; font-weight: 700; line-height: 1.1; color: var(--y-text); }
+.ytl-stats span { font-size: .8125rem; line-height: 1.35; color: var(--y-soft); }
+.ytl-audience { list-style: none; padding: 0; margin: 1.25rem 0 0; display: grid; gap: .55rem; max-width: 52rem; }
+.ytl-audience li { font-size: .9rem; line-height: 1.5; color: var(--y-text); }
+.ytl-audience b { font-weight: 500; }
+.ytl-disclaimer { margin: .9rem 0 0; max-width: 46rem; font-size: .75rem; line-height: 1.45; color: var(--y-soft); }
+.ytl-offers { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.ytl-offers li { border: 1px solid var(--y-line); border-radius: 12px; padding: 1.1rem 1.25rem 1.25rem; background: var(--y-bg); }
+.ytl-offers h3 { margin: 0 0 .4rem; font-family: "Roboto", Arial, sans-serif; font-size: 1rem; font-weight: 500; color: var(--y-text); }
+.ytl-offers p { margin: 0; font-size: .875rem; line-height: 1.55; color: var(--y-soft); }
+.ytl-offer-next { margin: 1.1rem 0 0; max-width: 46rem; font-size: .9rem; line-height: 1.5; color: var(--y-text); }
+.ytl-btn--red { margin-top: 1rem; display: inline-flex; background: var(--y-red); color: #fff; }
+.ytl-btn--red:hover { background: #cc0029; color: #fff; }
+@media (max-width: 760px) {
+  .ytl-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ytl-stats li:first-child { grid-column: 1 / -1; }
+  .ytl-offers { grid-template-columns: 1fr; }
+}
