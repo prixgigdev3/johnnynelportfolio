@@ -1443,3 +1443,4 @@ html.lenis, html.lenis body { height: auto; }
   .ytl-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ytl-offers { grid-template-columns: 1fr; }
 }
+.ytl-disclaimer b { font-weight: 500; color: var(--y-text); }
