@@ -46,14 +46,14 @@
   g.set(art, { scale: 1.16, filter: 'blur(14px) brightness(.6)', transformOrigin: '50% 42%' });
   nameChars.forEach(function (c) { g.set(c, { yPercent: 110 }); });
   if (lines.length) g.set(lines, { yPercent: 105 }); else g.set(h1, { y: 30, autoAlpha: 0 });
-  g.set([kicker, sub], { y: 18, autoAlpha: 0 });
+  g.set([kicker, sub].filter(Boolean), { y: 18, autoAlpha: 0 });
   g.set(stats, { y: 26, autoAlpha: 0 });
   g.set(nav, { y: -24, autoAlpha: 0 });
   counters.forEach(function (c) { c.el.textContent = (0).toFixed(c.dec) + c.suf; });
   root.classList.remove('js-intro');
 
   var tl = g.timeline({ defaults: { ease: 'expo.out' }, onComplete: function () {
-    curtain.remove(); g.set([art, kicker, sub, stats, nav], { clearProps: 'all' });
+    curtain.remove(); g.set([art, kicker, sub, stats, nav].filter(function (x) { return x && (!x.length || x.length > 0); }), { clearProps: 'all' });
     counters.forEach(function (c) { c.el.textContent = c.text; });
     splits.forEach(function (sp) { sp.revert(); });
     done();
@@ -68,8 +68,8 @@
     .to(kicker, { y: 0, autoAlpha: 1, duration: .9 }, '-=.85');
   if (lines.length) tl.to(lines, { yPercent: 0, duration: 1.1, stagger: .09 }, '-=.75');
   else tl.to(h1, { y: 0, autoAlpha: 1, duration: 1 }, '-=.75');
-  tl.to(sub, { y: 0, autoAlpha: 1, duration: .9 }, '-=.8')
-    .to(stats, { y: 0, autoAlpha: 1, duration: .9, stagger: .1 }, '-=.75')
+  if (sub) tl.to(sub, { y: 0, autoAlpha: 1, duration: .9 }, '-=.8');
+  tl.to(stats, { y: 0, autoAlpha: 1, duration: .9, stagger: .1 }, '-=.75')
     .to(counters, { v: 1, duration: 1.4, ease: 'power3.out', stagger: .1,
       onUpdate: function () { counters.forEach(function (c) { c.el.textContent = (c.target * c.v).toFixed(c.dec) + c.suf; }); } }, '<');
 
@@ -82,13 +82,13 @@
     document.querySelectorAll('.home main section:not(.cover):not(.bk) h2').forEach(function (h) {
       SplitText.create(h, { type: 'lines', mask: 'lines', autoSplit: true, onSplit: function (self) {
         return g.from(self.lines, { yPercent: 115, rotation: 2.5, transformOrigin: '0% 100%', ease: 'none', stagger: .12,
-          scrollTrigger: { trigger: h, start: 'top 96%', end: 'top 62%', scrub: .6 } });
+          scrollTrigger: { trigger: h, start: 'top 96%', end: 'top 62%', scrub: .3 } });
       } });
     });
     var blocks = '.home main .section .lede, .proof__row, .out__row, .post-row, .blog-strip .lede, .vids .lede';
     g.utils.toArray(blocks).forEach(function (el) {
-      g.from(el, { y: 70, autoAlpha: 0, scale: .96, filter: 'blur(6px)', ease: 'none',
-        scrollTrigger: { trigger: el, start: 'top 98%', end: 'top 72%', scrub: .6 } });
+      g.from(el, { y: 70, autoAlpha: 0, scale: .96, ease: 'none', force3D: true,
+        scrollTrigger: { trigger: el, start: 'top 98%', end: 'top 72%', scrub: .3 } });
     });
     window.addEventListener('load', function () { ScrollTrigger.refresh(); });
   }

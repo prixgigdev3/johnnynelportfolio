@@ -1150,3 +1150,23 @@ body.home { background: transparent; }
   .js-c3 .bk .bk__way p:not(.bk__label) { font-size: 14px; line-height: 1.43; letter-spacing: -.224px; margin-bottom: 12px; }
   .js-c3 .bk .bk__ways { gap: 8px; }
 }
+
+/* Scroll performance.
+   1. No CSS smooth scrolling: it fights ScrollTrigger's measuring (it animates
+      the jumps GSAP makes while it measures) and made pins land late. Same-page
+      links glide through js/smooth.js instead.
+   2. Lenis (desktop wheel smoothing, js/smooth.js) needs the page at its
+      natural height, and iframes stay clickable once a glide has stopped.
+   3. On phones, frosted blur behind dozens of cards is what makes Safari
+      stutter while scrolling (each blurred card is redrawn every frame). Over
+      this page's dark, near-flat backgrounds the blur adds almost nothing you
+      can see, so phones get the same glass as a light tint with its bright
+      edge, and only the menu keeps a real blur. */
+html, html:focus-within { scroll-behavior: auto !important; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+@media (hover: none), (pointer: coarse) {
+  .stat, .print, .agents, .fly__node, .fly__step, .proof__card, .out__row, .c3__card, .bk__way, .yt__play, .yt__views {
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .proof__card, .out__row, .c3__card, .bk__way, .fly__step, .stat { background-color: rgb(14 26 54 / .72); }
+}
