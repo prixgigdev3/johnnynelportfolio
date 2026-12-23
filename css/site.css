@@ -1246,5 +1246,6 @@ html.lenis, html.lenis body { height: auto; }
   .close .close__name { top: 17%; font-size: 26vw; line-height: .86;
     -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%); }
   .close .close__name { color: rgb(220 232 255 / .11); }
-  .close .close__name span:last-child { letter-spacing: .3em; text-indent: .3em; }
+  .close .close__name span:last-child { letter-spacing: .62em; text-indent: .62em; }
+  .close .close__photo { max-height: 52svh; }
 }
