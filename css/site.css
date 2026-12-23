@@ -1385,7 +1385,7 @@ html.lenis, html.lenis body { height: auto; }
   .ytl-avatar { width: 4.5rem; height: 4.5rem; }
   .ytl-info { display: contents; }
   .ytl-name, .ytl-handle { flex: 1 1 calc(100% - 5.5rem); }
-  .ytl-name { font-size: clamp(1.2rem, 5.6vw, 1.5rem); line-height: 1.25; align-self: end; }
+  .ytl-name { font-size: clamp(1.05rem, 4.8vw, 1.5rem); line-height: 1.25; align-self: end; }
   .ytl-profile { display: grid; grid-template-columns: 4.5rem 1fr; column-gap: 1rem; }
   .ytl-avatar { grid-row: span 2; }
   .ytl-desc, .ytl-links, .ytl-actions { grid-column: 1 / -1; }
