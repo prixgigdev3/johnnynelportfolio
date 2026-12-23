@@ -861,8 +861,8 @@ body.home { background: transparent; }
 
 /* GSAP intro (js/intro.js): hide the hero bits until the timeline takes them,
    with a 4s fallback in the head script if the scripts never run. */
-.js-intro .home .cover__art, .js-intro .home .cover__name, .js-intro .home .cover__kicker,
-.js-intro .home .cover h1, .js-intro .home .cover__sub, .js-intro .home .stat, .js-intro .home .nav > * { visibility: hidden; }
+.js-intro .home .nav > * { visibility: hidden; }
+.js-intro body.home::before { content: ""; position: fixed; inset: 0; z-index: 89; background: var(--ink); }
 .intro-curtain { position: fixed; inset: 0; z-index: 90; background: var(--ink); display: grid; place-items: center; pointer-events: none; clip-path: inset(0 0 0 0); }
 .intro-curtain__line { width: min(40vw, 22rem); height: 1px; background: linear-gradient(90deg, transparent, var(--amber-hi), transparent); transform-origin: 50% 50%; }
 .cover__name .intro-line, .cover h1 .intro-line { display: block; }
@@ -1109,7 +1109,7 @@ body.home { background: transparent; }
 
 /* Pinned, scripted version. */
 .js-c3 .bk { padding-block: 0; }
-.js-c3 .c3__stage { max-width: none; height: 100svh; overflow: hidden; padding: 0; }
+.js-c3 .c3__stage { position: sticky; top: 0; max-width: none; height: 100svh; overflow: hidden; padding: 0; }
 .js-c3 .c3__gl { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
 .js-c3 .c3__head { position: absolute; z-index: 3; left: 50%; transform: translateX(-50%); top: calc(var(--nav-h) + 1.6rem); width: min(46rem, 100% - 2 * var(--gutter)); pointer-events: none; }
 .js-c3 .c3__over { display: block; position: absolute; inset: 0; z-index: 2; margin: 0; max-width: none; pointer-events: none; }
@@ -1189,4 +1189,33 @@ html.lenis, html.lenis body { height: auto; }
   .bk__copy .h3 { margin: 4px 0 8px; }
   .js-c3 .bk .bk__copy p:not(.bk__label) { margin-bottom: 16px; }
   .bk__copy .button { width: 100%; }
+}
+
+/* ================================================================ close ==
+   The footer, built around Johnny: a dark panel with rounded top corners, his
+   name huge and faint behind him, his portrait in front. It stays put
+   (sticky, plain CSS, no script) while a light panel with the closing line,
+   the join button and the footer links slides up over it. The portrait is a
+   stand-in until Johnny sends the footer photo (assets/footer/johnny.webp). */
+.close { position: relative; background: none; padding: 0; }
+.close__me { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; place-items: start center; padding-top: calc(var(--nav-h) + 1.5rem); box-sizing: border-box;
+  border-radius: 32px 32px 0 0; background: radial-gradient(70% 60% at 50% 70%, #0b2350 0%, #050b1a 62%, #03060f 100%); }
+.close__name { position: absolute; inset: 0; margin: 0; display: grid; align-content: start; justify-items: center; padding-top: calc(var(--nav-h) + 1rem); pointer-events: none;
+  font-family: var(--sc-font-display); font-weight: 400; text-transform: uppercase; line-height: .82; letter-spacing: -.01em;
+  font-size: clamp(6rem, 21vw, 22rem); color: rgb(232 241 255 / .07); }
+.close__name span { display: block; }
+.close__photo { position: relative; display: block; width: auto; height: calc(100svh - var(--nav-h) - 21rem); min-height: 15rem; max-width: 70vw; object-fit: contain; object-position: top;
+  filter: brightness(.82) contrast(1.05); -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent); mask-image: linear-gradient(to bottom, #000 70%, transparent); }
+.close__card { position: relative; z-index: 2; margin-top: -10svh; border-radius: 32px 32px 0 0; }
+.close .close__inner { display: grid; place-items: center; gap: 1.5rem; text-align: center; padding: clamp(2.5rem, 5vw, 3.5rem) var(--gutter) clamp(2rem, 4vw, 3rem); }
+.close__line { color: var(--paper-ink); }
+.close__card .foot { color: var(--paper-soft); border-top-color: rgb(11 20 40 / .1); }
+.close__card .foot a:hover { color: var(--paper-ink); }
+@media (max-width: 760px) {
+  .close__me, .close__card { border-radius: 24px 24px 0 0; }
+  .close__name { font-size: 30vw; padding-top: calc(var(--nav-h) + 1.5rem); }
+  .close__photo { height: calc(100svh - var(--nav-h) - 25rem); max-width: 96vw; }
+  .close .foot { padding-top: 1rem; gap: .6rem 1.2rem; }
+  .close .foot nav { gap: .3rem 1rem; }
+  .close__card { margin-top: -8svh; }
 }
