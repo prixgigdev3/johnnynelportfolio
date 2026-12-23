@@ -1240,9 +1240,9 @@ html.lenis, html.lenis body { height: auto; }
    feet, never the page behind. */
 .close { overflow: hidden; }
 .close::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 55%; background: #020203; }
-.close .close__name { top: 13%; font-size: min(24vw, 27svh); color: rgb(255 255 255 / .09); -webkit-mask-image: none; mask-image: none; }
+.close .close__name { top: 8%; font-size: min(30vw, 33svh); color: rgb(255 255 255 / .09); -webkit-mask-image: none; mask-image: none; }
 .close__me::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  background: linear-gradient(90deg, #020203 0%, rgb(2 2 3 / .92) 9%, rgb(2 2 3 / 0) 30%, rgb(2 2 3 / 0) 70%, rgb(2 2 3 / .92) 91%, #020203 100%); }
+  background: linear-gradient(90deg, #020203 0%, rgb(2 2 3 / .92) 12%, rgb(2 2 3 / 0) 34%, rgb(2 2 3 / 0) 66%, rgb(2 2 3 / .92) 88%, #020203 100%); }
 @media (max-width: 760px) {
   .close .close__name { top: 27%; font-size: 26vw; }
   .close__me::after { background: linear-gradient(90deg, #020203 0%, rgb(2 2 3 / .9) 7%, rgb(2 2 3 / 0) 26%, rgb(2 2 3 / 0) 74%, rgb(2 2 3 / .9) 93%, #020203 100%); }
