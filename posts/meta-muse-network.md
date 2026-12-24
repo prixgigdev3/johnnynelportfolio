@@ -5,7 +5,6 @@ topic: ai-agents-for-business
 description: Meta Muse Network lets your AI agent plan with someone else's. How to connect two Muses, what stays private, what it costs and the training setting to check.
 keywords: Meta Muse Network, is meta muse safe, meta muse price, what is meta muse used for
 deck: https://prixgigdev3.github.io/meta-muse-network/
-draft: false
 invite: Writing clear rules for an agent gets easier when other founders can read yours, so join Scale Autonomously free and bring your first one.
 ---
 
@@ -81,7 +80,7 @@ While you're in Settings, look at the connected apps too. Set them to Always ask
 
 ## What does Meta Muse cost?
 
-There's no separate price for the Network. Muse has a free tier with a usage limit, a Power plan at $20 a month and a Maximum plan at $100 a month, based on [a price check from mid-December](https://onehuman.io/tools/muse).
+There's no separate price for the Network. Muse has a free tier with a usage limit, a Power plan at $20 a month and a Maximum plan at $100 a month, according to [Meta's own plan page](https://www.meta.com/help/subscriptions/1021145227643680/).
 
 Muse isn't available in every country yet. It reached Australia and the UK in November and the EU in December, and Meta says WhatsApp support for the Network is coming without giving a date.
 

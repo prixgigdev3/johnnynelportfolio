@@ -5,7 +5,6 @@ topic: ai-employees-and-automation
 description: "AI marketing agents do better work as a team. How to build one in Grok Bot: six bots, what each one owns, how a launch runs and what needs your yes."
 keywords: AI marketing agents, ai marketing team, ai marketing agent, grok bot marketing, how much does an ai agent cost
 deck: https://prixgigdev3.github.io/grok-university-marketing-team/
-draft: false
 invite: If you're building your first marketing bot, join Scale Autonomously free and build it alongside other founders who are doing the same.
 ---
 
@@ -111,7 +110,7 @@ Keep an eye on access as well. Every bot shares one cloud computer, so if one of
 
 ## How much do AI marketing agents cost?
 
-New customers get Grok Bot from $30 a month, and the higher plans at $100 and $200 mostly buy more usage, going by [a December price check](https://cellcog.ai/blog/grok-bot-pricing/). I pay $300 a month myself, and I run a much bigger team than six.
+New customers get Grok Bot from $30 a month, and the higher plans at $100 and $200 mostly buy more usage, going by [the official pricing page](https://grok.com/pricing). I pay $300 a month myself, and I run a much bigger team than six.
 
 Your ad budget and any paid tools you connect come on top of that, though a few of those have [free open source alternatives](/blog/free-open-source-alternatives/). Start with one bot on the cheapest plan and see what it uses in a normal week.
 

@@ -4,7 +4,6 @@ date: 2026-12-23
 topic: ai-agents-for-business
 description: "Grok University has 22 free AI courses and 101 lessons. Which ones to take first, which five to skip, and the prompts and cost lessons worth copying."
 keywords: Grok University, free ai courses, grok bot course, grok bot prompts, ai agent course
-draft: false
 invite: Pick one thing from this page and set it up tonight, then join Scale Autonomously free and show the other founders how it went.
 ---
 
@@ -168,7 +167,7 @@ I've gone deeper on two of the courses. [Ten Grok Bot best practices](/blog/grok
 
 ### Is Grok University free?
 
-Yes, all 22 courses are free. You need a free sign-in for the quizzes, the badges and four of the recorded sessions, and using Grok Bot itself takes a paid plan.
+Yes, all 22 courses are free. You need a free sign-in for the quizzes, the badges and four of the recorded sessions, and using Grok Bot itself takes a paid plan, apart from [a short trial](https://docs.grok.com/grok-bot/faq) that some accounts are offered.
 
 ### Does Grok University give you a certificate?
 

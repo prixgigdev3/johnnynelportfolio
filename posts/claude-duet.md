@@ -5,7 +5,6 @@ topic: ai-agents-for-business
 description: Claude Duet is Anthropic's always-on assistant, with its own app. What it does, which plans include it, where it works and what it still can't do for you.
 keywords: Claude Duet, what is claude duet, claude duet app, claude duet price, claude duet desktop
 deck: https://prixgigdev3.github.io/claude-duet-upgrade/
-draft: false
 invite: If you're deciding what to hand to an assistant first, join Scale Autonomously free and talk it through with founders who've already done it.
 ---
 
@@ -43,7 +42,7 @@ Saved logins are in beta, for people in the US on a Pro, Max or Ultra plan, and 
 
 ## How much does Claude Duet cost?
 
-You need a paid Claude plan, and the cheapest is Pro at $20 a month, or $17 if you pay for a year. The free plan doesn't include it. For Enterprise it's still in a private beta.
+You need a paid Claude plan, and the cheapest is [Pro at $20 a month](https://claude.com/pricing), or $17 if you pay for a year. The free plan doesn't include it. For Enterprise it's still in a private beta.
 
 Work that Duet does in the background counts towards your weekly usage limit and not the five-hour one, so a routine that runs every hour uses up part of the same allowance you chat with. Start with one or two routines and see what a normal week looks like.
 

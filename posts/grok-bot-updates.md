@@ -5,7 +5,6 @@ topic: ai-agents-for-business
 description: Grok Bot updates from version 1.0 to 1.12.1, in plain words. Event-based routines, per-tool permissions, Vault payments, web apps, and what to switch on first.
 keywords: Grok Bot updates, grok bot 1.12.1, grok bot routines, event-based routines, grok bot changelog
 deck: https://prixgigdev3.github.io/grokbot-updates/
-draft: false
 invite: If you're turning your first timer into an event-based routine, join Scale Autonomously free and show other founders how you've set it up.
 ---
 
@@ -78,7 +77,7 @@ There's also a setting that approves purchases automatically. I'd leave it off. 
 
 ## What does Grok Bot cost after these updates?
 
-The updates come with every paid plan, from $30 a month for new customers, with higher plans at $100 and $200. A December [price guide](https://cellcog.ai/blog/grok-bot-pricing/) also reports that weekly limits are doubled until January 4. I only found that in one place, so check your own usage page.
+The updates come with every plan that includes Grok Bot. For new customers those [start at $30 a month](https://grok.com/pricing), with higher plans at $100 and $200. A December [price guide](https://cellcog.ai/blog/grok-bot-pricing/) also reports that weekly limits are doubled until January 4. I only found that in one place, so check your own usage page.
 
 ## What should you switch on first?
 

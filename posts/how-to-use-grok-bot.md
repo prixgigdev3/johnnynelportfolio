@@ -5,7 +5,6 @@ topic: ai-agents-for-business
 description: How to use Grok Bot in five levels, from the first download to a team of bots, with Grok Bot pricing, what I set up first and what broke on me.
 keywords: how to use Grok Bot, grok bot pricing, is grok bot free, grok bot tutorial, how to set up grok bot
 deck: https://prixgigdev3.github.io/grokbot-beginner-to-genius/
-draft: false
 invite: If you'd rather build your first bots with other founders than on your own, join Scale Autonomously free and start at level one with them.
 ---
 
@@ -32,6 +31,8 @@ Before any task, I ask myself whether I can hand it off yet. If the answer is no
 4. Set one rule | Tell it to ask you before it sends, buys, publishes or deletes anything.
 :::
 
+If you get stuck signing in or connecting an app, the official [getting started page](https://docs.grok.com/grok-bot/get-started) covers it.
+
 ## Level 1: connect, repeat and write it down
 
 Three basics carry everything that comes after them.
@@ -40,7 +41,7 @@ Three basics carry everything that comes after them.
 
 **Connect** the apps you already use, so you can ask in one place and stop hopping between tabs.
 
-**Repeat** the jobs that come around every day by turning them into routines. Mine include a morning brief of open loops, a scan for trending topics every hour, and a weekly backup of the work.
+**Repeat** the jobs that come around every day by turning them into [routines](https://docs.grok.com/grok-bot/skills-routines-and-automations). Mine include a morning brief of open loops, a scan for trending topics every hour, and a weekly backup of the work.
 
 **Write it down** as a skill when you've explained the same thing twice. A skill has a name, a moment to use it, the steps and the rules. One of mine is called "Write like me", and it reads my past writing, matches the tone and then drafts.
 
@@ -78,15 +79,17 @@ The full version, with the agents I'd create at each revenue stage, is in [what 
 
 ## Grok Bot pricing: what does it cost?
 
-The free plan and the $8 plan don't include Grok Bot. The plans that do were these in [a December price check](https://cellcog.ai/blog/grok-bot-pricing/), for new customers.
+The free plan and the $8 plan don't include Grok Bot. For new customers, these are the ones that do, going by [the official pricing page](https://grok.com/pricing).
 
 | Plan | Price a month | Who it suits |
 | --- | --- | --- |
 | Premium | $30 | One or two bots and a few routines |
-| Super | $100 | A small team of bots, with meetings included |
+| Super | $100 | A small team of bots |
 | Ultra | $200 | Heavy daily use |
 
 I pay $300 a month for mine.
+
+Some accounts are offered [a free trial](https://docs.grok.com/grok-bot/faq) before they pay. It's a set amount of usage that has to be used within seven days, and one big job can use all of it, so start with something small. If you start the trial in the iPhone app it's a different one, and it turns into a paid subscription unless you cancel.
 
 ## What goes wrong?
 
@@ -100,7 +103,7 @@ When you're ready to tighten things up, go through the [ten best practices](/blo
 
 ### Is Grok Bot free?
 
-No. The free plan doesn't include it, and the plans that do start at $30 a month for new customers.
+No, though some accounts are offered a short free trial. The free plan doesn't include it, and the plans that do start at $30 a month for new customers.
 
 ### What is the cheapest way to get Grok Bot?
 

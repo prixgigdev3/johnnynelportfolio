@@ -5,7 +5,6 @@ topic: ai-agents-for-business
 description: Ten Grok Bot best practices from the free Grok University courses, from briefing a bot in four lines to the five actions that should always wait for your yes.
 keywords: Grok Bot best practices, grok university, how to use grok bot effectively, grok bot routines
 deck: https://prixgigdev3.github.io/grok-university-ten-things/
-draft: false
 invite: Write your first four-line brief, then join Scale Autonomously free and compare it with what other founders give their bots.
 ---
 
@@ -115,7 +114,7 @@ If you want the full setup in order, start with [my Grok Bot tutorial](/blog/how
 
 ### Is Grok University free?
 
-Yes. The courses are free, and some recordings ask for a free sign-in. You need a paid plan to use Grok Bot itself.
+Yes. The courses are free, and some recordings ask for a free sign-in. You need a paid plan to use Grok Bot itself, unless your account is offered [the free trial](https://docs.grok.com/grok-bot/faq).
 
 ### How do I stop Grok Bot from using up my weekly limit?
 

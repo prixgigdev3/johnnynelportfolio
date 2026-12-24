@@ -5,7 +5,6 @@ topic: ai-agents-for-business
 description: AI agents for small business, by revenue stage. Which agents to create from $0 to $300K a month, what each one owns and the decisions that stay with you.
 keywords: AI agents for small business, ai agents for business, best ai agents for small business, ai agent cost, ai employees
 deck: https://prixgigdev3.github.io/ai-agents-by-stage/
-draft: false
 invite: Work out which stage you're at, then join Scale Autonomously free and build the first agent for it alongside founders at the same stage.
 ---
 
@@ -84,7 +83,7 @@ Each lane has a lead agent, and the chief of staff ties them together. You set t
 
 ## Do you need to be a Visionary or an Integrator?
 
-It helps to know which one you are. The two roles come from EOS and the book Rocket Fuel, by Gino Wickman and Mark C. Winters. A Visionary thinks in years and sets the direction. An Integrator thinks in weeks and turns that into results. If you aren't sure which one you are, the book's authors have a test for it, called the Crystallizer Assessment.
+It helps to know which one you are. The [two roles come from EOS](https://www.eosworldwide.com/visionary-vs-integrator) and the book [Rocket Fuel](https://www.eosworldwide.com/rocket-fuel), by Gino Wickman and Mark C. Winters. A Visionary thinks in years and sets the direction. An Integrator thinks in weeks and turns that into results. If you aren't sure which one you are, there's a test for it, called the [Crystallizer Assessment](https://rocketfueluniversity.com/crystallizer-assessment/).
 
 ![The Visionary sets the direction with new ideas, big problems, relationships, culture and big deals, and the Integrator runs the plan, the team, the P&L and the departments](/assets/blog/ai-agents-for-business-by-stage/slide-05.webp "What each seat is responsible for, from EOS and Rocket Fuel.")
 
@@ -125,7 +124,7 @@ The best first agent takes over a job you already do every week and can check qu
 
 ### How much does it cost to use an AI agent?
 
-Plans that include agents start at around $20 to $30 a month. Running a full team costs me $300 a month.
+Plans that include agents start at $20 a month with [Claude Pro](https://claude.com/pricing) and $30 with [Grok Premium](https://grok.com/pricing). Running a full team costs me $300 a month.
 
 ### Can AI agents replace employees?
 
