@@ -23,6 +23,8 @@ December 2026 has been a bad month for this. DoorDash, Woolworths in Australia a
 5. Hang up and call back | When your bank calls about a breach, end the call and dial the number on the back of your card.
 :::
 
+If the news reached you in an email or a text, check that it's real before you click. Go to the company's own website and look for the notice there, because fake breach warnings are a common way to collect passwords.
+
 Your email comes first because it's how every other password gets reset. Somebody who gets into your inbox can walk through the rest of your accounts one at a time.
 
 For the password manager, [Bitwarden](https://bitwarden.com/pricing/) has a free plan that covers what most people need. [Mozilla Monitor](https://monitor.mozilla.org) is another free way to get breach alerts.
@@ -38,6 +40,18 @@ The name and the process are different in each country, and it costs nothing in 
 | South Africa | [Protective registration](https://www.safps.org.za) | Free through the SAFPS, and it warns lenders to check that it's really you |
 
 You can lift a freeze when you need to borrow, so there's very little downside to having one.
+
+In the US there's a lighter option called a fraud alert, which tells lenders to check that it's you. It's free, it lasts a year, and you only have to ask one bureau. Parents there can also [freeze the credit of a child under 16](https://consumer.ftc.gov/articles/credit-freezes-and-fraud-alerts) for nothing, and it's worth doing because nobody checks a child's credit file for years.
+
+## What if somebody has already used your details?
+
+Call your bank first and ask them to block the account or the card. After that, report it, because your bank or a lender can ask you for the reference number.
+
+- **United States:** file a report at [IdentityTheft.gov](https://www.identitytheft.gov). With that report you can ask for a fraud alert that lasts seven years.
+- **Australia:** report it to ReportCyber, and call IDCARE for free help, as [the government's recovery guide](https://www.cyber.gov.au/report-and-recover/recover-from/identity-theft) explains.
+- **South Africa:** open a case with the police and keep the case number, then register with the SAFPS if you haven't yet.
+
+Write down who you spoke to, when, and what they promised. You'll need those notes if a debt that isn't yours turns up six months later.
 
 ![Free protections: a password manager such as Bitwarden, passkeys or an authenticator app, SAFPS registration in South Africa, a credit ban in Australia and a credit freeze in the US](/assets/blog/what-to-do-after-a-data-breach/slide-13.webp "The free locks, with where to get each one.")
 
@@ -92,7 +106,7 @@ You're holding other people's data, so the problem runs in both directions. Thes
 
 - Look up your [whole company domain](https://haveibeenpwned.com/DomainSearch) on Have I Been Pwned, since that covers every staff address.
 - Ask what each AI tool keeps and whether it trains on what you paste, before any client data goes in.
-- Give each agent only the access that its job needs.
+- Give each agent only the access that its job needs, and [keep sends, payments and deletes behind your approval](/blog/grok-bot-best-practices/).
 - Remove names and account numbers from client files before you share them with a tool.
 
 If you built an app with an AI tool, check the database as well. [VibeLocked](https://vibelocked.com/study) scanned 2,511 of these apps and says that about one in five of the ones using Supabase had tables anybody could read. It sells a security scanner, so it has a reason to publish that, but checking your own takes ten minutes and you can ask the AI that built it to help.
@@ -108,6 +122,10 @@ Search your email address on Have I Been Pwned. It's free and shows which breach
 ### How long does it take to recover from a data breach?
 
 The five steps take an evening. Watch your bank and credit reports for at least a year afterwards, because stolen details are often used much later.
+
+### Should I delete my account after a breach?
+
+Delete it if you don't use it anymore, since a closed account can't leak again. It won't pull back what was already taken, so change that password everywhere else as well.
 
 ### Should I pay for identity protection?
 

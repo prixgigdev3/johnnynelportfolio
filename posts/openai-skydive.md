@@ -30,6 +30,18 @@ Accuracy was about the same as before, so it makes its mistakes faster as well.
 
 ![Skydive responds 17 times faster on Default and 26 times on Fastest, and takes about 2 minutes for desktop tasks that took 11, at about the same accuracy](/assets/blog/openai-skydive/slide-08.webp "The speed claims, with OpenAI’s own wording highlighted.")
 
+## Skydive vs dots vs ChatGPT Work
+
+ChatGPT now has three ways to do a job for you, and it's easy to pick the wrong one.
+
+| | Where it works | Use it when |
+| --- | --- | --- |
+| Skydive | On your own screen, while you're there | The job is in desktop apps and you want to talk it through |
+| Dots | On its own cloud computer, between your chats | Something needs watching or following up |
+| ChatGPT Work | In a separate task inside ChatGPT | You want a finished document, sheet or piece of research back |
+
+I've covered dots in [the December ChatGPT updates](/blog/chatgpt-updates-december-2026/). If you'd rather run a computer agent yourself with a model you choose, NVIDIA has [a free, open-source one called NOCA](/blog/nvidia-noca/).
+
 ## How do you get ChatGPT Skydive?
 
 You need the ChatGPT desktop app and a plan that includes it.
@@ -50,10 +62,12 @@ On a Mac you need macOS 26 or later, and on a PC you need Windows 10 version 200
 2. Give it permission | It asks to see your screen and control your computer.
 3. Close what's private | Shut anything you don't want it to see, like banking or messages.
 4. Start it | Press Control and Space, then talk or type. Command and D switches between the two on a Mac.
-5. Stop it | Press Escape twice.
+5. Stop it | Click Stop, or press Escape twice within a second on a Mac.
 :::
 
 Learn the last one before you do anything else.
+
+Two settings are worth changing on the first day. Action speed has three levels, and [OpenAI's help page](https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows) calls the slowest one Deliberate, so use that until you trust it. Custom instructions let you save preferences once, such as which email app to use, and it'll follow them in every session.
 
 ## How many hours do you get?
 
@@ -61,9 +75,11 @@ Skydive counts time, and OpenAI measures it in hours per week. On Pro you get ab
 
 The clock also runs while it's listening, so don't leave it on in the background while you think. If you use the fastest mode, the hours go down much quicker.
 
+Three habits make the time last longer. Work out what you want before you start it, mute the microphone when somebody walks in, and stop it as soon as the job is finished. It'll also pause and ask you the first time you've used half of an allowance.
+
 ## Is OpenAI Skydive safe?
 
-It has real guardrails. It pauses before sending a message or permanently deleting something, and OpenAI says it doesn't store your screen or audio, though it can keep a transcript if a session is flagged.
+It has real guardrails. It pauses before sending a message or permanently deleting something, and OpenAI says it doesn't store your screen or audio or train on them, though it can keep a transcript if a session is flagged.
 
 It also has known gaps, and OpenAI published them. Eighteen testers spent about 400 hours trying to break it. When OpenAI retested 24 of the problems, 16 were fixed, two were partly fixed, and six could still be reproduced.
 
@@ -72,7 +88,7 @@ It also has known gaps, and OpenAI published them. Eighteen testers spent about 
 The main risk is a web page or document with hidden instructions in it, because an agent that reads your screen can read those too. So I'd keep these rules for now.
 
 :::checklist Rules for an agent that sees your screen
-- Use a separate browser profile that isn't signed in to your bank.
+- Use a separate browser profile that isn't signed in to your bank, and [fix any leaked passwords](/blog/what-to-do-after-a-data-breach/) first.
 - Stay at your desk while it works.
 - Do the final send, pay or delete yourself.
 - Keep client data that's under a confidentiality agreement off the screen.

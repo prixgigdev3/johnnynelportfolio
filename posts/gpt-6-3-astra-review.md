@@ -30,6 +30,20 @@ It also builds nicer pages. Across 855 website requests, reviewers picked 6.3 ov
 
 ![GPT-6.3 Astra against 6.2: preferred in nearly four out of five of 855 website comparisons, 89.6% on code migration and 67.3% on Terminal-Bench at $4.40 a task](/assets/blog/gpt-6-3-astra-review/slide-08.webp "OpenAI’s own numbers, and none of them compare it with Claude.")
 
+## What are the GPT-6.3 Astra specs?
+
+These matter if you build on the API or work with very long files.
+
+| Spec | GPT-6.3 Astra |
+| --- | --- |
+| Context window | 1,050,000 tokens |
+| Longest input | 922,000 tokens |
+| Longest answer | 128,000 tokens |
+| Effort levels | Low, medium, high, extra high and max, plus persistent mode in beta |
+| What goes in | Text, images, audio and video |
+
+The numbers come from [Flavio Copes' hands-on test](https://flaviocopes.com/gpt-6-3-astra/) and match a second write-up I checked. In plain terms you can give it several long books at once, though you'll pay the higher rate for it, which I get to below.
+
 ## How good is it in independent tests?
 
 It's near the top on every list I checked, and first on some.
@@ -73,13 +87,15 @@ One more to know about if you work in security is that its safety filters can bl
 | --- | --- | --- |
 | A hard coding task on a budget | GPT-6.3 Astra | Strong scores and a low cost for each task |
 | Asking questions about a video or a call | GPT-6.3 Astra | It takes the file directly |
-| Long, hard problems with a clear score | Claude Opus 5.6 | The highest score on the independent index |
+| Long, hard problems with a clear score | [Claude Opus 5.6](/blog/how-to-use-claude-opus-5-6/) | The highest score on the independent index |
 | Connecting apps and running a process | Gemini 4 Neon | It won the main automation test |
 | Anything that sends, pays or deletes | None of them alone | Keep your own yes at the end |
 
 ## Should you switch to it?
 
 If you already pay for ChatGPT, you have it, so give it the hardest job on your list this week. Upload a recorded sales call and ask it where the customer lost interest, since that's something you couldn't do with one file a month ago.
+
+[Skydive](/blog/openai-skydive/), which lets ChatGPT control your computer, is a separate feature with its own weekly hours, so don't buy a plan for one expecting the other.
 
 If you're on Claude and it's working, I don't see enough here to move. For everything else that arrived in ChatGPT this month, I've listed the [December updates](/blog/chatgpt-updates-december-2026/) in one place.
 

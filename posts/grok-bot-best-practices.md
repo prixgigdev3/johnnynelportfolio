@@ -17,7 +17,7 @@ Each one is short enough to try today, and I've put them in the order I'd set th
 
 ## 1. Think in teammates
 
-One bot that does everything ends up with a muddled memory, because your invoices, your content and your travel plans all sit in the same head. Give each bot a role and keep one primary bot for quick requests. The bots share one cloud computer, though each has its own desktop there, and they all reach the apps you connect.
+One bot that does everything ends up with a muddled memory, because your invoices, your content and your travel plans all sit in the same head. Give each bot a role and keep one primary bot for quick requests. The bots share one cloud computer, though each has its own desktop there, and they all reach the apps you connect. If you're not sure which roles to create, start from [the agents that fit your revenue stage](/blog/ai-agents-for-business-by-stage/).
 
 ![A founder above a primary bot that takes quick asks, with separate research, writing and ops bots that each own one role](/assets/blog/grok-bot-best-practices/slide-03.webp "One role each, with quick asks going to the primary bot.")
 
@@ -93,7 +93,7 @@ These are the ones you can't take back, so they always wait for you.
 - Signing
 :::
 
-In Grok Bot you can write [an "Ask first" rule](https://docs.grok.com/grok-bot/how-grok-bot-works) in plain words, and it stops every matching action. Loosen it for one action only after you've watched three clean runs, and even then keep sends, refunds and deletes behind your yes.
+In Grok Bot you can write [an "Ask first" rule](https://docs.grok.com/grok-bot/how-grok-bot-works) in plain words, and it stops every matching action. The rules live in Settings under General, and [the help page](https://docs.grok.com/grok-bot/approvals-security-and-privacy) says an Ask first rule wins whenever it clashes with one that allows the action. Be careful with the Always allow button on an approval card, because one tap saves a permanent rule. Loosen a rule for one action only after you've watched three clean runs, and even then keep sends, refunds and deletes behind your yes.
 
 ![Five actions that always wait for approval: send, publish, buy, delete and sign, with more freedom only after three clean watched runs](/assets/blog/grok-bot-best-practices/slide-11.webp "The five actions that wait for you, and how a bot earns more room.")
 

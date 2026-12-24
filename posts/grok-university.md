@@ -125,7 +125,7 @@ Send this to your main bot once a week.
 
 ## How much freedom should you give a bot?
 
-Start with none on anything you can't undo. In Settings, under Permissions, add an Always Ask rule for sending, publishing, buying, deleting and signing. Then test it by asking the bot for a test message and pressing Discard on the draft, so you've seen for yourself that nothing goes out without you.
+Start with none on anything you can't undo. In Settings, under Permissions, add an Always Ask rule for sending, publishing, buying, deleting and signing. If your app doesn't show Permissions, look under General, where the help page calls it an Ask first rule. Then test it by asking the bot for a test message and pressing Discard on the draft, so you've seen for yourself that nothing goes out without you.
 
 After you've watched a bot do one action cleanly at least three times, you can let it do that action alone. In the course's example, somebody in people operations checks every onboarding checklist for two weeks, then lets the bot update them, and still approves every message to a new hire. Sends, refunds and deletions stay behind your approval for good.
 
@@ -162,17 +162,21 @@ The same session goes through four settings that push your bill up without you n
 
 ![Three things to set up before bed: Always Ask rules, one bot with one task, and usage by bot](/assets/blog/grok-university/slide-24.webp "Tonight’s setup, in the order I’d do it.")
 
-I've gone deeper on two of the courses. [Ten Grok Bot best practices](/blog/grok-bot-best-practices/) covers the habits behind a well-run team, and [AI marketing agents](/blog/ai-marketing-agents/) takes the marketing course through one launch. If you haven't installed the app yet, [the Grok Bot tutorial](/blog/how-to-use-grok-bot/) comes first.
+I've gone deeper on two of the courses. [Ten Grok Bot best practices](/blog/grok-bot-best-practices/) covers the habits behind a well-run team, and [AI marketing agents](/blog/ai-marketing-agents/) takes the marketing course through one launch. If you haven't installed the app yet, [the Grok Bot tutorial](/blog/how-to-use-grok-bot/) comes first, and the course doesn't cover every new feature, so keep [the list of Grok Bot updates](/blog/grok-bot-updates/) open next to it. If the coding track is the part that interests you, [the software singularity](/blog/software-singularity/) explains why so many people without a technical background are starting now.
 
 ## Quick answers
 
 ### Is Grok University free?
 
-Yes, all 22 courses are free. You need a free sign-in for the quizzes, the badges and four of the recorded sessions, and Grok Bot itself is a paid app after a limited trial.
+Yes, all 22 courses are free. You need a free sign-in for the quizzes, the badges and four of the recorded sessions, and using Grok Bot itself takes a paid plan.
 
-### Does Grok University give you a badge?
+### Does Grok University give you a certificate?
 
-Yes, the site has quizzes and badges, and both need the free sign-in. You can read most of the lessons without one.
+It gives you badges. Four courses end with a quiz, and passing it earns [a badge with its own public page](https://www.the-ai-corner.com/p/grok-university-free-ai-courses-links-2026). They're Introduction to Grok Bot, Grok Bot for Marketing, Getting Started With Grok Build and Directing Agents. Sign in before you start, or your progress isn't saved.
+
+### How long does Grok University take?
+
+The two articles I'd read first take under half an hour together. One early user reported 17 hours and 21 minutes for everything, quizzes included.
 
 ### Do you need to know how to code?
 

@@ -77,6 +77,19 @@ VoiceStudio clones a voice, dubs video and transcribes locally, and has 134,500 
 
 **Reverse Engineer Anything** has more stars than any of the others, at 508,600. It explains how an app or a website is built. Use it to learn, because copying a product has legal limits.
 
+## What if your tool isn't on this list?
+
+My eleven lean towards AI. For everyday office software, these four projects have been around longer and replace something most businesses pay for.
+
+| Repo | Use it in place of | Licence |
+| --- | --- | --- |
+| [Activepieces](https://github.com/activepieces/activepieces) | Zapier | MIT for the community edition |
+| [Documenso](https://github.com/documenso/documenso) | DocuSign | AGPL |
+| [Listmonk](https://github.com/knadh/listmonk) | Mailchimp | AGPL |
+| [Stirling PDF](https://github.com/Stirling-Tools/Stirling-PDF) | Adobe Acrobat Pro | Open core, so read the licence file |
+
+They're all self-hosted, which means the software runs on a computer or server that you look after. That's where the saving comes from, and it's also why I'd only move one tool at a time. I haven't counted these in the $6,045.
+
 ## Are free open source tools safe to use?
 
 The popular ones usually are, and a high star count still isn't a security check. I go through these before I install anything.
@@ -85,7 +98,7 @@ The popular ones usually are, and a high star count still isn't a security check
 1. Read the licence | MIT and Apache 2.0 are relaxed. AGPL has conditions if you change it and offer it to others.
 2. Look at the last update | A project nobody has touched in a year is a risk.
 3. Open the issues page | See whether people get answers to security problems.
-4. Give it test data first | Keep customer details out until you trust it.
+4. Give it test data first | Keep customer details out until you trust it, because [a leak is slow to clean up](/blog/what-to-do-after-a-data-breach/).
 5. Decide who maintains it | If nobody on your team will update it, keep paying for the hosted tool.
 :::
 
@@ -93,7 +106,7 @@ The popular ones usually are, and a high star count still isn't a security check
 
 Take the tool on your card statement that annoys you the most and find it in the table. Run the free version next to the paid one for two weeks, and cancel only when you haven't opened the old one for five working days.
 
-If you're more interested in agents than in savings, I've covered [NVIDIA's open-source agent and six more repos](/blog/nvidia-noca/) separately.
+If you're more interested in agents than in savings, I've covered [NVIDIA's open-source agent and six more repos](/blog/nvidia-noca/) separately, along with [Hermes Desktop](/blog/hermes-desktop/), which runs a whole team of agents on your own computer.
 
 ## Quick answers
 

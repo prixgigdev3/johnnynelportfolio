@@ -11,6 +11,14 @@ invite: If you're building your first marketing bot, join Scale Autonomously fre
 
 AI marketing agents are bots that each own one marketing job, such as research, web pages or ads. To build a team of them with Grok Bot, give each bot one job, start with research, and keep every publish, send and dollar of ad spend behind your own approval. The makers of Grok Bot teach this setup in [a free course](https://learn.grok.com/courses/grok-bot-for-marketing) and [a written guide](https://grok.com/guides/bot/grok-bot-for-marketing), and I've pulled out what matters if you run a small business.
 
+## What's the difference between an AI marketing agent and marketing automation?
+
+Marketing automation follows fixed rules. Somebody fills in a form, and the system sends the same three emails every time. An AI marketing agent gets a goal and works out the steps, so it can read the form, look the company up, and draft an email that fits that person.
+
+You'll want both. Keep automation for anything that has to happen the same way each time, like receipts and booking reminders, and use an agent where somebody would otherwise have to read, compare or write.
+
+## What changes when you have a team of agents?
+
 If you already use AI for marketing, you're probably the one carrying everything between chats. You copy the research into the brief, the brief into the web page request, and then you explain it all again to whoever runs the ads.
 
 A team of bots passes that work along itself, and you make the decisions.
@@ -68,6 +76,16 @@ After that, the Marketing Analyst sends a readout on a schedule with the winner,
 
 ![The Marketing Analyst’s Monday readout with the winner, spend, CTR and conversion rate, and the rule that the bot recommends while you scale, cut or test](/assets/blog/ai-marketing-agents/slide-12.webp "What the weekly readout gives you, and who decides.")
 
+## How do you know the agents are working?
+
+Pick the numbers before the first bot starts, otherwise you'll judge it on how busy it looks. I'd track three things for each one.
+
+- **Time:** the hours you spent on that job before, against the minutes you now spend checking it.
+- **Corrections:** how many times a week you send something back. It should drop within a month.
+- **Result:** one business number, such as cost per lead for ads or booked calls for a landing page.
+
+If the corrections don't come down, the brief is usually the problem, so rewrite that before you blame the model. My [Grok Bot best practices](/blog/grok-bot-best-practices/) cover how to review a bot's work.
+
 ## When should you add a project manager bot?
 
 Later than you'd think. The guide says to skip it while you only have one specialist running, and to add it when passing work between bots has started to cost you time.
@@ -95,11 +113,13 @@ Keep an eye on access as well. Every bot shares one cloud computer, so if one of
 
 New customers get Grok Bot from $30 a month, and the higher plans at $100 and $200 mostly buy more usage, going by [a December price check](https://cellcog.ai/blog/grok-bot-pricing/). I pay $300 a month myself, and I run a much bigger team than six.
 
-Your ad budget and any paid tools you connect come on top of that. Start with one bot on the cheapest plan and see what it uses in a normal week.
+Your ad budget and any paid tools you connect come on top of that, though a few of those have [free open source alternatives](/blog/free-open-source-alternatives/). Start with one bot on the cheapest plan and see what it uses in a normal week.
 
 ## Where to start this week
 
 Pick your next real campaign and give the Market Researcher your site and three competitors. If it finds something true that you hadn't noticed, add the Product Marketer next.
+
+Marketing doesn't have to be your first agent, and [what to hand off at each stage](/blog/ai-agents-for-business-by-stage/) helps you check. If you'd rather learn it from the source, the marketing course is one of 22 in [my guide to Grok University](/blog/grok-university/).
 
 If you haven't set up Grok Bot at all yet, go through [the beginner tutorial](/blog/how-to-use-grok-bot/) first and come back when your first bot has a job.
 

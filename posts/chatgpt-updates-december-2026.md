@@ -23,7 +23,7 @@ This covers everything I could confirm up to December 23. OpenAI rolls features 
 - December 14 | Chat and Work become one, with a single usage allowance that also covers Codex. Skydive launches on Mac.
 - December 15 | Dot email reaches Plus.
 - December 17 | An Apple Watch app, and more connections to your iPhone.
-- December 18 | New Live voices with video, and Skydive on Windows.
+- December 18 | New Live voices with video, Skydive on Windows, and notice that the desktop app stops being supported on Intel Macs from January 15.
 :::
 
 The dates come from [a running log of the release notes](https://releasebot.io/updates/openai/chatgpt), checked against OpenAI's own announcements where I could open them.
@@ -81,9 +81,11 @@ Business Hub deserves ten minutes if customers search for what you sell. People 
 4. Check your usage | Look at how much those three things used, and decide what stays.
 :::
 
+If you're on an older Mac with an Intel chip, plan for that January date. The app won't be switched off, but it won't get official support after that, so use ChatGPT in the browser on that machine.
+
 Leave the shopping features for later. They're useful, and they won't change how your week runs.
 
-If you're comparing dots with other assistants, [Claude Duet](/blog/claude-duet/) does a similar job, and [Grok Bot](/blog/how-to-use-grok-bot/) suits you better when you want several bots with a job each.
+If you're comparing dots with other assistants, [Claude Duet](/blog/claude-duet/) does a similar job, [Meta Muse](/blog/meta-muse-network/) is the free one, and [Grok Bot](/blog/how-to-use-grok-bot/) suits you better when you want several bots with a job each.
 
 ## Quick answers
 
@@ -93,7 +95,7 @@ No. You need Plus or a higher plan, and you have to be 18 or older.
 
 ### What is the newest ChatGPT model?
 
-GPT-6.3 Astra, released on December 11, 2026, for paid plans.
+GPT-6.3 Astra, released on December 11, 2026, for paid plans. I've compared it with [Claude and Gemini](/blog/chatgpt-vs-claude-vs-gemini/).
 
 ### Did ChatGPT get rid of Advanced Voice?
 

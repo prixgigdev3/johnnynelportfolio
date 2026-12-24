@@ -31,13 +31,15 @@ There are a few parts to it.
 
 You connect the apps it should see, such as email, calendar and files, and it only works with the ones you connect.
 
+It looks through your connected apps [every few hours](https://support.claude.com/en/articles/17631495) and doesn't watch them live, so something urgent can sit there for a while. If a customer needs an answer within ten minutes, keep your phone notifications on.
+
 ## What changed in December?
 
-Since December 21, you can choose the model Duet uses and how much effort it puts in, so a hard piece of research can get the strongest model while a quick question doesn't.
+Since December 21, you can choose the model Duet uses and how much effort it puts in, so a hard piece of research can get the strongest model while a quick question doesn't. I've written about [getting the most from Opus 5.6](/blog/how-to-use-claude-opus-5-6/) if you want to know what the top setting is good at.
 
 It can also [use logins you've saved with it](https://support.claude.com/en/articles/19073289). You save the login once, Claude never sees the password itself, and by default it asks you each time before using it. Each approval you keep on file runs out after 90 days.
 
-Saved logins are in beta, for people in the US on a Pro, Max or Ultra plan, and they don't work on Android or Windows yet.
+Saved logins are in beta, for people in the US on a Pro, Max or Ultra plan, and they don't work on Android or Windows yet. Whichever assistant you use, give it logins that you've already cleaned up, because a password from an old leak is still a leaked password. These are [the steps to take after a data breach](/blog/what-to-do-after-a-data-breach/).
 
 ## How much does Claude Duet cost?
 
@@ -69,6 +71,25 @@ You stay the human in the loop for anything that spends money or goes out under 
 Since December 10 it asks about a third less often before email, calendar and document work. You can allow a step once or give it a standing rule, and no defence against hidden instructions on a page is perfect, so I'd be slow to hand out the standing kind.
 
 ![Claude Duet’s approvals: it’s designed to ask before sensitive messages and payments, asks a third less often for routine work, and won’t trade securities or move money between accounts](/assets/blog/claude-duet/slide-11.webp "What it asks about, and what stays off limits even if you say yes.")
+
+## How do you pause it or delete your data?
+
+In Duet's settings you can pause all scheduled tasks, which stops the brief, the check-ins and your routines and keeps everything else. To remove your data, turn Claude Duet off in Settings and choose Delete data.
+
+Disconnecting an app stops it from looking there again. What it has already read can stay in your chats, tasks and memory, so delete those too if the information was sensitive.
+
+## Claude Duet vs ChatGPT dots, Meta Muse and Grok Bot
+
+All four are agents that keep working between your messages. The prices are the cheapest plan that includes each one in December 2026.
+
+| Assistant | Cheapest plan | Best for |
+| --- | --- | --- |
+| Claude Duet | $20 a month with Claude Pro | A working day of email, meetings and documents |
+| [ChatGPT dots](/blog/chatgpt-updates-december-2026/) | $20 a month with ChatGPT Plus | People who already do everything in ChatGPT |
+| [Meta Muse](/blog/meta-muse-network/) | Free, with a usage limit | Personal plans with family and friends |
+| [Grok Bot](/blog/how-to-use-grok-bot/) | $30 a month | Several bots that each own one job |
+
+Pick the one that's connected to the apps you already live in, because an assistant that can't see your calendar can't do much with your day.
 
 ## Is Claude Duet worth it?
 

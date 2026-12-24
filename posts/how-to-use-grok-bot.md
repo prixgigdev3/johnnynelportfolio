@@ -78,7 +78,7 @@ The full version, with the agents I'd create at each revenue stage, is in [what 
 
 ## Grok Bot pricing: what does it cost?
 
-There's a limited free trial, and the plans for new customers were these in [a December price check](https://cellcog.ai/blog/grok-bot-pricing/).
+The free plan and the $8 plan don't include Grok Bot. The plans that do were these in [a December price check](https://cellcog.ai/blog/grok-bot-pricing/), for new customers.
 
 | Plan | Price a month | Who it suits |
 | --- | --- | --- |
@@ -92,7 +92,7 @@ I pay $300 a month for mine.
 
 My office Mac went offline for days once, and some of my long jobs ran on it. Twenty scheduled runs were missed, and the work simply didn't get done.
 
-I'll be straight with you, a team of bots still needs a manager. You review, you fix things and you own the result, so start with one bot and add the next when the first one runs without surprises.
+I'll be straight with you, a team of bots still needs a manager. You review, you fix things and you own the result, so start with one bot and add the next when the first one runs without surprises. If you'd rather keep everything on your own machines, [Hermes Desktop](/blog/hermes-desktop/) is free and does a similar job, with more of the upkeep on you.
 
 When you're ready to tighten things up, go through the [ten best practices](/blog/grok-bot-best-practices/) or pick a course from [Grok University](/blog/grok-university/), and see [what's changed in Grok Bot](/blog/grok-bot-updates/) since version 1.0.
 
@@ -100,7 +100,7 @@ When you're ready to tighten things up, go through the [ten best practices](/blo
 
 ### Is Grok Bot free?
 
-Only as a limited trial. Paid plans start at $30 a month for new customers.
+No. The free plan doesn't include it, and the plans that do start at $30 a month for new customers.
 
 ### What is the cheapest way to get Grok Bot?
 
@@ -108,7 +108,7 @@ The $30 plan is the lowest price for new customers. Start there with one bot and
 
 ### Is Grok Bot better than ChatGPT?
 
-They're built for different things. Grok Bot is made for running several bots with their own jobs and schedules, and ChatGPT is a broader app. Try the same weekly job in both.
+They're built for different things. Grok Bot is made for running several bots with their own jobs and schedules, and ChatGPT is a broader app. Try the same weekly job in both, or read how [Grok Bot compares with dots, Claude Duet and Meta Muse](/blog/claude-duet/).
 
 ### Do I need to know how to code to use Grok Bot?
 

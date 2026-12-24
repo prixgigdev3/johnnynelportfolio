@@ -78,14 +78,18 @@ You probably won't touch the API, so the monthly plan matters more. Claude Pro a
 ![What about $20 a month buys: Claude Pro includes Opus 5.6, ChatGPT Plus includes GPT-6.3 Astra, and Google AI Pro at $19.99 includes Gemini 4 Neon but not Carbon](/assets/blog/chatgpt-vs-claude-vs-gemini/slide-14.webp "The three $20 plans, and the model you get with each.")
 
 :::cards
-- **Claude:** choose it if you write a lot, build things or hand over long pieces of work.
-- **ChatGPT:** choose it if you want one app for voice, images, audio, video and controlling your computer.
+- **Claude:** choose it if you write a lot, build things or hand over long pieces of work. [Claude Duet](/blog/claude-duet/) comes with the paid plan.
+- **ChatGPT:** choose it if you want one app for voice, images, audio, video and controlling your computer. The [December updates](/blog/chatgpt-updates-december-2026/) show how much is in it now.
 - **Gemini:** choose it if your business already runs on Gmail, Docs and Drive.
 :::
 
 Google's plans have a catch. The $19.99 plan gives you Gemini 4 Neon, and the model that Google calls its strongest, Gemini 4 Carbon, needs Google AI Ultra at $99.99 or $199.99. On the Artificial Analysis index, Carbon scored 55 on its high setting, which is lower than Neon. Google pitches it for deep coding work and cyber defence.
 
 ![Which model for which job: Opus 5.6 for coding, legal work and reasoning, Gemini 4 Neon for workflows across apps, GPT-6.3 Astra for audio and video, and Gemini 4 Carbon for deep coding](/assets/blog/chatgpt-vs-claude-vs-gemini/slide-15.webp "One model for each kind of job, with the cheapest way in.")
+
+### Which one has the best free plan?
+
+All three let you start for nothing, with limits. Claude's free plan uses Sonnet 5.6 by default and leaves Opus out, and ChatGPT's leaves out Astra. Google gives free users [a standard allowance](https://support.google.com/gemini/answer/16275805) that refreshes every five hours until you reach a weekly limit, and its table includes Deep Research and image generation. For trying things out I'd start with Gemini, and I'd pay as soon as the limits get in the way of real work.
 
 I wouldn't pay for all three. Pick the one that sits closest to where your work already happens, and use the money you save on the tool that does something for customers.
 
@@ -113,6 +117,10 @@ Claude Opus 5.6 has the highest score on the Artificial Analysis index, at 65. A
 ### Which one is cheapest for a small business?
 
 On monthly plans they cost about the same, at around $20. On the API, Opus 5.6 on high effort was the cheapest per task of the settings compared here.
+
+### How often do the rankings change?
+
+Every few weeks at the moment. Opus 5.6 came out ten days after GPT-6.3 Astra and took the top score, so check the date on any comparison you read, including this one.
 
 ### Can I switch between them later?
 

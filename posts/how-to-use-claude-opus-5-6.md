@@ -2,7 +2,7 @@
 title: "How to use Claude Opus 5.6: prompts and pricing"
 date: 2026-12-23
 topic: ai-tools-and-updates
-description: How to use Claude Opus 5.6 well, from the people who build it. Six Claude prompt habits, what it costs, a testing rule and when to pick another model.
+description: How to use Claude Opus 5.6 well, from the people who build it. Seven Claude prompt habits, what it costs, a testing rule and when to pick another model.
 keywords: Claude Opus 5.6, how to use claude opus 5.6, claude opus pricing, claude prompts, opus 5.6 effort levels
 deck: https://prixgigdev3.github.io/claude-opus-5-6/
 draft: false
@@ -31,7 +31,7 @@ Those tests come from the company that makes the model, and several were single 
 
 ## How should you prompt Claude Opus 5.6?
 
-These six habits come out of the guide, and I've put them in the order I'd try them.
+Six of these habits come out of the guide, the seventh is from Anthropic's documentation, and I've put them in the order I'd try them.
 
 ![The shape of a good Opus 5.6 prompt in four parts: the goal, the score, the time window, and leaving the steps open](/assets/blog/how-to-use-claude-opus-5-6/slide-07.webp "The prompt in four parts: goal, score, window and open steps.")
 
@@ -68,6 +68,10 @@ A strong model will happily check its own work forever. The guide suggests two r
 ### 6. Ask it to think for itself
 
 When several agents work together, they can start agreeing with each other. The team adds a line telling each one to do independent thinking and not to trust the other bots blindly.
+
+### 7. Make it show the sums
+
+Anthropic's own [prompting guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6) warns that on low or medium effort, the model can skip steps when you ask for a number on its own, and get it wrong. Ask it to work the calculation out step by step before it answers. Do that for quotes, margins and anything else you'd put in front of a customer.
 
 ## The testing rule to copy
 
@@ -108,11 +112,13 @@ Opus 5.6 isn't the right choice for everything, and the team's own advice splits
 | Quick back and forth | Opus 5.6 or Sonnet 5.6 at low effort |
 | Large teams of agents running for days | Fable 5.2 |
 
-Sonnet 5.6 costs half as much, at $2 in and $10 out, and it's the default on the free plan. I'd start there for routine work and move up only when the result isn't good enough. If you're choosing between companies as well, I've compared [Opus 5.6 with GPT-6.3 Astra and Gemini 4](/blog/chatgpt-vs-claude-vs-gemini/).
+Sonnet 5.6 costs half as much, at $2 in and $10 out, and it's the default on the free plan. I'd start there for routine work and move up only when the result isn't good enough. If you're choosing between companies as well, I've compared [Opus 5.6 with GPT-6.3 Astra and Gemini 4](/blog/chatgpt-vs-claude-vs-gemini/), and there's a separate [review of GPT-6.3 Astra](/blog/gpt-6-3-astra-review/).
 
 ## Try this today
 
 Take one job you've already done with an older model, so you know what good looks like. Give Opus 5.6 the same job with no steps, a clear finish line and one sentence on how you'll score it, and compare the two results side by side.
+
+If you use Claude mostly through your inbox and calendar, you can also pick this model inside [Claude Duet](/blog/claude-duet/). And if you're wondering where all of this is heading, read [what Boris Cherny means by the software singularity](/blog/software-singularity/).
 
 ## Quick answers
 

@@ -79,6 +79,8 @@ He's also open about what's still slow, and it's mostly people. Coordinating bet
 
 The essay doesn't say that, and it describes the work moving rather than disappearing. Engineers on his team spend their time on the problem, the overall design and how to prove the result is right, and then they hand the building to Claude.
 
+He was more direct in [an interview with Platformer in May](https://platformer.news/boris-cherny-interview-ai-jobs), where he said he doesn't think we'll keep calling them engineers. He expects engineers, designers and product managers to blend into one role, which he calls a builder. Some companies will need fewer of them because each person gets more done, and others will hire more because they can finally take on the extra work.
+
 Planning changed as well. The team's first Claude Code roadmap took four to six months to complete, the next took two to three months, the one after that took about a month, and then they stopped writing long ones. He says work that took hundreds of engineers several years now takes a handful of engineers a few months, so they agree on a goal and a shared approach and start.
 
 ![Bar chart of Claude Code roadmaps shrinking from four to six months, to two to three months, to one month, to no long-term roadmap](/assets/blog/software-singularity/slide-14.webp "How the Claude Code team’s planning shrank from one roadmap to the next.")
@@ -95,6 +97,8 @@ You don't need to become a developer for any of this, and these are the habits I
 5. Price an old idea again | Pick something you wrote off two years ago as too expensive to build.
 :::
 
+The first two habits are also how you get the best out of a coding model, and I've written up [how to prompt Claude Opus 5.6](/blog/how-to-use-claude-opus-5-6/) with the same idea.
+
 If you've already got agents doing work in your business, the second habit pays off fastest, and I go through it stage by stage in [what to hand off to AI agents](/blog/ai-agents-for-business-by-stage/).
 
 ## Quick answers
@@ -106,6 +110,10 @@ Boris Cherny popularised it in his essay of December 21, 2026. The wider idea of
 ### Is it the same as the AI singularity?
 
 No. The AI singularity people usually mean needs machines that are smarter than people, and Cherny's version only needs software to be faster to build than to plan.
+
+### Is this the same as vibe coding?
+
+They overlap. Vibe coding usually means describing an app and accepting what comes back, while Cherny's team still agrees on a goal, reviews the design and tests the result.
 
 ### Does it only apply to big companies?
 

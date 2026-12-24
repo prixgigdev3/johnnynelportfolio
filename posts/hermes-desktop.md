@@ -58,9 +58,15 @@ If you don't like the new look, the old one is still there under Settings and th
 
 If you already have Hermes in the terminal, type `hermes update` and then `hermes desktop`. The version I checked was 1.0.8, from around December 20, so yours may be newer. The [user guide](https://hermesagent.com/docs/user-guide/desktop) covers connecting more than one machine.
 
+### How do you update or remove it?
+
+The app looks for updates in the background and shows a button when one is ready. If you've connected other machines, it updates those first and itself last.
+
+To remove it, go to Settings, then About, then Danger zone. You can take off only the app, take off the app and the agent and keep your data, or delete everything. Choose the middle one if you might come back, because your agents' memory stays on the machine.
+
 ## Is Hermes Desktop free?
 
-The app is free and open source under the MIT licence. What you pay for is the AI model it calls and any server you rent.
+The app is free and open source under the MIT licence. What you pay for is the AI model it calls and any server you rent. If you like that trade, there are [eleven more free tools](/blog/free-open-source-alternatives/) that work the same way.
 
 That can work out cheaper or more expensive than a subscription, depending on how much your agents do. Set a spending limit with your model provider before you put anything on a schedule, because a routine that loops overnight runs on your card.
 
@@ -80,6 +86,7 @@ Use a separate user account or an old laptop, keep banking and client files off 
 | To choose and swap AI models yourself | Hermes Desktop |
 | Somebody else to handle updates and uptime | A hosted bot |
 | To be running in fifteen minutes | A hosted bot |
+| An agent that works inside desktop software | [NVIDIA NOCA](/blog/nvidia-noca/), if you have a developer |
 
 I use a hosted setup for my main team, and hosting some of the work yourself comes with a cost I know well. My office Mac went offline for days, and 20 scheduled runs were missed. If you run agents on your own hardware, decide who notices when it stops.
 

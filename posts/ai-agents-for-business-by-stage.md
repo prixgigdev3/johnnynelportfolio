@@ -13,6 +13,17 @@ AI agents for small business work best when you add them in the order your busin
 
 The seats in a growing business haven't changed much. You still need somebody on operations, marketing, delivery and money. What's changed is that an agent can fill a lot of those seats before you can afford a person.
 
+## What is an AI agent, and what can it do for a small business?
+
+An AI agent is software that you give a goal to, and it works out the steps, uses your apps and comes back with a result. A chatbot only answers you, and normal automation repeats the same fixed steps. These are the jobs small businesses hand over most often.
+
+- **Customer questions:** draft replies from your own documents, and pass the difficult ones to you.
+- **Marketing:** research, first drafts and reports.
+- **Sales follow-up:** keep the CRM current and remind you who's waiting.
+- **Admin and money:** sort the inbox, chase documents and track spending against a budget.
+
+All of those have a clear result that you can check in a minute, which is what makes a job a good one to start with.
+
 ## What do you need before you add AI agents for business?
 
 You need to know how to run the business. Agents multiply whatever is already there, so if nobody owns a job and nobody looks at the numbers, you'll get the same confusion with more output.
@@ -96,7 +107,7 @@ EOS recommends two people for the two seats. In my opinion, agents change how mu
 
 ## How much does an AI agent cost?
 
-I pay $300 a month for Grok Bot, which runs my team. You can start for much less, since [new plans begin at $30](/blog/how-to-use-grok-bot/).
+I pay $300 a month for Grok Bot, which runs my team. You can start for much less, since [new plans begin at $30](/blog/how-to-use-grok-bot/). If you already pay for Claude, [Claude Duet](/blog/claude-duet/) is included and works as a first assistant, and [Hermes Desktop](/blog/hermes-desktop/) is free if you'll run it yourself.
 
 The other cost is your attention. My Mac Studio went offline and couldn't get back on, so scheduled runs were missed and the agents couldn't finish their work. Somebody has to notice that, and it's you.
 
@@ -104,7 +115,7 @@ The other cost is your attention. My Mac Studio went offline and couldn't get ba
 
 Find your row in the table and create one agent from it. Give it the five things from the list, let it work for two weeks, and add the next one when you've stopped checking the first every day.
 
-If you'd like an example of one lane built out completely, I've written up [a marketing team of six bots](/blog/ai-marketing-agents/).
+If you'd like an example of one lane built out completely, I've written up [a marketing team of six bots](/blog/ai-marketing-agents/). Before the first one goes live, read [the ten habits I'd set up](/blog/grok-bot-best-practices/) and check that [your own accounts are clean](/blog/what-to-do-after-a-data-breach/), since an agent uses the same logins you do.
 
 ## Quick answers
 
@@ -118,4 +129,4 @@ Plans that include agents start at around $20 to $30 a month. Running a full tea
 
 ### Can AI agents replace employees?
 
-They can take over repeatable tasks. They don't replace somebody who owns relationships, judgement and results.
+They can take over repeatable tasks. They don't replace somebody who owns relationships, judgement and results. The same shift is happening in software teams, and I've covered it in [the software singularity](/blog/software-singularity/).

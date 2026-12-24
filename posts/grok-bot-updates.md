@@ -58,6 +58,8 @@ That's their own figure for a single routine, so expect a different number for y
 5. Test it | Send yourself something that should trigger it, and something that shouldn't.
 :::
 
+There are limits to know about, and they're on [the triggers help page](https://docs.grok.com/grok-bot/routine-triggers). One routine can run up to 200 times an hour and anything above that fails, so filter busy channels. Slack direct messages can't start a routine, and the bot checks those on a timer instead. A Gmail trigger has to be the only trigger on its routine.
+
 They rolled out in stages from December 1, so check that the option is in your app before you plan around it.
 
 ## Which updates give you more control?
@@ -82,7 +84,7 @@ The updates come with every paid plan, from $30 a month for new customers, with 
 
 Start with event-based routines, because they save usage and answer faster on the same day. After that, set permissions for each tool, and then look at building pages or web apps.
 
-If you haven't set up a bot yet, [the tutorial](/blog/how-to-use-grok-bot/) takes you from the download to a small team, and [the marketing team guide](/blog/ai-marketing-agents/) shows what a few of them can do together.
+If you haven't set up a bot yet, [the tutorial](/blog/how-to-use-grok-bot/) takes you from the download to a small team, and [the marketing team guide](/blog/ai-marketing-agents/) shows what a few of them can do together. For the features you haven't used before, there's usually a free lesson in [Grok University](/blog/grok-university/).
 
 ## Quick answers
 

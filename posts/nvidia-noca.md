@@ -35,6 +35,19 @@ One part of the agent plans the job, another carries it out, and a third checks 
 
 ![NOCA architecture: the host machine keeps the keys, the agent runs in a sandbox, and a separate virtual machine holds the apps it controls](/assets/blog/nvidia-noca/slide-05.webp "NOCA keeps the keys, the agent and the target apps in three separate places.")
 
+## What do you need to run NOCA?
+
+It's a developer setup, going by [NVIDIA's documentation](https://docs.nvidia.com/noca).
+
+:::checklist Before you install NOCA
+- A Linux machine, a Mac with Apple silicon, or Windows through WSL2
+- Docker, plus a tool called Cosign that checks the download is genuine
+- A second desktop for the agent to work on, which can be a virtual machine or a spare computer
+- An AI model with an API key, since NOCA doesn't come with one
+:::
+
+If that list puts you off, you probably want a finished app. [OpenAI Skydive](/blog/openai-skydive/) controls the computer in front of you while you talk to it, and [Hermes Desktop](/blog/hermes-desktop/) runs your own agents with an installer. NOCA is the one to pick when you want to choose the model yourself and keep the agent on a separate machine.
+
 ## How does NVIDIA keep it under control?
 
 NVIDIA [published five controls](https://research.nvidia.com/ai-security/five-controls-help-keep-computer-use-agents-within-scope) that sit outside the model, and I'd use the list to judge any agent that touches a screen.
@@ -93,6 +106,10 @@ Yes. The code is open source under Apache 2.0. You still pay for the AI model yo
 ### Do I need an NVIDIA graphics card for NOCA?
 
 The project page doesn't list one as a requirement. NOCA calls whichever model endpoint you set up, so the heavy work can happen in the cloud.
+
+### Does NOCA work on Windows?
+
+Yes, through WSL2, which runs Linux inside Windows. Macs need Apple silicon.
 
 ### Is NOCA ready for real business use?
 

@@ -73,11 +73,19 @@ You can switch off "Help improve our AI models" in Settings, under Data controls
 It doesn't cover what you share with somebody else's. If their setting is on, the details your agent passes to theirs can be used for training, so for work I'd assume that anything shared could be used that way.
 :::
 
+## How do you see and delete what Muse remembers?
+
+Muse keeps notes about you between chats, and you can open them. In the Library tab, tap the three dots, then System files, then the memory folder. Each note shows what was saved and which messages it came from, and you can delete it there. The chat itself has to be deleted separately, [according to TechPP's walkthrough](https://techpp.com/2026/12/21/change-muse-privacy-settings/).
+
+While you're in Settings, look at the connected apps too. Set them to Always ask, so Muse checks with you before it opens your email or calendar, and disconnect the ones you don't use. I'd do all of this before the first invitation goes out, because it decides what your agent has in its head when it starts talking to somebody else's.
+
 ## What does Meta Muse cost?
 
 There's no separate price for the Network. Muse has a free tier with a usage limit, a Power plan at $20 a month and a Maximum plan at $100 a month, based on [a price check from mid-December](https://onehuman.io/tools/muse).
 
 Muse isn't available in every country yet. It reached Australia and the UK in November and the EU in December, and Meta says WhatsApp support for the Network is coming without giving a date.
+
+If you're choosing between assistants on price, Muse is the only one of the big four with a free tier. I've put it next to [Claude Duet, ChatGPT's dots and Grok Bot](/blog/claude-duet/) in one table, and [the December ChatGPT updates](/blog/chatgpt-updates-december-2026/) explain what a dot does.
 
 ## How I'd try it first
 
