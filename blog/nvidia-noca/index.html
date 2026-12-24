@@ -11,8 +11,8 @@
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/instrumentserif-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../vendor/scrollcraft.css?v=1798050036">
-<link rel="stylesheet" href="../../css/site.css?v=1798050036">
+<link rel="stylesheet" href="../../vendor/scrollcraft.css?v=1798084636">
+<link rel="stylesheet" href="../../css/site.css?v=1798084636">
 <meta property="og:site_name" content="Johnny Nel">
 <meta property="og:type" content="article">
 <meta property="og:title" content="NVIDIA NOCA explained, plus 6 GitHub repos | Johnny Nel">
@@ -23,7 +23,7 @@
 <link rel="canonical" href="https://johnnynel.com/blog/nvidia-noca/">
 <link rel="alternate" type="application/rss+xml" title="Johnny Nel blog" href="https://johnnynel.com/blog/feed.xml">
 
-<meta property="article:published_time" content="2026-12-23"><meta property="article:modified_time" content="2026-12-23"><meta property="article:author" content="Johnny Nel"><meta name="author" content="Johnny Nel"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://johnnynel.com/blog/nvidia-noca/#post","headline":"NVIDIA NOCA explained, plus 6 GitHub repos","description":"NVIDIA NOCA is a free, open-source agent that uses a computer like a person does. How it works, how it stays inside limits, and six more repos worth opening.","datePublished":"2026-12-23","dateModified":"2026-12-23","mainEntityOfPage":"https://johnnynel.com/blog/nvidia-noca/","inLanguage":"en","author":{"@type":"Person","@id":"https://johnnynel.com/#johnny","name":"Johnny Nel","url":"https://johnnynel.com/","sameAs":["https://www.youtube.com/@johnnynelofficial"]},"publisher":{"@type":"Person","@id":"https://johnnynel.com/#johnny","name":"Johnny Nel","url":"https://johnnynel.com/","sameAs":["https://www.youtube.com/@johnnynelofficial"]},"image":["https://johnnynel.com/assets/blog/nvidia-noca/slide-08.webp","https://johnnynel.com/assets/blog/nvidia-noca/slide-05.webp","https://johnnynel.com/assets/blog/nvidia-noca/slide-06.webp","https://johnnynel.com/assets/blog/nvidia-noca/slide-16.webp"],"wordCount":1031,"articleSection":"AI agents for business","keywords":"NVIDIA NOCA, what is noca ai, nvidia open source ai agent, trending github repos"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://johnnynel.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://johnnynel.com/blog/"},{"@type":"ListItem","position":3,"name":"AI agents for business","item":"https://johnnynel.com/blog/topic/ai-agents-for-business/"},{"@type":"ListItem","position":4,"name":"NVIDIA NOCA explained, plus 6 GitHub repos","item":"https://johnnynel.com/blog/nvidia-noca/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is NVIDIA NOCA free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The code is open source under Apache 2.0. You still pay for the AI model you connect to it and for the machine it runs on."}},{"@type":"Question","name":"Do I need an NVIDIA graphics card for NOCA?","acceptedAnswer":{"@type":"Answer","text":"The project page doesn't list one as a requirement. NOCA calls whichever model endpoint you set up, so the heavy work can happen in the cloud."}},{"@type":"Question","name":"Is NOCA ready for real business use?","acceptedAnswer":{"@type":"Answer","text":"NVIDIA describes it as experimental and aimed at researchers. Try it on a spare account with test data first."}}]}]}</script>
+<meta property="article:published_time" content="2026-12-23"><meta property="article:modified_time" content="2026-12-23"><meta property="article:author" content="Johnny Nel"><meta name="author" content="Johnny Nel"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://johnnynel.com/blog/nvidia-noca/#post","headline":"NVIDIA NOCA explained, plus 6 GitHub repos","description":"NVIDIA NOCA is a free, open-source agent that uses a computer like a person does. How it works, how it stays inside limits, and six more repos worth opening.","datePublished":"2026-12-23","dateModified":"2026-12-23","mainEntityOfPage":"https://johnnynel.com/blog/nvidia-noca/","inLanguage":"en","author":{"@type":"Person","@id":"https://johnnynel.com/#johnny","name":"Johnny Nel","url":"https://johnnynel.com/","sameAs":["https://www.youtube.com/@johnnynelofficial"]},"publisher":{"@type":"Person","@id":"https://johnnynel.com/#johnny","name":"Johnny Nel","url":"https://johnnynel.com/","sameAs":["https://www.youtube.com/@johnnynelofficial"]},"image":["https://johnnynel.com/assets/blog/nvidia-noca/slide-08.webp","https://johnnynel.com/assets/blog/nvidia-noca/slide-05.webp","https://johnnynel.com/assets/blog/nvidia-noca/slide-06.webp","https://johnnynel.com/assets/blog/nvidia-noca/slide-16.webp"],"wordCount":1183,"articleSection":"AI agents for business","keywords":"NVIDIA NOCA, what is noca ai, nvidia open source ai agent, trending github repos"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://johnnynel.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://johnnynel.com/blog/"},{"@type":"ListItem","position":3,"name":"AI agents for business","item":"https://johnnynel.com/blog/topic/ai-agents-for-business/"},{"@type":"ListItem","position":4,"name":"NVIDIA NOCA explained, plus 6 GitHub repos","item":"https://johnnynel.com/blog/nvidia-noca/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is NVIDIA NOCA free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The code is open source under Apache 2.0. You still pay for the AI model you connect to it and for the machine it runs on."}},{"@type":"Question","name":"Do I need an NVIDIA graphics card for NOCA?","acceptedAnswer":{"@type":"Answer","text":"The project page doesn't list one as a requirement. NOCA calls whichever model endpoint you set up, so the heavy work can happen in the cloud."}},{"@type":"Question","name":"Does NOCA work on Windows?","acceptedAnswer":{"@type":"Answer","text":"Yes, through WSL2, which runs Linux inside Windows. Macs need Apple silicon."}},{"@type":"Question","name":"Is NOCA ready for real business use?","acceptedAnswer":{"@type":"Answer","text":"NVIDIA describes it as experimental and aimed at researchers. Try it on a spare account with test data first."}}]}]}</script>
 </head>
 <body>
 <span data-sc-progress></span>
@@ -48,9 +48,9 @@
 <article class="paper article"><div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../../blog/index.html">Blog</a></li><li><a href="../../blog/topic/ai-agents-for-business/index.html">AI agents for business</a></li></ol></nav>
   <h1>NVIDIA NOCA explained, plus 6 GitHub repos</h1>
-  <p class="article__meta"><span class="article__by">By <a href="../../index.html" rel="author">Johnny Nel</a></span><time datetime="2026-12-23">December 23, 2026</time><a href="../../blog/topic/ai-agents-for-business/index.html">AI agents for business</a><span>4 min read</span></p>
+  <p class="article__meta"><span class="article__by">By <a href="../../index.html" rel="author">Johnny Nel</a></span><time datetime="2026-12-23">December 23, 2026</time><a href="../../blog/topic/ai-agents-for-business/index.html">AI agents for business</a><span>5 min read</span></p>
   
-  <nav class="toc" aria-label="In this post"><p class="toc__title">In this post</p><ol><li><a href="#what-is-noca-used-for">What is NOCA used for?</a></li><li><a href="#how-does-noca-work">How does NOCA work?</a></li><li><a href="#how-does-nvidia-keep-it-under-control">How does NVIDIA keep it under control?</a></li><li><a href="#are-the-benchmark-scores-any-good">Are the benchmark scores any good?</a></li><li><a href="#six-more-github-repos-trending-this-month">Six more GitHub repos trending this month</a></li><li><a href="#which-one-should-you-open-first">Which one should you open first?</a></li><li><a href="#quick-answers">Quick answers</a></li></ol></nav>
+  <nav class="toc" aria-label="In this post"><p class="toc__title">In this post</p><ol><li><a href="#what-is-noca-used-for">What is NOCA used for?</a></li><li><a href="#how-does-noca-work">How does NOCA work?</a></li><li><a href="#what-do-you-need-to-run-noca">What do you need to run NOCA?</a></li><li><a href="#how-does-nvidia-keep-it-under-control">How does NVIDIA keep it under control?</a></li><li><a href="#are-the-benchmark-scores-any-good">Are the benchmark scores any good?</a></li><li><a href="#six-more-github-repos-trending-this-month">Six more GitHub repos trending this month</a></li><li><a href="#which-one-should-you-open-first">Which one should you open first?</a></li><li><a href="#quick-answers">Quick answers</a></li></ol></nav>
   <div class="article__body"><p>NVIDIA NOCA is a free, open-source AI agent that operates a computer the way a person does, through the desktop, the browser and the terminal. The name stands for NVIDIA-Labs Open Computer Agent, the code is <a href="https://github.com/NVIDIA/NOCA" rel="noopener">on GitHub</a> under the Apache 2.0 licence, and NVIDIA calls it an experimental toolkit for researchers.</p>
 <p>It was the top trending project on GitHub on December 23, 2026. So before you clear your weekend for it, it helps to know what it does, what it's safe to do with it, and whether one of the other repos trending this month suits you better.</p>
 <h2 id="what-is-noca-used-for">What is NOCA used for?</h2>
@@ -62,6 +62,10 @@
 <div class="post-block post-steps"><p class="post-block__title">Where each part runs</p><ol><li><strong>Your own machine</strong><span>It runs the NOCA command line tool and holds your passwords and model keys.</span></li><li><strong>A sandbox</strong><span>The agent runs in here, with limited network access, and it can suggest actions but can't see those keys.</span></li><li><strong>A separate virtual machine</strong><span>This holds the apps, and it's where the clicking and typing happens.</span></li></ol></div>
 <p>One part of the agent plans the job, another carries it out, and a third checks the evidence before anything can be marked as done. You bring your own AI model, and any endpoint that follows the OpenAI format works.</p>
 <figure class="post-fig"><a class="post-fig__zoom" href="../../assets/blog/nvidia-noca/slide-05.webp" aria-label="Open the full-size image: NOCA architecture: the host machine keeps the keys, the agent runs in a sandbox, and a separate virtual machine holds the apps it controls"><img src="../../assets/blog/nvidia-noca/slide-05.webp" srcset="../../assets/blog/nvidia-noca/slide-05-800.webp 800w, ../../assets/blog/nvidia-noca/slide-05.webp 1464w" sizes="(max-width: 760px) 92vw, 40rem" alt="NOCA architecture: the host machine keeps the keys, the agent runs in a sandbox, and a separate virtual machine holds the apps it controls" width="1464" height="714" loading="lazy" decoding="async"></a><figcaption>NOCA keeps the keys, the agent and the target apps in three separate places.</figcaption></figure>
+<h2 id="what-do-you-need-to-run-noca">What do you need to run NOCA?</h2>
+<p>It's a developer setup, going by <a href="https://docs.nvidia.com/noca" rel="noopener">NVIDIA's documentation</a>.</p>
+<div class="post-block post-checklist"><p class="post-block__title">Before you install NOCA</p><ul><li>A Linux machine, a Mac with Apple silicon, or Windows through WSL2</li><li>Docker, plus a tool called Cosign that checks the download is genuine</li><li>A second desktop for the agent to work on, which can be a virtual machine or a spare computer</li><li>An AI model with an API key, since NOCA doesn't come with one</li></ul></div>
+<p>If that list puts you off, you probably want a finished app. <a href="../../blog/openai-skydive/index.html">OpenAI Skydive</a> controls the computer in front of you while you talk to it, and <a href="../../blog/hermes-desktop/index.html">Hermes Desktop</a> runs your own agents with an installer. NOCA is the one to pick when you want to choose the model yourself and keep the agent on a separate machine.</p>
 <h2 id="how-does-nvidia-keep-it-under-control">How does NVIDIA keep it under control?</h2>
 <p>NVIDIA <a href="https://research.nvidia.com/ai-security/five-controls-help-keep-computer-use-agents-within-scope" rel="noopener">published five controls</a> that sit outside the model, and I'd use the list to judge any agent that touches a screen.</p>
 <ul><li><strong>Keys stay out of reach.</strong> Model keys, tool logins and SSH credentials never enter the sandbox.</li><li><strong>Clicks expire.</strong> If the screen changed since the agent last looked, the action is refused and it has to look again.</li><li><strong>Nothing gets repeated blindly.</strong> After an interruption it checks what happened, or asks a person, so a form isn't sent twice.</li><li><strong>An approval covers one action.</strong> If the screen changes before the approved step runs, the approval is thrown away.</li><li><strong>Done needs proof.</strong> Every requirement has to point to something recorded during the run.</li></ul>
@@ -84,6 +88,8 @@
 <p>Yes. The code is open source under Apache 2.0. You still pay for the AI model you connect to it and for the machine it runs on.</p>
 <h3 id="do-i-need-an-nvidia-graphics-card-for-noca">Do I need an NVIDIA graphics card for NOCA?</h3>
 <p>The project page doesn't list one as a requirement. NOCA calls whichever model endpoint you set up, so the heavy work can happen in the cloud.</p>
+<h3 id="does-noca-work-on-windows">Does NOCA work on Windows?</h3>
+<p>Yes, through WSL2, which runs Linux inside Windows. Macs need Apple silicon.</p>
 <h3 id="is-noca-ready-for-real-business-use">Is NOCA ready for real business use?</h3>
 <p>NVIDIA describes it as experimental and aimed at researchers. Try it on a spare account with test data first.</p></div>
   <aside class="invite" aria-label="Scale Autonomously">
@@ -126,19 +132,19 @@
 </section>
 
 </main>
-<script src="../../vendor/scrollcraft.js?v=1798050036" defer></script>
-<script src="../../js/site.js?v=1798050036" defer></script>
-<script src="../../js/outcome.js?v=1798050036" defer></script>
-<script src="../../vendor/gsap/gsap.min.js?v=1798050036" defer></script>
-<script src="../../vendor/gsap/ScrollTrigger.min.js?v=1798050036" defer></script>
-<script src="../../vendor/gsap/SplitText.min.js?v=1798050036" defer></script>
-<script src="../../vendor/lenis/lenis.min.js?v=1798050036" defer></script>
-<script src="../../js/smooth.js?v=1798050036" defer></script>
-<script src="../../js/intro.js?v=1798050036" defer></script>
-<script src="../../js/close-lag.js?v=1798050036" defer></script>
-<script src="../../js/nav-hide.js?v=1798050036" defer></script>
-<script type="module" src="../../js/wm-logo.js?v=1798050036"></script>
-<script type="module" src="../../js/scenes.js?v=1798050036"></script>
+<script src="../../vendor/scrollcraft.js?v=1798084636" defer></script>
+<script src="../../js/site.js?v=1798084636" defer></script>
+<script src="../../js/outcome.js?v=1798084636" defer></script>
+<script src="../../vendor/gsap/gsap.min.js?v=1798084636" defer></script>
+<script src="../../vendor/gsap/ScrollTrigger.min.js?v=1798084636" defer></script>
+<script src="../../vendor/gsap/SplitText.min.js?v=1798084636" defer></script>
+<script src="../../vendor/lenis/lenis.min.js?v=1798084636" defer></script>
+<script src="../../js/smooth.js?v=1798084636" defer></script>
+<script src="../../js/intro.js?v=1798084636" defer></script>
+<script src="../../js/close-lag.js?v=1798084636" defer></script>
+<script src="../../js/nav-hide.js?v=1798084636" defer></script>
+<script type="module" src="../../js/wm-logo.js?v=1798084636"></script>
+<script type="module" src="../../js/scenes.js?v=1798084636"></script>
 
 </body>
 </html>
