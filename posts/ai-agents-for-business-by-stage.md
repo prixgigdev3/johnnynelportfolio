@@ -106,7 +106,7 @@ EOS recommends two people for the two seats. In my opinion, agents change how mu
 
 ## How much does an AI agent cost?
 
-I pay $300 a month for Grok Bot, which runs my team. You can start for much less, since [new plans begin at $30](/blog/how-to-use-grok-bot/). If you already pay for Claude, [Claude Duet](/blog/claude-duet/) is included and works as a first assistant, and [Hermes Desktop](/blog/hermes-desktop/) is free if you'll run it yourself.
+I pay $300 a month for Grok Bot, on an older plan, and it runs my team. You can start for much less, since [new plans begin at $30](/blog/how-to-use-grok-bot/). If you already pay for Claude, [Claude Duet](/blog/claude-duet/) is included and works as a first assistant, and [Hermes Desktop](/blog/hermes-desktop/) is free if you'll run it yourself.
 
 The other cost is your attention. My Mac Studio went offline and couldn't get back on, so scheduled runs were missed and the agents couldn't finish their work. Somebody has to notice that, and it's you.
 

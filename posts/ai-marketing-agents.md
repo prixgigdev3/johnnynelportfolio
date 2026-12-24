@@ -110,7 +110,7 @@ Keep an eye on access as well. Every bot shares one cloud computer, so if one of
 
 ## How much do AI marketing agents cost?
 
-New customers get Grok Bot from $30 a month, and the higher plans at $100 and $200 mostly buy more usage, going by [the official pricing page](https://grok.com/pricing). I pay $300 a month myself, and I run a much bigger team than six.
+New customers get Grok Bot from $30 a month, and the higher plans at $100 and $200 mostly buy more usage, going by [the official pricing page](https://grok.com/pricing). I pay $300 a month myself, on an older plan, and I run a much bigger team than six.
 
 Your ad budget and any paid tools you connect come on top of that, though a few of those have [free open source alternatives](/blog/free-open-source-alternatives/). Start with one bot on the cheapest plan and see what it uses in a normal week.
 
