@@ -181,8 +181,8 @@ a { color: inherit; }
 }
 .cover__glasses { filter: drop-shadow(0 18px 22px rgb(2 8 24 / calc(var(--e) * 0.45))); }
 .lens {
-  -webkit-mask-image: url("../assets/hero/lens-mask.png"); -webkit-mask-size: 100% 100%;
-  mask-image: url("../assets/hero/lens-mask.png"); mask-size: 100% 100%;
+  -webkit-mask-image: url("../assets/hero/lens-mask.webp"); -webkit-mask-size: 100% 100%;
+  mask-image: url("../assets/hero/lens-mask.webp"); mask-size: 100% 100%;
   opacity: clamp(0, calc(var(--g) * 5), 1);
 }
 .lens__undo {
