@@ -136,7 +136,7 @@
    testimonial rows, the brand logos) only run while their section is near the
    screen. Off screen they still cost work on every frame of the scroll. */
 (function () {
-  var els = document.querySelectorAll('.now, .fly, .proof, .brand-strip');
+  var els = document.querySelectorAll('.now, .fly, .proof, .brand-strip, .turn');
   if (!els.length || !window.IntersectionObserver) return;
   document.documentElement.classList.add('js-live');
   var io = new IntersectionObserver(function (es) {
@@ -176,4 +176,37 @@
   }
   addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(check); } }, { passive: true });
   check();
+})();
+
+/* Both ways: light each row on the laptop, and the same words in the paragraph,
+   as the lens reaches them. The scroll engine writes the progress on the section. */
+(function () {
+  var turn = document.getElementById('the-turn');
+  if (!turn || !window.MutationObserver) return;
+  var way = turn && turn.querySelector('.way'), row = 0;
+  var AT = { q: [.4, .475, .55, .625], a: [.71, .775, .835, .895] }, marks = [];
+  Object.keys(AT).forEach(function (k) {
+    AT[k].forEach(function (at, i) {
+      [].forEach.call(turn.querySelectorAll('[data-' + k + '="' + i + '"]'), function (el) { marks.push({ el: el, at: at, on: false }); });
+    });
+  });
+  function check() {
+    var p = parseFloat(turn.style.getPropertyValue('--sc-p')) || 0;
+    marks.forEach(function (m) { var on = p >= m.at; if (on !== m.on) { m.on = on; m.el.classList.toggle('is-on', on); } });
+    turn.classList.toggle('is-new', p >= .3);
+    turn.classList.toggle('is-share', p >= .69);
+    var at = p >= .69 ? AT.a : AT.q, r = p >= at[3] ? 3 : p >= at[2] ? 2 : p >= at[1] ? 1 : 0;
+    if (r !== row) { row = r; way.style.setProperty('--row', r); }
+  }
+  new MutationObserver(check).observe(turn, { attributes: true, attributeFilter: ['style'] });
+  check();
+  // Unpack the pictures before the section arrives, so the laptop is ready when the light uncovers it.
+  if (window.IntersectionObserver) {
+    var near = new IntersectionObserver(function (es) {
+      if (!es.some(function (e) { return e.isIntersecting; })) return;
+      near.disconnect();
+      [].forEach.call(turn.querySelectorAll('img'), function (im) { im.loading = 'eager'; if (im.decode) im.decode().catch(function () {}); });
+    }, { rootMargin: '150% 0px' });
+    near.observe(turn);
+  }
 })();
