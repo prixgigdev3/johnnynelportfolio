@@ -1671,3 +1671,11 @@ a.pill::after { top: 50%; bottom: auto; height: max(100%, 44px); transform: tran
   .rd--pin .rd-body .rd-grid > li:first-child { grid-column: auto; }
   .rd--pin .rd-body .rd-grid > li:first-child .rd-title { font-size: 1rem; }
 }
+/* Phones: a little less space above the held cards, so the wide card and the two under it fit. */
+@media (max-width: 760px) {
+  .rd--pin .rd-first { padding-top: calc(var(--nav-h) + .5rem); }
+  .rd--pin .rd-first .rd-pills { margin-bottom: .9rem; }
+  .rd--pin .rd-first .rd-tools { margin-bottom: .8rem; }
+  .rd--pin .rd-grid { row-gap: 1.25rem; }
+  .rd--pin .rd-body .rd-grid { margin-top: 1.25rem; }
+}
