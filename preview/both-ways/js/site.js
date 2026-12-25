@@ -200,4 +200,13 @@
   }
   new MutationObserver(check).observe(turn, { attributes: true, attributeFilter: ['style'] });
   check();
+  // Unpack the pictures before the section arrives, so the laptop is ready when the light uncovers it.
+  if (window.IntersectionObserver) {
+    var near = new IntersectionObserver(function (es) {
+      if (!es.some(function (e) { return e.isIntersecting; })) return;
+      near.disconnect();
+      [].forEach.call(turn.querySelectorAll('img'), function (im) { im.loading = 'eager'; if (im.decode) im.decode().catch(function () {}); });
+    }, { rootMargin: '150% 0px' });
+    near.observe(turn);
+  }
 })();

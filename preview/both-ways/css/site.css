@@ -480,6 +480,7 @@ html:not(.js-story) .print { position: static; transform: none; --W: min(14rem, 
 .way__ring { fill: none; stroke: #9dbcf5; stroke-opacity: .65; stroke-width: 1.4; }
 .way__mark { opacity: 0; transition: opacity .3s; }
 .way__mark path { fill: none; stroke: #1a0c00; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.way__mark .way__again { stroke-width: 1.3; }
 .way__row text { fill-opacity: .78; transition: fill-opacity .3s; }
 .way__row.is-on .way__mark { opacity: 1; }
 .way__row.is-on text { fill-opacity: 1; }
