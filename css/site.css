@@ -358,6 +358,14 @@ a { color: inherit; }
 .js-story .print.is-gone {
   transform: translate(calc(-50% + var(--x) * 5%), calc(-50% - 70svh)) rotate(calc(var(--rot) * 2deg));
   transition: transform .8s cubic-bezier(.5, 0, .75, .4), opacity .4s ease .35s; }
+/* Each photo holds the scroll (js/story.js). While one is held, a finger on the
+   stage pulls the photo and not the page; the first and last step let the page go.
+   The pile springs back with a small overshoot, like a magnet closing. */
+.js-story .story__stage.is-held { touch-action: pan-x pinch-zoom; }
+/* The page's place moves in one go with each step, so the glow behind eases over. */
+.story-holds .atmos__layer { transition: opacity .5s ease; }
+.js-story .story__table { will-change: transform; transition: transform .5s cubic-bezier(.3, 1.5, .5, 1); }
+.js-story .story__table.is-pulled { transition: transform .09s linear; }
 .js-story .print figcaption { opacity: 0; transition: opacity .3s ease; }
 .js-story .print.is-top figcaption { opacity: 1; }
 
@@ -401,7 +409,7 @@ a { color: inherit; }
   .print { --near: .5; --cap: 2.4rem; --pad: .5rem; --W: min(15rem, 62cqw, (100cqh - var(--cap) - var(--pad)) / 1.5); }
   .print figcaption { font-size: 1.1rem; }
 }
-@media (prefers-reduced-motion: reduce) { .js-story .story__ch, .js-story .story__p, .js-story .print, .js-story .print figcaption { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .js-story .story__table, .js-story .story__ch, .js-story .story__p, .js-story .print, .js-story .print figcaption { transition: none !important; } }
 /* Without the script the slides stand one under the other, photos beside them. */
 html:not(.js-story) .story__table { container-type: normal; height: auto; display: flex; flex-wrap: wrap; gap: 1rem; }
 html:not(.js-story) .print { position: static; transform: none; --W: min(14rem, 44%); }

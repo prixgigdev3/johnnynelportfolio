@@ -11,6 +11,7 @@
   var update = function () {
     ticking = false;
     var y = window.scrollY, dy = y - last;
+    if (window.__navQuiet) { last = y; return; } // the story is putting the page back in place unseen
     if (y < 80) { nav.classList.remove('nav--hidden'); }
     else if (dy > 6) {
       if (!nav.classList.contains('nav--ready')) { ready(); requestAnimationFrame(function () { requestAnimationFrame(function () { nav.classList.add('nav--hidden'); }); }); }

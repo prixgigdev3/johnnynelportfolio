@@ -10,7 +10,13 @@
   var lenis = null;
   if (g && ST && window.Lenis && fine && !reduce) {
     g.registerPlugin(ST);
-    lenis = new window.Lenis({ lerp: 0.12, wheelMultiplier: 1, smoothWheel: true, syncTouch: false, autoRaf: false });
+    lenis = new window.Lenis({ lerp: 0.12, wheelMultiplier: 1, smoothWheel: true, syncTouch: false, autoRaf: false,
+      // The photos in How I got here hold the wheel while they are on screen (js/story.js).
+      virtualScroll: function (e) {
+        if (e.event.type !== 'wheel' || e.event.ctrlKey || !window.__storyWheel || !window.__storyWheel(e.deltaY)) return true;
+        if (e.event.cancelable) e.event.preventDefault();
+        return false;
+      } });
     lenis.on('scroll', ST.update);
     g.ticker.add(function (t) { lenis.raf(t * 1000); });
     g.ticker.lagSmoothing(0);
