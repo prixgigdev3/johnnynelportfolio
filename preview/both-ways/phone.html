@@ -1,5 +1,11 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>Both ways: phone sizes</title><style>body{margin:0;background:#02040c;display:flex;gap:12px;padding:12px}iframe{border:0;flex:none;background:#000}</style></head><body><script>
-var q=new URLSearchParams(location.search),w=+(q.get('w')||402),h=+(q.get('h')||700),ps=(q.get('p')||'0,.2,.5,.95').split(',').map(Number);
-ps.forEach(function(p,i){var f=document.createElement('iframe');f.width=w;f.height=h;f.src='index.html?x='+i;document.body.appendChild(f);
-f.onload=function(){var d=f.contentDocument,n=0;var go=function(){var t=d.getElementById('the-turn');var y=t.getBoundingClientRect().top+f.contentWindow.scrollY;f.contentWindow.scrollTo({top:y+p*(t.offsetHeight-h),behavior:'instant'});if(++n<14)setTimeout(go,350)};setTimeout(go,400)}});
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>Both ways: phone sizes</title><style>body{margin:0;background:#02040c}div{display:flex;gap:10px;padding:10px;align-items:flex-start}iframe{border:0;flex:none;background:#000}</style></head><body><div aria-hidden="true"></div><script>
+// ?s=402x700@.02,402x700@.5  sizes and how far through the section; rm=1 shows the reduced-motion version
+var q=new URLSearchParams(location.search),rm=q.get('rm')==='1',box=document.querySelector('div');
+fetch('index.html').then(function(r){return r.text()}).then(function(html){
+if(rm)html=html.replace('<head>','<head><script>(function(){var m=window.matchMedia.bind(window);window.matchMedia=function(s){if(/reduced-motion: reduce/.test(s))return{matches:true,media:s,addEventListener:function(){},addListener:function(){}};return m(s)}})()<\/script>');
+(q.get('s')||'402x700@.02,402x700@.5').split(',').forEach(function(t){var a=t.split(/[x@]/),w=+a[0],h=+a[1],p=+a[2],f=document.createElement('iframe');f.width=w;f.height=h;f.srcdoc=html;box.appendChild(f);
+f.onload=function(){var d=f.contentDocument,W=f.contentWindow,n=0;
+if(rm)[].forEach.call(d.styleSheets,function(s){var R;try{R=s.cssRules}catch(e){return}[].forEach.call(R,function(r){if(r.media&&/reduced-motion: reduce/.test(r.media.mediaText))r.media.mediaText='all'})});
+var st=d.createElement('style');st.textContent='html{scrollbar-width:none}';d.head.appendChild(st);
+var go=function(){var t=d.getElementById('the-turn'),y=t.getBoundingClientRect().top+W.scrollY;W.scrollTo({top:y+p*Math.max(0,t.offsetHeight-h),behavior:'instant'});if(++n<14)setTimeout(go,350)};setTimeout(go,400)}})});
 </script></body></html>

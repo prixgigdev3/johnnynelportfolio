@@ -479,6 +479,7 @@ html:not(.js-story) .print { position: static; transform: none; --W: min(14rem, 
 
 /* What is on the laptop, drawn on the slope of its screen. */
 .way__screen, .way__glass { position: absolute; max-width: none; transform-origin: 0 0; }
+.way__screen { will-change: transform; }
 .way svg text { font-family: var(--sc-font-text); font-size: 13px; fill: #fff; }
 .way__ring { fill: none; stroke: #9dbcf5; stroke-opacity: .65; stroke-width: 1.4; }
 .way__mark { opacity: 0; transition: opacity .3s; }
