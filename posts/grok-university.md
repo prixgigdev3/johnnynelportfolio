@@ -5,6 +5,8 @@ topic: ai-agents-for-business
 description: "Grok University has 22 free AI courses and 101 lessons. Which ones to take first, which five to skip, and the prompts and cost lessons worth copying."
 keywords: Grok University, free ai courses, grok bot course, grok bot prompts, ai agent course
 invite: Pick one thing from this page and set it up tonight, then join Scale Autonomously free and show the other founders how it went.
+cover: 22 free courses
+color: ink
 ---
 
 Grok University is a set of free AI courses from the makers of Grok Bot, with 22 courses and 101 lessons on how AI agents work, how to run a team of bots and how to use coding agents. If you only have half an hour, read [Grok Bot Best Practices](https://learn.grok.com/learn/article/grok-bot-best-practices), because most of the advice a small business can use is in that one article.

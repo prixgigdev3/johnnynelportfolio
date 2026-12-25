@@ -7,6 +7,8 @@ keywords: free open source alternatives, open source alternatives, elevenlabs al
 deck: https://prixgigdev3.github.io/github-repos-savings/
 draft: false
 invite: Before you spend a Saturday setting one of these up, join Scale Autonomously free and ask whether another founder already has it running.
+cover: Up to $6,045 a year
+color: amber
 ---
 
 These 11 free open source alternatives live on GitHub, and they can replace paid tools you might be renting right now, from your CRM to your video clipping app. Twenty, OpenWorker, AutoClip and AnythingLLM are the four I'd look at first if you run a small business, because they do a job you'd notice this week.

@@ -6,6 +6,8 @@ description: Grok Bot updates from version 1.0 to 1.12.1, in plain words. Event-
 keywords: Grok Bot updates, grok bot 1.12.1, grok bot routines, event-based routines, grok bot changelog
 deck: https://prixgigdev3.github.io/grokbot-updates/
 invite: If you're turning your first timer into an event-based routine, join Scale Autonomously free and show other founders how you've set it up.
+cover: From 1.0 to 1.12.1
+color: peach
 ---
 
 The Grok Bot updates since version 1.0 have moved it from an assistant you check on to one that starts work when something happens. The biggest change is event-based routines, which arrived on November 30, 2026. The newest version I could find is 1.12.1, from December 16.

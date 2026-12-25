@@ -408,6 +408,9 @@ function render(html, page) {
   if (left) throw new Error(`Unfilled ${left[0]} on ${page.path}`);
   if (REVIEW) html = html.replace('<html lang="en">', '<html lang="en" class="review">');
   else html = stripOpen(html);
+  // Leave out the scripts for parts a page doesn't have (the 3D ones pull in three.js).
+  const only = { '/js/wm-logo.js': 'id="work-with-me"', '/js/scenes.js': 'data-scene=', '/js/outcome.js': 'data-outcome' };
+  for (const [src, mark] of Object.entries(only)) if (!html.includes(mark)) html = html.replace(new RegExp(`<script[^>]*src="${src}"[^>]*></script>\\n?`), '');
   return html;
 }
 
@@ -459,14 +462,49 @@ const joinBar = `<aside class="join-bar" aria-label="Scale Autonomously">
   <p>Every guide here comes from my own business, and the setups behind them live in Scale Autonomously, which you can join free.</p>
   <a class="button button--amber" href="${site.skoolUrl}" rel="noopener">Join Scale Autonomously free</a>
 </aside>`;
+// Blog page, "The Rundown" layout (Johnny's pick, Dec 25): a hero where every post's cover
+// circles the headline and drops into its place in the grid as you scroll, then topic
+// filters, search and the grid of covers. Titles and links are real text; the moving
+// covers are copies drawn by /js/rundown.js and hidden from screen readers.
+// The hero words live here so they are easy to swap.
+const BLOG_HERO = {
+  title: 'Johnny Nel’s blog',
+  lede: 'Guides for founders on AI agents, AI-native businesses and handing real work to automation, written from inside a business that runs that way.',
+  button: 'Join Scale Autonomously free',
+};
+const COVER_COLORS = ['blue', 'amber', 'ink', 'sky', 'peach', 'navy'];
+const coverOf = (p) => {
+  const n = posts.length - posts.indexOf(p);
+  const color = COVER_COLORS.includes(p.color) ? p.color : COVER_COLORS[(n - 1) % COVER_COLORS.length];
+  const auto = p.title.split(/[:?]/)[0].split(/\s+/).slice(0, 5).join(' ');
+  const img = p.images[0] ? p.images[0].replace(/(\.\w+)$/, '-800$1') : '';
+  return { n, color, line: p.cover || auto, img: img && imgSize(img) ? img : (p.images[0] || '') };
+};
+function coverGrid(list, { fly = false } = {}) {
+  if (!list.length) return `<p class="empty-note">The first posts are on their way.</p>`;
+  return `<ol class="rd-grid">${list.map((p) => {
+    const c = coverOf(p), mins = Math.max(1, Math.round(p.words / 230));
+    const q = `${p.title} ${p.description} ${TOPICS[p.topic].name}`.toLowerCase();
+    return `<li data-t="${p.topic}" data-q="${esc(q)}"><a href="/blog/${p.slug}/">
+    <span class="rd-cov rd-cov--${c.color}"${fly ? ` data-fly="${c.n}"` : ''}><b>${esc(c.line)}</b>${c.img ? `<img src="${esc(c.img)}" alt="" width="800" height="390" loading="lazy" decoding="async">` : ''}</span>
+    <h2 class="rd-title">${esc(p.title)}${p.draft ? ' <small data-open="Draft, not on the public site">(draft)</small>' : ''}</h2>
+    <p class="rd-meta"><span class="rd-no">No. ${String(c.n).padStart(2, '0')}</span> ${esc(TOPICS[p.topic].name)}, ${mins} min read</p></a></li>`;
+  }).join('\n')}</ol>`;
+}
+function rdPills(current) {
+  return `<nav class="rd-pills" aria-label="Topics"><a href="/blog/" data-t=""${current ? '' : ' aria-current="page"'}>All posts</a>${Object.entries(TOPICS).filter(([slug]) => posts.some((p) => p.topic === slug)).map(([slug, t]) => `<a href="/blog/topic/${slug}/" data-t="${slug}"${current === slug ? ' aria-current="page"' : ''}>${esc(t.name)}</a>`).join('')}</nav>`;
+}
+const rdBand = `<section class="rd-band"><div class="wrap"><h2>Every guide here comes from my own business</h2><p>The setups behind them live in Scale Autonomously, which you can join free.</p><a class="button button--amber" href="${site.skoolUrl}" rel="noopener">Join Scale Autonomously free</a></div></section>`;
 function blogIndex({ topic } = {}) {
   const list = topic ? posts.filter((p) => p.topic === topic) : posts;
   const t = topic && TOPICS[topic];
-  const head = t
-    ? `<h1 class="h2">${esc(t.name)}</h1><p class="lede">${esc(t.blurb)}</p>`
-    : `<h1 class="h2">Blog</h1><p class="lede">Guides for founders on AI agents, AI-native businesses and handing real work to automation, written from inside a business that runs that way.</p>`;
-  return `<section class="paper blog-head"><div class="wrap">${head}${joinBar}${topicLinks(topic)}</div></section>
-<section class="paper section" style="padding-top:0"><div class="wrap">${issueList(list)}</div></section>`;
+  if (t) return `<section class="rd rd--topic"><div class="wrap rd-head"><h1 class="h2">${esc(t.name)}</h1><p class="lede">${esc(t.blurb)}</p></div>
+<div class="wrap rd-body">${rdPills(topic)}${coverGrid(list)}</div></section>${rdBand}`;
+  return `<section class="rd" data-rundown>
+<div class="rd-hero"><div class="rd-say"><img class="rd-glasses" src="/assets/glasses-object.webp" alt="" width="650" height="270" fetchpriority="high"><h1>${esc(BLOG_HERO.title)}</h1><p class="lede">${esc(BLOG_HERO.lede)}</p><a class="button button--amber" href="${site.skoolUrl}" rel="noopener">${esc(BLOG_HERO.button)}</a></div></div>
+<div class="wrap rd-body">${rdPills()}<div class="rd-tools" hidden><p class="rd-count" aria-live="polite">${list.length} posts</p><label><span class="visually-hidden">Search posts</span><input type="search" placeholder="Search posts" autocomplete="off"></label></div>
+${coverGrid(list, { fly: true })}<p class="rd-none" hidden>No posts match that. Try another word or topic.</p></div></section>${rdBand}
+<script src="/js/rundown.js" defer></script>`;
 }
 function strip(h) { return h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim(); }
 // Questions under a "Quick answers" or "FAQ" heading become FAQ data for search and AI answers.

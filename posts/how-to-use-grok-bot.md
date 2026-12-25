@@ -6,6 +6,8 @@ description: How to use Grok Bot in five levels, from the first download to a te
 keywords: how to use Grok Bot, grok bot pricing, is grok bot free, grok bot tutorial, how to set up grok bot
 deck: https://prixgigdev3.github.io/grokbot-beginner-to-genius/
 invite: If you'd rather build your first bots with other founders than on your own, join Scale Autonomously free and start at level one with them.
+cover: Five levels
+color: amber
 ---
 
 If you want to know how to use Grok Bot, this tutorial takes you from the first download to a small team of bots in five levels. You connect your apps, give each job its own bot, add the tools it's missing, move heavy work out of the chat, and then run the whole thing like a business. You can do level one this afternoon.

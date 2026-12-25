@@ -6,6 +6,8 @@ description: Ten Grok Bot best practices from the free Grok University courses, 
 keywords: Grok Bot best practices, grok university, how to use grok bot effectively, grok bot routines
 deck: https://prixgigdev3.github.io/grok-university-ten-things/
 invite: Write your first four-line brief, then join Scale Autonomously free and compare it with what other founders give their bots.
+cover: 10 best practices
+color: sky
 ---
 
 The Grok Bot best practices that matter most come down to treating every bot like a new colleague, with one job, a written brief, a trial period and a short list of things it must always ask you about. That's the thread running through Grok University, the [free courses](https://learn.grok.com/catalog) that the makers of Grok Bot opened in December 2026. I've put [the full course map](/blog/grok-university/) in its own post.

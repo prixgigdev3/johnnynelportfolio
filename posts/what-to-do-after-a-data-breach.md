@@ -7,6 +7,8 @@ keywords: what to do after a data breach, check if my data was breached, credit 
 deck: https://prixgigdev3.github.io/data-breaches/
 draft: false
 invite: If your business holds customer data and you're bringing in AI agents, join Scale Autonomously free and ask how other founders keep the two apart.
+cover: 5 free steps
+color: ink
 ---
 
 What to do after a data breach comes down to five steps. Check which breaches your email is in, change the passwords you reused, turn on passkeys or an authenticator app, freeze your credit, and hang up on anybody who calls you about it. All five are free, and you can finish most of them in one evening.

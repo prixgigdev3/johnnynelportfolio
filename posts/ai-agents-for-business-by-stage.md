@@ -6,6 +6,8 @@ description: AI agents for small business, by revenue stage. Which agents to cre
 keywords: AI agents for small business, ai agents for business, best ai agents for small business, ai agent cost, ai employees
 deck: https://prixgigdev3.github.io/ai-agents-by-stage/
 invite: Work out which stage you're at, then join Scale Autonomously free and build the first agent for it alongside founders at the same stage.
+cover: Five revenue stages
+color: blue
 ---
 
 AI agents for small business work best when you add them in the order your business needs them. Start with research and content while you're finding customers, then operations and admin, then sales tracking, then quality checks, and finish with a chief of staff who runs the rest. Your revenue stage tells you which one comes next.

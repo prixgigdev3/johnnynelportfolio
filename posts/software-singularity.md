@@ -7,6 +7,8 @@ keywords: software singularity, boris cherny, ai singularity, what is software s
 deck: https://prixgigdev3.github.io/software-singularity/
 draft: false
 invite: If you want to practise handing real work to agents with other founders around you, join Scale Autonomously free and start with one job.
+cover: Faster to build than to plan
+color: amber
 ---
 
 The software singularity is the point at which software becomes faster to build than to plan. Boris Cherny, who created Claude Code at Anthropic, used the phrase in [an essay on December 21, 2026](https://borischerny.com/ai/2026/12/21/software-singularity.html), and he says his team is already living in it.
