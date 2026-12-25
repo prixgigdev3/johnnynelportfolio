@@ -1743,3 +1743,4 @@ a.pill::after { top: 50%; bottom: auto; height: max(100%, 44px); transform: tran
 .verdict { padding: clamp(6rem, 4rem + 10vw, 12rem) var(--gutter); text-align: center; }
 .verdict__line { margin: 0 auto; max-width: 15em; font-family: var(--sc-font-display); font-weight: 400; font-size: clamp(2.6rem, 1.2rem + 5.4vw, 6.5rem); line-height: 1.02; letter-spacing: -.02em; color: var(--white); text-wrap: balance; }
 .verdict__line em { font-style: normal; color: var(--amber); }
+.print__img:has(img) { padding: 0; }
