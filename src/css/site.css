@@ -1690,3 +1690,58 @@ a.pill::after { top: 50%; bottom: auto; height: max(100%, 44px); transform: tran
   .rd-grid > li:first-child, .rd--pin .rd-body .rd-grid > li:first-child { grid-column: auto; }
   .rd-grid .rd-title, .rd-grid > li:first-child .rd-title, .rd--pin .rd-body .rd-grid > li:first-child .rd-title { font-size: 1.15rem; }
 }
+
+/* ------------------------------------------- How I got here, Dec 25 copy --
+   Each slide holds a few paragraphs. On a computer they build up one under the
+   other as you scroll; on a phone one paragraph shows at a time, in the same
+   spot, so the photos keep their room. The outer cue (.story__p) brings each
+   paragraph in and keeps it; the inner one swaps them on phones only. */
+@font-face { font-family: "Caveat"; src: url("/assets/fonts/caveat-latin.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+.story__sub { margin: .9rem 0 0; font-size: var(--t-title); line-height: 1.35; color: var(--white-soft); text-wrap: pretty; }
+.story__chapters { min-height: 27rem; }
+.story__ps { margin-top: .2rem; }
+.story__p { margin-bottom: .8rem; }
+.story__ch .story__p p { font-size: var(--t-body); line-height: 1.6; }
+.story__ch .story__p--q p { font-family: var(--sc-font-display); font-size: var(--t-h3); line-height: 1.12; color: var(--amber); letter-spacing: -.01em; }
+.story__ch .story__p--me p { font-family: var(--sc-font-display); font-size: var(--t-h2-sm); line-height: 1; color: var(--white); }
+@media (min-width: 861px) { .story__p > p { opacity: 1 !important; transform: none !important; } }
+@media (max-width: 860px) {
+  .story__sub { font-size: var(--t-body); margin-top: .45rem; }
+  .story__chapters { min-height: 15.5rem; }
+  .story__ps { position: relative; min-height: 11rem; }
+  .story__p { position: absolute; inset: 0 0 auto; margin: 0; }
+  .story__ch .story__p--me p { font-size: var(--t-h2-sm); }
+}
+@media (prefers-reduced-motion: reduce) { .story__p { position: static; margin-bottom: .8rem; } }
+
+/* Handwritten captions under the photos. */
+.print figcaption, .home .print figcaption { font-family: "Caveat", var(--sc-font-display); font-weight: 500; font-size: 1.55rem; line-height: 1.05; }
+@media (max-width: 860px) { .print figcaption, .home .print figcaption { font-size: 1.25rem; } }
+
+/* At slide 6 the old pile lifts away (--out), and the slide 6 photos land on a clear table. */
+.print {
+  --ko: clamp(0, calc((var(--sc-p, 0) - var(--out, 2)) / .05), 1);
+  translate: calc(-50% + var(--x) + (1 - var(--s)) * var(--fx) * var(--fxk, 1) + var(--ko) * var(--x) * 6)
+             calc(-50% + var(--y) + (1 - var(--s)) * var(--fy, 75svh) - var(--ko) * 90svh);
+  opacity: calc(clamp(0, calc(var(--k) * 5), 1) * (1 - var(--ko)));
+}
+@media (prefers-reduced-motion: reduce) { .print { --ko: 0; } .print:not(.print--now) { display: none; } }
+
+/* Beside the portrait: a heading that stays, and three paragraphs that take turns. */
+.turn__lines { min-height: 0; }
+.turn__h { margin: 0 0 1.2rem; font-family: var(--sc-font-display); font-weight: 400; font-size: var(--t-h2-sm); line-height: 1.05; letter-spacing: -.012em; text-wrap: balance; }
+.turn__ps { position: relative; min-height: 12rem; }
+.turn__lines .turn__ps p { position: absolute; inset: 0 0 auto; translate: none; margin: 0; font-family: var(--sc-font-text); font-size: var(--t-title); line-height: 1.5; letter-spacing: 0; color: var(--white-soft); text-wrap: pretty; }
+@media (max-width: 860px) {
+  .turn__h { text-align: center; margin-bottom: .8rem; }
+  .turn__ps { min-height: 9.5rem; }
+  .turn__lines .turn__ps p { text-align: center; font-size: var(--t-body); line-height: 1.5; }
+}
+@media (prefers-reduced-motion: reduce) { .turn__lines .turn__ps p { position: static; margin-bottom: .8rem; } }
+
+/* The closing line, on its own and very large. */
+.verdict { padding: clamp(6rem, 4rem + 10vw, 12rem) var(--gutter); text-align: center; }
+.verdict__line { margin: 0 auto; max-width: 15em; font-family: var(--sc-font-display); font-weight: 400; font-size: clamp(2.6rem, 1.2rem + 5.4vw, 6.5rem); line-height: 1.02; letter-spacing: -.02em; color: var(--white); text-wrap: balance; }
+.verdict__line em { font-style: normal; color: var(--amber); }
+.print__img:has(img) { padding: 0; }
+.print__img img[src*="krehon"] { object-fit: contain; }
