@@ -14,7 +14,7 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const small = () => innerWidth <= 900;
 const asset = (p) => new URL('../' + p, import.meta.url).href;
 
-function stage({ length = 600, setup, frame }) {
+function stage({ length = 600, setup, resize, frame }) {
   const sec = document.querySelector('.c3'), st = sec.querySelector('.c3__stage'), canvas = sec.querySelector('.c3__gl');
   const lede = sec.querySelector('.c3__head .lede'), ways = sec.querySelector('.bk__ways');
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
@@ -26,13 +26,15 @@ function stage({ length = 600, setup, frame }) {
   scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
   const camera = new THREE.PerspectiveCamera(35, 1, 0.05, 200);
   const ctx = { THREE, renderer, scene, camera, sec, st, w: 1, h: 1, p: 0 };
-  const api = setup(ctx) || {};
+  setup(ctx);
   function size() {
+    // The phone's address bar sliding away fires resize too; the stage keeps its size, so nothing to do.
+    if (ctx.w === st.clientWidth && ctx.h === st.clientHeight) return;
     ctx.w = st.clientWidth; ctx.h = st.clientHeight;
     renderer.setPixelRatio(Math.min(devicePixelRatio, small() ? 1.5 : 1.75));
     renderer.setSize(ctx.w, ctx.h, false);
     camera.aspect = ctx.w / ctx.h; camera.updateProjectionMatrix();
-    api.resize && api.resize(ctx);
+    if (resize) resize(ctx);
   }
   size(); addEventListener('resize', size);
   // No GSAP here (Johnny, Dec 23: GSAP never drives a built animation). The
@@ -42,6 +44,7 @@ function stage({ length = 600, setup, frame }) {
   const fitHeight = () => { sec.style.height = `calc(100svh * ${1 + span()})`; };
   fitHeight(); addEventListener('resize', fitHeight);
   const read = () => { const r = sec.getBoundingClientRect(), run = r.height - innerHeight; return run > 0 ? Math.min(1, Math.max(0, -r.top / run)) : 0; };
+  const was = {};
   let target = 0, shown = 0, visible = false, warmFrames = 0;
   const t0 = performance.now();
   // The project matrix helper: world point -> px inside the stage.
@@ -51,17 +54,22 @@ function stage({ length = 600, setup, frame }) {
     target = read();
     shown += (target - shown) * 0.2;
     const p = ctx.p = shown, time = (now - t0) / 1000;
-    lede.style.opacity = 1 - seg(p, .03, .1);
-    lede.style.transform = `translateY(${-12 * seg(p, .03, .1)}px)`;
-    const wy = ease(seg(p, .78, .88));
-    ways.style.opacity = wy; ways.style.visibility = wy > .01 ? 'visible' : 'hidden';
-    ways.style.transform = `translate(-50%, ${(1 - wy) * 70}px)`;
-    ways.style.setProperty('--wy', wy.toFixed(3));
+    const gone = seg(p, .03, .1), wy = ease(seg(p, .78, .88));
+    if (gone !== was.gone) {
+      was.gone = gone; lede.style.opacity = 1 - gone; lede.style.transform = `translateY(${-12 * gone}px)`;
+      // Hidden, not only see-through: Safari left a faint ghost of the words behind.
+      lede.style.visibility = gone < 1 ? 'visible' : 'hidden';
+    }
+    if (wy !== was.wy) {
+      was.wy = wy; ways.style.opacity = wy; ways.style.visibility = wy > .01 ? 'visible' : 'hidden';
+      ways.style.transform = `translate(-50%, ${(1 - wy) * 70}px)`;
+      ways.style.setProperty('--wy', wy.toFixed(3));
+    }
     frame(p, time, ctx);
     renderer.render(scene, camera);
     if (visible || warmFrames-- > 0) requestAnimationFrame(loop);
   }
-  new IntersectionObserver((es) => { const on = es[0].isIntersecting; if (on && !visible) { visible = true; requestAnimationFrame(loop); } visible = on; }, { rootMargin: '60% 0px' }).observe(sec);
+  new IntersectionObserver((es) => { const on = es[es.length - 1].isIntersecting; if (on && !visible) { visible = true; requestAnimationFrame(loop); } visible = on; }, { rootMargin: '15% 0px' }).observe(sec);
   // Build the shaders and draw one frame while the page is idle, long before
   // the section arrives, so scrolling into it never stalls on the first frame.
   const warm = () => { const go = () => { if (!visible) { warmFrames = 4; requestAnimationFrame(loop); } };
@@ -113,7 +121,7 @@ stage({ length: 640, setup(ctx) {
   const geo = new THREE.ExtrudeGeometry(petalShape(), { depth: 0.34, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.06, bevelSegments: 8, curveSegments: 24 });
   geo.translate(0, 0.23, -0.17);
   const mat = new THREE.MeshPhysicalMaterial({ color: 0xff3a00, roughness: 0.22, metalness: 0.0, clearcoat: 1, clearcoatRoughness: 0.05,
-    sheen: 0.15, sheenColor: new THREE.Color(0xff8a1f), transmission: 0.08, thickness: 0.8, attenuationColor: new THREE.Color(0xff5a00), attenuationDistance: 0.6, iridescence: 0.15 });
+    sheen: 0.15, sheenColor: new THREE.Color(0xff8a1f), transmission: small() ? 0 : 0.08, /* phones skip the extra see-through pass: it draws the scene twice for a sheen too faint to see */ thickness: 0.8, attenuationColor: new THREE.Color(0xff5a00), attenuationDistance: 0.6, iridescence: 0.15 });
   const logo = new THREE.Group(); scene.add(logo);
   const petals = [0, 1, 2, 3].map((i) => {
     const hold = new THREE.Group(); hold.rotation.z = -i * Math.PI / 2;
@@ -124,9 +132,18 @@ stage({ length: 640, setup(ctx) {
   const disc = new THREE.Mesh(new THREE.CircleGeometry(2.1, 96), new THREE.MeshPhysicalMaterial({ color: 0x0a1a3a, roughness: 0.25, metalness: 0.3, transparent: true, opacity: 0.55 }));
   disc.position.z = -0.6; logo.add(disc);
   const cards = Array.from(ctx.sec.querySelectorAll('.c3__card'));
-  ctx.k = { logo, petals, disc, cards };
+  ctx.k = { logo, petals, disc, cards, row: [], last: [] };
+}, resize(ctx) {
+  // Phones: the cards sit at the foot of the screen, clear of the menu, and the
+  // mark opens in the space between the heading and the cards, at a size that fits.
+  const k = ctx.k, h2 = ctx.sec.querySelector('.c3__head .h2'); if (!k || !small()) return;
+  const tall = k.cards.map((c) => c.offsetHeight), a = Math.max(tall[0], tall[1]), b = Math.max(tall[2], tall[3]), gap = 8;
+  const top = Math.min(ctx.h * .56, ctx.h - 84 - a - gap - b);
+  k.row = [top, top + a + gap];
+  k.head = h2.offsetTop + h2.offsetHeight + h2.offsetParent.offsetTop;
+  k.last = [];
 }, frame(p, time, ctx) {
-  const { logo, petals, disc, cards } = ctx.k, cam = ctx.camera, sm = small();
+  const { logo, petals, disc, cards, row, last } = ctx.k, cam = ctx.camera, sm = small();
   // 0-.22 turn in, .26-.46 open, hold, .64-.74 close, .72-.84 settle, ways from .78.
   const into = ease(seg(p, 0, .22)), open = ease(seg(p, .26, .46)) * (1 - ease(seg(p, .64, .74))), away = ease(seg(p, .72, .84));
   const t = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2));
@@ -137,9 +154,13 @@ stage({ length: 640, setup(ctx) {
   // Where the mark settles once it closes: on desktop a small badge between the
   // heading and the two cards; on phones there is no room, so it fades out.
   const visH = 2 * camZ * t, settleY = (0.5 - 0.35) * visH;
-  const baseY = (sm ? 1.45 : -.25) * pulled - (1 - into) * .6 - .15 * (1 - away);
+  // Phones: the open mark reaches 1.95 of its own units from its centre.
+  const room = sm ? Math.max(40, (row[0] - ctx.k.head) / 2 - 14) : 0;
+  const midY = sm ? (.5 - (row[0] + ctx.k.head) / 2 / ctx.h) * visH : -.25;
+  const openS = sm ? Math.min(.72, room / (1.95 * ctx.h / visH)) : 1;
+  const baseY = midY * pulled - (1 - into) * .6 - .15 * (1 - (sm ? pulled : away));
   logo.position.y = lerp(baseY, sm ? baseY + .8 : settleY, away);
-  logo.scale.setScalar(lerp(.55, 1, into) * (sm ? lerp(1, .68, pulled) * lerp(1, .6, away) : lerp(1, .42, away)));
+  logo.scale.setScalar(lerp(.55, 1, into) * (sm ? lerp(1, openS, pulled) * lerp(1, .6, away) : lerp(1, .42, away)));
   logo.rotation.set(lerp(.9, 0, into) + Math.sin(time * .5) * .05 * (1 - away), lerp(-2.2, 0, into) + open * Math.sin(time * .4) * .25 + away * Math.sin(time * .6) * .12, lerp(.6, 0, into));
   const d = open * (sm ? .75 : .85);
   petals.forEach(({ m }, i) => {
@@ -151,10 +172,12 @@ stage({ length: 640, setup(ctx) {
   ctx.renderer.domElement.style.opacity = sm ? 1 - away : 1;
   // Cards sit in four slots around the mark, and leave before it closes.
   const W = ctx.w, H = ctx.h;
-  const slots = sm ? [[.04, .56], [.52, .56], [.04, .76], [.52, .76]] : [[.07, .3], [.69, .3], [.07, .6], [.69, .6]];
+  const slots = sm ? [[.04, row[0] / H], [.52, row[0] / H], [.04, row[1] / H], [.52, row[1] / H]] : [[.07, .3], [.69, .3], [.07, .6], [.69, .6]];
   const leave = 1 - ease(seg(p, .6, .66));
   cards.forEach((c, i) => {
     const o = ease(seg(open, .5 + i * .08, .8 + i * .05)) * leave;
+    if (last[i] === o) return;
+    last[i] = o;
     c.style.left = slots[i][0] * W + 'px'; c.style.top = slots[i][1] * H + 'px';
     c.style.opacity = o; c.style.visibility = o > .01 ? 'visible' : 'hidden';
     c.style.transform = `translateY(${(1 - o) * 20}px) scale(${.96 + o * .04})`;

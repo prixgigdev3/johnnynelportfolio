@@ -883,7 +883,10 @@
           a.vp = a.dwell ? dwell(vraw, a.dwell) : vraw;
         }
         a.live = (y > a.top - vh * 1.25) && (y < a.top + a.height + vh * 1.25);
-        a.el.style.setProperty('--sc-p', a.p.toFixed(4));
+        // Local change (Dec 25): write only when the value moved. Every element in
+        // the act reads --sc-p, so an unchanged write still restyles them all.
+        var ps = a.p.toFixed(4);
+        if (ps !== a.ps) { a.ps = ps; a.el.style.setProperty('--sc-p', ps); }
 
         // Fetch earlier than we drive. A 1080p clip is megabytes, and a reader
         // who scrolls briskly will otherwise arrive at a stage that is still
@@ -915,6 +918,7 @@
             for (var z = 0; z < a.cues.length; z++) {
               var pq = a.cues[z];
               pq.el.style.opacity = '0';
+              pq.vs = null;
               pq.el.style.pointerEvents = 'none';
               pq.state = 0;
               if (pq.units) for (var zu = 0; zu < pq.units.length; zu++) pq.units[zu].style.opacity = '0';
@@ -957,9 +961,13 @@
             }
             q.el.style.opacity = '1';
           } else {
-            q.el.style.opacity = vis.toFixed(3);
-            q.el.style.transform = reduce ? 'none'
-              : 'translate3d(0,' + ((1 - vis) * 2.4 * q.rise).toFixed(2) + 'vh,0)';
+            var vs = vis.toFixed(3);
+            if (vs !== q.vs) {
+              q.vs = vs;
+              q.el.style.opacity = vs;
+              q.el.style.transform = reduce ? 'none'
+                : 'translate3d(0,' + ((1 - vis) * 2.4 * q.rise).toFixed(2) + 'vh,0)';
+            }
           }
           var on = vis > 0.5;
           if (on !== (q.state === 1)) { q.state = on ? 1 : 0; q.el.style.pointerEvents = on ? 'auto' : 'none'; }
@@ -1013,8 +1021,9 @@
       }
 
       if (progressBar) {
-        var max = Math.max(document.body.scrollHeight - vh, 1);
-        progressBar.style.transform = 'scaleX(' + clamp01(y / max).toFixed(4) + ')';
+        // Uses the height read at the top: asking again here, after the writes above,
+        // makes the browser lay the page out twice in one frame.
+        progressBar.style.transform = 'scaleX(' + clamp01(y / maxY).toFixed(4) + ')';
       }
     }
 

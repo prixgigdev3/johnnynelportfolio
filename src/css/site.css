@@ -158,7 +158,7 @@ a { color: inherit; }
 }
 .cover__bg {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-  transform: scale(calc(1.02 + var(--e) * 0.05)); transform-origin: 50% 35%;
+  transform: scale(calc(1.02 + var(--e) * 0.05)); transform-origin: 50% 35%; will-change: transform;
 }
 .plate {
   position: absolute; width: var(--S); height: var(--S);
@@ -172,8 +172,8 @@ a { color: inherit; }
    glasses on phones, where the plate starts low and the glasses rise above it. */
 .cover__face { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
   mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%); }
-.cover__glow { opacity: calc(1 - var(--e) * 0.65); }
-.cover__face { transform: translateY(calc(var(--e) * 1.6%)); }
+.cover__glow { opacity: calc(1 - var(--e) * 0.65); will-change: opacity; }
+.cover__face { transform: translateY(calc(var(--e) * 1.6%)); will-change: transform; }
 .cover__glasses, .lens {
   transform-origin: 50.3% 40%;
   transform: translateY(calc(var(--e) * var(--lift) * -1)) rotate(calc(var(--e) * var(--tilt)));
@@ -285,70 +285,126 @@ a { color: inherit; }
 }
 
 /* ------------------------------------------------------------------ story -- */
-/* Pinned. Six chapters, twelve prints dropping onto one loose pile as you scroll.
-   Each print reads its own window of the act's --sc-p: --at is where it
-   starts to fall, --x/--y/--rot where it lands, --fx/--frot where it comes
-   from. --k runs 0..1 over that window and --s is the eased version. */
-.story [data-sc-stage] {
+/* How I got here. Six slides on a sticky stage (js/story.js). The scroll only
+   picks the paragraph and the photo; each change then plays as one short
+   transition of position and opacity, which a phone runs without redrawing.
+   Every paragraph sits in the same grid cell, so the words always keep room for
+   the longest one, and the photos are sized from the space that is left: they
+   can't reach the words on any screen. */
+@font-face { font-family: "Caveat"; src: url("/assets/fonts/caveat-latin.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+.story__track { position: relative; }
+.js-story .story__track { height: calc((var(--len) + 1) * 100svh); }
+.story__stage {
   display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
   gap: clamp(2rem, 5vw, 6rem); align-items: center;
-  padding: calc(var(--nav-h) + 1.5rem) var(--gutter) 1.5rem;
-  background: var(--paper); overflow: hidden;
+  padding: calc(var(--nav-h) + 1.5rem) var(--gutter) 2rem;
 }
+.js-story .story__stage { position: sticky; top: 0; height: 100svh; overflow: clip; }
 .story__copy { max-width: 32rem; justify-self: end; width: 100%; }
-.story__chapters { position: relative; min-height: 15rem; margin-top: 1.6rem; }
-.story__ch { position: absolute; inset: 0 0 auto; }
-.story__ch p { margin: 0; font-size: var(--t-body); line-height: 1.7; color: var(--paper-soft); text-wrap: pretty; }
-.story__ch .story__label {
-  margin-bottom: .8rem; color: var(--paper-ink);
-  font-family: var(--sc-font-display); font-size: var(--t-h3); line-height: 1.1;
-}
-.story__label span { display: block; margin-bottom: .35rem; font-family: var(--sc-font-text); font-size: var(--t-micro); letter-spacing: .14em; color: var(--amber); }
+.story__sub { margin: 1rem 0 0; font-size: var(--t-title); line-height: 1.38; color: var(--white-soft); text-wrap: pretty; }
+.story__chapters { display: grid; gap: 2rem; margin-top: 2rem; }
+.story__label { margin: 0 0 .75rem; font-family: var(--sc-font-display); font-weight: 400; font-size: var(--t-h3); line-height: 1.1; letter-spacing: -.01em; color: var(--white); }
+.story__label span { display: block; margin-bottom: .25rem; font-family: var(--sc-font-text); font-size: var(--t-micro); line-height: 1.5; letter-spacing: .14em; color: var(--amber); }
+.story__p { margin: 0; font-size: var(--t-body); line-height: 1.55; color: var(--white-soft); text-wrap: pretty; }
+.story__p + .story__p { margin-top: .75rem; }
+.story__p--q { font-family: var(--sc-font-display); font-size: var(--t-h3); line-height: 1.15; letter-spacing: -.01em; color: var(--amber); }
+.story__p--q, .story__p--q + .story__p { margin-top: 1rem; }
+.story__p--me { font-family: var(--sc-font-display); font-size: var(--t-h2-sm); line-height: 1; color: var(--white); }
+.js-story .story__chapters { gap: 0; }
+.js-story .story__ch { grid-area: 1 / 1; opacity: 0; pointer-events: none; transition: opacity .25s ease; }
+.js-story .story__ch.is-on { opacity: 1; pointer-events: auto; transition: opacity .45s ease .12s; }
+.js-story .story__p { opacity: 0; transform: translateY(10px); transition: opacity .25s ease, transform .5s cubic-bezier(.2, .8, .2, 1); }
+.js-story .story__p:is(.is-on, .is-past) { opacity: 1; transform: none; transition: opacity .45s ease .12s, transform .6s cubic-bezier(.2, .8, .2, 1) .08s; }
 
-.story__table { position: relative; height: min(78svh, 40rem); }
+/* The Polaroids. The frame is solid frosted glass: what lies under a photo never
+   shows through it, and only the top photo shows its handwriting. */
+.story__table { container-type: size; position: relative; height: min(78svh, 40rem); }
 .print {
-  --k: clamp(0, calc((var(--sc-p, 0) - var(--at)) / var(--dur, .07)), 1);
-  --s: calc(var(--k) * var(--k) * (3 - 2 * var(--k)));
-  position: absolute; left: 50%; top: 50%; margin: 0;
-  width: min(20rem, 62%); padding: .75rem .75rem 0; border-radius: 3px;
-  background: #fff;
-  box-shadow: 0 1px 2px rgb(11 20 40 / .1), 0 22px 44px -16px rgb(11 20 40 / .38);
-  translate: calc(-50% + var(--x) + (1 - var(--s)) * var(--fx) * var(--fxk, 1)) calc(-50% + var(--y) + (1 - var(--s)) * var(--fy, 75svh));
-  rotate: calc(var(--rot) + (1 - var(--s)) * var(--frot));
-  opacity: clamp(0, calc(var(--k) * 5), 1);
-  will-change: translate, rotate;
+  --near: 1; --cap: 3.4rem; --pad: .7rem;
+  --W: min(20rem, 62cqw, (100cqh - var(--cap) - var(--pad)) / 1.6);
+  position: absolute; left: 50%; top: 50%; margin: 0; box-sizing: border-box;
+  width: var(--W); padding: var(--pad) var(--pad) 0; border-radius: 12px;
+  background: linear-gradient(150deg, rgb(255 255 255 / .2), rgb(255 255 255 / .07) 45%, rgb(255 255 255 / .13)), #18264a;
+  border: 1px solid rgb(255 255 255 / .24);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), 0 24px 40px -22px rgb(0 0 0 / .8);
+  transform: translate(calc(-50% + var(--x) * var(--near) * 1%), calc(-50% + var(--y) * var(--near) * 1%)) rotate(calc(var(--rot) * var(--near) * 1deg));
 }
 .print__img {
-  aspect-ratio: 4 / 5; display: grid; place-items: center; overflow: hidden;
-  color: rgb(255 255 255 / .6); font-size: var(--t-micro); letter-spacing: .12em; text-transform: uppercase;
-  text-align: center; padding: 1rem; line-height: 1.5;
+  aspect-ratio: 4 / 5; display: grid; place-items: center; overflow: hidden; border-radius: 6px; background: #0a1631;
+  color: rgb(255 255 255 / .6); font-size: var(--t-micro); letter-spacing: .12em; text-transform: uppercase; text-align: center; line-height: 1.5;
 }
 .print__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.print__img img:is([src*="krehon"], [src*="time-rich-doctor"]) { object-fit: contain; }
 .print__img--1 { background: linear-gradient(150deg, #2a1d3d, #0a1631); }
 .print__img--2 { background: linear-gradient(150deg, #0568c4, #0a1631); }
 .print__img--3 { background: linear-gradient(150deg, #3a2a1a, #12224a); }
 .print__img--4 { background: linear-gradient(150deg, #ff8a1f, #12224a 70%); }
 .print figcaption {
-  padding: .7rem .2rem .9rem; text-align: center; color: var(--paper-ink);
-  font-family: var(--sc-font-display); font-size: var(--t-title); line-height: 1;
+  display: grid; place-items: center; height: var(--cap); padding: 0 .2rem; text-align: center; text-wrap: balance;
+  color: var(--white); font-family: "Caveat", var(--sc-font-display); font-weight: 500; font-size: 1.5rem; line-height: 1;
 }
+/* Waiting above (or, on a computer, below) the table, landing, resting under the
+   newer ones, and leaving when slide 6 clears the table. Only position and opacity
+   change, which the phone moves without redrawing. */
+.js-story .print { opacity: 0;
+  transform: translate(calc(-50% + var(--fx) * 1cqw), calc(-50% + var(--from, 55svh))) rotate(calc(var(--frot) * 1deg));
+  transition: transform .7s cubic-bezier(.5, 0, .75, .4), opacity .3s ease .3s; }
+.js-story .print:not(.is-set) { display: none; }
+.js-story .print:is(.is-next, .is-in) { will-change: transform, opacity; }
+.js-story .print.is-in { opacity: 1;
+  transform: translate(calc(-50% + var(--x) * var(--near) * 1%), calc(-50% + var(--y) * var(--near) * 1%)) rotate(calc(var(--rot) * var(--near) * 1deg));
+  transition: transform .85s cubic-bezier(.16, .84, .3, 1), opacity .25s ease; }
+.js-story .print.is-in.is-old { opacity: 0; transition: transform .85s, opacity .4s ease .4s; }
+.js-story .print.is-gone {
+  transform: translate(calc(-50% + var(--x) * 5%), calc(-50% - 70svh)) rotate(calc(var(--rot) * 2deg));
+  transition: transform .8s cubic-bezier(.5, 0, .75, .4), opacity .4s ease .35s; }
+.js-story .print figcaption { opacity: 0; transition: opacity .3s ease; }
+.js-story .print.is-top figcaption { opacity: 1; }
 
 @media (max-width: 860px) {
-  .story [data-sc-stage] { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; gap: 1rem; align-items: stretch;
-    /* the phone nav sits at the bottom, so keep the chapter text clear of it */
-    padding-bottom: calc(var(--nav-h) + 2.25rem); }
+  /* The heading scrolls by, then the stage holds: photo above, words below. */
+  .story__head .h2 { font-size: var(--t-h2-sm); }
+  .story__sub { margin-top: .75rem; font-size: var(--t-body); line-height: 1.47; }
+  .story__stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 1.5rem; align-items: stretch;
+    padding: 3.75rem var(--gutter) calc(max(.8rem, env(safe-area-inset-bottom)) + 4rem); }
   .story__table { order: -1; height: auto; min-height: 0; }
   .story__copy { justify-self: stretch; max-width: none; }
-  .story__copy .h2 { font-size: var(--t-h2-sm); }
-  .story__chapters { min-height: 11.5rem; margin-top: .8rem; }
-  .story__ch p { font-size: var(--t-body); line-height: 1.55; }
-  .story__ch .story__label { font-size: var(--t-title); margin-bottom: .5rem; }
-  /* On phones the words sit under the pile, so prints drop in from above
-     and never cross the text. */
-  .print { width: min(13.5rem, 52%); padding: .55rem .55rem 0; --fy: -85svh; --fxk: .35; }
-  .print figcaption { font-size: var(--t-body); padding: .5rem .2rem .7rem; }
+  .story__chapters { margin-top: 0; }
+  .story__label { font-size: var(--t-h3); margin-bottom: .5rem; }
+  .js-story .story__ps { display: grid; }
+  .js-story .story__p { grid-area: 1 / 1; margin: 0; }
+  .js-story .story__p.is-past { opacity: 0; transform: translateY(-6px); transition: opacity .2s ease, transform .4s ease; }
+  .story__p { line-height: 1.5; }
+  .print { --near: .6; --cap: 3rem; --pad: .55rem; --W: min(max(15rem, 42vw), 66cqw, (100cqh - var(--cap) - var(--pad)) / 1.47); --from: -45svh; }
+  .print figcaption { font-size: 1.3rem; }
 }
-@media (prefers-reduced-motion: reduce) { .print { --k: 1; } }
+/* Short screens (small phones, a phone on its side): closer, a size smaller. */
+@media (max-width: 860px) and (max-height: 640px) {
+  .story__stage { gap: 1rem; padding-top: 3.5rem; }
+  .story__p:not(.story__p--q, .story__p--me) { font-size: .9375rem; line-height: 1.45; }
+  .print { --cap: 2.4rem; }
+  .print figcaption { font-size: 1.1rem; }
+}
+@media (min-width: 861px) and (min-height: 501px) and (max-height: 700px) {
+  .story__stage { padding-top: calc(var(--nav-h) + 1rem); padding-bottom: 1rem; }
+  .story__chapters { margin-top: 1.25rem; }
+  .story__p:not(.story__p--q, .story__p--me) { font-size: .9375rem; line-height: 1.45; }
+  .story__p + .story__p { margin-top: .5rem; }
+}
+@media (min-width: 861px) and (max-height: 500px) {
+  .story__stage { gap: 2rem; padding: 3.25rem max(var(--gutter), env(safe-area-inset-left)) 1rem; }
+  .story__chapters { margin-top: 0; }
+  .js-story .story__ps { display: grid; }
+  .js-story .story__p { grid-area: 1 / 1; margin: 0; }
+  .js-story .story__p.is-past { opacity: 0; transition: opacity .2s ease; }
+  .story__table { height: 100%; }
+  .print { --near: .5; --cap: 2.4rem; --pad: .5rem; --W: min(15rem, 62cqw, (100cqh - var(--cap) - var(--pad)) / 1.5); }
+  .print figcaption { font-size: 1.1rem; }
+}
+@media (prefers-reduced-motion: reduce) { .js-story .story__ch, .js-story .story__p, .js-story .print, .js-story .print figcaption { transition: none !important; } }
+/* Without the script the slides stand one under the other, photos beside them. */
+html:not(.js-story) .story__table { container-type: normal; height: auto; display: flex; flex-wrap: wrap; gap: 1rem; }
+html:not(.js-story) .print { position: static; transform: none; --W: min(14rem, 44%); }
 
 /* ------------------------------------------------------------------- turn -- */
 /* Pinned. A scan line runs down the portrait: above it the wireframe robot,
@@ -368,33 +424,36 @@ a { color: inherit; }
 }
 .turn__figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
 /* Fade the shirt out at the bottom so the crop doesn't end on a hard edge. */
-.turn__figure img { -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 99%); mask-image: linear-gradient(to bottom, #000 80%, transparent 99%); }
+.turn__figure img { -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 99%), linear-gradient(to left, transparent 9%, #000 22%); mask-image: linear-gradient(to bottom, #000 80%, transparent 99%), linear-gradient(to left, transparent 9%, #000 22%);
+  -webkit-mask-composite: source-in; mask-composite: intersect; }
 .turn__human { filter: saturate(.92) contrast(1.03); }
-.turn__robot { clip-path: inset(0 0 calc((1 - var(--scan)) * 100%) 0); }
+/* The scan moves as whole layers: a window slides down while what is inside it
+   slides up by the same amount, so the robot stays put and is uncovered. Nothing
+   is redrawn as you scroll (clipping and moving a mask redrew both pictures). */
+.turn__wipe, .turn__unwipe, .turn__band, .turn__unband { position: absolute; inset: 0; will-change: transform; }
+.turn__wipe { overflow: hidden; transform: translateY(calc((var(--scan) - 1) * 100%)); }
+.turn__unwipe { transform: translateY(calc((1 - var(--scan)) * 100%)); }
 /* Code characters near the line, shown only on the figure. */
+.turn__band { bottom: auto; height: 14%; overflow: hidden; opacity: var(--beam-on); pointer-events: none;
+  transform: translateY(calc(var(--scan) * 714.286% - 100%));
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 93%); mask-image: linear-gradient(to bottom, transparent, #000 93%); }
+.turn__unband { bottom: auto; height: 714.286%; transform: translateY(calc(14% - var(--scan) * 100%)); }
 .turn__code {
   position: absolute; inset: 0; overflow: hidden;
   font: 500 clamp(.55rem, .4rem + .45vw, .8rem)/1.05 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  letter-spacing: .08em; word-break: break-all; color: var(--amber-hi);
-  opacity: var(--beam-on); text-shadow: 0 0 6px rgb(255 138 31 / .7);
-  -webkit-mask-image: url("/assets/turn/robot.webp"), linear-gradient(to bottom, transparent calc(var(--scan) * 100% - 14%), #000 calc(var(--scan) * 100% - 1%), transparent calc(var(--scan) * 100% + .5%));
-  -webkit-mask-size: 100% 100%; -webkit-mask-composite: source-in;
-  mask-image: url("/assets/turn/robot.webp"), linear-gradient(to bottom, transparent calc(var(--scan) * 100% - 14%), #000 calc(var(--scan) * 100% - 1%), transparent calc(var(--scan) * 100% + .5%));
-  mask-size: 100% 100%; mask-composite: intersect;
-  pointer-events: none;
+  letter-spacing: .08em; word-break: break-all; color: var(--amber-hi); text-shadow: 0 0 6px rgb(255 138 31 / .7);
+  -webkit-mask: url("/assets/turn/robot.webp") 0 0 / 100% 100% no-repeat; mask: url("/assets/turn/robot.webp") 0 0 / 100% 100% no-repeat;
 }
-.turn__beam {
-  position: absolute; left: -6%; right: -6%; top: calc(var(--scan) * 100%); height: 2px;
-  translate: 0 -1px; opacity: var(--beam-on);
+.turn__beam { position: absolute; inset: 0 -6%; pointer-events: none; will-change: transform; opacity: var(--beam-on); transform: translateY(calc(var(--scan) * 100%)); }
+.turn__beam::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 2px;
   background: linear-gradient(90deg, transparent, var(--amber) 18%, #fff3e0 50%, var(--amber) 82%, transparent);
   box-shadow: 0 0 18px 3px rgb(255 138 31 / .55), 0 0 60px 10px rgb(255 138 31 / .18);
-  pointer-events: none;
 }
 .turn__meter {
   position: absolute; left: 8%; right: 8%; bottom: -1.4rem; height: 2px;
   background: rgb(255 255 255 / .1); border-radius: 2px; overflow: hidden;
 }
-.turn__bar { display: block; height: 100%; width: 100%; transform-origin: left; transform: scaleX(var(--scan)); background: var(--amber); }
+.turn__bar { will-change: transform; display: block; height: 100%; width: 100%; transform-origin: left; transform: scaleX(var(--scan)); background: var(--amber); }
 .turn__lines { position: relative; width: min(34rem, 100%); min-height: 22rem; }
 .turn__lines p {
   position: absolute; inset: 50% 0 auto; translate: 0 -50%; margin: 0;
@@ -409,10 +468,7 @@ a { color: inherit; }
     padding-bottom: calc(var(--nav-h) + 2.25rem);
   }
   .turn__figure { justify-self: center; width: min(100%, 46svh); }
-  .turn__code {
-    -webkit-mask-image: url("/assets/turn/robot-m.webp"), linear-gradient(to bottom, transparent calc(var(--scan) * 100% - 14%), #000 calc(var(--scan) * 100% - 1%), transparent calc(var(--scan) * 100% + .5%));
-    mask-image: url("/assets/turn/robot-m.webp"), linear-gradient(to bottom, transparent calc(var(--scan) * 100% - 14%), #000 calc(var(--scan) * 100% - 1%), transparent calc(var(--scan) * 100% + .5%));
-  }
+  .turn__code { -webkit-mask-image: url("/assets/turn/robot-m.webp"); mask-image: url("/assets/turn/robot-m.webp"); }
   .turn__lines { justify-self: center; min-height: 11rem; align-self: start; }
   .turn__lines p { inset: 0 0 auto; translate: none; text-align: center; font-size: var(--t-h2-sm); }
 }
@@ -660,12 +716,7 @@ a { color: inherit; }
 .now-cards { padding-top: clamp(2rem, 4vw, 4rem); }
 .now-cards .now__grid { margin-top: 0; }
 @media (max-width: 860px) {
-  .now [data-sc-stage] { grid-template-columns: 1fr; align-content: center; gap: 1.4rem; padding-bottom: calc(var(--nav-h) + 2.25rem); }
-  .now .now__head { justify-self: stretch; }
-  .now .now__head .h2 { font-size: var(--t-h2-sm); }
-  .now .lede { font-size: var(--t-body); margin-top: .8rem; }
-  .now [data-sc-stage] { display: flex; flex-direction: column; justify-content: center; }
-  .now .lede { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .now [data-sc-stage] { display: flex; flex-direction: column; justify-content: center; padding: 3.75rem var(--gutter) calc(max(.8rem, env(safe-area-inset-bottom)) + 4rem); }
   .agents { --face: 3rem; justify-self: stretch; align-self: center; width: 100%; max-width: 27rem; margin: 0 auto; flex: 1 1 auto; height: auto; max-height: 40rem; min-height: 0; border-radius: 2rem; padding: .8rem .7rem .7rem; }
   .agents__ring { width: 5rem; height: 5rem; }
   .agents__lead { padding-bottom: .6rem; gap: .35rem; }
@@ -691,23 +742,24 @@ a { color: inherit; }
   padding: 1.4rem 1.5rem 1.5rem; border-radius: 1.6rem; display: flex; flex-direction: column; gap: .55rem;
   background: linear-gradient(160deg, rgb(255 255 255 / .1), rgb(255 255 255 / .03)); box-shadow: inset 0 1px 0 rgb(255 255 255 / .14), 0 30px 60px -30px rgb(0 0 0 / .6);
   backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); }
-.fly[data-active="0"] .fly__step:nth-child(1), .fly[data-active="1"] .fly__step:nth-child(2), .fly[data-active="2"] .fly__step:nth-child(3) { pointer-events: auto; }
+.fly__track[data-active="0"] .fly__step:nth-child(1), .fly__track[data-active="1"] .fly__step:nth-child(2), .fly__track[data-active="2"] .fly__step:nth-child(3) { pointer-events: auto; }
 .fly__n { font-size: var(--t-micro); letter-spacing: .14em; color: var(--amber-hi); }
 .fly__step .h3 { color: var(--white); margin: 0; }
 .fly__step p { margin: 0; color: var(--white-soft); line-height: 1.6; }
 .fly__step a { color: var(--amber-hi); font-weight: 500; text-decoration: none; margin-top: .3rem; }
 .fly__step a:hover { text-decoration: underline; text-underline-offset: .2em; }
 
+.fly__seat { grid-column: 2; grid-row: 1 / span 2; }
 .fly__wheel { --W: min(34rem, 42vw, calc(100svh - var(--nav-h) - 4rem)); --R: calc(var(--W) * .4);
-  grid-column: 2; grid-row: 1 / span 2; justify-self: start; position: relative; width: var(--W); aspect-ratio: 1; }
+  position: relative; width: var(--W); aspect-ratio: 1; }
 .fly__wheel::before { content: ""; position: absolute; inset: 6%; border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, rgb(255 255 255 / .12), rgb(255 255 255 / .02) 55%, transparent 70%);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / .12), inset 0 0 60px rgb(58 156 240 / .18); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-.fly__ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transform: rotate(var(--spin)); }
+.fly__ring { will-change: transform; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transform: rotate(var(--spin)); }
 .fly__track { fill: none; stroke: rgb(255 255 255 / .16); stroke-width: 1.5; }
 .fly__fill { fill: none; stroke: url(#flyGlow); stroke-width: 3; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 200px 200px;
   stroke-dasharray: calc(var(--q) * 240 + 1) 400; filter: drop-shadow(0 0 6px rgb(255 138 31 / .7)); }
-.fly__comet { transform-origin: 200px 200px; animation: fly-spin 5s linear infinite; }
+.fly__comet { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; will-change: transform; animation: fly-spin 5s linear infinite; }
 .fly__tail { fill: none; stroke: rgb(255 214 160 / .95); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 28 400; transform: rotate(-90deg); transform-origin: 200px 200px; filter: drop-shadow(0 0 8px rgb(255 179 92 / .9)); }
 .fly__arrows path { fill: none; stroke: rgb(255 255 255 / .5); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 @keyframes fly-spin { to { transform: rotate(360deg); } }
@@ -737,13 +789,26 @@ a { color: inherit; }
 .fly__node .fly__ico--yt svg { width: 52%; height: auto; fill: #FF0000; stroke: none; }
 
 @media (max-width: 860px) {
-  .fly [data-sc-stage] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;
-    padding-bottom: calc(var(--nav-h) + 2.25rem); }
-  .fly__head { align-self: stretch; max-width: none; }
-  .fly__head .lede { font-size: var(--t-body); display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
-  .fly__wheel { --W: min(74vw, 19rem, 34svh); flex: none; margin: calc(var(--W) * .03) 0 calc(var(--W) * .08); }
+  .fly [data-sc-stage] { display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: 1.5rem;
+    padding: 3.75rem var(--gutter) calc(max(.8rem, env(safe-area-inset-bottom)) + 4rem); }
+  /* The wheel takes the room the words leave. */
+  .fly__seat { flex: 1 1 0; min-height: 0; max-height: 24rem; container-type: size; display: grid; place-items: center; }
+  .fly__wheel { --W: min(84cqw, 100cqh); }
   .fly__steps { width: 100%; }
   .fly__step { padding: 1.1rem 1.2rem 1.2rem; }
+}
+/* Phones: the heading of a held section, scrolling by before it (js/site.js). */
+@media (max-height: 500px) and (min-width: 861px) {
+  .now [data-sc-stage] { grid-template-columns: 1fr; justify-items: center; padding-block: 3.25rem 1rem; }
+  .now .agents { justify-self: center; height: calc(100svh - 4.25rem); }
+  .fly [data-sc-stage] { padding-block: 3.25rem 1rem; grid-template-rows: auto; }
+  .fly__steps { grid-row: 1; align-self: center; } .fly__seat { grid-row: 1; }
+  .fly__wheel { --W: min(42vw, calc(100svh - 5.5rem)); }
+}
+@media (max-width: 860px), (max-height: 500px) {
+  [data-phone-head][data-phone-head]:has(+ [data-hold]) { justify-self: stretch; max-width: none; margin: 0; padding: 3rem var(--gutter) 0; }
+  [data-phone-head]:has(+ [data-hold]) .h2 { font-size: var(--t-h2-sm); }
+  [data-phone-head]:has(+ [data-hold]) .lede { margin-top: .75rem; font-size: var(--t-body); line-height: 1.47; }
 }
 @media (prefers-reduced-motion: reduce) {
   .fly [data-sc-stage] { --q: 1; --spin: 0deg; }
@@ -759,29 +824,19 @@ a { color: inherit; }
    blue cover -> the dark of the turtleneck -> the dark frames -> navy -> back
    to blue for Work with me and the videos -> dark again at the close. */
 body.home { background: transparent; }
-.atmos {
-  position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  --atmos-a: var(--ink); --atmos-b: #0b4f9c;
+.atmos { position: fixed; inset: 0 0 auto; height: 100vh; height: 100lvh; z-index: -1; pointer-events: none; background: var(--ink); }
+.atmos__layer {
+  position: absolute; inset: 0; will-change: opacity;
   background:
     radial-gradient(110% 75% at 50% -12%, color-mix(in srgb, var(--atmos-b) 78%, transparent), transparent 72%),
     radial-gradient(70% 55% at 88% 112%, color-mix(in srgb, var(--atmos-b) 40%, transparent), transparent 70%),
     var(--atmos-a);
 }
-.home .story [data-sc-stage], .home .turn [data-sc-stage], .home .vids [data-sc-stage], .home .close [data-sc-stage] { background: transparent; }
+/* Loops rest while their section is off screen (js/site.js). */
+.js-live .now:not(.is-live) .agents__typing i, .js-live .fly:not(.is-live) .fly__comet { animation: none; }
+.js-live .proof:not(.is-live) .proof__track, .js-live .brand-strip:not(.is-live) .brand-track { -webkit-animation-play-state: paused; animation-play-state: paused; }
+.home .turn [data-sc-stage], .home .vids [data-sc-stage], .home .close [data-sc-stage] { background: transparent; }
 .home .now [data-sc-stage] { background: radial-gradient(70% 60% at 75% 50%, rgb(255 138 31 / .07), transparent 70%); overflow: visible; }
-
-/* How I got here, in the dark: the prints become frosted glass frames. */
-.home .story__ch p { color: var(--white-soft); }
-.home .story__ch .story__label { color: var(--white); }
-.home .print {
-  padding: .7rem .7rem 0; border-radius: 12px;
-  background: linear-gradient(150deg, rgb(255 255 255 / .2), rgb(255 255 255 / .06) 45%, rgb(255 255 255 / .12));
-  border: 1px solid rgb(255 255 255 / .24);
-  -webkit-backdrop-filter: blur(12px) saturate(1.5); backdrop-filter: blur(12px) saturate(1.5);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / .4), inset 0 -1px 0 rgb(255 255 255 / .08), 0 34px 60px -24px rgb(0 0 0 / .75);
-}
-.home .print__img { border-radius: 6px; }
-.home .print figcaption { color: var(--white); }
 
 /* Where my work happens: glass cards on the navy, as the blue comes back. */
 .home .now__card {
@@ -866,6 +921,8 @@ body.home { background: transparent; }
 .intro-curtain { position: fixed; inset: 0; z-index: 90; background: var(--ink); display: grid; place-items: center; pointer-events: none; clip-path: inset(0 0 0 0); }
 .intro-curtain__line { width: min(40vw, 22rem); height: 1px; background: linear-gradient(90deg, transparent, var(--amber-hi), transparent); transform-origin: 50% 50%; }
 .cover__name .intro-line, .cover h1 .intro-line { display: block; }
+/* The rising headings are masked line by line; room below the line keeps the tails of g, p and y. */
+.ln-mask { padding-bottom: .16em; margin-bottom: -.16em; }
 .fly__node .fly__ico--yt path { fill: #FF0000; stroke: none; }
 /* agents circle: solid black behind the logo so it never shows empty blue */
 .fly__node--agents { background: #000; }
@@ -886,7 +943,12 @@ body.home { background: transparent; }
 .help__stand { position: relative; z-index: 1; flex: 1 1 auto; min-height: 0; width: 100%; margin-top: -5rem;
   -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 98%); mask-image: linear-gradient(to bottom, #000 55%, transparent 98%); }
 .help__man { position: absolute; left: 50%; top: 4.4rem; height: 165%; aspect-ratio: 760 / 1792;
-  translate: -50% calc((1 - var(--r)) * 16vh); opacity: calc(.15 + var(--r) * .85); filter: blur(calc((1 - var(--r)) * 14px)); }
+  translate: -50% calc((1 - var(--r)) * 16vh); opacity: calc(.15 + var(--r) * .85); will-change: transform, opacity; }
+/* He comes into focus: a tiny soft copy fades into the sharp photo. (A live blur
+   on a photo this size stalled Safari for up to a second.) */
+.help__man .help__soft, .help__man .help__sharp { position: absolute; inset: 0; will-change: opacity; }
+.help__soft { opacity: clamp(0, calc((1 - var(--r)) * 2), 1); }
+.help__sharp { opacity: clamp(0, calc(var(--r) * 1.6 - .3), 1); }
 .help__man img { position: relative; width: 100%; height: 100%; display: block;
   -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 66%); mask-image: linear-gradient(to bottom, #000 40%, transparent 66%);
 }
@@ -1085,7 +1147,8 @@ body.home { background: transparent; }
    stage pins and a three.js Scale Autonomously mark turns, splits into its
    four petals around the cards, closes again and hands over to the two ways in. */
 .bk { position: relative; padding-block: clamp(5rem, 3rem + 8vw, 10rem);
-  background: radial-gradient(60% 50% at 50% 55%, #0b2a5c 0%, transparent 70%), var(--ink); }
+  /* Fades in over the ground, so the blue section above never ends on a line. */
+  background: radial-gradient(60% 50% at 50% 55%, #0b2a5c 0%, transparent 70%), linear-gradient(to bottom, transparent, var(--ink) 45svh); }
 .c3__stage { position: relative; width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: var(--gutter); box-sizing: border-box; }
 .c3__gl { display: none; }
 .c3__head { text-align: center; max-width: 46rem; margin: 0 auto; }
@@ -1166,7 +1229,7 @@ html, html:focus-within { scroll-behavior: auto !important; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth iframe { pointer-events: none; }
 @media (hover: none), (pointer: coarse) {
-  .stat, .print, .agents, .fly__node, .fly__step, .proof__card, .out__row, .c3__card, .bk__way, .yt__play, .yt__views {
+  .stat, .agents, .fly__node, .fly__step, .proof__card, .out__row, .c3__card, .bk__way, .yt__play, .yt__views {
     -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
   .proof__card, .out__row, .c3__card, .bk__way, .fly__step, .stat { background-color: rgb(14 26 54 / .72); }
 }
@@ -1184,7 +1247,8 @@ html.lenis, html.lenis body { height: auto; }
 .js-c3 .bk .bk__ways { width: min(60rem, 100% - 2 * var(--gutter)); }
 @media (max-width: 900px) {
   .bk .bk__way--join { grid-template-columns: 1fr; gap: 16px; padding: 16px 20px 20px; }
-  .js-c3 .bk .bk__ways { bottom: 5.4rem; }
+  /* Centred in the space between the heading and the menu. */
+  .js-c3 .bk .bk__ways { top: calc(var(--nav-h) + 1.6rem + 3rem); bottom: 4.75rem; align-content: safe center; }
   .bk__shot { width: 100%; margin: 0 auto; }
   .bk__copy .h3 { margin: 4px 0 8px; }
   .js-c3 .bk .bk__copy p:not(.bk__label) { margin-bottom: 16px; }
@@ -1381,7 +1445,7 @@ html.lenis, html.lenis body { height: auto; }
 
 /* Phone: the channel page's narrow layout */
 @media (max-width: 760px) {
-  .ytl-head { background: var(--y-bg); width: 100%; padding-inline: var(--y-pad); box-sizing: border-box; }
+  .ytl-head { background: var(--y-bg); }
   .ytl-banner { margin-bottom: 1rem; border-radius: 12px; }
   .ytl-profile { flex-wrap: wrap; padding: 0; }
   .ytl-avatar { width: 4.5rem; height: 4.5rem; }
@@ -1449,6 +1513,14 @@ html.lenis, html.lenis body { height: auto; }
    Hides on scroll down, returns on scroll up (js/nav-hide.js). Pills are
    smaller, closer to Samsoe's, but every link keeps a 44px tap area, which is
    Apple's minimum for something you tap. */
+/* A finger-sized reach for the small links in the footer and above a post, without
+   moving anything; a post's contents list gets the room itself. */
+@media (hover: none), (pointer: coarse) {
+  .foot nav a, .crumbs a, .article__meta a { position: relative; }
+  .foot nav a::after, .crumbs a::after, .article__meta a::after { content: ""; position: absolute; inset: -.7rem -.4rem; }
+  .toc li { margin: 0; }
+  .toc a { display: block; padding-block: .6rem; line-height: 1.4; }
+}
 a.pill { position: relative; }
 .pill { height: 2.5rem; padding: 0 1rem; font-size: .875rem; }
 .pill--name { font-size: 1.2rem; }
@@ -1597,6 +1669,7 @@ a.pill::after { top: 50%; bottom: auto; height: max(100%, 44px); transform: tran
 .rd-glasses { width: clamp(8rem, 13vw, 11rem); height: auto; }
 .rd-say h1 { margin: 0; font-family: var(--sc-font-display); font-weight: 400; font-size: clamp(2.6rem, 1.6rem + 4.6vw, 6rem); line-height: .95; letter-spacing: -.02em; text-wrap: balance; }
 .rd-say .lede { max-width: 34rem; color: #33415c; text-wrap: pretty; }
+.rd-head .lede { color: var(--paper-soft); }
 .rd--topic .rd-head { padding-top: calc(var(--nav-h) + clamp(3rem, 7vw, 6rem)); padding-bottom: 1.5rem; }
 .rd-body { padding-bottom: clamp(3rem, 6vw, 5rem); }
 .rd-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-bottom: 1.4rem; }
@@ -1691,42 +1764,6 @@ a.pill::after { top: 50%; bottom: auto; height: max(100%, 44px); transform: tran
   .rd-grid .rd-title, .rd-grid > li:first-child .rd-title, .rd--pin .rd-body .rd-grid > li:first-child .rd-title { font-size: 1.15rem; }
 }
 
-/* ------------------------------------------- How I got here, Dec 25 copy --
-   Each slide holds a few paragraphs. On a computer they build up one under the
-   other as you scroll; on a phone one paragraph shows at a time, in the same
-   spot, so the photos keep their room. The outer cue (.story__p) brings each
-   paragraph in and keeps it; the inner one swaps them on phones only. */
-@font-face { font-family: "Caveat"; src: url("/assets/fonts/caveat-latin.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
-.story__sub { margin: .9rem 0 0; font-size: var(--t-title); line-height: 1.35; color: var(--white-soft); text-wrap: pretty; }
-.story__chapters { min-height: 27rem; }
-.story__ps { margin-top: .2rem; }
-.story__p { margin-bottom: .8rem; }
-.story__ch .story__p p { font-size: var(--t-body); line-height: 1.6; }
-.story__ch .story__p--q p { font-family: var(--sc-font-display); font-size: var(--t-h3); line-height: 1.12; color: var(--amber); letter-spacing: -.01em; }
-.story__ch .story__p--me p { font-family: var(--sc-font-display); font-size: var(--t-h2-sm); line-height: 1; color: var(--white); }
-@media (min-width: 861px) { .story__p > p { opacity: 1 !important; transform: none !important; } }
-@media (max-width: 860px) {
-  .story__sub { font-size: var(--t-body); margin-top: .45rem; }
-  .story__chapters { min-height: 15.5rem; }
-  .story__ps { position: relative; min-height: 11rem; }
-  .story__p { position: absolute; inset: 0 0 auto; margin: 0; }
-  .story__ch .story__p--me p { font-size: var(--t-h2-sm); }
-}
-@media (prefers-reduced-motion: reduce) { .story__p { position: static; margin-bottom: .8rem; } }
-
-/* Handwritten captions under the photos. */
-.print figcaption, .home .print figcaption { font-family: "Caveat", var(--sc-font-display); font-weight: 500; font-size: 1.55rem; line-height: 1.05; }
-@media (max-width: 860px) { .print figcaption, .home .print figcaption { font-size: 1.25rem; } }
-
-/* At slide 6 the old pile lifts away (--out), and the slide 6 photos land on a clear table. */
-.print {
-  --ko: clamp(0, calc((var(--sc-p, 0) - var(--out, 2)) / .05), 1);
-  translate: calc(-50% + var(--x) + (1 - var(--s)) * var(--fx) * var(--fxk, 1) + var(--ko) * var(--x) * 6)
-             calc(-50% + var(--y) + (1 - var(--s)) * var(--fy, 75svh) - var(--ko) * 90svh);
-  opacity: calc(clamp(0, calc(var(--k) * 5), 1) * (1 - var(--ko)));
-}
-@media (prefers-reduced-motion: reduce) { .print { --ko: 0; } .print:not(.print--now) { display: none; } }
-
 /* Beside the portrait: a heading that stays, and three paragraphs that take turns. */
 .turn__lines { min-height: 0; }
 .turn__h { margin: 0 0 1.2rem; font-family: var(--sc-font-display); font-weight: 400; font-size: var(--t-h2-sm); line-height: 1.05; letter-spacing: -.012em; text-wrap: balance; }
@@ -1743,6 +1780,3 @@ a.pill::after { top: 50%; bottom: auto; height: max(100%, 44px); transform: tran
 .verdict { padding: clamp(6rem, 4rem + 10vw, 12rem) var(--gutter); text-align: center; }
 .verdict__line { margin: 0 auto; max-width: 15em; font-family: var(--sc-font-display); font-weight: 400; font-size: clamp(2.6rem, 1.2rem + 5.4vw, 6.5rem); line-height: 1.02; letter-spacing: -.02em; color: var(--white); text-wrap: balance; }
 .verdict__line em { font-style: normal; color: var(--amber); }
-.print__img:has(img) { padding: 0; }
-.print__img img[src*="krehon"] { object-fit: contain; }
-.print__img img[src*="time-rich-doctor"] { object-fit: contain; }
