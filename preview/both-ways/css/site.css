@@ -429,7 +429,7 @@ html:not(.js-story) .print { position: static; transform: none; --W: min(14rem, 
      four more with the third, and always comes to rest on a row. */
   --p: var(--sc-p, 0);
   --change: clamp(0, calc((var(--p) - .09) / .2), 1);
-  --beam-on: clamp(0, calc(min(var(--change), 1 - var(--change)) * 14), 1);
+  --beam-on: clamp(0, calc(min(var(--change) - .1, 1 - var(--change)) * 14), 1);
   --lens: clamp(0, calc((var(--p) - .345) / .05), 1);
   position: relative; justify-self: end; aspect-ratio: 4.67 / 4.5;
   width: min(100%, 78svh, 44rem);
