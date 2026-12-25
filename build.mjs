@@ -503,7 +503,7 @@ function blogIndex({ topic } = {}) {
   if (t) return `<section class="rd rd--topic"><div class="wrap rd-head"><h1 class="h2">${esc(t.name)}</h1><p class="lede">${esc(t.blurb)}</p></div>
 <div class="wrap rd-body">${rdPills(topic)}${coverGrid(list)}</div></section>${rdBand}`;
   return `<section class="rd" data-rundown>
-<div class="rd-hero"><div class="rd-say"><img class="rd-glasses" src="/assets/glasses-object.webp" alt="" width="650" height="270" fetchpriority="high"><p class="rd-eye">${esc(BLOG_HERO.eyebrow)}</p><h1>${esc(BLOG_HERO.title)}</h1><p class="lede">${esc(BLOG_HERO.lede)}</p><div class="rd-two"><a class="button button--amber" href="#guides">${esc(BLOG_HERO.button)}</a><a class="button rd-ghost" href="${site.skoolUrl}" rel="noopener">${esc(BLOG_HERO.second)}</a></div></div></div>
+<div class="rd-hero"><div class="rd-say"><p class="rd-eye">${esc(BLOG_HERO.eyebrow)}</p><h1>${esc(BLOG_HERO.title)}</h1><p class="lede">${esc(BLOG_HERO.lede)}</p><div class="rd-two"><a class="button button--amber" href="#guides">${esc(BLOG_HERO.button)}</a><a class="button rd-ghost" href="${site.skoolUrl}" rel="noopener">${esc(BLOG_HERO.second)}</a></div></div></div>
 <div class="wrap rd-body" id="guides">${rdPills()}<div class="rd-tools" hidden><p class="rd-count" aria-live="polite">${list.length} posts</p><label><span class="visually-hidden">Search posts</span><input type="search" placeholder="Search posts" autocomplete="off"></label></div>
 ${coverGrid(list, { fly: true })}<p class="rd-none" hidden>No posts match that. Try another word or topic.</p></div></section>${rdBand}
 <script src="/js/rundown.js" defer></script>`;

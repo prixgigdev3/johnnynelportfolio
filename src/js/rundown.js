@@ -38,7 +38,7 @@
       if (!S) return;
       var v = view.getBoundingClientRect(), h = view.querySelector('.rd-hero').getBoundingClientRect();
       var W = v.width, small = W <= 760, s = view.querySelector('.rd-say').getBoundingClientRect();
-      S.top = v.top + scrollY; S.H = h.height; S.cx = W / 2; S.cy = h.top - v.top + h.height / 2;
+      S.top = v.top + scrollY; S.H = h.height; S.cx = W / 2; S.cy = h.top - v.top + h.height / 2 - (small ? 27 : 32);
       S.vh = document.documentElement.clientHeight; // not innerHeight: on iPhone that changes as the address bar slides away
       var n = S.tiles.length, ins = Math.min(small ? 9 : 8, Math.ceil(n / 2)), a = 0, b = 0;
       S.tiles.forEach(function (t) {
@@ -49,7 +49,7 @@
         t.a = (k + (inner ? 0 : .5)) / c * Math.PI * 2;
         var size = small ? (inner ? 84 : 104) : (inner ? Math.min(140, W * .09) : Math.min(200, W * .128));
         t.s = size / t.w;
-        t.rx = small ? W * (inner ? .56 : .86) : W * (inner ? .35 : .525);
+        t.rx = small ? W * (inner ? .63 : .9) : W * (inner ? .35 : .525);
         t.ry = inner ? Math.max(s.height / 2 + (small ? 52 : 56), S.H * .36) : Math.max(s.height / 2 + (small ? 120 : 165), S.H * .52);
         t.fly = r.width > 0 && t.y < S.H + S.vh * 1.25;
         t.end = Math.max(S.vh * .42, t.y - S.vh * .6);
