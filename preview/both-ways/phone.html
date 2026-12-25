@@ -1,0 +1,5 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>Both ways: phone sizes</title><style>body{margin:0;background:#02040c;display:flex;gap:12px;padding:12px}iframe{border:0;flex:none;background:#000}</style></head><body><script>
+var q=new URLSearchParams(location.search),w=+(q.get('w')||402),h=+(q.get('h')||700),ps=(q.get('p')||'0,.2,.5,.95').split(',').map(Number);
+ps.forEach(function(p,i){var f=document.createElement('iframe');f.width=w;f.height=h;f.src='index.html?x='+i;document.body.appendChild(f);
+f.onload=function(){var d=f.contentDocument,n=0;var go=function(){var t=d.getElementById('the-turn');var y=t.getBoundingClientRect().top+f.contentWindow.scrollY;f.contentWindow.scrollTo({top:y+p*(t.offsetHeight-h),behavior:'instant'});if(++n<14)setTimeout(go,350)};setTimeout(go,400)}});
+</script></body></html>
