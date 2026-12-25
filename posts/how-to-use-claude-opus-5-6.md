@@ -7,8 +7,6 @@ keywords: Claude Opus 5.6, how to use claude opus 5.6, claude opus pricing, clau
 deck: https://prixgigdev3.github.io/claude-opus-5-6/
 draft: false
 invite: If you want a second pair of eyes on your prompts and rules, join Scale Autonomously free and work on them with other founders.
-cover: Seven prompt habits
-color: peach
 ---
 
 To get the most out of Claude Opus 5.6, give it the whole problem, tell it how you'll score the result, and leave the steps to the model. That's the main advice in [the guide from the Claude team](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/), and it's close to the opposite of how most of us learned to prompt.

@@ -107,7 +107,7 @@
     function put(t, tf, o, slotHidden) {
       if (t.tf !== tf) { t.el.style.transform = tf; t.tf = tf; }
       if (t.o !== o) { t.el.style.opacity = o; t.el.style.visibility = o === '0.000' ? 'hidden' : ''; t.o = o; }
-      if (t.sh !== slotHidden) { t.slot.style.visibility = slotHidden ? 'hidden' : ''; t.sh = slotHidden; }
+      if (t.sh !== slotHidden) { t.slot.style.visibility = slotHidden ? 'hidden' : ''; t.slot.closest('li').classList.toggle('rd-landed', !slotHidden); t.sh = slotHidden; }
     }
 
     var lastT = performance.now(), sayO = null, inO = null;

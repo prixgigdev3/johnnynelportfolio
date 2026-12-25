@@ -7,8 +7,6 @@ keywords: Hermes Desktop, hermes desktop download, hermes agent desktop, hermes 
 deck: https://prixgigdev3.github.io/hermes-desktop-update/
 draft: false
 invite: If you're choosing between running agents yourself and paying for a hosted bot, join Scale Autonomously free and ask founders who've done both.
-cover: Free and open source
-color: blue
 ---
 
 Hermes Desktop is a free, open-source app from Nous Research for running AI agents on your own computer or server and managing them in one window. A full redesign shipped as version 1.0.0 on December 8, 2026, and it's switched on by default when you install or update.

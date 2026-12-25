@@ -7,8 +7,6 @@ keywords: NVIDIA NOCA, what is noca ai, nvidia open source ai agent, trending gi
 deck: https://prixgigdev3.github.io/nvidia-noca-github-repos/
 draft: false
 invite: Before you spend a weekend testing repos, join Scale Autonomously free and ask the founders in there which agents they actually run.
-cover: 6 repos to open
-color: navy
 ---
 
 NVIDIA NOCA is a free, open-source AI agent that operates a computer the way a person does, through the desktop, the browser and the terminal. The name stands for NVIDIA-Labs Open Computer Agent, the code is [on GitHub](https://github.com/NVIDIA/NOCA) under the Apache 2.0 licence, and NVIDIA calls it an experimental toolkit for researchers.

@@ -4,10 +4,8 @@ date: 2026-12-16
 updated: Optional. The date you last changed the post, like 2026-12-20. Leave this line out if you haven't changed it.
 topic: ai-agents-for-business
 description: One or two sentences for the Google result, about 150 characters.
-image: Optional. The post's main picture, like /assets/blog/your-post-slug/cover.webp. It shows under the title and when the post is shared.
+image: Optional. The post's main picture, like /assets/blog/your-post-slug/cover.webp. It shows under the title and when the post is shared. On the blog page the post's first slide is its cover; with no slides, this picture is used, and with neither the cover shows the title.
 image_alt: Needed with image. What the picture shows, in plain words.
-cover: Optional. A short line of two to five words printed on the post's cover on the blog page. Leave it out to use the start of the title.
-color: Optional. The cover colour: blue, amber, ink, sky, peach or navy. Leave it out and the blog picks one.
 keywords: Optional. The main search phrases for this post, separated by commas.
 draft: true
 invite: Optional. One sentence for the free Scale Autonomously invite at the end of this post. Leave this line out to use the topic's own invite.

@@ -7,8 +7,6 @@ keywords: OpenAI Skydive, chatgpt skydive, openai skydive windows, openai skydiv
 deck: https://prixgigdev3.github.io/skydive/
 draft: false
 invite: If you're not sure which jobs an agent should do on your computer, join Scale Autonomously free and ask before you pay for an upgrade.
-cover: It works while you talk
-color: blue
 ---
 
 OpenAI Skydive is a feature in the ChatGPT desktop app that lets ChatGPT see your screen and work your computer while you talk to it. [It launched on Mac](https://openai.com/index/meet-skydive/) on December 14, 2026 and came to Windows on December 18, and most of it needs a Pro or Business Premium plan.

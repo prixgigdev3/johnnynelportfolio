@@ -6,8 +6,6 @@ description: ChatGPT updates for December 2026 in plain words. Dots for Plus, GP
 keywords: ChatGPT updates, chatgpt update december 2026, chatgpt dots, chatgpt wallet, what is new in chatgpt
 deck: https://prixgigdev3.github.io/chatgpt-updates/
 invite: If you want to know which of these updates founders are really using, join Scale Autonomously free and see what they're building this month.
-cover: What changed in ChatGPT
-color: ink
 ---
 
 The biggest ChatGPT updates in December 2026 are dots for Plus users, the GPT-6.3 Astra model, Skydive for controlling your computer, and one shared usage allowance for chat and work. If you only try one of them, start with a dot, because it keeps working after you close the app.

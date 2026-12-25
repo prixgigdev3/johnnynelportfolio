@@ -474,23 +474,27 @@ const BLOG_HERO = {
   button: 'Pick a guide',
   second: 'Join Scale Autonomously free',
 };
-const COVER_COLORS = ['blue', 'amber', 'ink', 'sky', 'peach', 'navy'];
+// Each post's cover on the blog page is its first slide, edge to edge, at the slide's
+// own shape. A post with no slide uses its main picture, or a plain cover with its title.
 const coverOf = (p) => {
   const n = posts.length - posts.indexOf(p);
-  const color = COVER_COLORS.includes(p.color) ? p.color : COVER_COLORS[(n - 1) % COVER_COLORS.length];
-  const auto = p.title.split(/[:?]/)[0].split(/\s+/).slice(0, 5).join(' ');
-  const img = p.images[0] ? p.images[0].replace(/(\.\w+)$/, '-800$1') : '';
-  const full = p.images[0] || '', fw = full && imgSize(full) ? imgSize(full).w : 0;
-  return { n, color, line: p.cover || auto, img: img && imgSize(img) ? img : full, full: img && imgSize(img) && fw > 800 ? full : '', fw };
+  const full = p.images[0] || p.image || '', fs = full && imgSize(full);
+  const small = full ? full.replace(/(\.\w+)$/, '-800$1') : '', ss = small && imgSize(small);
+  const img = ss ? small : full, size = ss || fs || null;
+  return { n, img: size ? img : '', w: size ? size.w : 0, h: size ? size.h : 0, full: ss && fs && fs.w > ss.w ? full : '', fw: fs ? fs.w : 0 };
 };
 function coverGrid(list, { fly = false } = {}) {
   if (!list.length) return `<p class="empty-note">The first posts are on their way.</p>`;
   return `<ol class="rd-grid">${list.map((p) => {
     const c = coverOf(p), mins = Math.max(1, Math.round(p.words / 230));
     const q = `${p.title} ${p.description} ${TOPICS[p.topic].name}`.toLowerCase();
+    const art = c.img
+      ? `<span class="rd-cov" style="aspect-ratio:${c.w} / ${c.h}"${fly ? ` data-fly="${c.n}"` : ''}><img src="${esc(c.img)}"${c.full ? ` srcset="${esc(c.img)} ${c.w}w, ${esc(c.full)} ${c.fw}w" sizes="(max-width: 760px) 92vw, 27vw"` : ''} alt="" width="${c.w}" height="${c.h}" loading="lazy" decoding="async"></span>`
+      : `<span class="rd-cov rd-cov--plain"${fly ? ` data-fly="${c.n}"` : ''}><b>${esc(p.title)}</b></span>`;
     return `<li data-t="${p.topic}" data-q="${esc(q)}"><a href="/blog/${p.slug}/">
-    <span class="rd-cov rd-cov--${c.color}"${fly ? ` data-fly="${c.n}"` : ''}><b>${esc(c.line)}</b>${c.img ? `<img src="${esc(c.img)}"${c.full ? ` srcset="${esc(c.img)} 800w, ${esc(c.full)} ${c.fw}w" sizes="(max-width: 760px) 90vw, 27vw"` : ''} alt="" width="${(imgSize(c.img) || { w: 800 }).w}" height="${(imgSize(c.img) || { h: 390 }).h}" loading="lazy" decoding="async">` : ''}</span>
+    ${art}
     <h2 class="rd-title">${esc(p.title)}${p.draft ? ' <small data-open="Draft, not on the public site">(draft)</small>' : ''}</h2>
+    <p class="rd-desc">${esc(p.description)}</p>
     <p class="rd-meta"><span class="rd-no">No. ${String(c.n).padStart(2, '0')}</span> ${esc(TOPICS[p.topic].name)}, ${mins} min read</p></a></li>`;
   }).join('\n')}</ol>`;
 }
