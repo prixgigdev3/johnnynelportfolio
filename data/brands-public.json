@@ -12,7 +12,7 @@
  },
  {
   "name": "SOMNDEEP",
-  "logo": "somndeep.png",
+  "logo": "somndeep.webp",
   "ar": 7.317,
   "box": [
    0.0,
@@ -23,7 +23,7 @@
  },
  {
   "name": "Flova AI",
-  "logo": "flova-ai.png",
+  "logo": "flova-ai.webp",
   "ar": 4.444,
   "box": [
    0.038,
@@ -56,7 +56,7 @@
  },
  {
   "name": "Skywork",
-  "logo": "skywork.png",
+  "logo": "skywork.webp",
   "ar": 4.545,
   "box": [
    0.0,
@@ -67,7 +67,7 @@
  },
  {
   "name": "MiniMax",
-  "logo": "minimax.png",
+  "logo": "minimax.webp",
   "ar": 2.778,
   "box": [
    0.0,
@@ -78,7 +78,7 @@
  },
  {
   "name": "Teable",
-  "logo": "teable.png",
+  "logo": "teable.webp",
   "ar": 1.0,
   "box": [
    0.0,
@@ -89,7 +89,7 @@
  },
  {
   "name": "Cinna",
-  "logo": "cinna.png",
+  "logo": "cinna.webp",
   "ar": 3.279,
   "box": [
    0.0,
@@ -122,7 +122,7 @@
  },
  {
   "name": "MonkeyCode",
-  "logo": "monkeycode.png",
+  "logo": "monkeycode.webp",
   "ar": 0.997,
   "box": [
    0.0,
@@ -144,7 +144,7 @@
  },
  {
   "name": "DataForSEO",
-  "logo": "dataforseo.png",
+  "logo": "dataforseo.webp",
   "ar": 5.357,
   "box": [
    0.0,
@@ -177,7 +177,7 @@
  },
  {
   "name": "OpenBMB",
-  "logo": "openbmb.png",
+  "logo": "openbmb.webp",
   "ar": 1.0,
   "box": [
    0.187,
@@ -188,7 +188,7 @@
  },
  {
   "name": "Typeless",
-  "logo": "typeless.png",
+  "logo": "typeless.webp",
   "ar": 1.0,
   "box": [
    0.0,
@@ -210,7 +210,7 @@
  },
  {
   "name": "Teamily AI",
-  "logo": "teamily-ai.png",
+  "logo": "teamily-ai.webp",
   "ar": 1.0,
   "box": [
    0.0,
@@ -221,7 +221,7 @@
  },
  {
   "name": "Screenpipe",
-  "logo": "screenpipe.png",
+  "logo": "screenpipe.webp",
   "ar": 1.0,
   "box": [
    0.023,
@@ -254,7 +254,7 @@
  },
  {
   "name": "Morph Studio",
-  "logo": "morph-studio.png",
+  "logo": "morph-studio.webp",
   "ar": 3.488,
   "box": [
    0.0,
@@ -265,7 +265,7 @@
  },
  {
   "name": "Abacus.AI",
-  "logo": "abacus-ai.png",
+  "logo": "abacus-ai.webp",
   "ar": 5.714,
   "box": [
    0.0,
@@ -276,7 +276,7 @@
  },
  {
   "name": "OiiOii",
-  "logo": "oiioii.png",
+  "logo": "oiioii.webp",
   "ar": 3.015,
   "box": [
    0.0,
@@ -342,7 +342,7 @@
  },
  {
   "name": "Alibaba.com",
-  "logo": "alibaba-com.png",
+  "logo": "alibaba-com.webp",
   "ar": 8.219,
   "box": [
    0.0,
@@ -364,7 +364,7 @@
  },
  {
   "name": "Julius AI",
-  "logo": "julius-ai.png",
+  "logo": "julius-ai.webp",
   "ar": 3.226,
   "box": [
    0.0,
@@ -419,7 +419,7 @@
  },
  {
   "name": "RockAI",
-  "logo": "rockai.png",
+  "logo": "rockai.webp",
   "ar": 4.918,
   "box": [
    0.0,
@@ -441,7 +441,7 @@
  },
  {
   "name": "Mukiya",
-  "logo": "mukiya.png",
+  "logo": "mukiya.webp",
   "ar": 3.846,
   "box": [
    0.002,
@@ -452,7 +452,7 @@
  },
  {
   "name": "Agentplace",
-  "logo": "agentplace.png",
+  "logo": "agentplace.webp",
   "ar": 9.836,
   "box": [
    0.0,
@@ -474,7 +474,7 @@
  },
  {
   "name": "RunningHub",
-  "logo": "runninghub.png",
+  "logo": "runninghub.webp",
   "ar": 6.593,
   "box": [
    0.0,
@@ -518,7 +518,7 @@
  },
  {
   "name": "LincPlus",
-  "logo": "lincplus.png",
+  "logo": "lincplus.webp",
   "ar": 3.125,
   "box": [
    0.0,
@@ -540,7 +540,7 @@
  },
  {
   "name": "NoteGPT",
-  "logo": "notegpt.png",
+  "logo": "notegpt.webp",
   "ar": 1.0,
   "box": [
    0.003,
@@ -551,7 +551,7 @@
  },
  {
   "name": "MakeSong",
-  "logo": "makesong.png",
+  "logo": "makesong.webp",
   "ar": 0.927,
   "box": [
    0.0,
@@ -562,7 +562,7 @@
  },
  {
   "name": "OpenArt",
-  "logo": "openart.png",
+  "logo": "openart.webp",
   "ar": 6.0,
   "box": [
    0.0,
@@ -573,7 +573,7 @@
  },
  {
   "name": "Faved",
-  "logo": "faved.png",
+  "logo": "faved.webp",
   "ar": 4.878,
   "box": [
    0.0,
@@ -584,7 +584,7 @@
  },
  {
   "name": "Bluedot",
-  "logo": "bluedot.png",
+  "logo": "bluedot.webp",
   "ar": 6.522,
   "box": [
    0.0,
@@ -595,7 +595,7 @@
  },
  {
   "name": "BrainCo",
-  "logo": "brainco.png",
+  "logo": "brainco.webp",
   "ar": 5.357,
   "box": [
    0.0,
@@ -617,7 +617,7 @@
  },
  {
   "name": "Stardock Clairvoyance",
-  "logo": "stardock-clairvoyance.png",
+  "logo": "stardock-clairvoyance.webp",
   "ar": 4.412,
   "box": [
    0.0,
@@ -661,7 +661,7 @@
  },
  {
   "name": "SKRSAN",
-  "logo": "skrsan.png",
+  "logo": "skrsan.webp",
   "ar": 7.595,
   "box": [
    0.002,
