@@ -1684,4 +1684,9 @@ a.pill::after { top: 50%; bottom: auto; height: max(100%, 44px); transform: tran
 
 .rd-desc { margin: 0 0 .35rem; font-size: .92rem; line-height: 1.4; color: #4a5872; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .rd-tile { border-radius: 12px; box-shadow: 0 0 0 1px rgb(11 20 40 / .1), 0 8px 22px rgb(5 11 26 / .14); }
-@media (max-width: 760px) { .rd-grid > li:not(:first-child) .rd-desc { display: none; } .rd--pin .rd-body .rd-grid > li:first-child .rd-desc { display: none; } }
+/* Phones: one full-width card per row, with its summary (Johnny, Dec 25). */
+@media (max-width: 760px) {
+  .rd-grid { grid-template-columns: minmax(0, 1fr); }
+  .rd-grid > li:first-child, .rd--pin .rd-body .rd-grid > li:first-child { grid-column: auto; }
+  .rd-grid .rd-title, .rd-grid > li:first-child .rd-title, .rd--pin .rd-body .rd-grid > li:first-child .rd-title { font-size: 1.15rem; }
+}
