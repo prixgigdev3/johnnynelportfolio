@@ -1620,7 +1620,7 @@ a.pill::after { top: 50%; bottom: auto; height: max(100%, 44px); transform: tran
 .rd-grid a:hover .rd-cov img { transform: translateY(-1.5cqw); }
 .rd-cov--blue { background: #0568c4; color: #fff; } .rd-cov--amber { background: #ff8a1f; color: #050b1a; } .rd-cov--ink { background: #050b1a; color: #fff; }
 .rd-cov--navy { background: #12224a; color: #fff; } .rd-cov--sky { background: #a9d3ff; color: #050b1a; } .rd-cov--peach { background: #ffd3a6; color: #050b1a; }
-.rd-sky { position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 4; pointer-events: none; }
+.rd-sky { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 4; pointer-events: none; }
 .rd-tile { position: absolute; left: 0; top: 0; display: block; transform-origin: 50% 50%; will-change: transform, opacity; overflow: hidden; box-shadow: 0 6px 18px rgb(5 11 26 / .14); border-radius: 14px; contain: layout paint; backface-visibility: hidden; }
 .rd-tile > .rd-cov { width: 100% !important; height: 100% !important; border-radius: 0 !important; }
 .rd-band { background: #050b1a; color: #fff; text-align: center; padding-block: clamp(3rem, 6vw, 5rem); }
@@ -1651,4 +1651,23 @@ a.pill::after { top: 50%; bottom: auto; height: max(100%, 44px); transform: tran
   .rd-say h1 { font-size: 2.75rem; max-width: 8.6em; }
   .rd-say .lede { max-width: 20.5rem; font-size: 1.02rem; }
   .rd-two .rd-ghost { display: none; }
+}
+
+/* Held stage (js/rundown.js adds .rd--pin): the hero and the first screen of the grid
+   stay still on screen while the covers land, then scroll on together. */
+.rd-first { position: relative; }
+.rd--pin .rd-pin { position: relative; height: calc(var(--rd-stage-h, 100svh) + 85svh); }
+.rd--pin .rd-stage { position: sticky; top: 0; height: var(--rd-stage-h, 100svh); z-index: 3; }
+.rd--pin .rd-hero { position: absolute; left: 0; right: 0; top: 0; pointer-events: none; }
+.rd--pin .rd-say { will-change: opacity, transform; pointer-events: auto; }
+.rd--pin .rd-first { padding-top: calc(var(--nav-h) + 1.25rem); pointer-events: none; }
+.rd--pin .rd-first--on { pointer-events: auto; }
+.rd--pin .rd-first .rd-pills, .rd--pin .rd-first .rd-tools, .rd--pin .rd-grid--top .rd-title, .rd--pin .rd-grid--top .rd-meta { opacity: var(--rd-in, 1); }
+.rd--pin .rd-grid--top:empty { display: none; }
+.rd--pin .rd-body .rd-grid { margin-top: 2rem; }
+.rd-grid--top:empty + * { margin-top: 0; }
+@media (max-width: 760px) {
+  .rd--pin .rd-body .rd-grid { margin-top: 1.5rem; }
+  .rd--pin .rd-body .rd-grid > li:first-child { grid-column: auto; }
+  .rd--pin .rd-body .rd-grid > li:first-child .rd-title { font-size: 1rem; }
 }
