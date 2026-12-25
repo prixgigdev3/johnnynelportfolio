@@ -513,6 +513,13 @@ html:not(.js-story) .print { position: static; transform: none; --W: min(14rem, 
   .way__keys i { background-image: image-set(url("../assets/turn/keys-m.avif") type("image/avif"), url("../assets/turn/keys-m.webp") type("image/webp")); }
   .turn__lines { justify-self: center; align-self: start; }
 }
+/* A phone held sideways: machine on the left, words on the right. */
+@media (max-width: 960px) and (max-height: 520px) and (orientation: landscape) {
+  .turn [data-sc-stage] { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: none; align-items: center; gap: 1.5rem; padding-block: calc(var(--nav-h) + .25rem) .75rem; }
+  .way { justify-self: start; width: min(46vw, (100svh - var(--nav-h) - 1.5rem) * 1.038); margin-inline: 0; }
+  .turn .turn__lines { justify-self: start; align-self: center; }
+  .turn .turn__h, .turn .turn__lines .turn__ps p { text-align: left; }
+}
 /* Reduced motion: one still picture, both machines side by side, and all three
    paragraphs to read without extra scrolling. */
 @media (prefers-reduced-motion: reduce) {
