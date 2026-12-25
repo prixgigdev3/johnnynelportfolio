@@ -424,17 +424,13 @@ html:not(.js-story) .print { position: static; transform: none; --W: min(14rem, 
   padding-inline: var(--gutter); background: var(--ink);
 }
 .way {
-  /* --change: 0 typewriter, 1 laptop. --row: which row the lens is on, 0 to 3.
-     It reads four rows with the second paragraph, goes back up and reads four
-     more with the third. */
+  /* --change: 0 typewriter, 1 laptop. --row (js/site.js): the row the lens is on,
+     0 to 3. It reads four rows with the second paragraph, goes back up and reads
+     four more with the third, and always comes to rest on a row. */
   --p: var(--sc-p, 0);
   --change: clamp(0, calc((var(--p) - .09) / .2), 1);
   --beam-on: clamp(0, calc(min(var(--change), 1 - var(--change)) * 14), 1);
   --lens: clamp(0, calc((var(--p) - .345) / .05), 1);
-  --row: calc(
-    clamp(0, (var(--p) - .455) / .03, 1) + clamp(0, (var(--p) - .53) / .03, 1) + clamp(0, (var(--p) - .605) / .03, 1)
-    - 3 * clamp(0, (var(--p) - .675) / .04, 1)
-    + clamp(0, (var(--p) - .745) / .03, 1) + clamp(0, (var(--p) - .805) / .03, 1) + clamp(0, (var(--p) - .865) / .03, 1));
   position: relative; justify-self: end; aspect-ratio: 4.67 / 4.5;
   width: min(100%, 78svh, 44rem);
 }
@@ -498,9 +494,11 @@ html:not(.js-story) .print { position: static; transform: none; --W: min(14rem, 
 
 /* The lens: a clear glass with an orange rim, like Johnny's. */
 .way__lens { position: absolute; inset: 0; pointer-events: none; will-change: transform, opacity; opacity: var(--lens);
-  transform: translate(calc(var(--row) * -.569% + (1 - var(--lens)) * 14%), calc(var(--row) * 5.352% + (1 - var(--lens)) * 3.9%)); }
+  transform: translate(calc((1 - var(--lens)) * 14%), calc((1 - var(--lens)) * 3.9%)); }
+.way__slide { position: absolute; inset: 0; transform: translate(calc(var(--row, 0) * -.569%), calc(var(--row, 0) * 5.352%)); }
+.way__slide, .way__mag { will-change: transform; transition: transform .42s cubic-bezier(.3, .9, .3, 1); }
 .way__glass { overflow: hidden; background: linear-gradient(#2a62c6, #0d2a68); box-shadow: 0 .9rem 1.6rem rgb(0 4 20 / .55); }
-.way__mag { position: absolute; left: 0; top: 0; width: 100%; max-width: none; will-change: transform; transform: translateY(calc(var(--row) * -22.798%)); }
+.way__mag { position: absolute; left: 0; top: 0; width: 100%; max-width: none; transform: translateY(calc(var(--row, 0) * -22.798%)); }
 .way__rim { position: absolute; max-width: none; display: block; }
 
 .turn__lines { position: relative; width: min(34rem, 100%); }
@@ -521,7 +519,6 @@ html:not(.js-story) .print { position: static; transform: none; --W: min(14rem, 
   .turn { height: auto !important; }
   .turn [data-sc-stage] { position: relative; height: auto; min-height: 100svh; }
   .turn .turn__h, .turn .turn__ps p { opacity: 1 !important; visibility: visible !important; }
-  .way { --row: 0 !important; }
   .way__win, .way__in { overflow: visible; will-change: auto; }
   .way__win--old .way__in, .way__win--new .way__in { transform: none; }
   .way__win--old { transform: translate(-19%, -17%) scale(.6); }
