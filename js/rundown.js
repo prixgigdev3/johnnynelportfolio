@@ -24,7 +24,7 @@
       var tiles = $$('.rd-grid > li:not([hidden]) [data-fly]', view).map(function (slot, i) {
         var el = document.createElement('div'); el.className = 'rd-tile';
         var c = slot.cloneNode(true); c.removeAttribute('data-fly');
-        $$('img', c).forEach(function (m) { m.loading = 'eager'; });
+        $$('img', c).forEach(function (m) { m.loading = 'eager'; m.decoding = 'async'; });
         el.appendChild(c); layer.appendChild(el);
         return { el: el, slot: slot, i: i };
       });
