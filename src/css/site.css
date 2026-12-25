@@ -1614,9 +1614,9 @@ a.pill::after { top: 50%; bottom: auto; height: max(100%, 44px); transform: tran
 .rd-meta { margin: 0; font-size: .875rem; color: var(--paper-soft); }
 .rd-no { color: #a84f00; font-family: var(--sc-font-display); font-size: 1.05rem; }
 .rd-none { text-align: center; color: var(--paper-soft); margin-top: 2rem; }
-.rd-cov { container-type: inline-size; position: relative; display: block; aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; }
-.rd-cov b { position: absolute; left: 6cqw; top: 5cqw; right: 5cqw; font: 400 11.4cqw/.94 var(--sc-font-display); letter-spacing: -.02em; text-wrap: balance; }
-.rd-cov img { position: absolute; left: 24cqw; top: 33cqw; width: 84cqw; max-width: none; height: auto; border-radius: 2.4cqw; box-shadow: 0 2cqw 7cqw rgb(5 11 26 / .32); transition: transform .3s; }
+.rd-cov { container-type: inline-size; position: relative; display: block; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; }
+.rd-cov b { position: absolute; left: 5cqw; top: 5cqw; right: 5cqw; font: 400 10cqw/.94 var(--sc-font-display); letter-spacing: -.02em; text-wrap: balance; }
+.rd-cov img { position: absolute; left: 5cqw; bottom: 5cqw; width: 90cqw; max-width: none; height: auto; border-radius: 2cqw; box-shadow: 0 1.5cqw 5cqw rgb(5 11 26 / .3); transition: transform .3s; }
 .rd-grid a:hover .rd-cov img { transform: translateY(-1.5cqw); }
 .rd-cov--blue { background: #0568c4; color: #fff; } .rd-cov--amber { background: #ff8a1f; color: #050b1a; } .rd-cov--ink { background: #050b1a; color: #fff; }
 .rd-cov--navy { background: #12224a; color: #fff; } .rd-cov--sky { background: #a9d3ff; color: #050b1a; } .rd-cov--peach { background: #ffd3a6; color: #050b1a; }
@@ -1670,4 +1670,12 @@ a.pill::after { top: 50%; bottom: auto; height: max(100%, 44px); transform: tran
   .rd--pin .rd-body .rd-grid { margin-top: 1.5rem; }
   .rd--pin .rd-body .rd-grid > li:first-child { grid-column: auto; }
   .rd--pin .rd-body .rd-grid > li:first-child .rd-title { font-size: 1rem; }
+}
+/* Phones: a little less space above the held cards, so the wide card and the two under it fit. */
+@media (max-width: 760px) {
+  .rd--pin .rd-first { padding-top: calc(var(--nav-h) + .5rem); }
+  .rd--pin .rd-first .rd-pills { margin-bottom: .9rem; }
+  .rd--pin .rd-first .rd-tools { margin-bottom: .8rem; }
+  .rd--pin .rd-grid { row-gap: 1.25rem; }
+  .rd--pin .rd-body .rd-grid { margin-top: 1.25rem; }
 }

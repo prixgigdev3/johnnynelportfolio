@@ -480,7 +480,8 @@ const coverOf = (p) => {
   const color = COVER_COLORS.includes(p.color) ? p.color : COVER_COLORS[(n - 1) % COVER_COLORS.length];
   const auto = p.title.split(/[:?]/)[0].split(/\s+/).slice(0, 5).join(' ');
   const img = p.images[0] ? p.images[0].replace(/(\.\w+)$/, '-800$1') : '';
-  return { n, color, line: p.cover || auto, img: img && imgSize(img) ? img : (p.images[0] || '') };
+  const full = p.images[0] || '', fw = full && imgSize(full) ? imgSize(full).w : 0;
+  return { n, color, line: p.cover || auto, img: img && imgSize(img) ? img : full, full: img && imgSize(img) && fw > 800 ? full : '', fw };
 };
 function coverGrid(list, { fly = false } = {}) {
   if (!list.length) return `<p class="empty-note">The first posts are on their way.</p>`;
@@ -488,7 +489,7 @@ function coverGrid(list, { fly = false } = {}) {
     const c = coverOf(p), mins = Math.max(1, Math.round(p.words / 230));
     const q = `${p.title} ${p.description} ${TOPICS[p.topic].name}`.toLowerCase();
     return `<li data-t="${p.topic}" data-q="${esc(q)}"><a href="/blog/${p.slug}/">
-    <span class="rd-cov rd-cov--${c.color}"${fly ? ` data-fly="${c.n}"` : ''}><b>${esc(c.line)}</b>${c.img ? `<img src="${esc(c.img)}" alt="" width="800" height="390" loading="lazy" decoding="async">` : ''}</span>
+    <span class="rd-cov rd-cov--${c.color}"${fly ? ` data-fly="${c.n}"` : ''}><b>${esc(c.line)}</b>${c.img ? `<img src="${esc(c.img)}"${c.full ? ` srcset="${esc(c.img)} 800w, ${esc(c.full)} ${c.fw}w" sizes="(max-width: 760px) 90vw, 27vw"` : ''} alt="" width="${(imgSize(c.img) || { w: 800 }).w}" height="${(imgSize(c.img) || { h: 390 }).h}" loading="lazy" decoding="async">` : ''}</span>
     <h2 class="rd-title">${esc(p.title)}${p.draft ? ' <small data-open="Draft, not on the public site">(draft)</small>' : ''}</h2>
     <p class="rd-meta"><span class="rd-no">No. ${String(c.n).padStart(2, '0')}</span> ${esc(TOPICS[p.topic].name)}, ${mins} min read</p></a></li>`;
   }).join('\n')}</ol>`;
