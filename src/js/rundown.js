@@ -24,11 +24,11 @@
       var tiles = $$('.rd-grid > li:not([hidden]) [data-fly]', view).map(function (slot, i) {
         var el = document.createElement('div'); el.className = 'rd-tile';
         var c = slot.cloneNode(true); c.removeAttribute('data-fly');
-        $$('img', c).forEach(function (m) { m.loading = 'eager'; });
+        $$('img', c).forEach(function (m) { m.loading = 'eager'; m.decoding = 'async'; });
         el.appendChild(c); layer.appendChild(el);
         return { el: el, slot: slot, i: i };
       });
-      view.appendChild(layer);
+      document.body.appendChild(layer);
       S = { layer: layer, tiles: tiles, born: performance.now() };
       measure();
       run();
@@ -39,6 +39,7 @@
       var v = view.getBoundingClientRect(), h = view.querySelector('.rd-hero').getBoundingClientRect();
       var W = v.width, small = W <= 760, s = view.querySelector('.rd-say').getBoundingClientRect();
       S.top = v.top + scrollY; S.H = h.height; S.cx = W / 2; S.cy = h.top - v.top + h.height / 2;
+      S.vh = document.documentElement.clientHeight; // not innerHeight: on iPhone that changes as the address bar slides away
       var n = S.tiles.length, ins = Math.min(small ? 9 : 8, Math.ceil(n / 2)), a = 0, b = 0;
       S.tiles.forEach(function (t) {
         var r = t.slot.getBoundingClientRect();
@@ -50,37 +51,48 @@
         t.s = size / t.w;
         t.rx = small ? W * (inner ? .56 : .86) : W * (inner ? .35 : .525);
         t.ry = inner ? Math.max(s.height / 2 + (small ? 52 : 56), S.H * .36) : Math.max(s.height / 2 + (small ? 120 : 165), S.H * .52);
-        t.fly = r.width > 0 && t.y < S.H + innerHeight * 1.25;
-        t.end = Math.max(innerHeight * .42, t.y - innerHeight * .6);
+        t.fly = r.width > 0 && t.y < S.H + S.vh * 1.25;
+        t.end = Math.max(S.vh * .42, t.y - S.vh * .6);
         t.el.style.width = t.w + 'px'; t.el.style.height = t.h + 'px';
       });
       S.last = Math.max.apply(null, [S.H].concat(S.tiles.filter(function (t) { return t.fly; }).map(function (t) { return t.end; }))) + 80;
       S.rest = false;
+      S.tiles.forEach(function (t) { t.tf = t.o = t.sh = null; });
     }
 
+    // The covers sit in a layer fixed to the screen, so only this code moves them.
+    // (When they sat in the page and this code held them up against the scroll,
+    // iPhone's own scroll moved the page a moment before the code could catch up,
+    // and the covers shook.) Each cover writes to the page only when a value changes.
+    function put(t, tf, o, slotHidden) {
+      if (t.tf !== tf) { t.el.style.transform = tf; t.tf = tf; }
+      if (t.o !== o) { t.el.style.opacity = o; t.el.style.visibility = o === '0.000' ? 'hidden' : ''; t.o = o; }
+      if (t.sh !== slotHidden) { t.slot.style.visibility = slotHidden ? 'hidden' : ''; t.sh = slotHidden; }
+    }
     function draw() {
       if (!S) return;
-      var y = Math.max(0, scrollY - S.top), age = (performance.now() - S.born) / 1000;
+      var sy = scrollY, y = Math.max(0, sy - S.top), age = (performance.now() - S.born) / 1000;
       var open = 1 - Math.pow(1 - Math.min(1, age / 1.5), 4);
       if (y >= S.last && S.rest) return;
+      var off = sy - S.top; // page position to screen position
       S.tiles.forEach(function (t) {
         var a = t.a + age * .055;
         var ox = S.cx + Math.cos(a) * t.rx * (.55 + .45 * open), oy = S.cy + Math.sin(a) * t.ry * (.55 + .45 * open);
-        var tilt = Math.sin(2 * a) * 20, x, yy, sc, r, o = open, p, e;
+        var tilt = Math.sin(2 * a) * 20, x, yy, sc, r, o = open, p, e, hide = false;
         if (t.fly) {
           p = Math.min(1, y / t.end); e = p * p * (3 - 2 * p);
           x = ox + (t.x - ox) * e; yy = (oy + y) + (t.y - (oy + y)) * e; sc = t.s + (1 - t.s) * e; r = tilt * (1 - e);
-          t.slot.style.visibility = p < 1 ? 'hidden' : '';
-          if (p >= 1) o = 0;
+          // Hand over to the real card in the grid with a short cross-fade, not a swap.
+          hide = p < .9;
+          if (p >= .9) o *= Math.max(0, (1 - p) / .1);
         } else {
-          p = Math.min(1, y / (innerHeight * .4));
+          p = Math.min(1, y / (S.vh * .4));
           x = ox; yy = oy + y * (1 + p * .35); sc = t.s; r = tilt + p * 14; o *= 1 - p;
         }
-        t.el.style.transform = 'translate3d(' + (x - t.w / 2).toFixed(1) + 'px,' + (yy - t.h / 2).toFixed(1) + 'px,0) rotate(' + r.toFixed(2) + 'deg) scale(' + sc.toFixed(4) + ')';
-        t.el.style.opacity = o.toFixed(3);
-        t.el.style.visibility = o < .01 ? 'hidden' : '';
+        put(t, 'translate3d(' + (x - t.w / 2).toFixed(1) + 'px,' + (yy - off - t.h / 2).toFixed(1) + 'px,0) rotate(' + r.toFixed(2) + 'deg) scale(' + sc.toFixed(4) + ')', o.toFixed(3), hide);
       });
       S.rest = y >= S.last;
+      S.layer.style.visibility = S.rest ? 'hidden' : '';
       if (S.rest) stop();
     }
 

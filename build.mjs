@@ -468,9 +468,11 @@ const joinBar = `<aside class="join-bar" aria-label="Scale Autonomously">
 // covers are copies drawn by /js/rundown.js and hidden from screen readers.
 // The hero words live here so they are easy to swap.
 const BLOG_HERO = {
-  title: 'Johnny Nel’s blog',
-  lede: 'Guides for founders on AI agents, AI-native businesses and handing real work to automation, written from inside a business that runs that way.',
-  button: 'Join Scale Autonomously free',
+  eyebrow: 'Free guides for founders',
+  title: 'Know which AI to pay for and what work to give it',
+  lede: 'I run my business on 29 AI agents, so these guides give you real prices, setups you can copy and the jobs you should still do yourself. Every guide is free to read, with no sign-up.',
+  button: 'Pick a guide',
+  second: 'Join Scale Autonomously free',
 };
 const COVER_COLORS = ['blue', 'amber', 'ink', 'sky', 'peach', 'navy'];
 const coverOf = (p) => {
@@ -501,8 +503,8 @@ function blogIndex({ topic } = {}) {
   if (t) return `<section class="rd rd--topic"><div class="wrap rd-head"><h1 class="h2">${esc(t.name)}</h1><p class="lede">${esc(t.blurb)}</p></div>
 <div class="wrap rd-body">${rdPills(topic)}${coverGrid(list)}</div></section>${rdBand}`;
   return `<section class="rd" data-rundown>
-<div class="rd-hero"><div class="rd-say"><img class="rd-glasses" src="/assets/glasses-object.webp" alt="" width="650" height="270" fetchpriority="high"><h1>${esc(BLOG_HERO.title)}</h1><p class="lede">${esc(BLOG_HERO.lede)}</p><a class="button button--amber" href="${site.skoolUrl}" rel="noopener">${esc(BLOG_HERO.button)}</a></div></div>
-<div class="wrap rd-body">${rdPills()}<div class="rd-tools" hidden><p class="rd-count" aria-live="polite">${list.length} posts</p><label><span class="visually-hidden">Search posts</span><input type="search" placeholder="Search posts" autocomplete="off"></label></div>
+<div class="rd-hero"><div class="rd-say"><img class="rd-glasses" src="/assets/glasses-object.webp" alt="" width="650" height="270" fetchpriority="high"><p class="rd-eye">${esc(BLOG_HERO.eyebrow)}</p><h1>${esc(BLOG_HERO.title)}</h1><p class="lede">${esc(BLOG_HERO.lede)}</p><div class="rd-two"><a class="button button--amber" href="#guides">${esc(BLOG_HERO.button)}</a><a class="button rd-ghost" href="${site.skoolUrl}" rel="noopener">${esc(BLOG_HERO.second)}</a></div></div></div>
+<div class="wrap rd-body" id="guides">${rdPills()}<div class="rd-tools" hidden><p class="rd-count" aria-live="polite">${list.length} posts</p><label><span class="visually-hidden">Search posts</span><input type="search" placeholder="Search posts" autocomplete="off"></label></div>
 ${coverGrid(list, { fly: true })}<p class="rd-none" hidden>No posts match that. Try another word or topic.</p></div></section>${rdBand}
 <script src="/js/rundown.js" defer></script>`;
 }
