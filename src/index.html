@@ -201,13 +201,29 @@
     </div>
   </section>
 
-  <!-- The closing line of the story, on its own (Johnny, Dec 25). It rolls past
-       line by line as you scroll, at the size of the other headings (Dec 26, js/roll.js).
-       Without the script, or with reduced motion, it reads as one still sentence. -->
-  <section class="verdict" id="big-difference" data-roll data-tone="#04091a #0b2a5c" aria-label="What I've learned">
-    <div class="verdict__stage">
-      <p class="verdict__line"><span>There&rsquo;s a big difference</span> <span>between knowing how</span> <span>to use <i class="verdict__pic"><img src="assets/3d/roll-laptop.webp" width="384" height="242" alt="" loading="lazy" decoding="async"></i> AI</span> <span>and knowing how to</span> <em>run a <i class="verdict__team"><img src="assets/agents/keel.webp" width="128" height="128" alt="" loading="lazy" decoding="async"><img src="assets/agents/donna.webp" width="128" height="128" alt="" loading="lazy" decoding="async"><img src="assets/agents/hale-face.webp" width="185" height="185" alt="" loading="lazy" decoding="async"></i> business</em> <em>with it.</em></p>
-    </div>
+  <!-- The closing line of the story, on its own (Johnny, Dec 25). "One becomes many"
+       (Dec 26, js/fan.js): one AI tile hands light down five lines to the five jobs
+       in the outcome rows further down (ops, marketing, lead gen, follow-up, support).
+       Without the script, or with reduced motion, everything stands lit. -->
+  <section class="verdict" id="big-difference" data-fan data-tone="#04091a #0b2a5c" aria-label="What I've learned">
+      <p class="verdict__line">
+      <span class="verdict__half"><span>There&rsquo;s a big difference</span> <span>between knowing how</span> <span>to use AI</span></span>
+      <span class="fan" aria-hidden="true">
+        <span class="fan__glow"></span>
+        <svg class="fan__lines" viewBox="0 0 402 104"><path d="M201 0C201 58 45 38 45 104M201 0C201 58 123 38 123 104M201 0C201 58 201 38 201 104M201 0C201 58 279 38 279 104M201 0C201 58 357 38 357 104" stroke="#96b4f0" stroke-opacity=".2" stroke-width="1.25"/></svg>
+        <span class="fan__wipe"><span class="fan__in"><svg class="fan__lines" viewBox="0 0 402 104"><defs><linearGradient id="fanLight" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="104"><stop stop-color="#7fb0ff"/><stop offset="1" stop-color="#ff8a2a"/></linearGradient><path id="fanPath" d="M201 0C201 58 45 38 45 104M201 0C201 58 123 38 123 104M201 0C201 58 201 38 201 104M201 0C201 58 279 38 279 104M201 0C201 58 357 38 357 104"/></defs><g stroke="url(#fanLight)"><use href="#fanPath" stroke-opacity=".05" stroke-width="15"/><use href="#fanPath" stroke-opacity=".08" stroke-width="9.5"/><use href="#fanPath" stroke-opacity=".16" stroke-width="5"/><use href="#fanPath" stroke-width="2"/></g></svg></span></span>
+        <span class="fan__sparks"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="fan__ai"><svg viewBox="0 0 24 24"><path d="M12 3.2c.7 4.7 3.4 7.6 8.3 8.6-4.9 1-7.6 3.9-8.3 8.7-.7-4.8-3.4-7.7-8.3-8.7 4.9-1 7.6-3.9 8.3-8.6Z" fill="currentColor" stroke="none"/></svg></span>
+        <span class="fan__jobs">
+          <span class="fan__job" style="--x:45"><span class="fan__lit"></span><svg viewBox="0 0 24 24"><path d="m4 6.8 1.7 1.7L8.8 5M4 16.3 5.7 18l3.1-3.5M12.5 7H20M12.5 16.5H20"/></svg></span>
+          <span class="fan__job" style="--x:123"><span class="fan__lit"></span><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="3.6"/><path d="m10.3 9.3 4.7 2.7-4.7 2.7Z" fill="currentColor"/></svg></span>
+          <span class="fan__job" style="--x:201"><span class="fan__lit"></span><svg viewBox="0 0 24 24"><circle cx="10" cy="8.3" r="3.7"/><path d="M3.3 19.5c.6-3.7 3.2-5.8 6.7-5.8 1.6 0 3 .4 4.1 1.2M18 13.8v6.4M14.8 17h6.4"/></svg></span>
+          <span class="fan__job" style="--x:279"><span class="fan__lit"></span><svg viewBox="0 0 24 24"><path d="M9.5 6 4 11l5.5 5M4.5 11h9.3c3.7 0 6 2.3 6.2 6.5"/></svg></span>
+          <span class="fan__job" style="--x:357"><span class="fan__lit"></span><svg viewBox="0 0 24 24"><path d="M4.5 13.5v-1.7a7.5 7.5 0 0 1 15 0v1.7"/><rect x="3.3" y="12.8" width="4" height="6" rx="1.9"/><rect x="16.7" y="12.8" width="4" height="6" rx="1.9"/><path d="M18.7 18.8c0 1.5-1.3 2.4-4.2 2.4"/></svg></span>
+        </span>
+      </span>
+      <span class="verdict__half verdict__end"><span>and knowing how to</span> <em>run a business</em> <em>with it.</em></span>
+    </p>
   </section>
 
   <!-- WHAT I DO NOW: flow with three tilting cards. -->
