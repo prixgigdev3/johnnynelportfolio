@@ -1,102 +1,78 @@
-/* Help: a ribbon of liquid glass that runs through Johnny's photo. It comes in
-   from the left as his signature writes itself, crosses in front of him, bends
-   what is behind it, and leaves behind his raised arm. His head stays clear.
-   One picture and one shader; no library. It draws only while the section is on
-   screen, lowers its sharpness on a slow phone, and where it can't run (no
-   WebGL 2, reduced motion, data saver) the still picture of the same scene,
-   made from this same shader, stays. Units: pixels of the photo, 900 x 1792. */
+/* Glass on the signature photo ("I'll help you build your own agents").
+   A clear layer lies over his shoulders, back and arms. Where it is, his
+   outline softens and pales, the way frosted glass does it; its edge catches
+   the light. It starts flat on him, lifts off as you scroll, and a window's
+   reflection slides across it. His head, hand and pencil stay in front of it.
+   One photo, one small map and one shader; no library. It draws only while the
+   section is on screen, lowers its sharpness on a slow phone, and where it
+   can't run (no WebGL 2, reduced motion, data saver) the still picture of the
+   same scene, made from this same shader, stays. Units: pixels of the photo,
+   900 x 1792. */
 export const GLSL = `#version 300 es
-precision highp float; in vec2 vP; out vec4 o; uniform sampler2D uMan; uniform float uPx, uTip, uFlow; uniform vec2 uN[36];
-const float X0 = -2150., DX = 150.;
-vec4 man(vec2 p, float lod) { vec2 u = p / vec2(900., 1120.); return u.x < 0. || u.x > 1. || u.y < 0. || u.y > 1. ? vec4(0.) : textureLod(uMan, u, lod); }
-// The ribbon's middle line and half width at x: a smooth curve through the 36 points the page moves. xy = value, zw = slope.
-vec4 rib(float x) {
-  float u = clamp((x - X0) / DX, 1., 33.999), i = floor(u), f = u - i; int k = int(i);
-  vec2 a = uN[k - 1], b = uN[k], c = uN[k + 1], d = uN[k + 2]; float g = 1. - f, f2 = f * f, f3 = f2 * f;
-  return vec4((a * g * g * g + b * (3. * f3 - 6. * f2 + 4.) + c * (3. * (f + f2 - f3) + 1.) + d * f3) / 6., (-a * g * g + b * (3. * f2 - 4. * f) + c * (1. + 2. * f - 3. * f2) + d * f2) * .5 / DX);
-}
-// 1 where he is in front of the glass (the raised arm), 0 where the glass is in front of him
-float front(vec2 p) { return smoothstep(626., 628., p.x); }
-// He turns to clear air on the way down.
-float air(float y) { return clamp(1.12 - max(y - 430., 0.) / 1050., 0., 1.); }
-// The room the glass mirrors: a big soft window above, a thin lamp to the side, blue all round.
+precision highp float; in vec2 vP; out vec4 o; uniform sampler2D uMan, uMap; uniform float uLift, uFlow, uShine;
+float inb(vec2 u) { return step(0., u.x) * step(u.x, 1.) * step(0., u.y) * step(u.y, 1.); }
+float fall(float hi, float lo, float x) { return 1. - smoothstep(lo, hi, x); }
+const vec3 PALE = vec3(.79, .85, .95);
+vec4 him(vec2 p, float lod) { vec2 u = p / vec2(900., 1120.); if (inb(u) < .5) return vec4(0.); vec4 c = textureLod(uMan, u, lod); float m = smoothstep(420., 1000., p.y);
+  c.rgb = mix(c.rgb, PALE * c.a * .56, m * .70); return c * (1. - .35 * m); }                      // he pales into the glass on the way down
+vec2 map(vec2 p) { return textureLod(uMap, (p + 250.) / vec2(1400., 1620.), 0.).rg; }                 // r: where the glass is, g: his head, hand and pencil, which stay in front of it
+float fore(vec2 p) { return map(p).g; }
+vec4 bod(vec2 p, float lod) { return him(p, lod) * (1. - fore(p)); }
+float cov(vec2 p) { vec2 h = vec2(2.6, 0.); return (map(p + h.xy).r + map(p - h.xy).r + map(p + h.yx).r + map(p - h.yx).r) * .25; }
+float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float ns(vec2 p) { vec2 i = floor(p), f = p - i; f = f * f * (3. - 2. * f); return mix(mix(hash(i), hash(i + vec2(1., 0.)), f.x), mix(hash(i + vec2(0., 1.)), hash(i + 1.), f.x), f.y); }
+vec4 frost(vec2 p, vec2 r, vec2 ax) { vec4 s = vec4(0.); float l = log2(max(r.y, 1.) * .8), j = hash(gl_FragCoord.xy) * 6.283, wt = 0.;
+  for (int i = 0; i < 24; i++) { float k = sqrt((float(i) + .5) / 24.), a = float(i) * 2.39996 + j * .22; vec2 q = vec2(cos(a), sin(a)) * k * r; q = ax * q.x + vec2(-ax.y, ax.x) * q.y; float w = exp(-k * k * 1.6); s += bod(p + q, l) * w; wt += w; }
+  return s / wt; }
 vec3 room(vec3 r) {
   vec3 c = mix(vec3(.02, .06, .20), vec3(.16, .36, .78), smoothstep(-.9, .9, -r.y));
-  float w = smoothstep(.22, .52, -r.y) * smoothstep(.98, .80, -r.y) * smoothstep(-.95, -.55, r.x) * smoothstep(.95, .5, r.x);
-  c += vec3(.95, .98, 1.) * w * 1.5;
-  c += vec3(.85, .93, 1.) * smoothstep(.10, .0, abs(r.y - .62)) * .9;
-  return c;
-}
+  float w = smoothstep(.22, .52, -r.y) * fall(.98, .80, -r.y) * smoothstep(-.95, -.55, r.x) * fall(.95, .5, r.x);
+  c += vec3(.95, .98, 1.) * w * 1.5; c += vec3(.85, .93, 1.) * fall(.10, .0, abs(r.y - .62)) * .9; return c; }
+vec4 over(vec4 a, vec4 b) { return a + b * (1. - a.a); }
 void main() {
-  vec2 p = vP; vec4 R = rib(p.x); float sl = R.z, len = sqrt(1. + sl * sl), w = R.y;
-  float v = (p.y - R.x) / len;                                    // across the ribbon
-  float tx = max(p.x - (uTip - w), 0.); float dist = tx > 0. ? length(vec2(tx, v)) : abs(v); float d = dist - w;
-  float s = clamp(dist / w, 0., 1.); vec2 t = normalize(vec2(1., sl)), nn = vec2(-t.y, t.x);
-  vec2 n2 = tx > 0. ? normalize(t * tx + nn * v) : nn * sign(v); // which way the surface falls away
-  float a = uPx * .8, in_ = smoothstep(a, -a, d), fr = front(p); vec4 me = man(p, 0.); float solid = me.a; me *= air(p.y);
-  // his back, with the ribbon's shadow and the light it focuses
-  float sv = (p.y - 34. - rib(p.x - 12.).x) / len, gone = smoothstep(uTip + 30., uTip - 60., p.x);
-  float sh = (1. - smoothstep(-w * .5, w + 34., abs(sv))) * .55 * gone, gs = smoothstep(540., 720., p.x), pg = sh * mix(.45, .10, gs);
-  float ca = exp(-pow((sv - w * .80) / 20., 2.)) * gone * .10 * (1. - gs);
-  vec4 veil = vec4(vec3(.6, .8, 1.) * ca, 1. - (1. - pg) * (1. - ca * .7));   // the same two on the page round him
-  vec4 back = vec4(me.rgb * (1. - sh * (1. - fr)) + veil.rgb, me.a + (1. - me.a) * veil.a);
-  vec4 res = back;
-  if (in_ > 0.) {
-    float k = s * s, z = sqrt(max(1. - k * .985, .0));             // round cross-section
-    // liquid: slow swells along the ribbon tip its surface to and fro
-    float g1 = p.x / 118. - uFlow + v / 150., g2 = p.x / 61. - uFlow * 1.7 - v / 90.; float sw = (1. - k) * (.26 * cos(g1) + .13 * cos(g2)); vec2 ns = t * sw + nn * (1. - k) * (.10 * sin(g1 * .7 + 1.) + .07 * sin(g2 * .8));
-    vec3 N = normalize(vec3(n2 * s + ns, z * .92)); 
-    // through the glass: larger in the middle, folded together at the edges, colours parting a little
-    float bend = w * s * (.20 + .95 * k * k); vec2 q = p - n2 * bend - ns * w * .85; vec2 cr = (n2 * bend + ns * w) * .07;
-    vec4 c = man(q, 0.); c.r = man(q + cr, 0.).r; c.b = man(q - cr, 0.).b; c *= (1. - front(q)) * air(q.y);
-    vec3 body = c.rgb; float ba = c.a;
-    float deep = .10 + .30 * pow(s, 5.);                           // the glass's own blue, deeper towards the edge
-    body = mix(body, vec3(.10, .26, .62) * ba, deep * .55);
-    vec3 r = reflect(vec3(0., 0., -1.), N); float fz = .05 + .95 * pow(1. - N.z, 3.2);
-    vec3 mir = room(r); float gain = clamp(fz * 1.25, 0., 1.);
-    vec3 add = mir * gain;
-    float along = .72 + .28 * sin(p.x / 170. + 1.3);
-    add += vec3(1.) * exp(-pow((dot(N.xy, vec2(-.22, -.97)) - .63) / .055, 2.)) * .55 * along;      // the long window light
-    add += vec3(.75, .88, 1.) * exp(-pow((dot(N.xy, vec2(.2, .98)) - .80) / .07, 2.)) * .28;        // light coming back out below
-    add += vec3(.55, .74, 1.) * .055;
-    add += vec3(.10, .55, .75) * smoothstep(.86, .93, s) * smoothstep(.985, .95, s) * .30 + vec3(.55, .20, .60) * smoothstep(.76, .84, s) * smoothstep(.91, .86, s) * .14; // a trace of rainbow at the edge
-    float line = smoothstep(-3.6, -1.8, d) * smoothstep(.4, -1., d); add += vec3(.9, .96, 1.) * line * (.25 + .6 * abs(N.y));
-    float dark = smoothstep(.80, .93, s) * smoothstep(1., .955, s) * .30; body *= 1. - dark; add *= 1. - dark * .8;
-    float la = clamp(max(add.r, max(add.g, add.b)), 0., 1.); vec4 g = vec4(body * (1. - la * .5) + min(add, 1.), ba + (1. - ba) * max(la, .10 + dark * .5));
-    // his arms stand in front and throw a little shade on it
-    float shade = man(p + vec2(-16., -26.), 5.).a * gs * .55; g.rgb *= 1. - shade;
-    res = mix(mix(back, g, in_), me + mix(veil, g, in_) * (1. - solid), fr);
-  } else res = mix(back, me + veil * (1. - solid), fr);
-  float ends = smoothstep(-1990., -1600., p.x) * smoothstep(2890., 2500., p.x); o = mix(vec4(me.rgb, me.a), res, ends);
+  vec2 p = vP; float up = uLift; vec4 hand = him(p, 0.) * fore(p), me = bod(p, 0.);
+  // the glass rides a little off him: it slides outwards and swells as it lifts
+  vec2 c = vec2(430., 600.), q = (p - c - vec2(-10., 2.) * up) / (1. + .058 * up) + c; q += vec2(sin(q.y / 74. + uFlow * .9), cos(q.x / 66. - uFlow * .7)) * (2.5 + 4. * up);
+  float C = cov(q); vec4 res = me;
+  if (C > .004) {
+    float low = fall(1000., 860., p.y); vec2 e = vec2(6., 0.); vec2 g = vec2(cov(q + e.xy) - cov(q - e.xy), cov(q + e.yx) - cov(q - e.yx)) / 12.; float gl = max(length(g), 1e-4); vec2 n = -g / gl; // n points away from him
+    // which parts are soft and which stay clear: this drifts as you scroll
+    float wet = smoothstep(.26, .56, ns(q / vec2(200., 230.) + vec2(1.7, 5.3 - uFlow * .16))), on = smoothstep(.004, .10, C);
+    vec2 ax = normalize(mix(vec2(.2, .98), vec2(q.x < 430. ? -.46 : .46, .89), fall(720., 560., q.y)));
+    vec2 wv = (vec2(ns(p / 80. + uFlow * .2), ns(p / 80. + 9. - uFlow * .17)) - .5) * 30.;
+    float s = 1. - smoothstep(.10, .92, C), k = s * s;                                            // 0 on his back, 1 at the glass's own edge
+    vec2 at = p + wv * wet * (1. - k) - n * (3. + 20. * s * k) - vec2(-8., -4.) * up;
+    float deep = 1. - smoothstep(.90, 1., C), amt = on * max(wet * fall(1., .93, C), deep);
+    vec4 soft = amt < .004 ? me : frost(at, vec2(62., 13.) * mix(.18, 1., wet), ax);
+    vec4 b = mix(me, soft, amt);
+    float ds = cov(q - vec2(10., 26.) * (.3 + up)); b.rgb *= 1. - .30 * up * smoothstep(.1, .5, ds) * fall(1., .7, ds) * low;      // its shade on him
+    float veil = smoothstep(.06, .34, C) * mix(mix(.05, .42, wet) * (.8 + .4 * ns(q / 60.)), .30, me.a) * mix(.55, 1., low);
+    res = over(b, vec4(PALE, 1.) * veil * (1. - .35 * k));
+    // the light the glass catches along its round edge
+    float th = s * s * 1.42; vec3 N = normalize(vec3(n * sin(th) + wv * .008 * (1. - s), cos(th))); float body = smoothstep(.06, .16, C) * low;
+    vec3 add = room(reflect(vec3(0., 0., -1.), N)) * (.02 + .98 * pow(1. - N.z, 3.)) * .8;
+    add += vec3(1.) * exp(-pow((dot(N.xy, normalize(vec2(-.5, -.87))) - .60) / .09, 2.)) * .62 + vec3(.78, .9, 1.) * exp(-pow((dot(N.xy, normalize(vec2(.45, .9))) - .74) / .09, 2.)) * .34;
+    float line = fall(2.6, .4, abs(C - .14) / gl) * step(.0012, gl); add += vec3(.93, .97, 1.) * line * (.16 + .84 * pow(abs(dot(n, normalize(vec2(-.45, -.9)))), 1.6));
+    float show = smoothstep(.30, .60, ns(q / 140. + vec2(3., uFlow * .12))) * body * mix(.5, 1., up); add *= show;
+    // a window's reflection sliding over the glass in front of his back
+    float w = q.x * .86 + q.y * .50 + 34. * sin(q.y / 150. + uFlow * .5) + 16. * sin(q.x / 70. - uFlow * .4) - uShine; float pane = smoothstep(0., 16., w) * fall(210., 120., w) + .55 * smoothstep(250., 262., w) * fall(300., 276., w);
+    add += vec3(.80, .89, 1.) * pane * .105 * smoothstep(.25, .9, C) * fall(880., 560., p.y);
+    float la = clamp(max(add.r, max(add.g, add.b)), 0., 1.); res = vec4(res.rgb * (1. - la * .5) + min(add, 1.), res.a + (1. - res.a) * la);
+  }
+  o = over(hand, res);
 }
 `;
 export const VERT = `#version 300 es
 in vec2 a; out vec2 vP; uniform vec4 uR;
 void main() { vP = uR.xy + vec2(a.x * .5 + .5, .5 - a.y * .5) * uR.zw; gl_Position = vec4(a, 0., 1.); }`;
 
-// The ribbon at rest: x, height of its middle line, half its width (wider where it is nearer).
-const K = [[-2150, 590, 104], [-1750, 520, 112], [-1300, 612, 122], [-1050, 596, 122], [-700, 500, 128], [-450, 520, 130], [-200, 610, 126], [0, 690, 120], [180, 716, 112], [320, 690, 104], [460, 652, 96], [612, 628, 82], [720, 572, 68], [800, 498, 58], [920, 412, 60], [1060, 352, 68], [1250, 322, 74], [1500, 362, 76], [1880, 470, 80], [2250, 520, 84], [2700, 440, 88], [3100, 470, 88]];
-function rest(x, j) {
-  let i = 0; while (i < K.length - 2 && x > K[i + 1][0]) i++;
-  const a = K[Math.max(i - 1, 0)], b = K[i], c = K[i + 1], d = K[Math.min(i + 2, K.length - 1)], h = c[0] - b[0], f = Math.max(0, Math.min(1, (x - b[0]) / h));
-  const m = (c[j] - a[j]) / (c[0] - a[0]) * h, n = (d[j] - b[j]) / (d[0] - b[0]) * h, f2 = f * f, f3 = f2 * f;
-  return b[j] * (2 * f3 - 3 * f2 + 1) + m * (f3 - 2 * f2 + f) + c[j] * (3 * f2 - 2 * f3) + n * (f3 - f2);
-}
-const BASE = Array.from({ length: 36 }, (_, i) => [rest(-2150 + 150 * i, 1), rest(-2150 + 150 * i, 2)]);
-// The 36 points now. flow = how far the swells have travelled, stir = how much scrolling has stirred it (0-1)
-export function points(flow, stir, out) {
-  for (let i = 0; i < 36; i++) {
-    const x = -2150 + 150 * i, calm = 1 - .72 * Math.exp(-Math.pow((x - 640) / 190, 2)), s = 9 + 20 * stir; // steadier where it tucks behind the arm
-    out[i * 2] = BASE[i][0] + calm * s * (Math.sin(x / 210 - flow * .8) + .45 * Math.sin(x / 97 - flow * 1.3 + 1));
-    out[i * 2 + 1] = BASE[i][1] * (1 + calm * (.05 + .07 * stir) * Math.sin(x / 160 - flow * 1.05 + 2));
-  }
-  return out;
-}
-// How far the tip has come, from the section's progress: from off one side of the screen to off the other.
-export const tip = (p, x = -450, wide = 1800) => { const u = Math.max(0, Math.min(1, (p - .06) / .5)); const a = Math.min(-900, x - 200), b = Math.max(2400, x + wide + 200); return a + (b - a) * u * u * (3 - 2 * u); };
-export const BOX = { y: -10, h: 1010, min: -2000, max: 2900 };
+// What is drawn: a frame a little wider than he is.
+export const BOX = { x: -200, y: -10, w: 1300, h: 1010 };
+// From the section's progress (0-1): how far the glass has lifted, and where the reflection is.
+export const lift = (p) => { const u = Math.max(0, Math.min(1, (p - .08) / .84)); return u * u * (3 - 2 * u); };
+export const shine = (p) => 90 + 700 * p;
 
-export function glass(gl, picture) {
+export function glass(gl, picture, map) {
   const make = (kind, src) => { const s = gl.createShader(kind); gl.shaderSource(s, src); gl.compileShader(s); return s; };
   const pr = gl.createProgram(), v = make(gl.VERTEX_SHADER, VERT), f = make(gl.FRAGMENT_SHADER, GLSL);
   gl.attachShader(pr, v); gl.attachShader(pr, f); gl.linkProgram(pr);
@@ -104,15 +80,15 @@ export function glass(gl, picture) {
   gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
   const at = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
-  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); picture(gl); gl.generateMipmap(gl.TEXTURE_2D);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-  const u = {}; ['uR', 'uPx', 'uN', 'uTip', 'uFlow'].forEach((n) => { u[n] = gl.getUniformLocation(pr, n); });
-  const pts = new Float32Array(72);
-  return (w, h, x, wide, flow, stir, front) => {
-    gl.viewport(0, 0, w, h); gl.uniform4f(u.uR, x, BOX.y, wide, BOX.h); gl.uniform1f(u.uPx, wide / w);
-    gl.uniform2fv(u.uN, points(flow, stir, pts)); gl.uniform1f(u.uTip, front); gl.uniform1f(u.uFlow, flow);
-    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  const u = {}; ['uR', 'uMan', 'uMap', 'uLift', 'uFlow', 'uShine'].forEach((n) => { u[n] = gl.getUniformLocation(pr, n); });
+  [[picture, gl.LINEAR_MIPMAP_LINEAR], [map, gl.LINEAR]].forEach(([load, min], i) => {
+    gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); load(gl); if (!i) gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, min); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  });
+  gl.uniform1i(u.uMan, 0); gl.uniform1i(u.uMap, 1); gl.uniform4f(u.uR, BOX.x, BOX.y, BOX.w, BOX.h);
+  return (w, h, up, flow, sh) => {
+    gl.viewport(0, 0, w, h); gl.uniform1f(u.uLift, up); gl.uniform1f(u.uFlow, flow); gl.uniform1f(u.uShine, sh); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   };
 }
 
@@ -121,15 +97,13 @@ function start(help) {
   const c = document.createElement('canvas'); c.className = 'help__gl';
   const gl = c.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'default' });
   if (!gl) return;
-  const img = new Image(); img.decoding = 'async'; img.src = still.dataset.clean;
-  const SHARP = [3, 2.4, 2, 1.6, 1.25, 1]; let step = 0, draw, seen = false, raf = 0, last = 0, w = 0, h = 0, x = 0, wide = 0, p = 0, flow = 0, stir = 0, slow = 0, n = 0, before = 0, held = 0, done = false;
+  const load = (src) => { const i = new Image(); i.decoding = 'async'; i.src = src; return i.decode().then(() => i); };
+  const SHARP = [3, 2.4, 2, 1.6, 1.25, 1]; let step = 0, draw, seen = false, raf = 0, last = 0, w = 0, h = 0, p = 0, flow = 0, stir = 0, slow = 0, n = 0, before = 0, held = 0, done = false;
   const progress = () => parseFloat(help.style.getPropertyValue('--sc-p')) || 0;
   function size() {
-    const box = man.offsetWidth / 900, view = stage.clientWidth; if (!box) return;
-    wide = Math.min(view / box, BOX.max - BOX.min); x = Math.max(450 - wide / 2, BOX.min);
-    const r = Math.min(SHARP[step], window.devicePixelRatio || 1); w = Math.round(wide * box * r); h = Math.round(BOX.h * box * r);
+    const box = man.offsetWidth / 900; if (!box) return;
+    const r = Math.min(SHARP[step], window.devicePixelRatio || 1); w = Math.round(BOX.w * box * r); h = Math.round(BOX.h * box * r);
     if (c.width !== w) c.width = w; if (c.height !== h) c.height = h;
-    c.style.left = x / 9 + '%'; c.style.width = wide / 9 + '%'; c.style.top = BOX.y / 17.92 + '%'; c.style.height = BOX.h / 17.92 + '%';
   }
   function quit() { cancelAnimationFrame(raf); raf = 0; seen = false; draw = null; io.disconnect(); c.remove(); man.classList.remove('is-gl'); }
   // Two thirds of a second at a time. Too slow: less sharp. No quicker for it: the phone is saving power, so
@@ -140,19 +114,21 @@ function start(help) {
     if (avg > 50 && step === SHARP.length - 1) return quit();
     if (avg > 26 && step < SHARP.length - 1) { held = step; before = avg; const own = Math.min(SHARP[step], window.devicePixelRatio || 1); while (step < SHARP.length - 1 && SHARP[step] >= own) step++; if (avg > 42 && step < SHARP.length - 1) step++; size(); } else before = 0;
   }
+  const paint = () => draw(w, h, lift(p), flow + 1.2, shine(p));
   function tick(now) {
     raf = 0; if (!seen || !draw) return; const ms = Math.min(now - last || 16, 100), dt = ms / 1000; last = now;
-    const to = progress(), was = p; p += (to - p) * (1 - Math.exp(-dt * 9));
-    stir += (Math.min(1, Math.abs(p - was) / dt * 1.6) - stir) * (1 - Math.exp(-dt * (Math.abs(p - was) / dt * 1.6 > stir ? 7 : 1.5)));
-    flow += dt * (.42 + 2.2 * stir); draw(w, h, x, wide, flow, stir, tip(p, x, wide)); if (ms < 100) judge(ms); if (draw) raf = requestAnimationFrame(tick);
+    const to = progress(), was = p; p += (to - p) * (1 - Math.exp(-dt * 7)); const v = Math.min(1, Math.abs(p - was) / dt * 1.6);
+    stir += (v - stir) * (1 - Math.exp(-dt * (v > stir ? 7 : 1.5))); flow += dt * (.45 + 1.8 * stir);
+    paint(); if (ms < 100) judge(ms); if (draw) raf = requestAnimationFrame(tick);
   }
   const wake = () => { if (seen && draw && !raf && !document.hidden) { last = 0; slow = n = 0; raf = requestAnimationFrame(tick); } };
   const io = new IntersectionObserver((e) => { seen = e[e.length - 1].isIntersecting; if (seen) wake(); });
   c.addEventListener('webglcontextlost', (e) => { e.preventDefault(); quit(); });
-  document.addEventListener('visibilitychange', wake); window.addEventListener('resize', () => { if (draw) size(); });
-  img.decode().then(() => {
-    draw = glass(gl, (g) => { g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, img); });
-    p = progress(); size(); draw(w, h, x, wide, flow, 0, tip(p, x, wide)); man.appendChild(c); man.classList.add('is-gl'); io.observe(stage);
+  document.addEventListener('visibilitychange', wake); window.addEventListener('resize', () => { if (draw) { size(); if (!raf && w) paint(); } });
+  const put = (i, soft) => (g) => { g.pixelStorei(g.UNPACK_COLORSPACE_CONVERSION_WEBGL, soft ? g.BROWSER_DEFAULT_WEBGL : g.NONE); g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, soft); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, i); };
+  Promise.all([load(still.dataset.clean), load(still.dataset.map)]).then(([a, b]) => {
+    draw = glass(gl, put(a, true), put(b, false));
+    p = progress(); size(); paint(); man.appendChild(c); man.classList.add('is-gl'); io.observe(stage);
   }).catch(() => { draw = null; c.remove(); });
 }
 if (typeof document !== 'undefined') {
