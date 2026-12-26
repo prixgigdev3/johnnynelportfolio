@@ -157,17 +157,15 @@ a { color: inherit; }
 }
 .plate > picture { display: contents; }
 .plate > img, .plate > picture > img, .plate > .lens { position: absolute; inset: 0; width: 100%; height: 100%; }
-/* His portrait. The photo ends in the black of his turtleneck, and where the plate
-   stands above the bottom of the stage (--rise) the same black carries on below it.
-   The side edges fade, unless they are the edges of the screen. The mask sits here
-   alone: a mask on the whole plate also clips anything outside the plate's box,
-   which hid the glasses on phones, where they rise above it. */
+/* His portrait. The photo stops at his upper arms and in the black of his turtleneck.
+   Behind it lies the rest: arms.webp carries his two sleeves on past the sides of the
+   photo, and plain black goes on below where the plate stands above the bottom of the
+   stage (--rise). No side fade: it made his shoulders see-through (Johnny, Dec 26). */
 .cover__body { position: absolute; left: 0; right: 0; top: 0; bottom: calc(var(--rise) * -1 - 2px);
-  --edge: min(9%, (100cqw - var(--S)) * 99);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--edge), #000 calc(100% - var(--edge)), transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0, #000 var(--edge), #000 calc(100% - var(--edge)), transparent 100%);
   transform: translateY(calc(var(--e) * .016 * var(--S))); will-change: transform; }
-.cover__body::before { content: ""; position: absolute; inset: calc(var(--S) * .97) 0 0; background: rgb(0 1 6); }
+.cover__body::before { content: ""; position: absolute; inset: calc(var(--S) * .86) calc(var(--S) * -.06) 0;
+  background: url("../assets/hero/arms.webp") 0 0 / 100% calc(var(--S) * .27) no-repeat,
+    linear-gradient(90deg, transparent 1.6%, rgb(0 1 6) 1.6% 98.05%, transparent 98.05%) 0 calc(var(--S) * .269) no-repeat; }
 .cover__face { position: absolute; left: 0; top: 0; width: 100%; height: var(--S); }
 .cover__glow { opacity: calc(1 - var(--e) * 0.65); will-change: opacity; }
 .cover__glasses, .cover__shadow, .lens {
