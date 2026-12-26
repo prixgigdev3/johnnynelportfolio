@@ -28,6 +28,7 @@ vec3 room(vec3 r) {
   vec3 c = mix(vec3(.02, .06, .20), vec3(.16, .36, .78), smoothstep(-.9, .9, -r.y));
   float w = smoothstep(.22, .52, -r.y) * fall(.98, .80, -r.y) * smoothstep(-.95, -.55, r.x) * fall(.95, .5, r.x);
   c += vec3(.95, .98, 1.) * w * 1.5; c += vec3(.85, .93, 1.) * fall(.10, .0, abs(r.y - .62)) * .9; return c; }
+float spot(vec2 p, vec2 c, vec2 r) { vec2 d = (p - c) / r; return exp(-dot(d, d)); }
 vec4 over(vec4 a, vec4 b) { return a + b * (1. - a.a); }
 void main() {
   vec2 p = vP; float up = uLift; vec4 hand = him(p, 0.) * fore(p), me = bod(p, 0.);
@@ -37,13 +38,13 @@ void main() {
   if (C > .004) {
     float low = fall(1000., 860., p.y); vec2 e = vec2(6., 0.); vec2 g = vec2(cov(q + e.xy) - cov(q - e.xy), cov(q + e.yx) - cov(q - e.yx)) / 12.; float gl = max(length(g), 1e-4); vec2 n = -g / gl; // n points away from him
     // which parts are soft and which stay clear: this drifts as you scroll
-    float wet = smoothstep(.26, .56, ns(q / vec2(200., 230.) + vec2(1.7, 5.3 - uFlow * .16))), on = smoothstep(.004, .10, C);
+    float wet = smoothstep(.26, .56, ns(q / vec2(200., 230.) + vec2(1.7, 5.3 - uFlow * .16)) + .34 * spot(q, vec2(165., 610.), vec2(120., 130.)) + .30 * spot(q, vec2(705., 460.), vec2(120., 130.)) + .24 * spot(q, vec2(625., 780.), vec2(80., 150.)) - .22 * spot(q, vec2(330., 330.), vec2(150., 90.))), on = smoothstep(.004, .10, C);
     vec2 ax = normalize(mix(vec2(.2, .98), vec2(q.x < 430. ? -.46 : .46, .89), fall(720., 560., q.y)));
     vec2 wv = (vec2(ns(p / 80. + uFlow * .2), ns(p / 80. + 9. - uFlow * .17)) - .5) * 30.;
     float s = 1. - smoothstep(.10, .92, C), k = s * s;                                            // 0 on his back, 1 at the glass's own edge
     vec2 at = p + wv * wet * (1. - k) - n * (3. + 20. * s * k) - vec2(-8., -4.) * up;
-    float deep = 1. - smoothstep(.90, 1., C), amt = on * max(wet * fall(1., .93, C), deep);
-    vec4 soft = amt < .004 ? me : frost(at, vec2(62., 13.) * mix(.18, 1., wet), ax);
+    float deep = 1. - smoothstep(.90, 1., C), amt = on * max(max(wet * fall(1., .84, C), deep), max(.96 * smoothstep(.25, .75, spot(q, vec2(176., 640.), vec2(118., 150.))), .85 * smoothstep(.35, .85, spot(q, vec2(725., 470.), vec2(80., 90.)))));
+    vec4 soft = amt < .004 ? me : frost(at, vec2(66., 15.) * mix(.18, 1., wet), ax);
     vec4 b = mix(me, soft, amt);
     float ds = cov(q - vec2(10., 26.) * (.3 + up)); b.rgb *= 1. - .30 * up * smoothstep(.1, .5, ds) * fall(1., .7, ds) * low;      // its shade on him
     float veil = smoothstep(.06, .34, C) * mix(mix(.05, .42, wet) * (.8 + .4 * ns(q / 60.)), .30, me.a) * mix(.55, 1., low);
@@ -52,8 +53,8 @@ void main() {
     float th = s * s * 1.42; vec3 N = normalize(vec3(n * sin(th) + wv * .008 * (1. - s), cos(th))); float body = smoothstep(.06, .16, C) * low;
     vec3 add = room(reflect(vec3(0., 0., -1.), N)) * (.02 + .98 * pow(1. - N.z, 3.)) * .8;
     add += vec3(1.) * exp(-pow((dot(N.xy, normalize(vec2(-.5, -.87))) - .60) / .09, 2.)) * .62 + vec3(.78, .9, 1.) * exp(-pow((dot(N.xy, normalize(vec2(.45, .9))) - .74) / .09, 2.)) * .34;
-    float line = fall(2.6, .4, abs(C - .14) / gl) * step(.0012, gl); add += vec3(.93, .97, 1.) * line * (.16 + .84 * pow(abs(dot(n, normalize(vec2(-.45, -.9)))), 1.6));
-    float show = smoothstep(.30, .60, ns(q / 140. + vec2(3., uFlow * .12))) * body * mix(.5, 1., up); add *= show;
+    float line = fall(2.6, .4, abs(C - .14) / gl) * step(.0012, gl); add += vec3(.93, .97, 1.) * line * (.05 + .95 * pow(abs(dot(n, normalize(vec2(-.45, -.9)))), 2.2));
+    float show = smoothstep(.30, .60, ns(q / 140. + vec2(3., uFlow * .12))) * mix(.45, 1., fall(860., 520., p.y)) * body * mix(.5, 1., up); add *= show;
     // a window's reflection sliding over the glass in front of his back
     float w = q.x * .86 + q.y * .50 + 34. * sin(q.y / 150. + uFlow * .5) + 16. * sin(q.x / 70. - uFlow * .4) - uShine; float pane = smoothstep(0., 16., w) * fall(210., 120., w) + .55 * smoothstep(250., 262., w) * fall(300., 276., w);
     add += vec3(.80, .89, 1.) * pane * .105 * smoothstep(.25, .9, C) * fall(880., 560., p.y);
