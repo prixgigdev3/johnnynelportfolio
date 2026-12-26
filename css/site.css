@@ -1103,12 +1103,12 @@ body.home { background: transparent; }
 .out__copy { position: relative; flex: 1; display: flex; flex-direction: column; padding: 1.25rem .75rem .75rem; }
 .out__label { margin: 0; padding-right: 3.25rem; font-family: var(--sc-font-display); font-weight: 400; font-size: var(--t-h3); line-height: 1.1; letter-spacing: -.015em; }
 .out__after, .out__before { margin: 0; line-height: 1.5; }
-.out__after { margin-top: .7rem; font-size: var(--t-body); }
+.out__after { margin-top: .85rem; font-size: var(--t-body); }
 .out__before { margin-top: auto; font-size: var(--t-small); line-height: 1.45; color: #9fb1d3; }
 .out__before::before { content: ""; display: block; height: 1px; margin: 1.125rem 0 1rem; background: rgb(255 255 255 / .12); }
 .out__tag { display: block; margin-bottom: .35rem; font-size: var(--t-micro); font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
 /* The job's glass button, the same one that One becomes many switches on. The picture has room for its glow around it. */
-.out__icon { position: absolute; right: -.45rem; top: -.38rem; width: 5rem; height: 5rem; background: url("../assets/fan/tile-dark.webp") center / 100%; background-image: image-set(url("../assets/fan/tile-dark.avif") type("image/avif"), url("../assets/fan/tile-dark.webp") type("image/webp")); }
+.out__icon { position: absolute; right: -.45rem; top: -.6rem; width: 5rem; height: 5rem; background: url("../assets/fan/tile-dark.webp") center / 100%; background-image: image-set(url("../assets/fan/tile-dark.avif") type("image/avif"), url("../assets/fan/tile-dark.webp") type("image/webp")); }
 .out__lit { position: absolute; inset: 0; background: url("../assets/fan/tile-orange.webp") center / 100%; background-image: image-set(url("../assets/fan/tile-orange.avif") type("image/avif"), url("../assets/fan/tile-orange.webp") type("image/webp")); }
 .out__icon svg { position: absolute; left: 50%; top: calc(50% - .5px); width: 1.2rem; height: 1.2rem; transform: translate(-50%, -50%); }
 .out__icon svg, .see svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
@@ -1183,7 +1183,7 @@ body.home { background: transparent; }
   .out__card:last-child { align-items: stretch; gap: 0; }
   .out__card:last-child .out__copy { height: auto; }
   .out__copy { padding: 1.5rem 1rem 1rem; }
-  .out__icon { right: -.2rem; top: -.1rem; }
+  .out__icon { right: -.2rem; top: -.2rem; }
 }
 
 /* ---------- Work with me: the logo that splits open ----------
