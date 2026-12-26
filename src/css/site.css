@@ -141,7 +141,8 @@ a { color: inherit; }
   --cap-top: max(13cqh, 3.6rem); /* always clear of the menu */
   /* How far the glasses rise: from the lens centre (40% down the plate) to
      the middle of the capitals of the name, at any screen size. */
-  --lift: calc(100cqh - 0.606 * var(--S) - var(--cap-top) - 0.36 * var(--fs));
+  --lift: calc(100cqh - var(--rise) - 0.606 * var(--S) - var(--cap-top) - 0.36 * var(--fs));
+  --rise: 0px; /* how far the portrait stands above the bottom of the stage */
   --tilt: -6deg;
   --e: 1;
 }
@@ -151,18 +152,24 @@ a { color: inherit; }
 }
 .plate {
   position: absolute; width: var(--S); height: var(--S);
-  left: calc((100cqw - var(--S)) / 2); top: calc(100cqh - var(--S));
+  left: calc((100cqw - var(--S)) / 2); top: calc(100cqh - var(--S) - var(--rise));
   pointer-events: none;
 }
 .plate > picture { display: contents; }
 .plate > img, .plate > picture > img, .plate > .lens { position: absolute; inset: 0; width: 100%; height: 100%; }
-/* Fade the face's side edges. The mask sits on the face alone: a mask on the
-   whole plate also clips anything outside the plate's box, which hid the
-   glasses on phones, where the plate starts low and the glasses rise above it. */
-.cover__face { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%); }
+/* His portrait. The photo ends in the black of his turtleneck, and where the plate
+   stands above the bottom of the stage (--rise) the same black carries on below it.
+   The side edges fade, unless they are the edges of the screen. The mask sits here
+   alone: a mask on the whole plate also clips anything outside the plate's box,
+   which hid the glasses on phones, where they rise above it. */
+.cover__body { position: absolute; left: 0; right: 0; top: 0; bottom: calc(var(--rise) * -1 - 2px);
+  --edge: min(9%, (100cqw - var(--S)) * 99);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--edge), #000 calc(100% - var(--edge)), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 var(--edge), #000 calc(100% - var(--edge)), transparent 100%);
+  transform: translateY(calc(var(--e) * .016 * var(--S))); will-change: transform; }
+.cover__body::before { content: ""; position: absolute; inset: calc(var(--S) * .97) 0 0; background: rgb(0 1 6); }
+.cover__face { position: absolute; left: 0; top: 0; width: 100%; height: var(--S); }
 .cover__glow { opacity: calc(1 - var(--e) * 0.65); will-change: opacity; }
-.cover__face { transform: translateY(calc(var(--e) * 1.6%)); will-change: transform; }
 .cover__glasses, .cover__shadow, .lens {
   transform-origin: 50.3% 40%;
   transform: translateY(calc(var(--e) * var(--lift) * -1)) rotate(calc(var(--e) * var(--tilt)));
@@ -190,7 +197,7 @@ a { color: inherit; }
 /* The orange copy lies exactly over the white name: placed back from the panes'
    box to the stage, and moved the opposite way to the panes. */
 .lens .cover__name {
-  --px: calc((100cqw - var(--S)) / 2 + .31 * var(--S)); --py: calc(100cqh - .67 * var(--S));
+  --px: calc((100cqw - var(--S)) / 2 + .31 * var(--S)); --py: calc(100cqh - var(--rise) - .67 * var(--S));
   right: auto; width: 100cqw; left: calc(var(--px) * -1); top: calc(var(--cap-top) - 0.12 * var(--fs) - var(--py));
   transform-origin: calc(var(--px) + .193 * var(--S)) calc(var(--py) + .07 * var(--S) - var(--cap-top) + 0.12 * var(--fs));
   transform: rotate(calc(var(--e) * var(--tilt) * -1)) translateY(calc(var(--e) * var(--lift)));
@@ -227,11 +234,15 @@ a { color: inherit; }
     --S: min(58cqh, 100cqw);
     --fs: 20cqw;
     --cap-top: max(9cqh, 3.6rem);
+    /* His head comes up to just under the headline (Johnny, Dec 26): the room between
+       the two, with three lines of headline, less the gap that stays. His head starts
+       11.7% down the plate. No room, no rise. */
+    --rise: max(0px, 100cqh - .883 * var(--S) - (var(--cap-top) + .8 * var(--fs) + 1.9rem + 3.12 * var(--t-h1)) - 1.75rem);
   }
   .cover__copy { top: calc(var(--cap-top) + 0.8 * var(--fs)); bottom: auto; left: var(--gutter); right: var(--gutter); width: auto; text-align: center; }
   .cover__kicker { margin: 0 0 .6rem; }
   .cover__sub { margin-inline: auto; }
-  .cover__shade { height: 30cqh; }
+  .cover__shade { height: calc(30cqh + var(--rise)); }
   .stats { left: var(--gutter); right: var(--gutter); width: auto; bottom: 5cqh; grid-template-columns: repeat(3, 1fr); gap: .45rem; }
   .stat { flex-direction: column; align-items: flex-start; gap: .2rem; padding: .7rem .8rem; border-radius: 16px; }
   .stat > span { line-height: 1.3; }
