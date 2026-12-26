@@ -1,8 +1,10 @@
 /* Both ways, the 3D part: a typewriter and a laptop stand back to back on a
-   turntable. As the page scrolls the table turns, the laptop opens and a glass
-   lens reads the rows on its screen. Models: assets/3d/typewriter.glb and
+   turntable. As the page scrolls the table turns, the laptop opens and phrases
+   roll through a glass lens on its screen (js/ways-screen.js). Models: assets/3d/typewriter.glb and
    laptop.glb (made for this page, sizes in decimetres). Shade baked into the
    vertices; light, shadows and reflections are live. js/ways.js runs it. */
+import { GLSL, LENS } from './ways-screen.js';
+
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const seg = (p, a, b) => clamp((p - a) / (b - a));
 const ease = (x) => x * x * x * (x * (x * 6 - 15) + 10);
@@ -14,7 +16,6 @@ const R1 = 1.95, R2 = 1.55, HINGE = [.0, .1220, -1.057];
 const COLS = 30, CW = .052, LINE = .1155, TOP = .30;
 export const TEXT = ["I've run businesses both ways.", '', "I've grown businesses", 'by hiring people and now', 'I run one with AI agents,', 'so I look at a new tool', 'the way an owner would.'];
 const KEYS = "ZXCVBNM,./ASDFGHJKL;'QWERTYUIOP\u00bd1234567890-";
-export const ROWS_Y = [74, 100, 126, 152];   // the rows on the screen, in its 336 x 210 units
 
 export function makeWays({ THREE, renderer, tw, lap, tex, shadows = 1024 }) {
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(24, 1, .5, 60);
@@ -91,15 +92,8 @@ export function makeWays({ THREE, renderer, tw, lap, tex, shadows = 1024 }) {
     alu: std({ color: 0x8a8f98, metalness: 1, roughness: .4 }), pad: std({ color: 0x838892, metalness: 1, roughness: .34 }), dark: std({ color: 0x08080a, roughness: .7 }), well: std({ color: 0x0d0d0f, roughness: .6, metalness: .3 }),
     keycap: std({ map: tex.kb, roughness: .55 }), rubber: std({ color: 0x0c0c0d, roughness: .8 }), bezel: phy({ color: 0x030304, roughness: .3, clearcoat: 1, clearcoatRoughness: .03 }), lenscam: std({ color: 0x0a1020, roughness: .1 }),
   };
-  const scr = { uAtlas: { value: tex.screen }, uOn: { value: 0 }, uShare: { value: 0 }, uQ: { value: new THREE.Vector4() }, uA: { value: new THREE.Vector4() }, uLens: { value: new THREE.Vector4(168, 74, 0, 0) }, uCaret: { value: 1 } };
-  // What the laptop shows at a place on its screen, shared by the screen and the lens.
-  const SHOW = `uniform sampler2D uAtlas; uniform float uOn, uShare, uCaret; uniform vec4 uQ, uA, uLens; varying vec2 vS;
-    vec3 cellOf(vec2 s, vec2 c) { vec2 e = vec2(.6, .6); s = clamp(s, e, vec2(336., 210.) - e); return textureGrad(uAtlas, (s / vec2(336., 210.) + c) * .5, dFdx(vS) / vec2(672., 420.) * GX, dFdy(vS) / vec2(672., 420.) * GX).rgb; }
-    float rowOn(vec4 m, vec2 s) { float k = s.y < 87. ? m.x : s.y < 113. ? m.y : s.y < 139. ? m.z : m.w; if (s.y < 58. || s.y > 168.) return 1.; return smoothstep(0., 1., (k * 1.35 * 210. - (s.x - 18.)) / 60.); }
-    vec3 show(vec2 s) {
-      vec3 q = mix(cellOf(s, vec2(0., 0.)), cellOf(s, vec2(1., 0.)), rowOn(uQ, s)), a = mix(cellOf(s, vec2(0., 1.)), cellOf(s, vec2(1., 1.)), rowOn(uA, s));
-      vec3 c = mix(q, a, uShare); vec2 d = abs(s - vec2(130.5, 187.)); c = mix(c, vec3(1., .47, .1), uCaret * (1. - smoothstep(.7, 1.3, d.x)) * (1. - smoothstep(6.7, 7.3, d.y))); return c; }`;
-  LP.screen = std({ color: 0x020203, roughness: .16 });
+  const scr = { uWall: { value: tex.wall }, uType: { value: tex.type }, uPos: { value: 0 }, uZoom: { value: 1.55 }, uIn: { value: 0 }, uOn: { value: 0 }, uSpill: { value: new THREE.Color(.10, .20, .62) } };
+  LP.screen = std({ color: 0x020203, roughness: .16, toneMapped: false });   // the picture keeps its own colors
 
   // What the lit screen throws on the laptop itself.
   const SPILL = { alu: '.30', pad: '.34', keycap: '.16', well: '.10' };
@@ -123,8 +117,8 @@ export function makeWays({ THREE, renderer, tw, lap, tex, shadows = 1024 }) {
       if (!m.userData.done) { m.userData.done = true;
         const o2 = { name: id, keyed, wear: { enamel: .10, nickel: .05, alu: .02, pad: .02, keytop: .1, bezel: 0, screen: 0 }[n] ?? .16 };
         if (n === 'keytop') o2.extra = { glow: 'totalEmissiveRadiance += diffuseColor.rgb * vec3(1., .42, .08) * vKey * 1.6;' };
-        if (SPILL[n] && who === 'lap') { o2.uniforms = { uOn: scr.uOn }; o2.extra = { head: 'uniform float uOn;', glow: `totalEmissiveRadiance += vec3(.10, .26, .82) * uOn * ${SPILL[n]} * exp(-1.15 * (vAt.z + 1.05)) * (1. - smoothstep(.9, 1.75, abs(vAt.x))) * smoothstep(.0, .13, vAt.y) * vShade;` }; }
-        if (n === 'screen') { o2.uniforms = scr; o2.extra = { head: '#define GX 1.\n' + SHOW, glow: `vec3 px = show(vS); vec2 q = abs(vS - uLens.xy) - vec2(uLens.z * .5 - 20., 1.); float ld = length(max(q - vec2(0., 0.), 0.)) - 21.; px *= 1. - .5 * uLens.w * (1. - smoothstep(-6., 16., ld - 4.)); totalEmissiveRadiance += px * uOn;` }; }
+        if (SPILL[n] && who === 'lap') { o2.uniforms = { uOn: scr.uOn, uSpill: scr.uSpill }; o2.extra = { head: 'uniform float uOn; uniform vec3 uSpill;', glow: `totalEmissiveRadiance += uSpill * uOn * ${SPILL[n]} * exp(-1.15 * (vAt.z + 1.05)) * (1. - smoothstep(.9, 1.75, abs(vAt.x))) * smoothstep(.0, .13, vAt.y) * vShade;` }; }
+        if (n === 'screen') { o2.uniforms = scr; o2.extra = { head: 'uniform float uOn; varying vec2 vS;\n' + GLSL, glow: `float pw = max(fwidth(vS.x), fwidth(vS.y)); vec3 dk = deskAt(vS, 1., pw) * shadeAt(vS); totalEmissiveRadiance += sRGBTransferEOTF(vec4(dk, 1.)).rgb * uOn;` }; }
         surface(m, who, o2);
         if (n === 'screen') { const f = m.onBeforeCompile; m.onBeforeCompile = (s) => { f(s); s.vertexShader = s.vertexShader.replace('varying float vShade;', 'varying float vShade; attribute vec2 uv; varying vec2 vS;'.replace('attribute vec2 uv; ', '')).replace('vShade = shade;', 'vShade = shade; vS = uv * vec2(336., 210.);'); }; }
       }
@@ -170,24 +164,19 @@ export function makeWays({ THREE, renderer, tw, lap, tex, shadows = 1024 }) {
 
   /* ------------------------------------------------------------ the lens */
   const SCW = 3.0, U = SCW / 336, SC0 = [0, .13 + .012 + .012 + .115, -1.042]; // screen's lower edge on the laptop
-  const LW = 304, LH = 42, ZOOM = 1.62, LX = 168; const lens = new THREE.Group();
+  const lens = new THREE.Group();
   {
-    const w = LW * U, h = LH * U, rr = (s, w_, h_, r_) => { const x = -w_ / 2, y = -h_ / 2; s.moveTo(x + r_, y); s.lineTo(x + w_ - r_, y); s.absarc(x + w_ - r_, y + r_, r_, -Math.PI / 2, 0); s.absarc(x + w_ - r_, y + h_ - r_, r_, 0, Math.PI / 2); s.lineTo(x + r_, y + h_); s.absarc(x + r_, y + h_ - r_, r_, Math.PI / 2, Math.PI); s.absarc(x + r_, y + r_, r_, Math.PI, 1.5 * Math.PI); return s; };
-    const o = rr(new THREE.Shape(), w + .085, h + .085, (h + .085) / 2 - .001), hole = rr(new THREE.Path(), w, h, h / 2 - .001); o.holes.push(hole);
-    const rg = new THREE.ExtrudeGeometry(o, { depth: .02, bevelEnabled: true, bevelThickness: .03, bevelSize: .02, bevelSegments: 7, curveSegments: 20 }); rg.translate(0, 0, -.01);
-    rg.setAttribute('shade', new THREE.Float32BufferAttribute(new Float32Array(rg.attributes.position.count).fill(1), 1));
-    const ring = new THREE.Mesh(rg, surface(phy({ color: 0xff7416, transparent: true, metalness: .35, roughness: .3, clearcoat: 1, clearcoatRoughness: .05 }), 'lap', { name: 'ring', wear: .05 })); ring.castShadow = false;
-    // A thin polished lip holds the glass.
-    const li = rr(new THREE.Shape(), w + .012, h + .012, (h + .012) / 2 - .001); li.holes.push(rr(new THREE.Path(), w - .022, h - .022, (h - .022) / 2 - .001));
-    const lg = new THREE.ExtrudeGeometry(li, { depth: .012, bevelEnabled: true, bevelThickness: .012, bevelSize: .006, bevelSegments: 3, curveSegments: 20 }); lg.translate(0, 0, .03);
-    lg.setAttribute('shade', new THREE.Float32BufferAttribute(new Float32Array(lg.attributes.position.count).fill(1), 1));
-    const lip = new THREE.Mesh(lg, surface(std({ color: 0xe9e2d6, transparent: true, metalness: 1, roughness: .16 }), 'lap', { name: 'lip', wear: .03 }));
-    const gg = new THREE.ShapeGeometry(rr(new THREE.Shape(), w + .01, h + .01, h / 2), 20); gg.setAttribute('shade', new THREE.Float32BufferAttribute(new Float32Array(gg.attributes.position.count).fill(1), 1));
-    const gm = phy({ color: 0x000000, roughness: .05, clearcoat: 1, clearcoatRoughness: .02, transparent: true });
-    surface(gm, 'lap', { name: 'glass', wear: 0, uniforms: scr, extra: { head: `#define GX ${(1 / ZOOM).toFixed(4)}\n` + SHOW, glow: `vec2 lp = vS; vec2 hb = vec2(${LW / 2 - LH / 2}., 0.); vec2 dq = abs(lp) - hb; float dist = length(max(dq, 0.)) + min(max(dq.x, dq.y), 0.); dist = length(vec2(max(abs(lp.x) - hb.x, 0.), lp.y)); float e = clamp(dist / ${LH / 2}., 0., 1.); float bend = 1. + .55 * pow(e, 7.);
-        vec2 at = vec2(uLens.x - ${LW / 2}. + 10. + (lp.x + ${LW / 2}. - 10.) / ${ZOOM}, uLens.y + lp.y * bend / ${ZOOM}); vec3 px = show(at); px = mix(px, px * vec3(.8, .88, 1.1), .25); px *= 1. - .45 * smoothstep(.72, 1., e); px += vec3(.35, .5, .8) * .22 * smoothstep(.86, .97, e) * step(lp.y, 0.); totalEmissiveRadiance += px * uOn;` } });
+    const w = LENS.w * U, h = LENS.h * U, pill = (s, w_, h_) => { const r_ = h_ / 2 - .0005, x = w_ / 2 - r_; s.moveTo(-x, -r_); s.lineTo(x, -r_); s.absarc(x, 0, r_, -Math.PI / 2, Math.PI / 2); s.lineTo(-x, r_); s.absarc(-x, 0, r_, Math.PI / 2, Math.PI * 1.5); return s; };
+    const flat1 = (g) => { g.setAttribute('shade', new THREE.Float32BufferAttribute(new Float32Array(g.attributes.position.count).fill(1), 1)); return g; };
+    const gm = std({ color: 0x000000, roughness: .06, transparent: true, toneMapped: false });
+    surface(gm, 'lap', { name: 'glass', wear: 0, uniforms: scr, extra: { head: 'uniform float uOn; varying vec2 vS;\n' + GLSL, glow: `float pw = max(fwidth(vS.x), fwidth(vS.y)); totalEmissiveRadiance += sRGBTransferEOTF(vec4(lensAt(vS, pw), 1.)).rgb * uOn; diffuseColor.a *= smoothstep(pw * .7, -pw * .7, pill(vS, LH));` } });
     const f = gm.onBeforeCompile; gm.onBeforeCompile = (s) => { f(s); s.vertexShader = s.vertexShader.replace('varying float vShade;', 'varying float vShade; varying vec2 vS;').replace('vShade = shade;', `vShade = shade; vS = vec2(position.x, -position.y) / ${U.toFixed(6)};`); };
-    const glass = new THREE.Mesh(gg, gm); glass.position.z = .012; lens.add(ring, lip, glass); lens.userData = { ring, lip, glass, gm };
+    const glass = new THREE.Mesh(flat1(new THREE.ShapeGeometry(pill(new THREE.Shape(), w + .02, h + .02), 32)), gm);
+    // The glass has a thickness: a clear band runs down its side to the back.
+    const o = pill(new THREE.Shape(), w, h); o.holes.push(pill(new THREE.Path(), w - .012, h - .012));
+    const sm = phy({ color: 0xdfeaff, metalness: 0, roughness: .08, transparent: true, opacity: .16, clearcoat: 1, clearcoatRoughness: .03, depthWrite: false });
+    const side = new THREE.Mesh(flat1(new THREE.ExtrudeGeometry(o, { depth: .055, bevelEnabled: false, curveSegments: 32 })), surface(sm, 'lap', { name: 'side', wear: 0 })); side.position.z = -.058;
+    glass.renderOrder = 2; side.renderOrder = 1; lens.add(side, glass); lens.userData = { side, glass };
     const onScreen = new THREE.Group(); onScreen.position.set(SC0[0] - HINGE[0], SC0[1] - HINGE[1], SC0[2] - HINGE[2]); lid.add(onScreen); onScreen.add(lens);
   }
 
@@ -224,7 +213,7 @@ export function makeWays({ THREE, renderer, tw, lap, tex, shadows = 1024 }) {
   function jump(row, col) { type.row = row; type.col = col; type.x = -(col - COLS / 2 + .5) * CW; type.feed = row; }
 
   /* --------------------------------------------------------- one picture */
-  const v = new THREE.Vector3(), tgt = new THREE.Vector3(), rows = { q: [0, 0, 0, 0], a: [0, 0, 0, 0], y: ROWS_Y[0], in: 0, share: 0 };
+  const v = new THREE.Vector3(), tgt = new THREE.Vector3(), rows = { at: -1, v: 0, in: 0 }, READ = [.4, .475, .55, .625, .71, .775, .835, .895]; // the same places as the amber words (js/site.js)
   // Each stop: page place, camera round, camera up, what it looks at (x, y, z), width and height that must fit.
   const STOPS = [
     [-.35, -52, 27, 0, .92, R1, 5.1, 3.6],
@@ -249,7 +238,7 @@ export function makeWays({ THREE, renderer, tw, lap, tex, shadows = 1024 }) {
     // Hermite, so the camera never stops dead at a stop.
     const A = STOPS[Math.max(0, i - 1)], B = STOPS[Math.min(STOPS.length - 1, i + 2)], d = b[0] - a[0], t2 = t * t, t3 = t2 * t;
     return a.map((x, k) => { const m0 = i ? (b[k] - A[k]) / (b[0] - A[0]) * d : 0, m1 = i + 2 < STOPS.length ? (B[k] - a[k]) / (B[0] - a[0]) * d : 0; const lim = Math.abs(b[k] - x) * 1.5; const c = (m) => clamp(m, -lim, lim); return (2 * t3 - 3 * t2 + 1) * x + (t3 - 2 * t2 + t) * c(m0) + (-2 * t3 + 3 * t2) * b[k] + (t3 - t2) * c(m1); }); }
-  function frame(p, dt, time) {
+  function frame(p, dt) {
     const s = at(p), az = s[1] * R, el = s[2] * R; tgt.set(s[3], s[4], s[5]);
     const ppu = Math.min(box.w / s[6], box.h / s[7]), dist = box.H / 2 / (Math.tan(camera.fov / 2 * R) * ppu);
     camera.position.set(tgt.x + dist * Math.sin(az) * Math.cos(el), tgt.y + dist * Math.sin(el), tgt.z + dist * Math.cos(az) * Math.cos(el)); camera.lookAt(tgt);
@@ -261,15 +250,13 @@ export function makeWays({ THREE, renderer, tw, lap, tex, shadows = 1024 }) {
     const open = ease(seg(p, .19, .33)); lid.rotation.x = lerp(90, -17, open) * R;
     scr.uOn.value = ease(seg(p, .27, .36));
     T.g.visible = p < .43 || p > .905;
-    // Rows and the lens: which one is in turn follows the page, how it gets there follows the clock.
-    const share = p >= .69, li = share ? [.71, .775, .835, .895].filter((x) => p >= x).length : [.4, .475, .55, .625].filter((x) => p >= x).length;
-    const go = (cur, to, sp) => cur + (to - cur) * (1 - Math.exp(-dt * sp)); let moving = false;
-    for (let i = 0; i < 4; i++) { const q = share || i < li ? 1 : 0, a = share && i < li ? 1 : 0; rows.q[i] = go(rows.q[i], q, 7); rows.a[i] = go(rows.a[i], a, 7); moving = moving || Math.abs(rows.q[i] - q) + Math.abs(rows.a[i] - a) > .002; }
-    const y = ROWS_Y[Math.max(0, li - 1)], shown = p > .365 && p < .955 ? 1 : 0; rows.y = go(rows.y, y, 9); rows.in = go(rows.in, shown, 6); rows.share = go(rows.share, share ? 1 : 0, 8);
-    moving = moving || Math.abs(rows.y - y) > .02 || Math.abs(rows.in - shown) > .002 || Math.abs(rows.share - (share ? 1 : 0)) > .002;
-    scr.uQ.value.fromArray(rows.q); scr.uA.value.fromArray(rows.a); scr.uShare.value = rows.share; scr.uCaret.value = (time % 1.1) < .6 ? 1 : 0;
-    const e = rows.in, up = (1 - e) * 60; scr.uLens.value.set(LX, rows.y, LW, e);
-    lens.visible = e > .004; lens.position.set((LX - 168) * U + (1 - e) * .5, (210 - rows.y - up * 0) * U, .13 + (1 - e) * .55); lens.rotation.set(0, (1 - e) * -.5, (1 - e) * .05); lens.userData.gm.opacity = clamp(e * 1.4); lens.scale.setScalar(lerp(.8, 1, e)); for (const k of ['ring', 'lip']) { const m = lens.userData[k].material; m.opacity = clamp(e * 1.6); }
+    // The wheel: which phrase is in turn follows the page (-1 before the first), how it rolls there follows the clock.
+    const li = READ.filter((x) => p >= x).length - 1, go = (cur, to, sp) => cur + (to - cur) * (1 - Math.exp(-dt * sp));
+    const pull = (li - rows.at) * 90 - rows.v * 17; rows.v += pull * dt; rows.at += rows.v * dt; if (Math.abs(li - rows.at) < .0006 && Math.abs(rows.v) < .004) { rows.at = li; rows.v = 0; }
+    const shown = p > .385 ? 1 : 0; rows.in = go(rows.in, shown, 5.5); if (Math.abs(rows.in - shown) < .002) rows.in = shown;
+    const moving = rows.at !== li || rows.in !== shown, off = Math.min(1, Math.abs(rows.at - Math.round(rows.at)) * 2.4), e = ease(clamp(rows.in));
+    scr.uPos.value = rows.at; scr.uIn.value = e; scr.uZoom.value = 1.55 - .22 * ease(off);
+    lens.visible = e > .004; lens.position.set((LENS.x - 168) * U, (210 - LENS.y) * U, .10 + (1 - e) * .5); lens.scale.setScalar(lerp(.9, 1, e)); lens.userData.glass.material.opacity = e; lens.userData.side.material.opacity = .16 * e;
     // Typewriter.
     press.value.set(type.k0, ease(clamp(type.a0 * 1.2)), type.k1, ease(clamp(type.a1 * 1.2)));
     T.parts.carriage.position.x = type.x; paper.uAt.value.set(type.row, type.col); paper.uTop.value = TOP + (type.feed + .66) * LINE;
@@ -284,6 +271,6 @@ export function makeWays({ THREE, renderer, tw, lap, tex, shadows = 1024 }) {
       vertexShader: 'varying vec2 vU; void main() { vU = position.xy * .5 + .5; gl_Position = vec4(position.xy, 0., 1.); }',
       fragmentShader: 'uniform vec2 uFoot, uSide; varying vec2 vU; void main() { gl_FragColor = vec4(0., 0., 0., smoothstep(uFoot.x, uFoot.y, vU.y) * smoothstep(uSide.x, uSide.y, min(vU.x, 1. - vU.x))); }' })); q.frustumCulled = false; veil.add(q); }
   const render = () => { renderer.autoClear = true; renderer.render(scene, camera); renderer.autoClear = false; renderer.render(veil, flatCam); renderer.autoClear = true; };
-  const api = { scene, camera, soft,  layout, frame, typing, jump, type, parts: { T, L, lens, scr }, fit, ready: () => Promise.all([renderer.compileAsync(scene, camera), renderer.compileAsync(veil, flatCam)]), render };
+  const api = { scene, camera, soft,  layout, frame, typing, jump, type, parts: { T, L, lens, scr, rows }, fit, ready: () => Promise.all([renderer.compileAsync(scene, camera), renderer.compileAsync(veil, flatCam)]), render };
   return api;
 }
