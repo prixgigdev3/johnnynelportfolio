@@ -14,7 +14,7 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const small = () => innerWidth <= 900;
 // The tiles scroll out and the community card, with the classroom on every device, comes in
 // right behind them (Johnny, Dec 26: "Once you scroll out, it should go to the mock up section").
-const OUT = [.8, .925];
+const OUT = [.795, .94];
 const asset = (p) => new URL('../' + p, import.meta.url).href;
 
 function stage({ length = 600, setup, resize, frame }) {
@@ -58,16 +58,16 @@ function stage({ length = 600, setup, resize, frame }) {
     shown += (target - shown) * 0.2;
     if (Math.abs(target - shown) < .0003) shown = target; // arrive, so nothing is redrawn once the scroll has stopped
     const p = ctx.p = shown, time = (now - t0) / 1000;
-    const gone = seg(p, .06, .146), wy = seg(p, lerp(...OUT, .12), OUT[1]);
+    const gone = seg(p, .06, .146), wy = seg(p, OUT[0], OUT[1]);
     if (gone !== was.gone) {
       was.gone = gone; lede.style.opacity = 1 - gone; lede.style.transform = `translateY(${-12 * gone}px)`;
       // Hidden, not only see-through: Safari left a faint ghost of the words behind.
       lede.style.visibility = gone < 1 ? 'visible' : 'hidden';
     }
     if (wy !== was.wy) {
-      const up = 1 - Math.pow(1 - wy, 2.2); // it follows the scroll up, and slows as it arrives
-      was.wy = wy; ways.style.opacity = seg(wy, 0, .3).toFixed(3); ways.style.visibility = wy > .001 ? 'visible' : 'hidden';
-      ways.style.transform = `translate3d(-50%, ${((1 - up) * ctx.h * .62).toFixed(1)}px, 0)`;
+      const up = 1 - Math.pow(1 - wy, 1.6); // it comes up with the scroll, over the tiles, and slows as it arrives
+      was.wy = wy; ways.style.opacity = wy > .001 ? 1 : 0; ways.style.visibility = wy > .001 ? 'visible' : 'hidden';
+      ways.style.transform = `translate3d(-50%, ${((1 - up) * ctx.h * .82).toFixed(1)}px, 0)`;
       ways.style.setProperty('--wy', up.toFixed(3));
     }
     frame(p, time, ctx);
@@ -149,7 +149,7 @@ stage({ length: 525, setup(ctx) {
 }, frame(p, time, ctx) {
   const { logo, petals, disc, tiles: T } = ctx.k, cam = ctx.camera, sm = small();
   // 0-.24 turn in, .21-.35 open between the tiles, .3-.775 the pictures play, then OUT: the tiles go and the card comes.
-  const into = ease(seg(p, 0, .24)), open = ease(seg(p, .207, .354)), away = seg(p, OUT[0], lerp(...OUT, .55));
+  const into = ease(seg(p, 0, .24)), open = ease(seg(p, .207, .354)), away = seg(p, OUT[0], lerp(...OUT, .6));
   const t = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2));
   const fit = Math.max(9, 3.6 / (2 * t * cam.aspect));
   const pulled = ease(seg(p, .207, .354)); // the camera pulls back as it opens
@@ -211,7 +211,7 @@ export function tiles(over) {
     if (room < wide * .513) pic[0].style.setProperty('--cw', Math.max(0, room / .513) + 'px');
     [room, pic[1].offsetHeight - 26, pic[2].offsetHeight - 17, pic[3].offsetHeight - 24].forEach((r, i) => el[i].classList.toggle('no-pic', r < 34));
     line = [beat.parentElement.offsetWidth, beat.parentElement.offsetHeight];
-    T.y = over.offsetTop + over.offsetHeight / 2; T.r = hub.offsetWidth / 2; T.lift = over.offsetHeight * .15;
+    T.y = over.offsetTop + over.offsetHeight / 2; T.r = hub.offsetWidth / 2; T.lift = over.offsetHeight * .03;
     // Too little room (a phone on its side, a very short screen): words only, and the mark steps back.
     T.bare = !T.r || txt[1].offsetTop + txt[1].offsetHeight > el[1].offsetHeight - T.r * .8;
     over.classList.toggle('is-bare', T.bare);
@@ -240,7 +240,7 @@ export function tiles(over) {
 
   function set(p) {
     el.forEach((e, i) => {
-      const a = ease(seg(p, .207 + i * .027, .305 + i * .027)), l = seg(p, OUT[0], lerp(...OUT, .55)), o = a * (1 - l), key = a - l;
+      const a = ease(seg(p, .207 + i * .027, .305 + i * .027)), l = seg(p, OUT[0], lerp(...OUT, .6)), o = a * (1 - l), key = a - l;
       if (was.tile[i] !== key) {
         was.tile[i] = key;
         e.style.opacity = o.toFixed(3); e.style.visibility = o > .01 ? 'visible' : 'hidden';
@@ -253,7 +253,7 @@ export function tiles(over) {
         words[i].forEach((w, n) => { const g = .36 + .64 * clamp(reach - n); w.style.opacity = g === 1 ? '' : g.toFixed(2); });
       }
     });
-    const h = ease(seg(p, .232, .342)), g = seg(p, OUT[0], lerp(...OUT, .55));
+    const h = ease(seg(p, .232, .342)), g = seg(p, OUT[0], lerp(...OUT, .6));
     if (was.hub !== h - g) { was.hub = h - g; hub.style.opacity = (h * (1 - g)).toFixed(3); hub.style.transform = `translate3d(0, ${(-g * T.lift).toFixed(1)}px, 0) scale(${(.7 + .3 * h).toFixed(3)})`; }
   }
   return T;

@@ -1318,6 +1318,7 @@ html.lenis, html.lenis body { height: auto; }
 .bk__copy .h3 { margin: 8px 0 12px; }
 .bk__copy p:not(.bk__label) { margin: 0 0 24px; }
 .js-c3 .bk .bk__ways { width: min(60rem, 100% - 2 * var(--gutter)); top: calc(var(--nav-h) + 1.6rem + 4rem); bottom: 1.5rem; align-content: safe center; } /* centred under the heading, as on phones */
+.js-c3 .bk .bk__way { background: linear-gradient(#11224a, #0c1834); -webkit-backdrop-filter: none; backdrop-filter: none; } /* solid, since it comes up over the tiles */
 @media (max-width: 900px) {
   .bk .bk__way--join { grid-template-columns: 1fr; gap: 16px; padding: 16px 20px 20px; }
   /* Centred in the space between the heading and the menu. */
