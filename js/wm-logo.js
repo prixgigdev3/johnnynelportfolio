@@ -164,7 +164,7 @@ stage({ length: 640, setup(ctx) {
   const midY = sm ? (.5 - (row[0] + ctx.k.head) / 2 / ctx.h) * visH : -.25;
   const openS = sm ? Math.min(.72, room / (1.95 * ctx.h / visH)) : 1;
   const baseY = midY * pulled - (1 - into) * .6 - .15 * (1 - (sm ? pulled : away));
-  const wait = 1 - ease(seg(p, .07, .18)), pad = 22, half = .74 * ctx.h / visH; // half: the mark's own half height at its first size, in px
+  const wait = 1 - ease(seg(p, .08, .19)), pad = 22, half = .74 * ctx.h / visH; // half: the mark's own half height at its first size, in px
   const free = Math.max(0, ctx.h - pad - ctx.k.foot - pad), fits = Math.max(.3, Math.min(1, free / (2 * half)));
   const below = (.5 - (ctx.k.foot + pad + Math.max(free, 0) / 2) / ctx.h) * visH, own = lerp(baseY, sm ? baseY + .8 : settleY, away);
   logo.position.y = lerp(own, Math.min(own, below), wait);
