@@ -1,11 +1,12 @@
 <!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>Both ways: phone sizes</title><style>body{margin:0;background:#02040b;color:#fff;font:13px system-ui}p{margin:0;padding:6px 10px}#b{display:flex;gap:10px;padding:0 10px}iframe{border:0;flex:none;background:#050b1a}</style></head><body><p>Press a key</p><div id="b"></div><script>
 var b=document.getElementById('b'),base=new URL('../../',location.href).href;
-var SETS={s:[[402,700],[402,790],[375,553],[844,390]],d:[[1440,800]]};
+var SETS={s:[[402,700],[440,743],[375,553]],d:[[1440,800]]};
 // a: slide 1 at each stop. m: how many swipes the whole story takes.
 function load(z,cb){fetch(base+'index.html?t='+Date.now()).then(function(r){return r.text()}).then(function(t){t=t.replace('<head>','<head><base href="'+base+'">');var f=document.createElement('iframe');f.width=z[0];f.height=z[1];b.appendChild(f);f.srcdoc=t;f.onload=function(){setTimeout(function(){var W=f.contentWindow,d=f.contentDocument,y=d.querySelector('.story__track').getBoundingClientRect().top+W.scrollY;W.scrollTo({top:y-400,behavior:'instant'});setTimeout(function(){W.scrollTo({top:y,behavior:'instant'});setTimeout(function(){cb(W,d)},700)},300)},1500)}})}
 function down(W){W.dispatchEvent(new W.KeyboardEvent('keydown',{key:'ArrowDown',bubbles:true,cancelable:true}))}
 function now(d){var c=d.querySelector('.story__ch.is-on'),p=c&&c.querySelector('.story__p.is-on'),t=d.querySelector('.print.is-top figcaption');return (c?c.querySelector('span').textContent:'-')+' '+(p?p.textContent.slice(0,22):'-')+' / '+(t?t.textContent:'-')}
 addEventListener('keydown',function(e){if(e.key==='a'){b.innerHTML='';[[402,700,0],[402,700,1],[402,700,2],[375,553,2]].forEach(function(z){load(z,function(W,d){var n=z[2];(function go(){if(n--<=0)return;down(W);setTimeout(go,700)})()})})}
+if(e.key==='b'){b.innerHTML='';[[402,700,6],[402,700,7],[402,700,8],[402,700,9]].forEach(function(z){load(z,function(W,d){var n=z[2];(function go(){if(n--<=0)return;down(W);setTimeout(go,700)})()})})}
 if(e.key==='m'){b.innerHTML='';load([402,700],function(W,d){var log=[now(d)],n=0;(function go(){down(W);setTimeout(function(){var s=now(d);if(s===log[log.length-1]||n++>40){document.querySelector('p').textContent=(log.length-1)+' swipes: '+log.join(' | ');return}log.push(s);go()},900)})()})}});
 addEventListener('keydown',function(e){var set=SETS[e.key];if(!set)return;b.innerHTML='';fetch(base+'index.html?t='+Date.now()).then(function(r){return r.text()}).then(function(t){
  t=t.replace('<head>','<head><base href="'+base+'">');
