@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Herald</title><body style="margin:8px;background:#777;display:flex;gap:10px;font:12px monospace"><script>
+const q=new URLSearchParams(location.search),W=(q.get('w')||'418,1016').split(',').map(Number);
+for(const w of W){const f=document.createElement('iframe');f.width=w;f.height=874;f.style.border=0;f.src='../../?v='+q.get('v');document.body.append(f);
+f.onload=()=>{const d=f.contentDocument;let n=0;const t=setInterval(()=>{const r=[...d.querySelectorAll('.agents__row')].pop();const i=r.querySelector('img');const y=r.getBoundingClientRect();
+f.contentWindow.scrollBy({top:(y.bottom-760)/(n<12?3:1),behavior:'instant'});if(++n>40){clearInterval(t);const s=document.createElement('pre');s.textContent=w+' '+i.getAttribute('src')+' '+i.complete+' '+i.naturalWidth+' shown '+Math.round(i.getBoundingClientRect().width);document.body.append(s)}},150)}}
+</script>
