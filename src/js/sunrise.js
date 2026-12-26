@@ -5,20 +5,20 @@
    0 = on the face), so the two can't drift apart.
    Safari can't bend what lies behind an element, so the scene behind the cards
    (the backdrop, his shoulders, the shade and the sun) is known to this script
-   and one small shader draws it through the glass: clear in the middle, bent
-   and split into colours at the rim. It draws only when the glasses move. Where
+   and one small shader draws it through the glass (js/lens.js): clear in the
+   middle, bent and split into colours at the rim. Only the cards show the sun. It draws only when the glasses move. Where
    it can't run (no WebGL 2, data saver) the cards keep the plain look in
    site.css. It gives its graphics memory back when the hero is far away. */
+import { LENS, program, square } from './lens.js';
 export const VERT = `#version 300 es
 in vec2 a; uniform vec2 uC; out vec2 P; void main() { P = (a * vec2(.5, -.5) + .5) * uC; gl_Position = vec4(a, 0., 1.); }`;
 export const FRAG = `#version 300 es
 precision highp float; in vec2 P; out vec4 o;
 uniform sampler2D uFar, uFar1, uMan;             // backdrop with the glasses down, and up; his shoulders
 uniform vec4 uBox[3], uIn, uSun;                 // cards: centre, half size. uIn: where the pictures lie. uSun: centre, radius, strength
-uniform vec4 uShade;                             // top, height of the shade, his drop in px, the stage's middle
+uniform vec4 uShade;                             // top, height of the shade, his drop in px
 uniform vec3 uLens;                              // corner, width of the rim, one screen pixel
-uniform float uE, uWide, uDeep, uDark, uSmoke; uniform vec2 uC;
-const int N = 15;
+uniform float uE, uWide, uDeep, uSmoke;
 vec3 ramp(float d) {                             // inside the sun, d px from its edge (d < 0)
   vec3 c = mix(vec3(1., .47, .06), vec3(.8, .235, .012), smoothstep(12., 32., -d / uDeep));
   c = mix(c, vec3(.3, .06, .004), smoothstep(28., 70., -d / uDeep));
@@ -28,11 +28,7 @@ vec3 ramp(float d) {                             // inside the sun, d px from it
 vec3 halo(float d) {                             // the air above it
   return vec3(1., .97, .92) * exp(-d / 2.) + vec3(.34, .68, 1.) * .75 * exp(-d / 7.) + vec3(.05, .36, 1.) * .55 * exp(-d / 17.) + vec3(.02, .16, .58) * .55 * exp(-d / 44.);
 }
-// The sun over c: how far p is from its edge decides the colour; it fades to the sides and into the foot of the page.
-vec4 sunAt(vec2 p, float w, out vec3 air) {
-  float d = length(p - uSun.xy) - uSun.z, side = pow(clamp(1. - abs(p.x - uSun.x) / uWide, 0., 1.), .7), k = uSun.w * (.25 + .75 * side) * smoothstep(0., 34., uC.y - p.y);
-  air = halo(max(d, 0.)) * k * exp(min(d, 0.) / 1.5); return vec4(ramp(min(d, 0.)), 1.) * k * smoothstep(w, -w, d);
-}
+${LENS}
 vec3 scene(vec2 p, float blur) {
   vec2 u = (p - uIn.xy) / uIn.zw, v = (p - vec2(0., uShade.z) - uIn.xy) / uIn.zw;
   vec3 c = mix(textureLod(uFar, u, blur).rgb, textureLod(uFar1, u, blur).rgb, uE);
@@ -40,62 +36,25 @@ vec3 scene(vec2 p, float blur) {
   float s = clamp((p.y - uShade.x) / uShade.y, 0., 1.); s = s < .45 ? s / .45 * .55 : mix(.55, 1., (s - .45) / .55);
   c = mix(c, vec3(.0196, .0431, .102), s);
   if (uSun.w <= 0.) return c;
-  vec3 air; vec4 f = sunAt(p, .6 + blur, air); c += air * (1. - .5 * c);
-  return c * (1. - f.a) + f.rgb;
+  float w = .6 + blur, d = length(p - uSun.xy) - uSun.z, side = pow(clamp(1. - abs(p.x - uSun.x) / uWide, 0., 1.), .7), k = uSun.w * (.25 + .75 * side);
+  c += halo(max(d, 0.)) * k * exp(min(d, 0.) / 1.5) * (1. - .5 * c); k *= smoothstep(w, -w, d);
+  return c * (1. - k) + ramp(min(d, 0.)) * k;
 }
-float box(vec2 p, vec2 h, float r) { vec2 q = abs(p) - h + r; vec2 m = max(q, 0.); return pow(pow(m.x, 2.4) + pow(m.y, 2.4), 1. / 2.4) + min(max(q.x, q.y), 0.) - r; }
-// The room's own lights, only ever seen bent inside a rim: a strip off one corner of a card, l its direction. The two low ones come up with the sun.
-float strip(vec2 q, vec2 h, float R, vec2 l, float off, float wide) {
-  float a = dot(q, l) - dot(h - R, abs(l)) - R - off, b = dot(q, vec2(-l.y, l.x)) - dot((h - R) * sign(l), vec2(-l.y, l.x));
-  return smoothstep(wide, wide * .35, abs(a)) * exp(-b * b / 420.);
-}
-vec3 hue(float t) { return clamp(vec3(1.5 - abs(t - .12) * 4., 1.4 - abs(t - .5) * 4., 1.5 - abs(t - .88) * 4.), 0., 1.); }   // red, green, blue along the split
+vec3 spark(vec2 p, float x) { float e = length(p - uSun.xy) - uSun.z; return vec3(uSun.w * 2.2 * x * exp(-e * e / 3.)); }
 void main() {
   float R = uLens.x, B = uLens.y, px = uLens.z, near = 1e5, sh = 0.; vec2 c = vec2(0.), h = vec2(1.);
   for (int i = 0; i < 3; i++) { float d = box(P - uBox[i].xy, uBox[i].zw, R); sh = max(sh, .42 * exp(-max(d, 0.) / 8.) * smoothstep(-6., 14., P.y - uBox[i].y + uBox[i].w)); if (d < near) { near = d; c = uBox[i].xy; h = uBox[i].zw; } }
   float cover = clamp(.5 - near / px, 0., 1.);
-  // Outside the glass: the cards' soft shadow and the sun itself.
-  vec4 out4 = vec4(0.);
-  if (cover < 1.) {
-    vec3 air; vec4 f = sunAt(P, .6, air);
-    air *= 1. - f.a; out4 = vec4(f.rgb + air, max(f.a, max(air.r, max(air.g, air.b)) * .5)); out4 = vec4(out4.rgb * (1. - sh * .7), out4.a + sh * (1. - out4.a));
-  }
-  if (cover <= 0.) { o = out4; return; }
-  vec2 q = P - c; float g = .6;
-  vec2 n = vec2(box(q + vec2(g, 0.), h, R) - box(q - vec2(g, 0.), h, R), box(q + vec2(0., g), h, R) - box(q - vec2(0., g), h, R)); n /= max(length(n), 1e-4);
-  float d = max(-near, 0.), t = clamp(d / B, 0., 1.), x = 1. - t;
-  // The rim is a rounded edge: towards it the view swings outwards, past the card, and in the last hair it folds back in.
-  float bend = B * (.6 * x + 3.2 * x * x * x), fold = smoothstep(2.4, .5, d);
-  vec2 base = c + q * .97;
-  vec3 col;
-  if (x > 0.) {
-    vec3 sum = vec3(0.), wt = vec3(0.); float glow = 1. * smoothstep(0., .2, x) * (1. - fold), split = 1.3 * x * x + .5 * x;
-    for (int i = 0; i < N; i++) {
-      float s = float(i) / float(N - 1); vec3 w = hue(s); float b = mix(bend * (1. + split * (s - .5)), -B * (1.4 + 1.6 * s), fold);
-      vec2 z = base + n * b; float e = length(z - uSun.xy) - uSun.z;
-      // Where the sun's bright edge crosses the rim, every colour lands in a place of its own: the rainbow streaks.
-      sum += (scene(z, .8 * x) + glow * (strip(z - c, h, R, vec2(-.68, -.733), 12., 9.5) + uSun.w * (.62 * strip(z - c, h, R, vec2(.8, .6), 11., 8.) + .4 * strip(z - c, h, R, vec2(-.86, .51), 12., 5.5))) + uSun.w * 2.2 * x * exp(-e * e / 3.) * smoothstep(0., 34., uC.y - z.y)) * w; wt += w;
-    }
-    col = sum / wt;
-  } else col = scene(base, 0.);
-  col *= mix(uSmoke, 1., max(smoothstep(.0, .5, q.y / h.y), x));                    // a touch of smoke behind the words
-  // Light on the glass: the backdrop from above, left and right.
-  float tl = max(dot(n, normalize(vec2(-.6, -.8))), 0.), br = max(dot(n, normalize(vec2(.6, .8))), 0.), tr = max(dot(n, normalize(vec2(.8, -.6))), 0.);
-  vec3 line = exp(-pow((d - vec3(.75, 1.05, 1.5)) / .55, vec3(2.))); float wall = smoothstep(1.5, 5., d) * smoothstep(B, B * .5, d);
-  col += line * vec3(.85, .92, 1.) * (.62 * tl * tl * tl + .3 * tr * tr * tr + .34 * br * br * br + .07);
-  col *= 1. - uDark * wall * (.25 + .75 * n.y * n.y);                           // the dark reflection inside the edge, top and bottom
-  col = mix(col, vec3(0., .01, .04), .6 * smoothstep(.7, 0., d));
-  o = mix(out4, vec4(col, 1.), cover);
+  // Outside the glass there is only the cards' soft shadow: the sun lives inside them (Johnny, Dec 26).
+  vec4 out4 = vec4(0., 0., 0., sh); if (cover <= 0.) { o = out4; return; }
+  vec2 q = P - c;
+  vec4 g = glass(q, c, h, R, B, max(-near, 0.), uSun.w, .97, 0., vec4(0., 0., 0., (1. - uSmoke) * (1. - smoothstep(0., .5, q.y / h.y))), .24);
+  o = mix(out4, vec4(g.rgb, 1.), cover);
 }`;
 
 export function lens(gl) {
-  const pr = gl.createProgram();
-  [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]].forEach(([t, s]) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); gl.attachShader(pr, x); });
-  gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error('sunrise: ' + gl.getProgramInfoLog(pr) + gl.getShaderInfoLog(gl.getAttachedShaders(pr)[1]));
-  gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-  const at = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
-  const u = {}; ['uC', 'uFar', 'uFar1', 'uMan', 'uBox', 'uIn', 'uSun', 'uShade', 'uLens', 'uE', 'uWide', 'uDeep', 'uDark', 'uSmoke'].forEach((n) => { u[n] = gl.getUniformLocation(pr, n); });
+  const { pr, u } = program(gl, VERT, FRAG, ['uC', 'uFar', 'uFar1', 'uMan', 'uBox', 'uIn', 'uSun', 'uShade', 'uLens', 'uE', 'uWide', 'uDeep', 'uSmoke']);
+  gl.useProgram(pr); square(gl);
   const tex = [0, 1, 2].map(() => gl.createTexture());
   ['uFar', 'uFar1', 'uMan'].forEach((n, i) => gl.uniform1i(u[n], i));
   return {
@@ -152,17 +111,17 @@ function start(sec, over) {
     const g = G, b = g.r[1], foot = Math.max(...g.r.map((c) => c[1] + c[3]));
     if (g.tall) {
       // As high as it can go with every line of every card still clear of it.
-      const R = g.W * 1.02, high = Math.min(foot - 20, Math.max(...g.words.map(([y, dx]) => y + 9 - (R - Math.sqrt(R * R - dx * dx))))), low = g.H + 4;
+      const R = g.W * 1.02, high = Math.min(foot - 20, Math.max(...g.words.map(([y, dx]) => y + 9 - (R - Math.sqrt(R * R - dx * dx))))), low = foot + 34;
       return [g.W / 2 - g.x0, low + (high - low) * t + R - g.y0, R, g.W * .66];
     }
     // On a computer it comes up out of the bottom right corner, behind the free side of the cards.
     const R = g.H * .6, cy = b[1] + b[3] / 2 + 20;
-    return [b[0] + b[2] - 80 + R - g.x0, (g.H + R + 4) * (1 - t) + cy * t - g.y0, R, 1e4];
+    return [b[0] + b[2] - 80 + R - g.x0, (foot + R + 30) * (1 - t) + cy * t - g.y0, R, 1e4];
   }
   function draw(v) {
     e = v; if (off || !ready || gl.isContextLost()) return;
     const t = 1 - e, s = sun(t);
-    gl.uniform1f(u.uE, e); gl.uniform4f(u.uSun, s[0], s[1], s[2], Math.min(1, t * 6)); gl.uniform1f(u.uWide, s[3]); gl.uniform1f(u.uDeep, G.tall ? 1 : 2.4); gl.uniform1f(u.uDark, .24); gl.uniform1f(u.uSmoke, G.smoke);
+    gl.uniform1f(u.uE, e); gl.uniform4f(u.uSun, s[0], s[1], s[2], Math.min(1, t * 6)); gl.uniform1f(u.uWide, s[3]); gl.uniform1f(u.uDeep, G.tall ? 1 : 2.4); gl.uniform1f(u.uSmoke, G.smoke);
     gl.uniform4f(u.uShade, G.shade[0], G.shade[1], e * .016 * G.S, 0);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }

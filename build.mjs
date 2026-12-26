@@ -261,10 +261,6 @@ const vars = {
   site_url: site.url, email: site.email, skool_url: site.skoolUrl, call_url: site.callUrl,
   youtube_url: site.youtubeUrl, year: String(new Date().getFullYear()),
 };
-const glassMap = (() => {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><defs><linearGradient id="x"><stop offset="0" stop-color="#000"/><stop offset=".1" stop-color="#800000"/><stop offset=".9" stop-color="#800000"/><stop offset="1" stop-color="#f00"/></linearGradient><linearGradient id="y" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset=".25" stop-color="#008000"/><stop offset=".75" stop-color="#008000"/><stop offset="1" stop-color="#0f0"/></linearGradient></defs><rect width="100" height="100" fill="url(#x)"/><rect width="100" height="100" fill="url(#y)" style="mix-blend-mode:screen"/></svg>`;
-  return 'data:image/svg+xml,' + encodeURIComponent(svg);
-})();
 
 const playIcon = '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2.5v11l9-5.5z"/></svg>';
 function videoCard(v, { lazy = true, cls = 'vcard' } = {}) {
@@ -398,7 +394,7 @@ function render(html, page) {
   const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || 'Johnny Nel';
   const description = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '';
   const v = {
-    ...vars, ...page, title, description, glass_map: glassMap,
+    ...vars, ...page, title, description,
     canonical: site.url + page.path, og_type: page.og_type || 'website', og_image: page.og_image || '/assets/og.jpg',
     cur_home: page.nav === 'home' ? ' aria-current="page"' : '',
     cur_blog: page.nav === 'blog' ? ' aria-current="page"' : '',

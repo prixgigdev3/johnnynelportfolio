@@ -14,13 +14,6 @@
 (function () {
   'use strict';
 
-  // Chromium is the one engine that renders an SVG filter inside
-  // backdrop-filter, so only it gets the bending glass edge.
-  if (navigator.userAgentData && navigator.userAgentData.brands &&
-      navigator.userAgentData.brands.some(function (b) { return /Chromium/.test(b.brand); })) {
-    document.documentElement.classList.add('bend');
-  }
-
   // On phones the heading of a held section scrolls by first, like every other
   // section's, so what is held (the photos, the chat, the wheel) gets the whole
   // screen. On a computer the heading stays beside it.
@@ -43,7 +36,9 @@
   // light section skip this.
   var nav = document.querySelector('.nav');
   var papers = document.querySelectorAll('.paper, .rd'), darks = document.querySelectorAll('.rd-band');
-  if (nav && papers.length) {
+  // The brand kit is white from top to bottom.
+  if (nav && document.querySelector('.kit-yt')) nav.querySelector('.glass').classList.add('on-light');
+  else if (nav && papers.length) {
     var pills = nav.querySelectorAll('.glass');
     var ticking = false;
     var tone = function () {

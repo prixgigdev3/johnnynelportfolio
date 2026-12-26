@@ -72,6 +72,7 @@ function stage({ length = 600, setup, resize, frame }) {
     }
     frame(p, time, ctx);
     renderer.render(scene, camera);
+    if (visible && window.glassLive) window.glassLive(canvas); // the glass tiles bend it as it passes (js/glass.js)
     if (visible || warmFrames-- > 0) requestAnimationFrame(loop);
   }
   new IntersectionObserver((es) => { const on = es[es.length - 1].isIntersecting; if (on && !visible) { visible = true; requestAnimationFrame(loop); } visible = on; }, { rootMargin: '15% 0px' }).observe(sec);

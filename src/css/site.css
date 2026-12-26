@@ -68,31 +68,20 @@ a { color: inherit; }
 .skip:focus { left: 1rem; top: 1rem; z-index: 100; background: var(--white); color: var(--ink); padding: .6rem 1rem; border-radius: 999px; }
 
 /* ------------------------------------------------------------------ glass --
-   Apple-style liquid glass. A translucent fill, a strong blur with extra
-   saturation, a bright one-pixel rim and an inner highlight. Chromium also gets
-   a refraction filter on the backdrop (the bending edge). Safari and Firefox
-   drop that second declaration and keep the plain frosted blur. */
+   One liquid glass for the whole site, the same as the three number cards
+   (Johnny, Dec 26): clear in the middle with a little smoke for the words, and a
+   rim that bends and splits what lies round it. js/glass.js draws the rim and the
+   smoke on a canvas under the words (.is-lens); this is the plain version for
+   before that, and for a browser that can't. --smoke: how dark the middle is. */
 .glass {
-  background: rgb(14 26 54 / 0.34);
-  -webkit-backdrop-filter: blur(18px) saturate(170%);
-  backdrop-filter: blur(18px) saturate(170%);
-  border: 1px solid rgb(255 255 255 / 0.22);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.38),
-    inset 0 -1px 0 rgb(255 255 255 / 0.06),
-    inset 0 0 22px rgb(255 255 255 / 0.05),
-    0 10px 30px rgb(2 6 18 / 0.28);
+  --smoke: .34; --glass-r: 26px;
+  position: relative; isolation: isolate; border: 0; border-radius: var(--glass-r);
+  background: rgb(4 12 34 / var(--smoke));
+  box-shadow: inset 0 0 0 1px rgb(190 215 255 / .24), inset 0 1.5px 1px -.5px rgb(225 238 255 / .5), 0 3px 16px rgb(0 5 18 / .36);
 }
-/* site.js adds .bend only in Chromium, the one engine that renders an SVG
-   filter inside backdrop-filter. */
-.bend .glass--bend { backdrop-filter: blur(14px) saturate(170%) url(#liquid-glass); }
-.glass-paper {
-  background: rgb(255 255 255 / 0.62);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
-  backdrop-filter: blur(16px) saturate(160%);
-  border: 1px solid rgb(255 255 255 / 0.9);
-  box-shadow: inset 0 1px 0 #fff, 0 12px 32px rgb(11 20 40 / 0.10);
-}
+.glass.is-lens { background: none; box-shadow: 0 3px 16px rgb(0 5 18 / .36); }
+.glass__rim { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+@media (min-aspect-ratio: 4/5) { .glass { --glass-r: 28px; } }
 
 /* -------------------------------------------------------------------- nav --
    One pill with the three page links, top middle, on every page and every
@@ -116,10 +105,11 @@ a { color: inherit; }
 }
 .pill--links a:hover { color: var(--white); }
 .pill--links a[aria-current="page"] { color: var(--white); background: rgb(255 255 255 / 0.14); }
-/* Over a light section (site.js adds .on-light to each pill). */
-.nav .glass { transition: background-color .3s, color .3s, border-color .3s; }
-.nav .glass.on-light { background: rgb(255 255 255 / 0.6); border-color: rgb(11 20 40 / 0.12); color: var(--paper-ink);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 10px 30px rgb(11 20 40 / 0.12); }
+/* The menu is small and words run under it, so its middle is a touch frosted. */
+.nav .glass { --smoke: .3; --glass-r: 999px; -webkit-backdrop-filter: blur(5px) saturate(135%); backdrop-filter: blur(5px) saturate(135%); transition: color .3s; }
+/* Over a light section (site.js adds .on-light). */
+.nav .glass.on-light { color: var(--paper-ink); box-shadow: 0 3px 16px rgb(11 20 40 / .14); }
+.nav .glass.on-light:not(.is-lens), .kit-yt .nav .glass:not(.is-lens) { background: rgb(255 255 255 / .6); box-shadow: inset 0 0 0 1px rgb(11 20 40 / .12), 0 3px 16px rgb(11 20 40 / .14); }
 .pill--links.on-light a { color: var(--paper-soft); }
 .pill--links.on-light a:hover { color: var(--paper-ink); }
 .pill--links.on-light a[aria-current="page"] { color: var(--paper-ink); background: rgb(11 20 40 / 0.08); }
@@ -649,7 +639,7 @@ html:not(.js-story) .print { position: static; transform: none; --W: min(14rem, 
 @media print {
   @page { margin: 14mm; }
   html, body { background: #fff !important; color: #0b1428 !important; }
-  .nav, .sc-grain, [data-sc-progress], .no-print, .close, .foot, .yt button .yt__play { display: none !important; }
+  .nav, .glass__rim, .sc-grain, [data-sc-progress], .no-print, .close, .foot, .yt button .yt__play { display: none !important; }
   .kit-hero, .ink, .ink-2, .paper { background: #fff !important; color: #0b1428 !important; }
   .kit-hero { padding-top: 0 !important; }
   .glass, .glass-paper { background: #f3f5f8 !important; backdrop-filter: none !important; box-shadow: none !important; border: 1px solid #d5dbe5 !important; }
@@ -675,8 +665,7 @@ html:not(.js-story) .print { position: static; transform: none; --W: min(14rem, 
    you scroll; each shows typing dots, then its message, then settles as read.
    The list scrolls inside the panel by --shift (set in site.js). */
 .agents { --face: 3.4rem; width: min(100%, 27rem); justify-self: start; display: flex; flex-direction: column;
-  height: min(46rem, calc(100svh - var(--nav-h) - 3rem)); border-radius: 2.4rem; padding: 1rem .9rem .9rem; position: relative; overflow: hidden;
-  background: linear-gradient(180deg, rgb(17 19 24 / .86), rgb(10 12 17 / .9)); box-shadow: 0 40px 90px -30px rgb(0 0 0 / .8), inset 0 1px 0 rgb(255 255 255 / .08); }
+  height: min(46rem, calc(100svh - var(--nav-h) - 3rem)); --smoke: .5; padding: 1rem 1rem 1rem; overflow: hidden; }
 .agents__bar { display: flex; justify-content: space-between; align-items: center; padding: 0 .2rem; }
 .agents__me, .agents__plus { width: 2.4rem; height: 2.4rem; border-radius: 50%; box-shadow: 0 0 0 1px rgb(255 255 255 / .12), 0 6px 16px rgb(0 0 0 / .4); }
 .agents__plus { position: relative; background: rgb(255 255 255 / .06); }
@@ -730,7 +719,7 @@ html:not(.js-story) .print { position: static; transform: none; --W: min(14rem, 
 .now-cards .now__grid { margin-top: 0; }
 @media (max-width: 860px) {
   .now [data-sc-stage] { display: flex; flex-direction: column; justify-content: center; padding: 3.75rem var(--gutter) max(1.5rem, calc(env(safe-area-inset-bottom) + .75rem)); }
-  .agents { --face: 3rem; justify-self: stretch; align-self: center; width: 100%; max-width: 27rem; margin: 0 auto; flex: 1 1 auto; height: auto; max-height: 40rem; min-height: 0; border-radius: 2rem; padding: .8rem .7rem .7rem; }
+  .agents { --face: 3rem; justify-self: stretch; align-self: center; width: 100%; max-width: 27rem; margin: 0 auto; flex: 1 1 auto; height: auto; max-height: 40rem; min-height: 0; padding: .9rem .85rem .85rem; }
   .agents__ring { width: 5rem; height: 5rem; }
   .agents__lead { padding-bottom: .6rem; gap: .35rem; }
   .agents__row { padding: .45rem .2rem; }
@@ -752,9 +741,7 @@ html:not(.js-story) .print { position: static; transform: none; --W: min(14rem, 
 .fly__steps { grid-column: 1; grid-row: 2; justify-self: end; width: min(100%, 30rem); list-style: none; margin: 0; padding: 0; display: grid; }
 .fly__step { grid-area: 1 / 1; --on: clamp(0, calc((.2 - max(var(--sc-p, 0) - var(--c), var(--c) - var(--sc-p, 0))) / .06), 1);
   opacity: var(--on); transform: translateY(calc((1 - var(--on)) * .9rem)); pointer-events: none;
-  padding: 1.4rem 1.5rem 1.5rem; border-radius: 1.6rem; display: flex; flex-direction: column; gap: .55rem;
-  background: linear-gradient(160deg, rgb(255 255 255 / .1), rgb(255 255 255 / .03)); box-shadow: inset 0 1px 0 rgb(255 255 255 / .14), 0 30px 60px -30px rgb(0 0 0 / .6);
-  backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); }
+  padding: 1.4rem 1.5rem 1.5rem; display: flex; flex-direction: column; gap: .55rem; }
 .fly__track[data-active="0"] .fly__step:nth-child(1), .fly__track[data-active="1"] .fly__step:nth-child(2), .fly__track[data-active="2"] .fly__step:nth-child(3) { pointer-events: auto; }
 .fly__n { font-size: var(--t-micro); letter-spacing: .14em; color: var(--amber-hi); }
 .fly__step .h3 { color: var(--white); margin: 0; }
@@ -988,16 +975,7 @@ body.home { background: transparent; }
 @keyframes proof-slide-left { from { transform: translate3d(0,0,0); } to { transform: translate3d(calc(-50% - var(--gap) / 2),0,0); } }
 @-webkit-keyframes proof-slide-right { from { -webkit-transform: translate3d(calc(-50% - var(--gap) / 2),0,0); } to { -webkit-transform: translate3d(0,0,0); } }
 @keyframes proof-slide-right { from { transform: translate3d(calc(-50% - var(--gap) / 2),0,0); } to { transform: translate3d(0,0,0); } }
-/* Card: a frosted glass plate holding a light inner card. */
-.proof__card.glass { flex: 0 0 auto; width: clamp(18rem, 26vw, 23rem); box-sizing: border-box; display: flex;
-  position: relative; overflow: hidden; padding: 0; border-radius: 1.1rem;
-  background:
-    linear-gradient(135deg, rgb(255 255 255 / .16) 0%, rgb(255 255 255 / .05) 42%, rgb(255 255 255 / .02) 60%, rgb(255 255 255 / .08) 100%);
-  border: 1px solid rgb(255 255 255 / .18);
-  box-shadow: 0 25px 25px -6px rgb(0 0 0 / .3), inset 0 1px 0 rgb(255 255 255 / .28), inset 0 -1px 0 rgb(255 255 255 / .05);
-  -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); }
-.proof__card.glass::before { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
-  background: radial-gradient(120% 60% at 0% 0%, rgb(255 255 255 / .14), transparent 55%); }
+.proof__card.glass { flex: 0 0 auto; width: clamp(18rem, 26vw, 23rem); box-sizing: border-box; display: flex; }
 .proof__inner { position: relative; flex: 1; display: flex; flex-direction: column; padding: clamp(1.3rem, 1.8vw, 1.7rem);
   background: none; color: var(--white, #fff); }
 .proof__badge { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: .55rem; margin-bottom: 1rem;
@@ -1107,17 +1085,12 @@ body.home { background: transparent; }
 .out__eyebrow { margin: 0 0 1rem; font-size: var(--t-micro); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--amber-hi); }
 .out__head .h2 { margin-inline: auto; text-wrap: balance; }
 .out__list { list-style: none; margin: 0 auto; padding: 0; max-width: 76rem; display: grid; gap: 1.125rem; }
-.out__card { position: relative; min-width: 0; display: flex; flex-direction: column; padding: .75rem; border-radius: 1.875rem; color: #fff;
-  background: linear-gradient(150deg, #2f4877, #172a50 50%, #1d3158); box-shadow: 0 18px 34px -14px rgb(2 12 40 / .5); }
-/* The bright glass edge: strongest along the top, like the other glass on the page. */
-.out__card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; padding: 1.2px;
-  background: linear-gradient(rgb(255 255 255 / .55), rgb(255 255 255 / .12) 35%, rgb(255 255 255 / .2));
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.out__card { min-width: 0; display: flex; flex-direction: column; padding: .75rem; color: #fff; --smoke: .42; }
 .out__copy { position: relative; flex: 1; display: flex; flex-direction: column; padding: 1.25rem .75rem .75rem; }
 .out__label { margin: 0; padding-right: 3.25rem; font-family: var(--sc-font-display); font-weight: 400; font-size: var(--t-h3); line-height: 1.1; letter-spacing: -.015em; }
 .out__after, .out__before { margin: 0; line-height: 1.5; }
 .out__after { margin-top: .85rem; font-size: var(--t-body); }
-.out__before { margin-top: auto; font-size: var(--t-small); line-height: 1.45; color: #9fb1d3; }
+.out__before { margin-top: auto; font-size: var(--t-small); line-height: 1.45; color: #bccbe6; }
 .out__before::before { content: ""; display: block; height: 1px; margin: 1.125rem 0 1rem; background: rgb(255 255 255 / .12); }
 .out__tag { display: block; margin-bottom: .35rem; font-size: var(--t-micro); font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
 /* The job's glass button, the same one that One becomes many switches on. The picture has room for its glow around it. */
@@ -1209,8 +1182,7 @@ body.home { background: transparent; }
    their corners meet. --hub is the radius of that round place. */
 .c3 { --hub: 4.625rem; --hot: #ff6214; }
 .c3__over { display: grid; gap: 6px; grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(54rem, 100%); margin: clamp(2rem, 5vw, 3.5rem) auto 0; }
-.c3__tile { position: relative; box-sizing: border-box; min-width: 0; min-height: 17rem; display: flex; flex-direction: column; overflow: hidden;
-  border-radius: 30px; border: 1px solid rgb(122 150 220 / .22); background: linear-gradient(#10131b, #090b10); }
+.c3__tile { box-sizing: border-box; min-width: 0; min-height: 17rem; display: flex; flex-direction: column; overflow: hidden; --smoke: .5; }
 .c3__txt { padding: 20px 22px 0; }
 .c3__tile--up { justify-content: flex-end; }
 .c3__tile--up .c3__txt { box-sizing: border-box; min-height: var(--foot, 0); padding: 0 22px 20px; }
@@ -1246,9 +1218,7 @@ body.home { background: transparent; }
   .c3__dots svg { left: 15px; top: 17px; width: calc(100% - 30px); height: calc(100% - 25px); }
 }
 .bk__ways { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); max-width: 52rem; margin: 1.5rem auto 0; }
-.bk__way { padding: clamp(1.4rem, 1rem + 1vw, 2rem); border-radius: 22px;
-  background: linear-gradient(160deg, rgb(255 255 255 / .1), rgb(255 255 255 / .03)); border: 1px solid rgb(255 255 255 / .14);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / .16), 0 30px 70px -30px rgb(0 0 0 / .8); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); }
+.bk__way { padding: clamp(1.4rem, 1rem + 1vw, 2rem); }
 .bk__way .h3 { margin: .3rem 0 .5rem; }
 .bk__way p:not(.bk__label) { color: var(--white-soft); margin: 0 0 1.2rem; }
 .bk__label { margin: 0; font-size: var(--t-micro); letter-spacing: .1em; text-transform: uppercase; color: var(--amber-hi); }
@@ -1309,15 +1279,13 @@ body.home { background: transparent; }
    3. On phones, frosted blur behind dozens of cards is what makes Safari
       stutter while scrolling (each blurred card is redrawn every frame). Over
       this page's dark, near-flat backgrounds the blur adds almost nothing you
-      can see, so phones get the same glass as a light tint with its bright
-      edge, and only the menu keeps a real blur. */
+      can see, so only the menu keeps a little. */
 html, html:focus-within { scroll-behavior: auto !important; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth iframe { pointer-events: none; }
 @media (hover: none), (pointer: coarse) {
-  .agents, .fly__node, .fly__step, .proof__card, .bk__way, .yt__play, .yt__views {
+  .fly__node, .yt__play, .yt__views {
     -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-  .proof__card, .bk__way, .fly__step { background-color: rgb(14 26 54 / .72); }
 }
 
 /* Work with me ends on one card: the community, with the classroom shown on
@@ -1330,8 +1298,8 @@ html.lenis, html.lenis body { height: auto; }
   transform: translateY(calc((1 - var(--wy, 1)) * 24px)) scale(calc(.94 + var(--wy, 1) * .06)); transform-origin: 50% 70%; }
 .bk__copy .h3 { margin: 8px 0 12px; }
 .bk__copy p:not(.bk__label) { margin: 0 0 24px; }
+.js-c3 .bk .bk__way { --smoke: .86; } /* darker in the middle, since it comes up over the tiles and their words */
 .js-c3 .bk .bk__ways { width: min(60rem, 100% - 2 * var(--gutter)); top: calc(var(--nav-h) + 1.6rem + 4rem); bottom: 16svh; align-content: safe center; } /* close under the heading, as on phones */
-.js-c3 .bk .bk__way { background: linear-gradient(#11224a, #0c1834); -webkit-backdrop-filter: none; backdrop-filter: none; } /* solid, since it comes up over the tiles */
 @media (max-width: 900px) {
   .bk .bk__way--join { grid-template-columns: 1fr; gap: 16px; padding: 16px 20px 20px; }
   /* Centred in the space under the heading. */
@@ -1427,7 +1395,7 @@ html.lenis, html.lenis body { height: auto; }
 .kit-yt main { background: var(--y-bg); }
 /* Always YouTube's light theme, whatever the phone's dark mode says */
 .kit-yt { color-scheme: light; }
-.kit-yt .nav .glass { background: rgb(255 255 255 / .82); border-color: rgb(0 0 0 / .1); color: #0f0f0f; box-shadow: 0 2px 12px rgb(0 0 0 / .08); }
+.kit-yt .nav .glass { color: #0f0f0f; }
 .kit-yt .pill--links a { color: #606060; }
 .kit-yt .pill--links a:hover, .kit-yt .pill--links a[aria-current="page"] { color: #0f0f0f; background: rgb(0 0 0 / .06); }
 .ytl { --y-pad: clamp(1rem, 3vw, 1.5rem); }
