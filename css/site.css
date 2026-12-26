@@ -1087,9 +1087,9 @@ body.home { background: transparent; }
 
 /* ============================================================== outcome ==
    "See it working": five cards, each with a small example screen on top that
-   plays the job once when it comes into view, his after words under it and his
+   plays the job as you scroll, his after words under it and his
    before words small at the bottom. Drawn in CSS and SVG, so it stays sharp and
-   weighs nothing. The finished picture is the default; .js-out + .is-on play it. */
+   weighs nothing. The finished picture is the default; js/outcome.js plays it. */
 .out__head { max-width: 52rem; margin: 0 auto clamp(2.5rem, 6vw, 4.5rem); text-align: center; }
 .out__eyebrow { margin: 0 0 1rem; font-size: var(--t-micro); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--amber-hi); }
 .out__head .h2 { margin-inline: auto; text-wrap: balance; }
@@ -1135,14 +1135,16 @@ body.home { background: transparent; }
 .see__day { display: grid; justify-items: center; gap: .3rem; }
 .see .see__day i { font-size: var(--t-micro); font-weight: 500; }
 .see__slot { position: relative; width: 100%; height: 6.6rem; border-radius: .7rem; border: 1px dashed rgb(255 255 255 / .2); background: rgb(255 255 255 / .05); }
-.see__post { position: absolute; inset: -1px; border-radius: inherit; display: grid; place-items: center; background: linear-gradient(165deg, #ffb35c, #f2740f 55%, #a53f00); box-shadow: inset 0 0 0 1px rgb(255 224 189 / .7); }
+.see__fill { position: absolute; inset: -1px; border-radius: .7rem; overflow: hidden; }
+.see__post { position: absolute; inset: 0; border-radius: inherit; display: grid; place-items: center; background: linear-gradient(165deg, #ffb35c, #f2740f 55%, #a53f00); box-shadow: inset 0 0 0 1px rgb(255 224 189 / .7); }
 .see .see__post svg { width: 1.5rem; height: 1.5rem; fill: #fff; stroke: #fff; stroke-width: 1.5; }
 .see__post::after { content: ""; position: absolute; left: 22%; right: 22%; bottom: .75rem; height: .25rem; border-radius: 1rem; background: rgb(255 255 255 / .75); }
 .see__msg { flex: none; width: 62%; height: 2.625rem; display: flex; align-items: center; padding: 0 .95rem; border-radius: 1.2rem; }
 .see__msg--in { border-bottom-left-radius: .35rem; background: rgb(255 255 255 / .11); }
 .see__msg--out { align-self: flex-end; border-bottom-right-radius: .35rem; background: linear-gradient(160deg, #3d8bff, #1458d6); }
-.see__book { flex: none; margin-top: .125rem; height: var(--h); border-radius: .8rem; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1); }
-.see__booked { height: 100%; display: flex; align-items: center; justify-content: center; gap: .4rem; padding-right: .5rem; border-radius: inherit; font-weight: 500; background: var(--amber); color: #2a1200; }
+.see__book { flex: none; overflow: hidden; margin-top: .125rem; height: var(--h); border-radius: .8rem; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1); }
+.see__booked { display: block; height: 100%; overflow: hidden; border-radius: inherit; font-weight: 500; background: var(--amber); color: #2a1200; }
+.see__booked > span { height: 100%; display: flex; align-items: center; justify-content: center; gap: .4rem; padding-right: .5rem; }
 .see__sort { flex: none; display: grid; grid-template-columns: minmax(0, 1fr) 6.25rem; gap: .5rem; height: 9rem; }
 .see__lane { display: flex; flex-direction: column; justify-content: space-between; padding: .65rem .625rem .625rem; border-radius: .8rem; background: rgb(255 255 255 / .06); white-space: nowrap; }
 .see__mails { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; }
@@ -1154,18 +1156,8 @@ body.home { background: transparent; }
 .see__mail--you > span { background: linear-gradient(165deg, #ffa84a, #f2740f 60%, #c65400); box-shadow: inset 0 1px 0 rgb(255 236 214 / .7); }
 .see .see__mail--you svg { width: 2.25rem; height: 2.25rem; stroke-width: 1.6; }
 
-/* With the script the screens wait, then play once each time they come into view. Only opacity and transform move. */
-.js-out .out__card:not(.is-on) :is(.see__on, .see__in) { opacity: 0; }
-.js-out .is-on .see__on { animation: see-on .5s cubic-bezier(.2, 1.3, .4, 1) calc(var(--d) + var(--wait, 0s)) both; }
-.js-out .is-on .see__in { animation: see-in .45s cubic-bezier(.2, .7, .2, 1) calc(var(--d) + var(--wait, 0s)) both; }
-.js-out .is-on .see__drop { animation-name: see-drop; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-.js-out .is-on :is(.see__msg--out, .see__post) { animation-name: see-up; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-.js-out .is-on .out__lit { animation-name: see-fade; animation-timing-function: ease; }
-@keyframes see-on { from { opacity: 0; transform: scale(.4); } 45% { opacity: 1; } to { opacity: 1; transform: none; } }
-@keyframes see-in { from { opacity: 0; transform: translateY(.6rem); } to { opacity: 1; transform: none; } }
-@keyframes see-up { from { opacity: 0; transform: translateY(1rem) scale(.86); } to { opacity: 1; transform: none; } }
-@keyframes see-drop { from { opacity: 0; transform: translateY(-2.4rem) scale(.8); } 40% { opacity: 1; } to { opacity: 1; transform: none; } }
-@keyframes see-fade { from { opacity: 0; } to { opacity: 1; } }
+/* js/outcome.js moves the pieces with the scroll, by opacity and transform only. */
+.is-moving [data-m], .is-moving .see__booked > span { will-change: transform, opacity; }
 
 @media (min-width: 640px) {
   .out__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1178,8 +1170,6 @@ body.home { background: transparent; }
   .out__list { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.375rem; }
   .out__card, .out__card:last-child { grid-column: span 2; display: flex; }
   .out__card:nth-child(-n+2) { grid-column: span 3; }
-  .out__card:nth-child(2), .out__card:nth-child(4) { --wait: .18s; }
-  .out__card:nth-child(5) { --wait: .36s; }
   .out__card:last-child { align-items: stretch; gap: 0; }
   .out__card:last-child .out__copy { height: auto; }
   .out__card:nth-child(n+3) .out__before { min-height: 7.45rem; } /* three lines, so the row's dividers line up */
