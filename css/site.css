@@ -1261,6 +1261,7 @@ body.home { background: transparent; }
   .c3__line svg { stroke-width: 1.6; }
   .js-c3 .c3__over { max-height: 52rem; }
 }
+@media (min-width: 600px) and (min-height: 521px) { .c3__say { font-size: var(--t-body); } }
 /* A phone on its side: one row of four, words only, no mark in the middle. */
 @media (max-height: 520px) and (min-width: 560px) {
   .js-c3 .c3__over { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); width: calc(100% - 32px); max-height: 15rem; }
