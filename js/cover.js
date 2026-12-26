@@ -43,6 +43,7 @@
     body.style.transform = 'translate3d(0,' + (e * .016 * S).toFixed(2) + 'px,0)';
     glow.style.opacity = (1 - e * .65).toFixed(3);
     bg.style.transform = 'scale(' + (1.02 + e * .05).toFixed(4) + ')';
+    window.heroGlasses = e; if (window.heroSun) window.heroSun(e);     // the sun behind the number cards rises with them (js/sunrise.js)
   }
   /* A phone reports the scroll in uneven steps; the glasses follow it with a
      touch of weight (about a twentieth of a second), which evens them out. */

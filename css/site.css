@@ -217,13 +217,21 @@ a { color: inherit; }
   text-wrap: balance;
 }
 .cover__sub { margin: 1.1rem 0 0; color: var(--white-soft); font-size: var(--t-intro); line-height: 1.45; max-width: 34em; }
+/* The three numbers: clear liquid glass with the sun coming up behind them as the
+   glasses come down (Johnny, Dec 26). js/sunrise.js draws the glass and the sun on
+   one canvas under the words (.is-lens). Without it the cards are plain dark glass. */
 .stats {
   position: absolute; right: var(--gutter); bottom: 8cqh; z-index: 2;
-  display: grid; gap: .6rem; margin: 0; padding: 0; list-style: none; width: 17rem;
+  display: grid; gap: .7rem; margin: 0; padding: 0; list-style: none; width: 18.5rem;
 }
-.stat { border-radius: 18px; padding: .8rem 1.1rem; display: flex; flex-direction: column; align-items: flex-start; gap: .3rem; }
-.stat b { font-family: var(--sc-font-display); font-weight: 400; font-size: var(--t-stat); line-height: 1; letter-spacing: -.01em; }
-.stat > span { color: var(--white-soft); font-size: var(--t-micro); line-height: 1.35; }
+.stat { border-radius: 28px; min-height: 7.2rem; padding: 1rem 1.35rem; box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: .3rem;
+  background: linear-gradient(180deg, rgb(8 18 45 / .8), rgb(4 8 23 / .88)); border: 1px solid rgb(190 215 255 / .28); box-shadow: 0 14px 30px rgb(1 4 14 / .4); }
+.is-lens .stat { background: none; border-color: transparent; box-shadow: none; }
+.stat b { font-family: var(--sc-font-display); font-weight: 400; font-size: var(--t-h2); line-height: 1; letter-spacing: -.015em; }
+.stat > span { color: #d3dbe9; font-size: var(--t-micro); line-height: 1.35; max-width: 11.25rem; }
+.stat .nb { white-space: nowrap; }
+.is-lens .stat > * { text-shadow: 0 0 10px rgb(2 8 24 / .55), 0 1px 2px rgb(2 8 24 / .5); }
+.cover__glass { position: absolute; z-index: 1; pointer-events: none; }
 
 /* Portrait screens: a closer crop, the name and headline above the head,
    the numbers along the bottom, and a longer lift up to the name. */
@@ -241,13 +249,17 @@ a { color: inherit; }
   .cover__kicker { margin: 0 0 .6rem; }
   .cover__sub { margin-inline: auto; }
   .cover__shade { height: calc(30cqh + var(--rise)); }
-  .stats { left: var(--gutter); right: var(--gutter); width: auto; bottom: 5cqh; grid-template-columns: repeat(3, 1fr); gap: .45rem; }
-  .stat { flex-direction: column; align-items: flex-start; gap: .2rem; padding: .7rem .8rem; border-radius: 16px; }
-  .stat > span { line-height: 1.3; }
+  /* As tall as the room under his chin allows. The sun fills what the words leave free. */
+  .stats { left: var(--gutter); right: var(--gutter); width: auto; bottom: 3.6cqh; grid-template-columns: repeat(3, 1fr); gap: .45rem; }
+  .stat { justify-content: flex-start; gap: .2rem; padding: .8rem .75rem .75rem .85rem; border-radius: 26px;
+    min-height: min(10.25rem, calc(.321 * var(--S) + var(--rise) - 3.6cqh - .55rem)); }
+  .stat > span { line-height: 1.3; max-width: none; }
 }
+@media (max-aspect-ratio: 4/5) and (max-height: 700px) { .stat { padding: .65rem .55rem 1.5rem .7rem; border-radius: 22px; min-height: 0; } .stat b { font-size: var(--t-stat); } }
 @media (max-aspect-ratio: 4/5) and (max-height: 740px) { .cover__sub { display: none; } }
-/* A small phone on its side: the numbers start under the menu, not behind it. */
-@media (max-width: 760px) and (max-height: 400px) { .stats { bottom: .75rem; gap: .4rem; } .stat { padding-block: .6rem; } }
+/* A low, wide screen, such as a phone on its side: the numbers start under the menu, not behind it. */
+@media (min-aspect-ratio: 4/5) and (max-height: 640px) { .stats { bottom: 1rem; gap: .5rem; width: 17.5rem; } .stat { min-height: 0; padding: .7rem 1.1rem; border-radius: 22px; } .stat b { font-size: var(--t-stat); } }
+@media (min-aspect-ratio: 4/5) and (max-height: 400px) { .stats { bottom: .75rem; gap: .4rem; } .stat { padding-block: .5rem; border-radius: 20px; } }
 @media (prefers-reduced-motion: reduce) { .cover [data-sc-stage] { --e: 0; } .lens { opacity: 0; } }
 
 /* -------------------------------------------------------- shared sections -- */
@@ -1303,9 +1315,9 @@ html, html:focus-within { scroll-behavior: auto !important; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth iframe { pointer-events: none; }
 @media (hover: none), (pointer: coarse) {
-  .stat, .agents, .fly__node, .fly__step, .proof__card, .bk__way, .yt__play, .yt__views {
+  .agents, .fly__node, .fly__step, .proof__card, .bk__way, .yt__play, .yt__views {
     -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-  .proof__card, .bk__way, .fly__step, .stat { background-color: rgb(14 26 54 / .72); }
+  .proof__card, .bk__way, .fly__step { background-color: rgb(14 26 54 / .72); }
 }
 
 /* Work with me ends on one card: the community, with the classroom shown on
