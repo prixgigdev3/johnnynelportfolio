@@ -1,0 +1,8 @@
+<!doctype html><html><head><title>Phone sizes</title><style>body{margin:0;background:#888;display:flex;gap:10px;padding:10px}iframe{border:0;flex:none;background:#fff}</style></head><body><script>
+const V='liquid1',S=[[402,700,.2],[402,700,.8],[402,840,.8],[375,553,.8]];
+fetch('../../index.html?t='+Date.now()).then(r=>r.text()).then(h=>{h=h.replace('<head>','<head><base href="'+new URL('../../',location.href)+'">');
+S.forEach(([w,H,p])=>{const f=document.createElement('iframe');f.width=w;f.height=H;f.srcdoc=h;document.body.append(f);
+f.onload=()=>{let n=0;const go=()=>{const d=f.contentDocument,e=d.querySelector('#help');if(!e)return;const r=e.getBoundingClientRect(),y=f.contentWindow.scrollY+r.top,span=e.offsetHeight-H;
+f.contentWindow.scrollTo({top:y+(span>40?span*p:0),behavior:'instant'});if(n++<12)setTimeout(go,500);else f.dataset.ok=getComputedStyle(e).getPropertyValue('--sc-p')+' '+d.documentElement.scrollWidth}
+;setTimeout(go,1200)}})});
+</script></body></html>
