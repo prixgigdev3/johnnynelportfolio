@@ -36,9 +36,10 @@ void main() {
   float a = uPx * .8, in_ = smoothstep(a, -a, d), fr = front(p); vec4 me = man(p, 0.); float solid = me.a; me *= air(p.y);
   // his back, with the ribbon's shadow and the light it focuses
   float sv = (p.y - 34. - rib(p.x - 12.).x) / len, gone = smoothstep(uTip + 30., uTip - 60., p.x);
-  float sh = (1. - smoothstep(-w * .5, w + 34., abs(sv))) * .55 * gone; vec4 back = me; back.rgb *= 1. - sh * (1. - fr);
-  float gs = smoothstep(540., 720., p.x), pg = sh * mix(.45, .10, gs); back = vec4(back.rgb, back.a + (1. - back.a) * pg);
-  float ca = exp(-pow((sv - w * .80) / 20., 2.)) * gone * .10 * (1. - gs); back.rgb += vec3(.6, .8, 1.) * ca; back.a += (1. - back.a) * ca * .7;
+  float sh = (1. - smoothstep(-w * .5, w + 34., abs(sv))) * .55 * gone, gs = smoothstep(540., 720., p.x), pg = sh * mix(.45, .10, gs);
+  float ca = exp(-pow((sv - w * .80) / 20., 2.)) * gone * .10 * (1. - gs);
+  vec4 veil = vec4(vec3(.6, .8, 1.) * ca, 1. - (1. - pg) * (1. - ca * .7));   // the same two on the page round him
+  vec4 back = vec4(me.rgb * (1. - sh * (1. - fr)) + veil.rgb, me.a + (1. - me.a) * veil.a);
   vec4 res = back;
   if (in_ > 0.) {
     float k = s * s, z = sqrt(max(1. - k * .985, .0));             // round cross-section
@@ -64,8 +65,8 @@ void main() {
     float la = clamp(max(add.r, max(add.g, add.b)), 0., 1.); vec4 g = vec4(body * (1. - la * .5) + min(add, 1.), ba + (1. - ba) * max(la, .10 + dark * .5));
     // his arms stand in front and throw a little shade on it
     float shade = man(p + vec2(-16., -26.), 5.).a * gs * .55; g.rgb *= 1. - shade;
-    res = mix(back, g, in_ * (1. - fr)); vec4 beh = mix(back * 0. + vec4(0., 0., 0., pg), g, in_); res = mix(res, me + beh * (1. - solid), fr);
-  } else if (fr > 0.) res = mix(back, me + vec4(0., 0., 0., pg) * (1. - solid), fr);
+    res = mix(mix(back, g, in_), me + mix(veil, g, in_) * (1. - solid), fr);
+  } else res = mix(back, me + veil * (1. - solid), fr);
   float ends = smoothstep(-900., -520., p.x) * smoothstep(1800., 1420., p.x); o = mix(vec4(me.rgb, me.a), res, ends);
 }
 `;
@@ -137,7 +138,7 @@ function start(help) {
     if (done) return; slow += ms; if (++n < 40) return; const avg = slow / n; slow = n = 0;
     if (before && avg > before * .85 && avg < 45) { step = held; done = true; return size(); }
     if (avg > 50 && step === SHARP.length - 1) return quit();
-    if (avg > 26 && step < SHARP.length - 1) { held = step; before = avg; const own = Math.min(SHARP[step], window.devicePixelRatio || 1); while (step < SHARP.length - 1 && SHARP[step] >= own) step++; size(); } else before = 0;
+    if (avg > 26 && step < SHARP.length - 1) { held = step; before = avg; const own = Math.min(SHARP[step], window.devicePixelRatio || 1); while (step < SHARP.length - 1 && SHARP[step] >= own) step++; if (avg > 42 && step < SHARP.length - 1) step++; size(); } else before = 0;
   }
   function tick(now) {
     raf = 0; if (!seen || !draw) return; const ms = Math.min(now - last || 16, 100), dt = ms / 1000; last = now;
