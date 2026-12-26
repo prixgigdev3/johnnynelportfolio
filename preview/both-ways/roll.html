@@ -1,8 +1,0 @@
-<!doctype html><html><head><title>Phone sizes</title><style>body{margin:0;background:#888;display:flex;gap:10px;padding:10px}iframe{border:0;flex:none;background:#fff}</style></head><body><script>
-const S=location.hash==='#b'?[[375,553,.4],[402,840,1],[1440,860,.42],[1440,860,1]]:[[402,700,-.25],[402,700,.1],[402,700,.45],[402,700,1]];
-fetch('../../index.html?t='+Date.now()).then(r=>r.text()).then(h=>{h=h.replace('<head>','<head><base href="'+new URL('../../',location.href)+'">');
-S.forEach(([w,H,p])=>{const f=document.createElement('iframe');f.width=w;f.height=H;f.srcdoc=h;document.body.append(f);
-f.onload=()=>{let n=0;const go=()=>{const d=f.contentDocument,e=d.querySelector('#big-difference');if(!e)return;const r=e.getBoundingClientRect(),y=f.contentWindow.scrollY+r.top,span=e.offsetHeight-H;
-f.contentWindow.scrollTo({top:y+span*p,behavior:'instant'});if(n++<12)setTimeout(go,500)}
-;setTimeout(go,1200)}})});
-</script></body></html>
