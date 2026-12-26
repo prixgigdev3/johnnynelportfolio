@@ -1329,6 +1329,12 @@ html.lenis, html.lenis body { height: auto; }
   .js-c3 .bk .bk__copy p:not(.bk__label) { margin-bottom: 16px; }
   .bk__copy .button { width: 100%; }
 }
+/* A phone on its side: picture left, words right, so the button stays on screen. */
+@media (max-height: 520px) and (min-width: 560px) {
+  .js-c3 .bk .bk__ways { top: calc(var(--nav-h) + 1.6rem + 3rem); bottom: 12px; }
+  .js-c3 .bk .bk__way--join { grid-template-columns: .8fr 1.2fr; gap: 24px; padding: 16px 24px; }
+  .js-c3 .bk__shot { max-height: none; }
+}
 
 /* ================================================================ close ==
    The footer, modelled on Samsoe's: a near-black panel with rounded top
