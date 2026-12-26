@@ -123,7 +123,7 @@ export function makeWays({ THREE, renderer, tw, lap, tex, shadows = 1024 }) {
       if (!m.userData.done) { m.userData.done = true;
         const o2 = { name: id, keyed, wear: { enamel: .10, nickel: .05, alu: .02, pad: .02, keytop: .1, bezel: 0, screen: 0 }[n] ?? .16 };
         if (n === 'keytop') o2.extra = { glow: 'totalEmissiveRadiance += diffuseColor.rgb * vec3(1., .42, .08) * vKey * 1.6;' };
-        if (SPILL[n] && who === 'lap') { o2.uniforms = { uOn: scr.uOn }; o2.extra = { head: 'uniform float uOn;', glow: `totalEmissiveRadiance += vec3(.10, .26, .82) * uOn * ${SPILL[n]} * exp(-1.15 * (vAt.z + 1.05)) * smoothstep(1.75, .9, abs(vAt.x)) * smoothstep(.0, .13, vAt.y) * vShade;` }; }
+        if (SPILL[n] && who === 'lap') { o2.uniforms = { uOn: scr.uOn }; o2.extra = { head: 'uniform float uOn;', glow: `totalEmissiveRadiance += vec3(.10, .26, .82) * uOn * ${SPILL[n]} * exp(-1.15 * (vAt.z + 1.05)) * (1. - smoothstep(.9, 1.75, abs(vAt.x))) * smoothstep(.0, .13, vAt.y) * vShade;` }; }
         if (n === 'screen') { o2.uniforms = scr; o2.extra = { head: '#define GX 1.\n' + SHOW, glow: `vec3 px = show(vS); vec2 q = abs(vS - uLens.xy) - vec2(uLens.z * .5 - 20., 1.); float ld = length(max(q - vec2(0., 0.), 0.)) - 21.; px *= 1. - .5 * uLens.w * (1. - smoothstep(-6., 16., ld - 4.)); totalEmissiveRadiance += px * uOn;` }; }
         surface(m, who, o2);
         if (n === 'screen') { const f = m.onBeforeCompile; m.onBeforeCompile = (s) => { f(s); s.vertexShader = s.vertexShader.replace('varying float vShade;', 'varying float vShade; attribute vec2 uv; varying vec2 vS;'.replace('attribute vec2 uv; ', '')).replace('vShade = shade;', 'vShade = shade; vS = uv * vec2(336., 210.);'); }; }
@@ -228,7 +228,7 @@ export function makeWays({ THREE, renderer, tw, lap, tex, shadows = 1024 }) {
   // Each stop: page place, camera round, camera up, what it looks at (x, y, z), width and height that must fit.
   const STOPS = [
     [-.35, -52, 27, 0, .92, R1, 5.1, 3.6],
-    [0, -30, 25, 0, 1.05, R1, 4.5, 3.1],
+    [0, -30, 25, -.05, 1.05, R1, 4.8, 3.15],
     [.10, -20, 24, 0, 1.08, R1, 4.25, 3.0],
     [.20, 2, 26, 0, .85, .45, 5.9, 3.4],
     [.31, 27, 25, 0, 1.02, R2 - .2, 4.0, 2.95],
@@ -236,7 +236,7 @@ export function makeWays({ THREE, renderer, tw, lap, tex, shadows = 1024 }) {
     [.66, -9, 18, .0, 1.34, R2 - 1.1, 3.22, 2.4],
     [.74, -13, 18, .0, 1.34, R2 - 1.1, 3.22, 2.4],
     [.90, 6, 18, .0, 1.34, R2 - 1.1, 3.22, 2.4],
-    [1, 20, 22, 0, 1.06, R2 - .3, 3.95, 2.9]];
+    [1, 20, 22, 0, 1.06, R2 - .3, 4.05, 2.9]];
   const box = { x: 0, y: 0, w: 1, h: 1, W: 1, H: 1 };
   function layout(W, H, rect) { Object.assign(box, { W, H }, rect); camera.aspect = W / H; }
   // The canvas is .way plus a margin all round (the same shares as .way__gl in site.css).
