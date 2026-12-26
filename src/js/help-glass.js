@@ -6,12 +6,12 @@
    WebGL 2, reduced motion, data saver) the still picture of the same scene,
    made from this same shader, stays. Units: pixels of the photo, 900 x 1792. */
 export const GLSL = `#version 300 es
-precision highp float; in vec2 vP; out vec4 o; uniform sampler2D uMan; uniform float uPx, uTip, uFlow; uniform vec2 uN[20];
-const float X0 = -950., DX = 150.;
+precision highp float; in vec2 vP; out vec4 o; uniform sampler2D uMan; uniform float uPx, uTip, uFlow; uniform vec2 uN[36];
+const float X0 = -2150., DX = 150.;
 vec4 man(vec2 p, float lod) { vec2 u = p / vec2(900., 1120.); return u.x < 0. || u.x > 1. || u.y < 0. || u.y > 1. ? vec4(0.) : textureLod(uMan, u, lod); }
-// The ribbon's middle line and half width at x: a smooth curve through the 20 points the page moves. xy = value, zw = slope.
+// The ribbon's middle line and half width at x: a smooth curve through the 36 points the page moves. xy = value, zw = slope.
 vec4 rib(float x) {
-  float u = clamp((x - X0) / DX, 1., 17.999), i = floor(u), f = u - i; int k = int(i);
+  float u = clamp((x - X0) / DX, 1., 33.999), i = floor(u), f = u - i; int k = int(i);
   vec2 a = uN[k - 1], b = uN[k], c = uN[k + 1], d = uN[k + 2]; float g = 1. - f, f2 = f * f, f3 = f2 * f;
   return vec4((a * g * g * g + b * (3. * f3 - 6. * f2 + 4.) + c * (3. * (f + f2 - f3) + 1.) + d * f3) / 6., (-a * g * g + b * (3. * f2 - 4. * f) + c * (1. + 2. * f - 3. * f2) + d * f2) * .5 / DX);
 }
@@ -67,7 +67,7 @@ void main() {
     float shade = man(p + vec2(-16., -26.), 5.).a * gs * .55; g.rgb *= 1. - shade;
     res = mix(mix(back, g, in_), me + mix(veil, g, in_) * (1. - solid), fr);
   } else res = mix(back, me + veil * (1. - solid), fr);
-  float ends = smoothstep(-900., -520., p.x) * smoothstep(1800., 1420., p.x); o = mix(vec4(me.rgb, me.a), res, ends);
+  float ends = smoothstep(-1990., -1600., p.x) * smoothstep(2890., 2500., p.x); o = mix(vec4(me.rgb, me.a), res, ends);
 }
 `;
 export const VERT = `#version 300 es
@@ -75,26 +75,26 @@ in vec2 a; out vec2 vP; uniform vec4 uR;
 void main() { vP = uR.xy + vec2(a.x * .5 + .5, .5 - a.y * .5) * uR.zw; gl_Position = vec4(a, 0., 1.); }`;
 
 // The ribbon at rest: x, height of its middle line, half its width (wider where it is nearer).
-const K = [[-950, 560, 120], [-700, 500, 128], [-450, 520, 130], [-200, 610, 126], [0, 690, 120], [180, 716, 112], [320, 690, 104], [460, 652, 96], [612, 628, 82], [720, 572, 68], [800, 498, 58], [920, 412, 60], [1060, 352, 68], [1250, 322, 74], [1500, 362, 76], [1900, 430, 76]];
+const K = [[-2150, 590, 104], [-1750, 520, 112], [-1300, 612, 122], [-1050, 596, 122], [-700, 500, 128], [-450, 520, 130], [-200, 610, 126], [0, 690, 120], [180, 716, 112], [320, 690, 104], [460, 652, 96], [612, 628, 82], [720, 572, 68], [800, 498, 58], [920, 412, 60], [1060, 352, 68], [1250, 322, 74], [1500, 362, 76], [1880, 470, 80], [2250, 520, 84], [2700, 440, 88], [3100, 470, 88]];
 function rest(x, j) {
   let i = 0; while (i < K.length - 2 && x > K[i + 1][0]) i++;
   const a = K[Math.max(i - 1, 0)], b = K[i], c = K[i + 1], d = K[Math.min(i + 2, K.length - 1)], h = c[0] - b[0], f = Math.max(0, Math.min(1, (x - b[0]) / h));
   const m = (c[j] - a[j]) / (c[0] - a[0]) * h, n = (d[j] - b[j]) / (d[0] - b[0]) * h, f2 = f * f, f3 = f2 * f;
   return b[j] * (2 * f3 - 3 * f2 + 1) + m * (f3 - 2 * f2 + f) + c[j] * (3 * f2 - 2 * f3) + n * (f3 - f2);
 }
-const BASE = Array.from({ length: 20 }, (_, i) => [rest(-950 + 150 * i, 1), rest(-950 + 150 * i, 2)]);
-// The 20 points now. flow = how far the swells have travelled, stir = how much scrolling has stirred it (0-1)
+const BASE = Array.from({ length: 36 }, (_, i) => [rest(-2150 + 150 * i, 1), rest(-2150 + 150 * i, 2)]);
+// The 36 points now. flow = how far the swells have travelled, stir = how much scrolling has stirred it (0-1)
 export function points(flow, stir, out) {
-  for (let i = 0; i < 20; i++) {
-    const x = -950 + 150 * i, calm = 1 - .72 * Math.exp(-Math.pow((x - 640) / 190, 2)), s = 9 + 20 * stir; // steadier where it tucks behind the arm
+  for (let i = 0; i < 36; i++) {
+    const x = -2150 + 150 * i, calm = 1 - .72 * Math.exp(-Math.pow((x - 640) / 190, 2)), s = 9 + 20 * stir; // steadier where it tucks behind the arm
     out[i * 2] = BASE[i][0] + calm * s * (Math.sin(x / 210 - flow * .8) + .45 * Math.sin(x / 97 - flow * 1.3 + 1));
     out[i * 2 + 1] = BASE[i][1] * (1 + calm * (.05 + .07 * stir) * Math.sin(x / 160 - flow * 1.05 + 2));
   }
   return out;
 }
-// How far the tip has come, from the section's progress.
-export const tip = (p) => { const u = Math.max(0, Math.min(1, (p - .06) / .5)); return -900 + 3300 * u * u * (3 - 2 * u); };
-export const BOX = { y: -10, h: 1010, min: -950, max: 1850 };
+// How far the tip has come, from the section's progress: from off one side of the screen to off the other.
+export const tip = (p, x = -450, wide = 1800) => { const u = Math.max(0, Math.min(1, (p - .06) / .5)); const a = Math.min(-900, x - 200), b = Math.max(2400, x + wide + 200); return a + (b - a) * u * u * (3 - 2 * u); };
+export const BOX = { y: -10, h: 1010, min: -2000, max: 2900 };
 
 export function glass(gl, picture) {
   const make = (kind, src) => { const s = gl.createShader(kind); gl.shaderSource(s, src); gl.compileShader(s); return s; };
@@ -108,7 +108,7 @@ export function glass(gl, picture) {
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
   const u = {}; ['uR', 'uPx', 'uN', 'uTip', 'uFlow'].forEach((n) => { u[n] = gl.getUniformLocation(pr, n); });
-  const pts = new Float32Array(40);
+  const pts = new Float32Array(72);
   return (w, h, x, wide, flow, stir, front) => {
     gl.viewport(0, 0, w, h); gl.uniform4f(u.uR, x, BOX.y, wide, BOX.h); gl.uniform1f(u.uPx, wide / w);
     gl.uniform2fv(u.uN, points(flow, stir, pts)); gl.uniform1f(u.uTip, front); gl.uniform1f(u.uFlow, flow);
@@ -144,7 +144,7 @@ function start(help) {
     raf = 0; if (!seen || !draw) return; const ms = Math.min(now - last || 16, 100), dt = ms / 1000; last = now;
     const to = progress(), was = p; p += (to - p) * (1 - Math.exp(-dt * 9));
     stir += (Math.min(1, Math.abs(p - was) / dt * 1.6) - stir) * (1 - Math.exp(-dt * (Math.abs(p - was) / dt * 1.6 > stir ? 7 : 1.5)));
-    flow += dt * (.42 + 2.2 * stir); draw(w, h, x, wide, flow, stir, tip(p)); if (ms < 100) judge(ms); if (draw) raf = requestAnimationFrame(tick);
+    flow += dt * (.42 + 2.2 * stir); draw(w, h, x, wide, flow, stir, tip(p, x, wide)); if (ms < 100) judge(ms); if (draw) raf = requestAnimationFrame(tick);
   }
   const wake = () => { if (seen && draw && !raf && !document.hidden) { last = 0; slow = n = 0; raf = requestAnimationFrame(tick); } };
   const io = new IntersectionObserver((e) => { seen = e[e.length - 1].isIntersecting; if (seen) wake(); });
@@ -152,7 +152,7 @@ function start(help) {
   document.addEventListener('visibilitychange', wake); window.addEventListener('resize', () => { if (draw) size(); });
   img.decode().then(() => {
     draw = glass(gl, (g) => { g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, img); });
-    p = progress(); size(); draw(w, h, x, wide, flow, 0, tip(p)); man.appendChild(c); man.classList.add('is-gl'); io.observe(stage);
+    p = progress(); size(); draw(w, h, x, wide, flow, 0, tip(p, x, wide)); man.appendChild(c); man.classList.add('is-gl'); io.observe(stage);
   }).catch(() => { draw = null; c.remove(); });
 }
 if (typeof document !== 'undefined') {
