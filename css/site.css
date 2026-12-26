@@ -960,7 +960,7 @@ body.home { background: transparent; }
    jumps. Edges fade out with a mask; hovering a row pauses it. */
 .proof { overflow: clip; }
 .proof__head { text-align: center; margin-bottom: clamp(2rem, 5vh, 3.5rem); }
-.proof__head .h2 { margin-inline: auto; max-width: 14ch; text-wrap: balance; }
+.proof__head .h2 { margin-inline: auto; max-width: 20ch; text-wrap: balance; }
 .proof__row { --gap: clamp(1rem, 1.6vw, 1.6rem); --fade: clamp(3.5rem, 18vw, 18rem); position: relative; overflow: hidden;
   padding-block: calc(var(--gap) * .9) calc(var(--gap) * 1.6);
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
@@ -1240,6 +1240,7 @@ html.lenis, html.lenis body { height: auto; }
   .js-c3 .bk .bk__ways { top: calc(var(--nav-h) + 1.6rem + 3rem); bottom: 4.75rem; align-content: safe center; }
   .bk__shot { width: 100%; margin: 0 auto; }
   .bk__copy .h3 { margin: 4px 0 8px; }
+  .js-c3 .bk__shot { width: auto; max-width: 100%; max-height: 24svh; }
   .js-c3 .bk .bk__copy p:not(.bk__label) { margin-bottom: 16px; }
   .bk__copy .button { width: 100%; }
 }
@@ -1334,7 +1335,7 @@ html.lenis, html.lenis body { height: auto; }
 .ytl-profile { position: relative; display: flex; align-items: center; gap: 1rem; padding: 0 clamp(0rem, 3vw, 2.5rem); }
 .ytl-avatar { flex: none; width: 10rem; height: 10rem; border-radius: 50%; object-fit: cover; }
 .ytl-info { min-width: 0; }
-.ytl-name { margin: 0; font-family: "Roboto Condensed", "Roboto", Arial, sans-serif; font-weight: 700; font-size: var(--t-h1); line-height: 1.12; letter-spacing: -.01em; color: var(--y-text); }
+.ytl-name { margin: 0; font-family: "Roboto Condensed", "Roboto", Arial, sans-serif; font-weight: 700; font-size: var(--t-h1); line-height: 1.12; letter-spacing: -.01em; color: var(--y-text); text-wrap: balance; }
 .ytl-handle { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .15rem .75rem; font-size: var(--t-small); line-height: 1.43; color: var(--y-text); }
 .ytl-handle b { font-weight: 500; }
 .ytl-handle span { display: inline-flex; align-items: center; gap: .25rem; }
@@ -1373,7 +1374,7 @@ html.lenis, html.lenis body { height: auto; }
 .ytl-featured__lead { margin: 1.1rem 0 0; font-size: var(--t-body); line-height: 1.5; color: var(--y-text); }
 
 /* Shelves */
-.ytl-shelf-wrap { padding: 2rem clamp(0rem, 3vw, 2.5rem) 0; }
+.ytl-shelf-wrap { padding: 3.5rem clamp(0rem, 3vw, 2.5rem) 0; }
 .ytl-shelf-wrap + .ytl-shelf-wrap { border-top: 0; }
 .ytl-h { margin: 0; font-family: "Roboto Condensed", "Roboto", Arial, sans-serif; font-size: var(--t-h2); font-weight: 700; line-height: 1.1; color: var(--y-text); letter-spacing: -.01em; text-wrap: balance; }
 .ytl-sub, .ytl .lede { margin: .75rem 0 0; max-width: 48rem; font-size: var(--t-intro); line-height: 1.45; color: var(--y-soft); }
@@ -1452,7 +1453,7 @@ html.lenis, html.lenis body { height: auto; }
   .ytl-btn--pdf { display: none; }
   .ytl-tabs { padding: 0; gap: 1.6rem; }
   .ytl-featured { grid-template-columns: 1fr; gap: .75rem; padding: 1rem 0 0; }
-  .ytl-shelf-wrap { padding: 1.75rem 0 0; }
+  .ytl-shelf-wrap { padding: 2.5rem 0 0; }
   .ytl-card { flex-basis: 13.125rem; }
   .brand-tile { width: 8.5rem; height: 4.25rem; }
   .brand-track { --gap: 2.25rem; }
