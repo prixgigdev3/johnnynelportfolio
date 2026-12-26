@@ -13,9 +13,9 @@
 
 <main id="main">
 
-  <!-- COVER: one pinned act. The glasses lift off as the reader scrolls and
-       settle back on the way up. Everything is driven by --sc-p in site.css. -->
-  <section class="cover" data-sc-act="pin" data-sc-span="2.2" data-tone="#050b1a #0b4f9c" aria-label="Johnny Nel">
+  <!-- COVER: one pinned act. The glasses start up on the name and settle onto the
+       face as the reader scrolls (js/cover.js; the still state is in site.css). -->
+  <section class="cover" data-sc-act="pin" data-sc-own data-sc-span="2.2" data-tone="#050b1a #0b4f9c" aria-label="Johnny Nel">
     <div data-sc-stage>
       <div class="cover__art">
       <picture>
@@ -28,9 +28,8 @@
       <p class="cover__name" aria-hidden="true">Johnny Nel</p>
       <div class="plate plate--front">
         <picture><source media="(max-aspect-ratio: 4/5)" srcset="/assets/hero/face-m.webp"><source type="image/avif" srcset="/assets/hero/face.avif"><img class="cover__face" src="/assets/hero/face.webp" alt="Portrait of Johnny Nel in a black turtleneck against a blue backdrop" width="1600" height="1600" fetchpriority="high"></picture>
-        <div class="lens" aria-hidden="true">
-          <div class="lens__undo"><div class="lens__stage"><p class="cover__name">Johnny Nel</p></div></div>
-        </div>
+        <div class="lens" aria-hidden="true"><p class="cover__name">Johnny Nel</p></div>
+        <picture><source media="(max-width: 540px)" srcset="/assets/hero/glasses-shadow-m.webp"><img class="cover__shadow" src="/assets/hero/glasses-shadow.webp" alt="" width="320" height="320"></picture>
         <picture><source media="(max-aspect-ratio: 4/5)" srcset="/assets/hero/glasses-m.webp"><img class="cover__glasses" src="/assets/hero/glasses.webp" alt="" width="1600" height="1600"></picture>
       </div>
       <div class="cover__shade" aria-hidden="true"></div>

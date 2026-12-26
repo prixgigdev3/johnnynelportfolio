@@ -339,6 +339,7 @@
         el: el,
         device: device,
         pinned: pinned,
+        own: el.hasAttribute('data-sc-own'),
         span: parseFloat(el.getAttribute('data-sc-span')) || (pinned ? 1.5 : 0),
         dwell: parseFloat(el.getAttribute('data-sc-dwell')) || 0,
         clipTravel: pinned && el.getAttribute('data-sc-clip-map') === 'travel',
@@ -886,7 +887,8 @@
         // Local change (Dec 25): write only when the value moved. Every element in
         // the act reads --sc-p, so an unchanged write still restyles them all.
         var ps = a.p.toFixed(4);
-        if (ps !== a.ps) { a.ps = ps; a.el.style.setProperty('--sc-p', ps); }
+        // (Dec 26) An act marked data-sc-own moves its own layers and never needs it.
+        if (ps !== a.ps) { a.ps = ps; if (!a.own) a.el.style.setProperty('--sc-p', ps); }
 
         // Fetch earlier than we drive. A 1080p clip is megabytes, and a reader
         // who scrolls briskly will otherwise arrive at a stage that is still
