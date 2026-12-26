@@ -54,7 +54,7 @@ function stage({ length = 600, setup, resize, frame }) {
     target = read();
     shown += (target - shown) * 0.2;
     const p = ctx.p = shown, time = (now - t0) / 1000;
-    const gone = seg(p, .03, .1), wy = ease(seg(p, .78, .88));
+    const gone = seg(p, .05, .12), wy = ease(seg(p, .78, .88));
     if (gone !== was.gone) {
       was.gone = gone; lede.style.opacity = 1 - gone; lede.style.transform = `translateY(${-12 * gone}px)`;
       // Hidden, not only see-through: Safari left a faint ghost of the words behind.
@@ -132,7 +132,12 @@ stage({ length: 640, setup(ctx) {
   const disc = new THREE.Mesh(new THREE.CircleGeometry(2.1, 96), new THREE.MeshPhysicalMaterial({ color: 0x0a1a3a, roughness: 0.25, metalness: 0.3, transparent: true, opacity: 0.55 }));
   disc.position.z = -0.6; logo.add(disc);
   const cards = Array.from(ctx.sec.querySelectorAll('.c3__card'));
-  ctx.k = { logo, petals, disc, cards, row: [], last: [] };
+  // The words under the heading are long (Johnny's invitation, Dec 26), so the mark
+  // waits in the room below them and rises to its place as they fade.
+  const words = ctx.sec.querySelector('.c3__head .lede'), head = ctx.sec.querySelector('.c3__head');
+  const k = ctx.k = { logo, petals, disc, cards, row: [], last: [], foot: 0 };
+  const foot = () => { k.foot = head.offsetTop + words.offsetTop + words.offsetHeight; };
+  foot(); if (window.ResizeObserver) new ResizeObserver(foot).observe(words);
 }, resize(ctx) {
   // Phones: the cards sit at the foot of the screen, clear of the menu, and the
   // mark opens in the space between the heading and the cards, at a size that fits.
@@ -159,8 +164,11 @@ stage({ length: 640, setup(ctx) {
   const midY = sm ? (.5 - (row[0] + ctx.k.head) / 2 / ctx.h) * visH : -.25;
   const openS = sm ? Math.min(.72, room / (1.95 * ctx.h / visH)) : 1;
   const baseY = midY * pulled - (1 - into) * .6 - .15 * (1 - (sm ? pulled : away));
-  logo.position.y = lerp(baseY, sm ? baseY + .8 : settleY, away);
-  logo.scale.setScalar(lerp(.55, 1, into) * (sm ? lerp(1, openS, pulled) * lerp(1, .6, away) : lerp(1, .42, away)));
+  const wait = 1 - ease(seg(p, .08, .19)), pad = 22, half = .74 * ctx.h / visH; // half: the mark's own half height at its first size, in px
+  const free = Math.max(0, ctx.h - pad - ctx.k.foot - pad), fits = Math.max(.3, Math.min(1, free / (2 * half)));
+  const below = (.5 - (ctx.k.foot + pad + Math.max(free, 0) / 2) / ctx.h) * visH, own = lerp(baseY, sm ? baseY + .8 : settleY, away);
+  logo.position.y = lerp(own, Math.min(own, below), wait);
+  logo.scale.setScalar(lerp(1, fits, wait) * lerp(.55, 1, into) * (sm ? lerp(1, openS, pulled) * lerp(1, .6, away) : lerp(1, .42, away)));
   logo.rotation.set(lerp(.9, 0, into) + Math.sin(time * .5) * .05 * (1 - away), lerp(-2.2, 0, into) + open * Math.sin(time * .4) * .25 + away * Math.sin(time * .6) * .12, lerp(.6, 0, into));
   const d = open * (sm ? .75 : .85);
   petals.forEach(({ m }, i) => {
