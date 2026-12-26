@@ -53,6 +53,7 @@ function stage({ length = 600, setup, resize, frame }) {
   function loop(now) {
     target = read();
     shown += (target - shown) * 0.2;
+    if (Math.abs(target - shown) < .0003) shown = target; // arrive, so nothing is redrawn once the scroll has stopped
     const p = ctx.p = shown, time = (now - t0) / 1000;
     const gone = seg(p, .05, .12), wy = ease(seg(p, .78, .88));
     if (gone !== was.gone) {
