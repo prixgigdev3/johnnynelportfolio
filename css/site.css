@@ -1181,8 +1181,8 @@ body.home { background: transparent; }
    Default (no WebGL or reduced motion): heading, the four tiles with their
    pictures finished, and the community card. With js/wm-logo.js (html.js-c3)
    the stage pins and a three.js Scale Autonomously mark turns, opens in the
-   middle of the four tiles while their pictures play with the scroll, closes
-   again and hands over to the community card. */
+   middle of the four tiles while their pictures play with the scroll, and leaves
+   with them as the community card comes in. */
 .bk { position: relative; padding-block: clamp(5rem, 3rem + 8vw, 10rem);
   /* Fades in over the ground, so the blue section above never ends on a line. */
   background: radial-gradient(60% 50% at 50% 55%, #0b2a5c 0%, transparent 70%), linear-gradient(to bottom, transparent, var(--ink) 45svh); }
@@ -1317,7 +1317,7 @@ html.lenis, html.lenis body { height: auto; }
   transform: translateY(calc((1 - var(--wy, 1)) * 24px)) scale(calc(.94 + var(--wy, 1) * .06)); transform-origin: 50% 70%; }
 .bk__copy .h3 { margin: 8px 0 12px; }
 .bk__copy p:not(.bk__label) { margin: 0 0 24px; }
-.js-c3 .bk .bk__ways { width: min(60rem, 100% - 2 * var(--gutter)); }
+.js-c3 .bk .bk__ways { width: min(60rem, 100% - 2 * var(--gutter)); top: calc(var(--nav-h) + 1.6rem + 4rem); bottom: 1.5rem; align-content: safe center; } /* centred under the heading, as on phones */
 @media (max-width: 900px) {
   .bk .bk__way--join { grid-template-columns: 1fr; gap: 16px; padding: 16px 20px 20px; }
   /* Centred in the space between the heading and the menu. */
