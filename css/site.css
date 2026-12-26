@@ -1760,10 +1760,17 @@ a.pill::after { top: 50%; bottom: auto; height: max(100%, 44px); transform: tran
 }
 @media (prefers-reduced-motion: reduce) { .turn__lines .turn__ps p { position: static; margin-bottom: .8rem; } }
 
-/* The closing line, on its own and very large. The still sentence comes first;
-   .is-rolling (js/roll.js) lays the same lines around a drum that turns with the scroll. */
-.verdict { text-align: center; }
-.verdict [data-sc-stage] { display: grid; align-content: center; padding-inline: var(--gutter); }
+/* The closing line. The still sentence comes first; .is-rolling (js/roll.js) lays
+   the same lines around a drum that turns with the scroll. The section is only as
+   tall as the turning needs: the line in the middle holds at mid-screen for half a
+   screen of scrolling, and the sections before and after stay close to it. */
+.verdict { text-align: center; padding: 5rem var(--gutter); }
+.verdict.is-rolling { --hold: 50svh; padding: 0; height: calc(var(--t-h2) + var(--hold)); margin-bottom: calc(var(--t-h2) * 1.25 + 3.5rem); }
+.verdict.is-rolling .verdict__stage { position: sticky; top: calc(50svh - var(--t-h2) / 2); height: var(--t-h2); }
+@media (max-width: 860px) {
+  /* Takes up the empty room under the paragraph above, so the gap reads the same on every phone. */
+  .verdict.is-rolling { margin-top: min(-1.8rem, 96.36vw + 18.2rem - 100svh); }
+}
 .verdict__line { margin: 0 auto; max-width: 15em; font-family: var(--sc-font-display); font-weight: 400; font-size: var(--t-h2); line-height: 1.0625; letter-spacing: -.015em; color: var(--white); text-wrap: balance; }
 .verdict__line em { font-style: normal; color: var(--amber); }
 .verdict__line > * { white-space: nowrap; }
@@ -1776,7 +1783,3 @@ a.pill::after { top: 50%; bottom: auto; height: max(100%, 44px); transform: tran
 .verdict__team img + img { margin-left: -.33em; }
 .verdict.is-rolling .verdict__line { position: absolute; inset: 0; max-width: none; line-height: 1; }
 .verdict.is-rolling .verdict__line > * { position: absolute; left: 50%; top: 50%; margin-top: -.5em; will-change: transform, opacity; }
-@media (prefers-reduced-motion: reduce) {
-  .verdict { height: auto !important; }
-  .verdict [data-sc-stage] { position: relative; height: auto; min-height: 0; padding-block: clamp(6rem, 4rem + 10vw, 12rem); }
-}
