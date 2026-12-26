@@ -1,7 +1,0 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>Phone sizes</title><style>body{margin:0;background:#02040b;color:#fff;font:13px system-ui}p{margin:0;padding:4px 10px}#b{display:flex;gap:10px;padding:0 10px}iframe{border:0;flex:none;background:#04091a}</style></head><body><p>loading</p><div id="b"></div><script>
-var b=document.getElementById('b'),note=document.querySelector('p'),base=new URL('../../',location.href).href;
-fetch(base+'index.html?t='+Date.now()).then(function(r){return r.text()}).then(function(t){t=t.replace('<head>','<head><base href="'+base+'">');
- [[402,700,.08],[402,700,.3],[402,700,.8],[375,553,.8]].forEach(function(z){var f=document.createElement('iframe');f.width=z[0];f.height=z[1];b.appendChild(f);f.srcdoc=t;f.onload=function(){var W=f.contentWindow,d=f.contentDocument;
-  function go(){var s=d.getElementById('help'),y=s.getBoundingClientRect().top+W.scrollY+z[2]*(s.offsetHeight-z[1]);W.scrollTo({top:y,behavior:'instant'});return s}
-  setTimeout(function(){go();setTimeout(function(){var s=go();setTimeout(function(){note.textContent+=' | '+z[0]+'x'+z[1]+' p='+s.style.getPropertyValue('--sc-p')+' wide:'+(d.documentElement.scrollWidth>z[0])},500)},700)},1800)}})});
-</script></body></html>
