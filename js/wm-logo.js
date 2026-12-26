@@ -235,7 +235,7 @@ export function tiles(over) {
 
   function set(p) {
     el.forEach((e, i) => {
-      const a = ease(seg(p, .17 + i * .022, .25 + i * .022)), l = ease(seg(p, .652 + (3 - i) * .008, .704 + (3 - i) * .008)), o = a * (1 - l), key = o + l;
+      const a = ease(seg(p, .17 + i * .022, .25 + i * .022)), l = ease(seg(p, .652 + (3 - i) * .008, .704 + (3 - i) * .008)), o = a * (1 - l), key = a - l;
       if (was.tile[i] !== key) {
         was.tile[i] = key;
         e.style.opacity = o.toFixed(3); e.style.visibility = o > .01 ? 'visible' : 'hidden';
