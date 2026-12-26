@@ -418,92 +418,35 @@ html:not(.js-story) .story__table { container-type: normal; height: auto; displa
 html:not(.js-story) .print { position: static; transform: none; --W: min(14rem, 44%); }
 
 /* ------------------------------------------------------------------- turn -- */
-/* Pinned. The old way becomes the new way: a typewriter types, a line of light
-   rises over it and leaves a laptop running AI, then a glass lens reads the rows
-   on its screen. Everything follows the scroll, so scrolling up reverses it. */
+/* Pinned. The old way becomes the new way: a typewriter types on a turntable, the
+   table turns, a laptop opens and a glass lens reads the rows on its screen. Live
+   3D (js/ways.js, js/ways-scene.js); everything follows the scroll, so scrolling
+   up reverses it. */
 .turn [data-sc-stage] {
   display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
   align-items: center; gap: clamp(1.5rem, 4vw, 4.5rem);
   padding-inline: var(--gutter); background: var(--ink);
 }
 .way {
-  /* --change: 0 typewriter, 1 laptop. --row (js/site.js): the row the lens is on,
-     0 to 3. It reads four rows with the second paragraph, goes back up and reads
-     four more with the third, and always comes to rest on a row. */
   --p: var(--sc-p, 0);
-  --change: clamp(0, calc((var(--p) - .09) / .2), 1);
-  --beam-on: clamp(0, calc(min(var(--change) - .1, 1 - var(--change)) * 14), 1);
-  --lens: clamp(0, calc((var(--p) - .345) / .05), 1);
+  --new: clamp(0, calc((var(--p) - .17) / .07), 1);
+  --share: clamp(0, calc((var(--p) - .67) / .04), 1);
   position: relative; justify-self: end; aspect-ratio: 4.67 / 4.5;
   width: min(100%, 78svh, 44rem);
 }
-.way__pic { position: absolute; max-width: none; display: block; }
-/* Two windows share one sloping edge, the line of light. A window slides one way
-   while what is inside slides back by the same amount, so the machines stand
-   still and one is uncovered as the other goes. Nothing is redrawn as you scroll. */
-.way__win, .way__in, .way__beam { will-change: transform; }
-.way__win { position: absolute; inset: -16% 0; overflow: hidden; }
-.way__in { position: absolute; inset: 12.1212% 0; transform-origin: 50% 50%; }
-.way__win--old { transform: translateY(calc(var(--change) * -100%)) skewY(15.51deg); }
-.way__win--old .way__in { transform: skewY(-15.51deg) translateY(calc(var(--change) * 132%)); }
-.way__win--new { transform: translateY(calc((1 - var(--change)) * 100%)) skewY(15.51deg); }
-.way__win--new .way__in { transform: skewY(-15.51deg) translateY(calc((1 - var(--change)) * -132%)); }
-.way__beam { position: absolute; inset: -16% -3%; pointer-events: none; opacity: var(--beam-on); transform: translateY(calc(var(--change) * -100%)) skewY(15.51deg); }
-.way__beam::before { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
-  background: linear-gradient(90deg, transparent, var(--amber) 18%, #fff3e0 50%, var(--amber) 82%, transparent);
-  box-shadow: 0 0 18px 3px rgb(255 138 31 / .55), 0 0 60px 10px rgb(255 138 31 / .18);
-}
-.way__beam::after { content: ""; position: absolute; left: 5%; right: 5%; bottom: -9%; height: 18%;
-  background: radial-gradient(50% 50% at 50% 50%, rgb(255 150 50 / .3), transparent); }
-
-/* The typewriter types while it is on screen: a key lights up, the carriage steps. */
-.way__carriage { position: absolute; inset: 0; animation: way-carriage 3.2s linear infinite; will-change: transform; }
-@keyframes way-carriage {
-  0%, 8% { transform: translate(3.8%, 1.1%); }
-  9.5%, 18% { transform: translate(2.85%, .825%); }
-  19.5%, 28% { transform: translate(1.9%, .55%); }
-  29.5%, 38% { transform: translate(.95%, .275%); }
-  39.5%, 48% { transform: translate(0, 0); }
-  49.5%, 58% { transform: translate(-.95%, -.275%); }
-  59.5%, 68% { transform: translate(-1.9%, -.55%); }
-  69.5%, 78% { transform: translate(-2.85%, -.825%); }
-  79.5%, 86% { transform: translate(-3.8%, -1.1%); animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
-  97%, 100% { transform: translate(3.8%, 1.1%); }
-}
-.way__keys i { position: absolute; width: 12.848%; height: 10.489%; opacity: 0;
-  background: url("../assets/turn/keys.webp") 0 calc(var(--i) * 14.2857%) / 100% 800% no-repeat;
-  background-image: image-set(url("../assets/turn/keys.avif") type("image/avif"), url("../assets/turn/keys.webp") type("image/webp"));
-  animation: way-key 3.2s linear infinite; animation-delay: calc(var(--i) * .32s); }
-@keyframes way-key { 0%, 5% { opacity: 0; } 8%, 13% { opacity: 1; } 24%, 100% { opacity: 0; } }
-
-/* What is on the laptop, drawn on the slope of its screen. */
-.way__screen, .way__glass { position: absolute; max-width: none; transform-origin: 0 0; }
-.way__screen { will-change: transform; }
-.way svg text { font-family: var(--sc-font-text); font-size: 13px; fill: #fff; }
-.way__ring { fill: none; stroke: #9dbcf5; stroke-opacity: .65; stroke-width: 1.4; }
-.way__mark { opacity: 0; transition: opacity .3s; }
-.way__mark path { fill: none; stroke: #1a0c00; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.way__mark .way__again { stroke-width: 1.3; }
-.way__row text { fill-opacity: .78; transition: fill-opacity .3s; }
-.way__row.is-on .way__mark { opacity: 1; }
-.way__row.is-on text { fill-opacity: 1; }
-.way__q, .way__a { transition: opacity .25s; }
-.way__a, .is-share .way__q { opacity: 0; }
-.is-share .way__a { opacity: 1; }
-.way__caret { animation: way-caret 1.1s steps(1) infinite; }
-@keyframes way-caret { 50% { opacity: 0; } }
+/* The picture runs past its box and melts into the page at the edges. These
+   shares are the ones in ways-scene.js (EDGE), so stills and live 3D line up. */
+.way__still, .way__gl { position: absolute; left: -16%; top: -10%; width: 132%; height: 114%; max-width: none; display: block; pointer-events: none; }
+.way__still { transition: visibility 0s .5s; }
+.way__still--old { opacity: calc(1 - var(--new)); }
+.way__still--new { opacity: calc(var(--new) - var(--share)); }
+.way__still--share { opacity: var(--share); }
+.way__gl { opacity: 0; transition: opacity .45s; }
+.is-3d .way__gl { opacity: 1; }
+.is-3d .way__still { visibility: hidden; }
 /* The paragraph lights the same words as the lens reaches them. */
 .turn__ps span { transition: color .3s; }
 .turn__ps span.is-on { color: var(--amber-hi); }
-
-/* The lens: a clear glass with an orange rim, like Johnny's. */
-.way__lens { position: absolute; inset: 0; pointer-events: none; will-change: transform, opacity; opacity: var(--lens);
-  transform: translate(calc((1 - var(--lens)) * 14%), calc((1 - var(--lens)) * 3.9%)); }
-.way__slide { position: absolute; inset: 0; transform: translate(calc(var(--row, 0) * -.569%), calc(var(--row, 0) * 5.352%)); }
-.way__slide, .way__mag { will-change: transform; transition: transform .42s cubic-bezier(.3, .9, .3, 1); }
-.way__glass { overflow: hidden; background: linear-gradient(#2a62c6, #0d2a68); box-shadow: 0 .9rem 1.6rem rgb(0 4 20 / .55); }
-.way__mag { position: absolute; left: 0; top: 0; width: 100%; max-width: none; transform: translateY(calc(var(--row, 0) * -22.798%)); }
-.way__rim { position: absolute; max-width: none; display: block; }
 
 .turn__lines { position: relative; width: min(34rem, 100%); }
 @media (max-width: 860px) {
@@ -514,7 +457,6 @@ html:not(.js-story) .print { position: static; transform: none; --W: min(14rem, 
   }
   /* As wide as the screen allows, and never so tall that the words don't fit. */
   .way { justify-self: center; width: min(100% + 1.2rem, (100svh - 21rem) * 1.038); margin-inline: -.6rem; }
-  .way__keys i { background-image: image-set(url("../assets/turn/keys-m.avif") type("image/avif"), url("../assets/turn/keys-m.webp") type("image/webp")); }
   .turn__lines { justify-self: center; align-self: start; }
 }
 /* A phone held sideways: machine on the left, words on the right. */
@@ -530,13 +472,10 @@ html:not(.js-story) .print { position: static; transform: none; --W: min(14rem, 
   .turn { height: auto !important; }
   .turn [data-sc-stage] { position: relative; height: auto; min-height: 100svh; }
   .turn .turn__h, .turn .turn__ps p { opacity: 1 !important; visibility: visible !important; }
-  .way__win, .way__in { overflow: visible; will-change: auto; }
-  .way__win--old .way__in, .way__win--new .way__in { transform: none; }
-  .way__win--old { transform: translate(-19%, -17%) scale(.6); }
-  .way__win--new { transform: translate(14%, 15%) scale(.72); }
-  .way__lens, .way__beam { display: none; }
-  .way__carriage, .way__keys i, .way__caret { animation: none; }
-  .way__q { opacity: 0; } .way__a, .way__row .way__mark { opacity: 1; }
+  .way__still--old { opacity: 1; transform: translate(-13%, -17%) scale(.66); }
+  .way__still--new { display: none; }
+  .way__still--share { opacity: 1; transform: translate(9%, 17%) scale(.7); }
+  .way__gl { display: none; }
 }
 
 /* -------------------------------------------------------------------- now -- */
@@ -899,7 +838,6 @@ body.home { background: transparent; }
 }
 /* Loops rest while their section is off screen (js/site.js). */
 .js-live .now:not(.is-live) .agents__typing i, .js-live .fly:not(.is-live) .fly__comet { animation: none; }
-.js-live .turn:not(.is-live) :is(.way__carriage, .way__keys i, .way__caret), .turn.is-new :is(.way__carriage, .way__keys i),
 .js-live .proof:not(.is-live) .proof__track, .js-live .brand-strip:not(.is-live) .brand-track { -webkit-animation-play-state: paused; animation-play-state: paused; }
 .home .turn [data-sc-stage], .home .vids [data-sc-stage], .home .close [data-sc-stage] { background: transparent; }
 .home .now [data-sc-stage] { background: radial-gradient(70% 60% at 75% 50%, rgb(255 138 31 / .07), transparent 70%); overflow: visible; }
