@@ -3,8 +3,10 @@
    middle. Drawn in the shader, so it is as sharp as the device it is on.
    Pictures: assets/3d/ways-wall.webp (the desktop) and ways-type.webp (the
    phrases, red = letters, green = marks). Units: the screen is 336 x 210, y down. */
+import { LIGHT } from './lens.js';
 export const LENS = { w: 308, h: 56, x: 168, y: 107 };
 export const GLSL = `
+${LIGHT}
 uniform sampler2D uWall, uType; uniform float uPos, uZoom, uIn;
 const float GAP = 34., TH = .30, LEFT = 41.;
 const vec2 LC = vec2(${LENS.x.toFixed(1)}, ${LENS.y.toFixed(1)}), LH = vec2(${(LENS.w / 2).toFixed(1)}, ${(LENS.h / 2).toFixed(1)});
@@ -37,17 +39,22 @@ vec3 deskAt(vec2 s, float mag, float px) {
 float pill(vec2 p, vec2 h) { vec2 q = abs(p) - h + h.y; return length(max(q, 0.)) + min(max(q.x, q.y), 0.) - h.y; }
 // Under the lens: its soft shadow.
 float shadeAt(vec2 s) { float d = pill(s - LC - vec2(0., 5.), LH - 3.); return 1. - uIn * .42 * (1. - smoothstep(-6., 20., d)); }
-// Through the lens, lp from its middle: clear and larger in the middle, bent and split at the rim, a thin bright edge.
+// Through the lens, lp from its middle: the same liquid glass as every card on the site (js/lens.js), clear and
+// larger in the middle, the rim bending what passes and splitting it into colours. Here the rim is 9 wide.
 vec3 lensAt(vec2 lp, float px) {
-  float d = pill(lp, LH), e = clamp(1. + d / 15., 0., 1.); vec2 n = normalize(vec2(pill(lp + vec2(.5, 0.), LH) - pill(lp - vec2(.5, 0.), LH), pill(lp + vec2(0., .5), LH) - pill(lp - vec2(0., .5), LH)) + 1e-5);
-  float b = e * e * e * e * 11.; vec3 c;
-  vec2 s = LC + lp; c.r = deskAt(s + n * b * .90, uZoom, px).r; c.g = deskAt(s + n * b, uZoom, px).g; c.b = deskAt(s + n * b * 1.10, uZoom, px).b;
-  float lite = dot(n, normalize(vec2(-.55, -.84)));
-  c = mix(c, vec3(1.), .03);                                   // a breath of white in the glass
-  c *= 1. - .16 * smoothstep(.55, 1., e) * smoothstep(-.2, .9, -lite);  // the far side falls into shade
-  c += vec3(.75, .87, 1.) * .16 * pow(e, 3.) * smoothstep(.1, 1., lite);
-  float rim = smoothstep(-1.7 - px, -1.0, d) * smoothstep(.1 + px, -.2, d); c = mix(c, vec3(1.), rim * (.16 + .78 * pow(abs(lite), 1.6)) * .95);
-  c = mix(c, vec3(.0, .02, .06), smoothstep(-.6 - px, -.1, d) * .25);
-  return c;
+  const float B = 9., K = B / 16.; float d = max(-pill(lp, LH), 0.), x = 1. - clamp(d / B, 0., 1.); vec2 s = LC + lp;
+  vec2 n = normalize(vec2(pill(lp + vec2(.5, 0.), LH) - pill(lp - vec2(.5, 0.), LH), pill(lp + vec2(0., .5), LH) - pill(lp - vec2(0., .5), LH)) + 1e-5); vec3 c;
+  if (x > 0.) {
+    float bend = B * (.6 * x + 3.2 * x * x * x), fold = smoothstep(1.4, .3, d), split = 1.3 * x * x + .5 * x, glow = smoothstep(0., .2, x) * (1. - fold); vec3 sum = vec3(0.), wt = vec3(0.);
+    for (int i = 0; i < 9; i++) {
+      float t = float(i) / 8.; vec3 w = hue(t); vec2 o = lp + n * mix(bend * (1. + split * (t - .5)), -B * (1.4 + 1.6 * t), fold);
+      sum += (deskAt(LC + o, uZoom, px * (1. + 2. * x)) + glow * (strip(o, LH, LH.y, vec2(-.68, -.733), 12., 9.5, K) + .34 * strip(o, LH, LH.y, vec2(.8, .6), 11., 8., K) + .22 * strip(o, LH, LH.y, vec2(-.86, .51), 12., 5.5, K))) * w; wt += w;
+    }
+    c = sum / wt;
+  } else c = deskAt(s, uZoom, px);
+  float tl = max(dot(n, normalize(vec2(-.6, -.8))), 0.), br = max(dot(n, normalize(vec2(.6, .8))), 0.), tr = max(dot(n, normalize(vec2(.8, -.6))), 0.);
+  c += exp(-pow((d - vec3(.75, 1.05, 1.5) * .8) / max(.5, px), vec3(2.))) * vec3(.85, .92, 1.) * (.62 * tl * tl * tl + .3 * tr * tr * tr + .34 * br * br * br + .07);
+  c *= 1. - .24 * smoothstep(.9, 3., d) * smoothstep(B, B * .5, d) * (.25 + .75 * n.y * n.y);
+  return mix(c, vec3(0., .01, .04), .6 * smoothstep(.5, 0., d));
 }
 `;
