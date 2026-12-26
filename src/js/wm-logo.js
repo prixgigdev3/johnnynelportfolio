@@ -2,7 +2,7 @@
    The Scale Autonomously mark is built as four glossy extruded petals. The
    stage pins while it turns into view; it opens and settles in the middle of
    four tiles, whose small pictures play with the scroll (Johnny, Dec 26:
-   "Live tiles"), then it closes and the community card rises. No GSAP. No
+   "Live tiles"), then it leaves with them and the community card comes in. No GSAP. No
    WebGL or reduced motion: the plain layout stays, every picture finished. */
 import * as THREE from '../vendor/three/three.module.min.js';
 import { RoomEnvironment } from '../vendor/three/RoomEnvironment.js';
@@ -12,6 +12,9 @@ const seg = (p, a, b) => clamp((p - a) / (b - a));
 const ease = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 const lerp = (a, b, t) => a + (b - a) * t;
 const small = () => innerWidth <= 900;
+// The tiles scroll out and the community card, with the classroom on every device, comes in
+// right behind them (Johnny, Dec 26: "Once you scroll out, it should go to the mock up section").
+const OUT = [.795, .94];
 const asset = (p) => new URL('../' + p, import.meta.url).href;
 
 function stage({ length = 600, setup, resize, frame }) {
@@ -55,16 +58,17 @@ function stage({ length = 600, setup, resize, frame }) {
     shown += (target - shown) * 0.2;
     if (Math.abs(target - shown) < .0003) shown = target; // arrive, so nothing is redrawn once the scroll has stopped
     const p = ctx.p = shown, time = (now - t0) / 1000;
-    const gone = seg(p, .05, .12), wy = ease(seg(p, .78, .88));
+    const gone = seg(p, .06, .146), wy = seg(p, OUT[0], OUT[1]);
     if (gone !== was.gone) {
       was.gone = gone; lede.style.opacity = 1 - gone; lede.style.transform = `translateY(${-12 * gone}px)`;
       // Hidden, not only see-through: Safari left a faint ghost of the words behind.
       lede.style.visibility = gone < 1 ? 'visible' : 'hidden';
     }
     if (wy !== was.wy) {
-      was.wy = wy; ways.style.opacity = wy; ways.style.visibility = wy > .01 ? 'visible' : 'hidden';
-      ways.style.transform = `translate(-50%, ${(1 - wy) * 70}px)`;
-      ways.style.setProperty('--wy', wy.toFixed(3));
+      const up = 1 - Math.pow(1 - wy, 1.6); // it comes up with the scroll, over the tiles, and slows as it arrives
+      was.wy = wy; ways.style.opacity = wy > .001 ? 1 : 0; ways.style.visibility = wy > .001 ? 'visible' : 'hidden';
+      ways.style.transform = `translate3d(-50%, ${((1 - up) * ctx.h * .82).toFixed(1)}px, 0)`;
+      ways.style.setProperty('--wy', up.toFixed(3));
     }
     frame(p, time, ctx);
     renderer.render(scene, camera);
@@ -113,7 +117,7 @@ function petalShape() {
   return s;
 }
 
-stage({ length: 640, setup(ctx) {
+stage({ length: 525, setup(ctx) {
   const { scene } = ctx;
   scene.environmentIntensity = 0.55;
   const key = new THREE.DirectionalLight(0xfff1e0, 1.6); key.position.set(4, 6, 8); scene.add(key);
@@ -144,32 +148,32 @@ stage({ length: 640, setup(ctx) {
   (ctx.fit = () => k.tiles.fit(h2.offsetTop + h2.offsetHeight + h2.offsetParent.offsetTop))();
 }, frame(p, time, ctx) {
   const { logo, petals, disc, tiles: T } = ctx.k, cam = ctx.camera, sm = small();
-  // 0-.2 turn in, .17-.29 open between the tiles, .25-.64 the pictures play, .66-.75 close, .74-.84 settle, ways from .78.
-  const into = ease(seg(p, 0, .2)), open = ease(seg(p, .17, .29)) * (1 - ease(seg(p, .66, .75))), away = ease(seg(p, .74, .84));
+  // 0-.24 turn in, .21-.35 open between the tiles, .3-.775 the pictures play, then OUT: the tiles go and the card comes.
+  const into = ease(seg(p, 0, .24)), open = ease(seg(p, .207, .354)), away = seg(p, OUT[0], lerp(...OUT, .6));
   const t = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2));
   const fit = Math.max(9, 3.6 / (2 * t * cam.aspect));
-  const pulled = ease(seg(p, .17, .29)); // the camera stays pulled back while the mark closes, so there is no zoom-in
+  const pulled = ease(seg(p, .207, .354)); // the camera pulls back as it opens
   const camZ = fit + pulled * (sm ? 3 : 2.6);
   cam.position.set(0, 0, camZ); cam.lookAt(0, 0, 0);
-  // Where the mark settles once it closes: on desktop a small badge between the
-  // heading and the card; on phones there is no room, so it fades out.
-  const visH = 2 * camZ * t, unit = ctx.h / visH, settleY = (0.5 - 0.35) * visH;
+  // It leaves with the tiles and doesn't come back: the community card is next (Johnny, Dec 26).
+  const visH = 2 * camZ * t, unit = ctx.h / visH;
   // Open, it fills the round place where the four tiles meet.
   const midY = (.5 - T.y / ctx.h) * visH, openS = Math.max(.02, T.r * .58 / unit);
   const baseY = midY * pulled - (1 - into) * .6 - .15 * (1 - pulled);
-  const wait = 1 - ease(seg(p, .08, .19)), pad = 22, half = .74 * ctx.h / visH; // half: the mark's own half height at its first size, in px
+  const wait = 1 - ease(seg(p, .098, .232)), pad = 22, half = .74 * ctx.h / visH; // half: the mark's own half height at its first size, in px
   const free = Math.max(0, ctx.h - pad - ctx.k.foot - pad), fits = Math.max(.3, Math.min(1, free / (2 * half)));
-  const below = (.5 - (ctx.k.foot + pad + Math.max(free, 0) / 2) / ctx.h) * visH, own = lerp(baseY, sm ? baseY + .8 : settleY, away);
+  const below = (.5 - (ctx.k.foot + pad + Math.max(free, 0) / 2) / ctx.h) * visH, own = baseY + away * T.lift / unit;
   logo.position.y = lerp(own, Math.min(own, below), wait * (1 - open));
-  logo.scale.setScalar(lerp(1, fits, wait * (1 - open)) * lerp(.55, 1, into) * (sm ? lerp(1, openS, open) * lerp(1, .6, away) : lerp(lerp(1, openS, open), .42, away)));
-  logo.rotation.set(lerp(.9, 0, into) + Math.sin(time * .5) * .05 * (1 - away), lerp(-2.2, 0, into) + open * Math.sin(time * .4) * .16 + away * Math.sin(time * .6) * .12, lerp(.6, 0, into));
+  logo.scale.setScalar(lerp(1, fits, wait * (1 - open)) * lerp(.55, 1, into) * lerp(1, openS, open));
+  logo.rotation.set(lerp(.9, 0, into) + Math.sin(time * .5) * .05, lerp(-2.2, 0, into) + open * Math.sin(time * .4) * .16, lerp(.6, 0, into));
   petals.forEach(({ m }, i) => {
     m.position.y = open * .17;
-    m.rotation.x = open * .3 * Math.sin(time * .7 + i * 1.6);
-    m.rotation.y = open * .4 * Math.cos(time * .7 + i * 1.6);
+    // A small sway only: tilted further, a flat face mirrors the lamp and goes white.
+    m.rotation.x = open * .1 * Math.sin(time * .7 + i * 1.6);
+    m.rotation.y = open * .1 * Math.cos(time * .7 + i * 1.6);
   });
-  disc.material.opacity = .55 * (1 - open) * (1 - away);
-  ctx.renderer.domElement.style.opacity = (sm ? 1 - away : 1) * (T.bare ? 1 - open : 1);
+  disc.material.opacity = .55 * (1 - open);
+  ctx.renderer.domElement.style.opacity = (1 - away) * (T.bare ? 1 - open : 1);
   T.set(p);
 } });
 }
@@ -193,7 +197,7 @@ export function tiles(over) {
   // How high the line is at each step across, read once from its own path.
   const N = 160, len = curve.getTotalLength(), up = new Float32Array(N + 1).fill(34);
   for (let i = 0; i <= 600; i++) { const q = curve.getPointAtLength(len * i / 600); up[Math.round((q.x - 2) / 116 * N)] = q.y; }
-  const T = { y: 0, r: 0, bare: false, fit, set }, was = { tile: [], play: [] };
+  const T = { y: 0, r: 0, lift: 0, bare: false, fit, set }, was = { tile: [], play: [] };
   let dx = 0, dy = 0, line = [0, 0];
 
   function fit(under) {
@@ -207,7 +211,7 @@ export function tiles(over) {
     if (room < wide * .513) pic[0].style.setProperty('--cw', Math.max(0, room / .513) + 'px');
     [room, pic[1].offsetHeight - 26, pic[2].offsetHeight - 17, pic[3].offsetHeight - 24].forEach((r, i) => el[i].classList.toggle('no-pic', r < 34));
     line = [beat.parentElement.offsetWidth, beat.parentElement.offsetHeight];
-    T.y = over.offsetTop + over.offsetHeight / 2; T.r = hub.offsetWidth / 2;
+    T.y = over.offsetTop + over.offsetHeight / 2; T.r = hub.offsetWidth / 2; T.lift = over.offsetHeight * .03;
     // Too little room (a phone on its side, a very short screen): words only, and the mark steps back.
     T.bare = !T.r || txt[1].offsetTop + txt[1].offsetHeight > el[1].offsetHeight - T.r * .8;
     over.classList.toggle('is-bare', T.bare);
@@ -236,21 +240,21 @@ export function tiles(over) {
 
   function set(p) {
     el.forEach((e, i) => {
-      const a = ease(seg(p, .17 + i * .022, .25 + i * .022)), l = ease(seg(p, .652 + (3 - i) * .008, .704 + (3 - i) * .008)), o = a * (1 - l), key = a - l;
+      const a = ease(seg(p, .207 + i * .027, .305 + i * .027)), l = seg(p, OUT[0], lerp(...OUT, .6)), o = a * (1 - l), key = a - l;
       if (was.tile[i] !== key) {
         was.tile[i] = key;
         e.style.opacity = o.toFixed(3); e.style.visibility = o > .01 ? 'visible' : 'hidden';
-        e.style.transform = `translate3d(${((1 - a) * (i % 2 ? 48 : -48)).toFixed(1)}px, ${((1 - a) * (i < 2 ? -16 : 56) - l * 26).toFixed(1)}px, 0) scale(${(.95 + .05 * o).toFixed(3)})`;
+        e.style.transform = `translate3d(${((1 - a) * (i % 2 ? 48 : -48)).toFixed(1)}px, ${((1 - a) * (i < 2 ? -16 : 56) - l * T.lift).toFixed(1)}px, 0) scale(${(.95 + .05 * a).toFixed(3)})`;
       }
-      const v = seg(p, .25 + i * .075, .41 + i * .075);
+      const v = seg(p, .305 + i * .0915, .5 + i * .0915);
       if (was.play[i] !== v) {
         was.play[i] = v; play[i](v);
         const reach = v * 1.08 * words[i].length;
         words[i].forEach((w, n) => { const g = .36 + .64 * clamp(reach - n); w.style.opacity = g === 1 ? '' : g.toFixed(2); });
       }
     });
-    const h = ease(seg(p, .19, .28)) * (1 - ease(seg(p, .655, .71)));
-    if (was.hub !== h) { was.hub = h; hub.style.opacity = h.toFixed(3); hub.style.transform = `scale(${(.7 + .3 * h).toFixed(3)})`; }
+    const h = ease(seg(p, .232, .342)), g = seg(p, OUT[0], lerp(...OUT, .6));
+    if (was.hub !== h - g) { was.hub = h - g; hub.style.opacity = (h * (1 - g)).toFixed(3); hub.style.transform = `translate3d(0, ${(-g * T.lift).toFixed(1)}px, 0) scale(${(.7 + .3 * h).toFixed(3)})`; }
   }
   return T;
 }
