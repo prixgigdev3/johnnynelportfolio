@@ -20,7 +20,7 @@ if (list && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'Intersec
     right: (el, u, e) => put(el, clamp(u * 1.6), `translate3d(${n(56 * (1 - e))}px, 0, 0)`),
     pop: (el, u, e) => put(el, clamp(u * 2), `scale(${n(.3 + .7 * e + .16 * Math.sin(Math.PI * u))})`),
     chip: (el, u, e) => put(el, clamp(u * 2), `translate3d(${n(34 * (1 - e))}px, 0, 0) scale(${n(.6 + .4 * e + .08 * Math.sin(Math.PI * u))})`),
-    drop: (el, u, e) => put(el, clamp(u * 2.2), `translate3d(0, ${n(-46 * (1 - e))}px, 0) scale(${n(.8 + .2 * e)})`),
+    drop: (el, u, e) => put(el, clamp(u * 2.2), `translate3d(0, ${n(-28 * (1 - e))}px, 0) scale(${n(.8 + .2 * e)})`),
     fill: (el, u, e) => put(el, 1, `translate3d(0, ${n(101 * (1 - e))}%, 0)`),
     wipe: (el, u, e) => { put(el, 1, `translate3d(${n(-101 * (1 - e))}%, 0, 0)`); put(el.firstElementChild, 1, `translate3d(${n(101 * (1 - e))}%, 0, 0)`); },
   };
