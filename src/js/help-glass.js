@@ -7,7 +7,9 @@
    The picture itself, one small sheet and one shader; no library. It draws only
    while the section is on screen, lowers its sharpness on a slow phone, and
    where it can't run (no WebGL 2, reduced motion, data saver) the picture
-   stays as it is. Units: pixels of the picture, 1024 x 1310. */
+   stays as it is. It gives its graphics memory back when the section is far
+   away, so the typewriter and laptop have it to themselves, and starts again
+   if the phone took it. Units: pixels of the picture, 1024 x 1310. */
 export const GLSL = `#version 300 es
 precision highp float; in vec2 vP; out vec4 o; uniform sampler2D uMan, uArm; uniform float uOpen, uFlow, uShine, uLod;
 const vec2 PIC = vec2(1024., 1310.), AT = vec2(730., 28.), TILE = vec2(104., 418.);
@@ -64,11 +66,11 @@ export function glass(gl, picture, arm) {
   };
 }
 
-function start(help) {
+function start(help, over) {
   const man = help.querySelector('.help__man'), still = man.querySelector('.help__still'), stage = help.querySelector('[data-sc-stage]');
   const c = document.createElement('canvas'); c.className = 'help__gl';
   const gl = c.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'default' });
-  if (!gl) return;
+  if (!gl) return null;
   const load = (src) => { const i = new Image(); i.decoding = 'async'; i.src = src; return i.decode().then(() => i); };
   const SHARP = [3, 2.4, 2, 1.6, 1.25, 1]; let step = 0, draw, seen = false, raf = 0, last = 0, w = 0, h = 0, p = 0, flow = 0, stir = 0, slow = 0, n = 0, before = 0, held = 0, done = false;
   let see = PANES.h;
@@ -79,13 +81,18 @@ function start(help) {
     const r = Math.min(SHARP[step], window.devicePixelRatio || 1); w = Math.round(PANES.w * box * r); h = Math.round(see * box * r);
     if (c.width !== w) c.width = w; if (c.height !== h) c.height = h;
   }
-  function quit() { cancelAnimationFrame(raf); raf = 0; seen = false; draw = null; io.disconnect(); c.remove(); man.classList.remove('is-gl'); }
+  let off = false; const ears = new AbortController();
+  // why: 'far' gives the memory back, 'lost' means the phone took it, 'slow' means the still is better here.
+  function quit(why) {
+    if (off) return; off = true; cancelAnimationFrame(raf); raf = 0; seen = false; draw = null; io.disconnect(); ears.abort(); c.remove(); man.classList.remove('is-gl');
+    const x = !gl.isContextLost() && gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); over(why);
+  }
   // Two thirds of a second at a time. Too slow: less sharp. No quicker for it: the phone is saving power, so
   // the sharpness goes back and stays. Far too slow at the least: the still.
   function judge(ms) {
     if (done) return; slow += ms; if (++n < 40) return; const avg = slow / n; slow = n = 0;
     if (before && avg > before * .85 && avg < 45) { step = held; done = true; return size(); }
-    if (avg > 50 && step === SHARP.length - 1) return quit();
+    if (avg > 90 && step === SHARP.length - 1) return quit('slow');
     if (avg > 26 && step < SHARP.length - 1) { held = step; before = avg; const own = Math.min(SHARP[step], window.devicePixelRatio || 1); while (step < SHARP.length - 1 && SHARP[step] >= own) step++; if (avg > 42 && step < SHARP.length - 1) step++; size(); } else before = 0;
   }
   const paint = () => draw(w, h, see, open(p), flow, shine(p));
@@ -97,19 +104,23 @@ function start(help) {
   }
   const wake = () => { if (seen && draw && !raf && !document.hidden) { last = 0; slow = n = 0; raf = requestAnimationFrame(tick); } };
   const io = new IntersectionObserver((e) => { seen = e[e.length - 1].isIntersecting; if (seen) wake(); });
-  c.addEventListener('webglcontextlost', (e) => { e.preventDefault(); quit(); });
-  document.addEventListener('visibilitychange', wake); window.addEventListener('resize', () => { if (draw) { size(); if (!raf && w) paint(); } });
+  c.addEventListener('webglcontextlost', (e) => { e.preventDefault(); quit('lost'); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && gl.isContextLost()) quit('lost'); else wake(); }, { signal: ears.signal });
+  window.addEventListener('resize', () => { if (draw) { size(); if (!raf && w) paint(); } }, { signal: ears.signal });
   const put = (i) => (g) => { g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, i); };
   still.loading = 'eager';
   Promise.all([still.decode().then(() => still), load(still.dataset.arm)]).then(([a, b]) => {
-    draw = glass(gl, put(a), put(b));
+    if (off) return; draw = glass(gl, put(a), put(b));
     p = progress(); size(); paint(); man.appendChild(c); man.classList.add('is-gl'); io.observe(stage);
-  }).catch(() => { draw = null; c.remove(); });
+  }).catch(() => quit('lost'));
+  return quit;
 }
 if (typeof document !== 'undefined') {
   const help = document.getElementById('help'), save = navigator.connection && navigator.connection.saveData;
   if (help && !save && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
-    const near = new IntersectionObserver((e) => { if (e.some((i) => i.isIntersecting)) { near.disconnect(); start(help); } }, { rootMargin: '200% 0px' });
-    near.observe(help);
+    let quit = null, near = false, tries = 0, slow = false;
+    const go = () => { if (near && !quit && !slow && tries < 6 && !document.hidden) quit = start(help, (why) => { quit = null; if (why === 'slow') slow = true; if (why === 'lost') { tries++; setTimeout(go, 500 * tries); } }); };
+    new IntersectionObserver((e) => { near = e[e.length - 1].isIntersecting; if (near) go(); else if (quit) quit('far'); }, { rootMargin: '200% 0px' }).observe(help);
+    document.addEventListener('visibilitychange', () => setTimeout(go, 300));
   }
 }
