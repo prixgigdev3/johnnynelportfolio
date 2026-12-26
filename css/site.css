@@ -1335,6 +1335,11 @@ html.lenis, html.lenis body { height: auto; }
   .js-c3 .bk .bk__way--join { grid-template-columns: .8fr 1.2fr; gap: 24px; padding: 16px 24px; }
   .js-c3 .bk__shot { max-height: none; }
 }
+@media (max-height: 380px) and (min-width: 560px) {
+  .js-c3 .bk .bk__way--join { padding: 12px 20px; }
+  .js-c3 .bk .bk__way--join .bk__label { display: none; }
+  .js-c3 .bk .bk__copy p:not(.bk__label) { margin-bottom: 10px; }
+}
 
 /* ================================================================ close ==
    The footer, modelled on Samsoe's: a near-black panel with rounded top
