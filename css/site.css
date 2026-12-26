@@ -1182,6 +1182,7 @@ body.home { background: transparent; }
   .out__card:nth-child(5) { --wait: .36s; }
   .out__card:last-child { align-items: stretch; gap: 0; }
   .out__card:last-child .out__copy { height: auto; }
+  .out__card:nth-child(n+3) .out__before { min-height: 7.45rem; } /* three lines, so the row's dividers line up */
   .out__copy { padding: 1.5rem 1rem 1rem; }
   .out__icon { right: -.2rem; top: -.2rem; }
 }
