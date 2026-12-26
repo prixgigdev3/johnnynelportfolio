@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Text sizes</title></head><body><pre id="o">measuring</pre><script>
+const PG=(new URLSearchParams(location.search).get('p')||'index.html,blog/index.html,blog/topic/autonomous-business/index.html,blog/grok-bot-best-practices/index.html,blog/chatgpt-vs-claude-vs-gemini/index.html,blog/claude-duet/index.html,brand-kit/index.html,404.html').split(','),W=[[402,760],[375,620],[820,1100],[1440,860]];
+const out=[];
+async function one(p,w,H){const h=(await fetch('../../'+p+'?t='+Date.now()).then(r=>r.text())).replace('<head>','<head><base href="'+new URL('../../'+p,location.href)+'">');
+return new Promise(done=>{const f=document.createElement('iframe');f.width=w;f.height=H;f.style.border=0;f.srcdoc=h;document.body.append(f);
+f.onload=()=>setTimeout(()=>{const d=f.contentDocument,g=f.contentWindow,L={h1:{},h2:{},h3:{},other:{}},wide=new Set();
+d.querySelectorAll('main *, header *, footer *').forEach(e=>{if(e.closest('svg,script,style,noscript'))return;const c=g.getComputedStyle(e);if(c.display==='none')return;
+const r=e.getBoundingClientRect();if(r.width&&(r.right>w+1||r.left<-1)){let q=e.parentElement,clip=0;while(q&&q!==d.body){if(/auto|scroll|hidden|clip/.test(g.getComputedStyle(q).overflowX)){clip=1;break}q=q.parentElement}if(!clip&&c.position!=='fixed')wide.add(e.tagName.toLowerCase()+'.'+(e.className.toString().split(' ')[0]))}
+if(![...e.childNodes].some(n=>n.nodeType===3&&n.data.trim()))return;const s=+parseFloat(c.fontSize).toFixed(1);
+const hd=e.closest('h1,h2,h3,.verdict__line,.close__line');let lv=hd?(/^H/.test(hd.tagName)?hd.tagName.toLowerCase():'h2'):'other';if(hd&&hd.classList.contains('visually-hidden'))return;
+const small=[12,14,17];if(lv!=='other'&&small.includes(s)&&e!==hd&&!e.classList.contains('ln'))lv='other';
+const k=(e.className.toString().split(' ').filter(x=>!/^(is|sc)-/.test(x))[0]||e.tagName.toLowerCase())+'<'+(e.parentElement.className.toString().split(' ')[0]||e.parentElement.tagName.toLowerCase());
+(L[lv][s]=L[lv][s]||new Set()).add(k)});
+const sh=o=>Object.entries(o).map(([s,k])=>s+(Object.keys(o).length>1?' ('+[...k].slice(0,3).join(', ')+')':'')).join('; ')||'none';
+const oth=Object.entries(L.other).filter(([s])=>![12,14,17].includes(+s)).map(([s,k])=>s+' ('+[...k].slice(0,5).join(', ')+')').join('; ');
+f.remove();done(p+' @'+w+' | H1 '+sh(L.h1)+' | H2 '+sh(L.h2)+' | H3 '+sh(L.h3)+' | other than 12/14/17: '+oth+(d.documentElement.scrollWidth>w?' | PAGE SCROLLS SIDEWAYS '+d.documentElement.scrollWidth:'')+(wide.size?' | past the edge: '+[...wide].slice(0,6).join(', '):''))},2600)})}
+(async()=>{await Promise.all(W.map(async([w,H])=>{for(const p of PG)out.push(await one(p,w,H))}));o.textContent='DONE\n'+out.sort().join('\n')})();
+</script></body></html>
