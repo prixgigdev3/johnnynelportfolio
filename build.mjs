@@ -471,7 +471,7 @@ const joinBar = `<aside class="join-bar" aria-label="Scale Autonomously">
 const BLOG_HERO = {
   eyebrow: 'Free guides for founders',
   title: 'Know which AI to pay for and what work to give it',
-  lede: 'I run my business on 29 AI agents, so these guides give you real prices, setups you can copy and the jobs you should still do yourself. Every guide is free to read, with no sign-up.',
+  lede: 'I run my business with 29+ AI employees, so these guides give you real prices, setups you can copy and the jobs you should still do yourself. Every guide is free to read, with no sign-up.',
   button: 'Pick a guide',
   second: 'Join Scale Autonomously free',
 };

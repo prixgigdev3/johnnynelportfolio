@@ -12,7 +12,7 @@ If you want to know how to use Grok Bot, this tutorial takes you from the first 
 
 Most people open it, ask a question, get an answer and close it again. That's a chat, and you still have all the work to do afterwards. An agent goes and does the job, and you look at what it brings back.
 
-I run my own business with 29 AI agents, so I'll also tell you what it costs me and what broke.
+I run my own business with 29+ AI employees, so I'll also tell you what it costs me and what broke.
 
 ## What is Grok Bot and what can it do for you?
 
