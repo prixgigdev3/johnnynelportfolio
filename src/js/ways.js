@@ -59,7 +59,7 @@
       if (r.top > 0) return -.35 * Math.min(1, r.top / vh);
       return parseFloat(turn.style.getPropertyValue('--sc-p')) || 0;
     };
-    let on = false, going = false, p = target(), was = 0, blink = -1, shade = -1, slow = 0, count = 0, born = 0;
+    let on = false, going = false, p = target(), was = 0, blink = -1, shade = -1, slow = 0, count = 0, born = 0, before = 0, held = 0, capped = false;
     function draw(now) {
       if (dead) return; if (!on) { going = false; return; }
       requestAnimationFrame(draw);
@@ -71,8 +71,16 @@
       if (typing || turned !== shade || redraw) renderer.shadowMap.needsUpdate = true;
       blink = bl; shade = turned; redraw = false; ways.render();
       // Too slow over half a second or so: less sharp, and in the end the stills.
-      if (moving && gap < 250 && now - born > 1200) { slow += gap; if (++count >= 24) { const avg = slow / count; slow = count = 0;
-        if (avg > 27 && step < steps.length - 1) { step++; while (step < steps.length - 1 && steps[step] >= (devicePixelRatio || 1)) step++; size(true); } else if (avg > 60) quit(); } }
+      if (moving && gap < 250 && now - born > 1200) { slow += gap; if (++count >= 24) { judge(slow / count); slow = count = 0; } }
+    }
+    function judge(avg) {
+      if (before) {
+        // One step less sharp: if that gained nothing, the device sets its own pace (Low Power Mode does), so go back to sharp.
+        if (avg > before * .88) { if (avg > 60) return quit(); step = held; capped = true; size(true); }
+        before = 0;
+      } else if (avg > 27 && !capped && step < steps.length - 1) {
+        before = avg; held = step; do step++; while (step < steps.length - 1 && steps[step] >= (devicePixelRatio || 1)); size(true);
+      } else if (avg > 60) quit();
     }
     const go = () => { if (on && !going && !dead) { going = true; was = 0; slow = count = 0; born = performance.now(); redraw = true; requestAnimationFrame(draw); } };
 
