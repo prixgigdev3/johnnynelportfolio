@@ -410,7 +410,7 @@ function render(html, page) {
   if (REVIEW) html = html.replace('<html lang="en">', '<html lang="en" class="review">');
   else html = stripOpen(html);
   // Leave out the scripts for parts a page doesn't have (the 3D ones pull in three.js).
-  const only = { '/js/wm-logo.js': 'id="work-with-me"', '/js/scenes.js': 'data-scene=', '/js/outcome.js': 'data-outcome', '/js/story.js': 'data-story' };
+  const only = { '/js/wm-logo.js': 'id="work-with-me"', '/js/scenes.js': 'data-scene=', '/js/outcome.js': 'data-outcome', '/js/story.js': 'data-story', '/js/roll.js': 'data-roll' };
   for (const [src, mark] of Object.entries(only)) if (!html.includes(mark)) html = html.replace(new RegExp(`<script[^>]*src="${src}"[^>]*></script>\\n?`), '');
   return html;
 }

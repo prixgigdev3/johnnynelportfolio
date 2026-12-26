@@ -201,9 +201,13 @@
     </div>
   </section>
 
-  <!-- The closing line of the story, on its own (Johnny, Dec 25). -->
-  <section class="verdict" data-tone="#04091a #0b2a5c" aria-label="What I've learned">
-    <p class="verdict__line" data-sc-in>There&rsquo;s a big difference between knowing how to use AI and knowing how to <em>run a business with&nbsp;it</em>.</p>
+  <!-- The closing line of the story, on its own (Johnny, Dec 25). It rolls past
+       in very large type, line by line, as you scroll (Dec 26, js/roll.js).
+       Without the script, or with reduced motion, it reads as one still sentence. -->
+  <section class="verdict" id="big-difference" data-roll data-sc-act="pin" data-sc-span="2.25" data-tone="#04091a #0b2a5c" aria-label="What I've learned">
+    <div data-sc-stage>
+      <p class="verdict__line"><span>There&rsquo;s a big</span> <span>difference</span> <span>between</span> <span>knowing how</span> <span>to use <i class="verdict__pic"><img src="assets/3d/roll-laptop.webp" width="384" height="242" alt="" loading="lazy" decoding="async"></i> AI</span> <span>and knowing</span> <span>how to</span> <em>run a <i class="verdict__team"><img src="assets/agents/keel.webp" width="128" height="128" alt="" loading="lazy" decoding="async"><img src="assets/agents/donna.webp" width="128" height="128" alt="" loading="lazy" decoding="async"><img src="assets/agents/hale-face.webp" width="185" height="185" alt="" loading="lazy" decoding="async"></i></em> <em>business</em> <em>with it.</em></p>
+    </div>
   </section>
 
   <!-- WHAT I DO NOW: flow with three tilting cards. -->

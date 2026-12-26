@@ -1772,7 +1772,23 @@ a.pill::after { top: 50%; bottom: auto; height: max(100%, 44px); transform: tran
 }
 @media (prefers-reduced-motion: reduce) { .turn__lines .turn__ps p { position: static; margin-bottom: .8rem; } }
 
-/* The closing line, on its own and very large. */
-.verdict { padding: clamp(6rem, 4rem + 10vw, 12rem) var(--gutter); text-align: center; }
-.verdict__line { margin: 0 auto; max-width: 15em; font-family: var(--sc-font-display); font-weight: 400; font-size: clamp(2.6rem, 1.2rem + 5.4vw, 6.5rem); line-height: 1.02; letter-spacing: -.02em; color: var(--white); text-wrap: balance; }
+/* The closing line, on its own and very large. The still sentence comes first;
+   .is-rolling (js/roll.js) lays the same lines around a drum that turns with the scroll. */
+.verdict { text-align: center; }
+.verdict [data-sc-stage] { display: grid; align-content: center; padding-inline: var(--gutter); }
+.verdict__line { margin: 0 auto; max-width: 15em; font-family: var(--sc-font-display); font-weight: 400; font-size: clamp(2.6rem, 1.2rem + 5.4vw, 6.5rem); line-height: 1.06; letter-spacing: -.02em; color: var(--white); text-wrap: balance; }
 .verdict__line em { font-style: normal; color: var(--amber); }
+.verdict__line > * { white-space: nowrap; }
+.verdict__pic, .verdict__team { display: inline-flex; vertical-align: -.13em; font-style: normal; }
+.verdict__pic { position: relative; width: 1.21em; height: .76em; margin-inline: .04em; border-radius: .27em; overflow: hidden; }
+.verdict__pic img { width: 100%; height: 100%; object-fit: cover; }
+.verdict__pic::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .22), inset 0 1px 1px rgb(255 255 255 / .5), inset 0 -1px 1px rgb(255 255 255 / .2); }
+.verdict__team { margin-inline: .02em; }
+.verdict__team img { width: .76em; height: .76em; border-radius: 50%; box-shadow: 0 0 0 1px rgb(255 255 255 / .3), 0 0 0 .045em #0a1a42; }
+.verdict__team img + img { margin-left: -.33em; }
+.verdict.is-rolling .verdict__line { position: absolute; inset: 0; max-width: none; line-height: 1; font-size: clamp(2.8rem, min(17vw, 13.2svh), 9rem); }
+.verdict.is-rolling .verdict__line > * { position: absolute; left: 50%; top: 50%; margin-top: -.5em; will-change: transform, opacity; }
+@media (prefers-reduced-motion: reduce) {
+  .verdict { height: auto !important; }
+  .verdict [data-sc-stage] { position: relative; height: auto; min-height: 0; padding-block: clamp(6rem, 4rem + 10vw, 12rem); }
+}
