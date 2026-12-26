@@ -1,9 +1,9 @@
 /* Work with me: the logo that splits open.
    The Scale Autonomously mark is built as four glossy extruded petals. The
-   stage pins while it turns into view; the petals pull apart and the four
-   community cards appear around them, then they close back up and the two
-   ways in (join, paid call) rise. No GSAP, no WebGL or reduced motion: the
-   plain layout stays (heading, the four cards in a grid, the two ways in). */
+   stage pins while it turns into view; it opens and settles in the middle of
+   four tiles, whose small pictures play with the scroll (Johnny, Dec 26:
+   "Live tiles"), then it closes and the community card rises. No GSAP. No
+   WebGL or reduced motion: the plain layout stays, every picture finished. */
 import * as THREE from '../vendor/three/three.module.min.js';
 import { RoomEnvironment } from '../vendor/three/RoomEnvironment.js';
 
@@ -53,6 +53,7 @@ function stage({ length = 600, setup, resize, frame }) {
   function loop(now) {
     target = read();
     shown += (target - shown) * 0.2;
+    if (Math.abs(target - shown) < .0003) shown = target; // arrive, so nothing is redrawn once the scroll has stopped
     const p = ctx.p = shown, time = (now - t0) / 1000;
     const gone = seg(p, .05, .12), wy = ease(seg(p, .78, .88));
     if (gone !== was.gone) {
@@ -131,64 +132,125 @@ stage({ length: 640, setup(ctx) {
   // A dark glass disc behind, so the mark has something to sit on.
   const disc = new THREE.Mesh(new THREE.CircleGeometry(2.1, 96), new THREE.MeshPhysicalMaterial({ color: 0x0a1a3a, roughness: 0.25, metalness: 0.3, transparent: true, opacity: 0.55 }));
   disc.position.z = -0.6; logo.add(disc);
-  const cards = Array.from(ctx.sec.querySelectorAll('.c3__card'));
   // The words under the heading are long (Johnny's invitation, Dec 26), so the mark
   // waits in the room below them and rises to its place as they fade.
   const words = ctx.sec.querySelector('.c3__head .lede'), head = ctx.sec.querySelector('.c3__head');
-  const k = ctx.k = { logo, petals, disc, cards, row: [], last: [], foot: 0 };
+  const k = ctx.k = { logo, petals, disc, tiles: tiles(ctx.sec.querySelector('.c3__over')), foot: 0 };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (ctx.fit) ctx.fit(); }); // the site's own letters are a little wider
   const foot = () => { k.foot = head.offsetTop + words.offsetTop + words.offsetHeight; };
   foot(); if (window.ResizeObserver) new ResizeObserver(foot).observe(words);
 }, resize(ctx) {
-  // Phones: the cards sit at the foot of the screen, clear of the menu, and the
-  // mark opens in the space between the heading and the cards, at a size that fits.
-  const k = ctx.k, h2 = ctx.sec.querySelector('.c3__head .h2'); if (!k || !small()) return;
-  const tall = k.cards.map((c) => c.offsetHeight), a = Math.max(tall[0], tall[1]), b = Math.max(tall[2], tall[3]), gap = 8;
-  const top = Math.min(ctx.h * .56, ctx.h - 84 - a - gap - b);
-  k.row = [top, top + a + gap];
-  k.head = h2.offsetTop + h2.offsetHeight + h2.offsetParent.offsetTop;
-  k.last = [];
+  const k = ctx.k, h2 = ctx.sec.querySelector('.c3__head .h2'); if (!k) return;
+  (ctx.fit = () => k.tiles.fit(h2.offsetTop + h2.offsetHeight + h2.offsetParent.offsetTop))();
 }, frame(p, time, ctx) {
-  const { logo, petals, disc, cards, row, last } = ctx.k, cam = ctx.camera, sm = small();
-  // 0-.22 turn in, .26-.46 open, hold, .64-.74 close, .72-.84 settle, ways from .78.
-  const into = ease(seg(p, 0, .22)), open = ease(seg(p, .26, .46)) * (1 - ease(seg(p, .64, .74))), away = ease(seg(p, .72, .84));
+  const { logo, petals, disc, tiles: T } = ctx.k, cam = ctx.camera, sm = small();
+  // 0-.2 turn in, .17-.29 open between the tiles, .25-.64 the pictures play, .66-.75 close, .74-.84 settle, ways from .78.
+  const into = ease(seg(p, 0, .2)), open = ease(seg(p, .17, .29)) * (1 - ease(seg(p, .66, .75))), away = ease(seg(p, .74, .84));
   const t = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2));
   const fit = Math.max(9, 3.6 / (2 * t * cam.aspect));
-  const pulled = ease(seg(p, .26, .46)); // the camera stays pulled back while the mark closes, so there is no zoom-in
+  const pulled = ease(seg(p, .17, .29)); // the camera stays pulled back while the mark closes, so there is no zoom-in
   const camZ = fit + pulled * (sm ? 3 : 2.6);
   cam.position.set(0, 0, camZ); cam.lookAt(0, 0, 0);
   // Where the mark settles once it closes: on desktop a small badge between the
-  // heading and the two cards; on phones there is no room, so it fades out.
-  const visH = 2 * camZ * t, settleY = (0.5 - 0.35) * visH;
-  // Phones: the open mark reaches 1.95 of its own units from its centre.
-  const room = sm ? Math.max(40, (row[0] - ctx.k.head) / 2 - 14) : 0;
-  const midY = sm ? (.5 - (row[0] + ctx.k.head) / 2 / ctx.h) * visH : -.25;
-  const openS = sm ? Math.min(.72, room / (1.95 * ctx.h / visH)) : 1;
-  const baseY = midY * pulled - (1 - into) * .6 - .15 * (1 - (sm ? pulled : away));
+  // heading and the card; on phones there is no room, so it fades out.
+  const visH = 2 * camZ * t, unit = ctx.h / visH, settleY = (0.5 - 0.35) * visH;
+  // Open, it fills the round place where the four tiles meet.
+  const midY = (.5 - T.y / ctx.h) * visH, openS = Math.max(.02, T.r * .58 / unit);
+  const baseY = midY * pulled - (1 - into) * .6 - .15 * (1 - pulled);
   const wait = 1 - ease(seg(p, .08, .19)), pad = 22, half = .74 * ctx.h / visH; // half: the mark's own half height at its first size, in px
   const free = Math.max(0, ctx.h - pad - ctx.k.foot - pad), fits = Math.max(.3, Math.min(1, free / (2 * half)));
   const below = (.5 - (ctx.k.foot + pad + Math.max(free, 0) / 2) / ctx.h) * visH, own = lerp(baseY, sm ? baseY + .8 : settleY, away);
-  logo.position.y = lerp(own, Math.min(own, below), wait);
-  logo.scale.setScalar(lerp(1, fits, wait) * lerp(.55, 1, into) * (sm ? lerp(1, openS, pulled) * lerp(1, .6, away) : lerp(1, .42, away)));
-  logo.rotation.set(lerp(.9, 0, into) + Math.sin(time * .5) * .05 * (1 - away), lerp(-2.2, 0, into) + open * Math.sin(time * .4) * .25 + away * Math.sin(time * .6) * .12, lerp(.6, 0, into));
-  const d = open * (sm ? .75 : .85);
+  logo.position.y = lerp(own, Math.min(own, below), wait * (1 - open));
+  logo.scale.setScalar(lerp(1, fits, wait * (1 - open)) * lerp(.55, 1, into) * (sm ? lerp(1, openS, open) * lerp(1, .6, away) : lerp(lerp(1, openS, open), .42, away)));
+  logo.rotation.set(lerp(.9, 0, into) + Math.sin(time * .5) * .05 * (1 - away), lerp(-2.2, 0, into) + open * Math.sin(time * .4) * .16 + away * Math.sin(time * .6) * .12, lerp(.6, 0, into));
   petals.forEach(({ m }, i) => {
-    m.position.y = d;
-    m.rotation.x = open * .35 * Math.sin(time * .7 + i);
-    m.rotation.y = open * (i % 2 ? -.5 : .5);
+    m.position.y = open * .17;
+    m.rotation.x = open * .3 * Math.sin(time * .7 + i * 1.6);
+    m.rotation.y = open * .4 * Math.cos(time * .7 + i * 1.6);
   });
   disc.material.opacity = .55 * (1 - open) * (1 - away);
-  ctx.renderer.domElement.style.opacity = sm ? 1 - away : 1;
-  // Cards sit in four slots around the mark, and leave before it closes.
-  const W = ctx.w, H = ctx.h;
-  const slots = sm ? [[.04, row[0] / H], [.52, row[0] / H], [.04, row[1] / H], [.52, row[1] / H]] : [[.07, .3], [.69, .3], [.07, .6], [.69, .6]];
-  const leave = 1 - ease(seg(p, .6, .66));
-  cards.forEach((c, i) => {
-    const o = ease(seg(open, .5 + i * .08, .8 + i * .05)) * leave;
-    if (last[i] === o) return;
-    last[i] = o;
-    c.style.left = slots[i][0] * W + 'px'; c.style.top = slots[i][1] * H + 'px';
-    c.style.opacity = o; c.style.visibility = o > .01 ? 'visible' : 'hidden';
-    c.style.transform = `translateY(${(1 - o) * 20}px) scale(${.96 + o * .04})`;
-  });
+  ctx.renderer.domElement.style.opacity = (sm ? 1 - away : 1) * (T.bare ? 1 - open : 1);
+  T.set(p);
 } });
+}
+
+// The four tiles and their pictures. fit() measures them, set(p) draws them for
+// how far the section is (0 to 1): nothing moves unless the page does. Only
+// opacity and transform change, plus one small clip and one short path.
+export function tiles(over) {
+  const el = [...over.querySelectorAll('.c3__tile')], hub = over.querySelector('.c3__hub');
+  const pic = el.map((e) => e.querySelector('.c3__pic')), txt = el.map((e) => e.querySelector('.c3__txt'));
+  // Each word on its own, so it can light up as the scroll reaches it.
+  const words = el.map((e) => { const say = e.querySelector('.c3__say'), out = [];
+    [...say.childNodes].forEach((n) => { if (n.nodeType !== 3) { if (n.matches('.c3__by')) out.push(n); return; }
+      const f = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach((w) => { if (!w.trim()) { f.append(w); return; } const s = document.createElement('span'); s.textContent = w; f.append(s); out.push(s); });
+      n.replaceWith(f); });
+    return out; });
+  const covers = [...pic[0].querySelectorAll('img')], beat = pic[1].querySelector('.c3__beat'), head = pic[1].querySelector('i'), curve = beat.lastElementChild;
+  const lit = pic[2].querySelector('.c3__lit'), dots = lit.getAttribute('d').match(/M[^M]+/g), num = el[2].querySelector('.c3__num [aria-hidden]');
+  const rings = [...pic[3].querySelectorAll('.c3__wave circle')], face = pic[3].querySelector('img');
+  // How high the line is at each step across, read once from its own path.
+  const N = 160, len = curve.getTotalLength(), up = new Float32Array(N + 1).fill(34);
+  for (let i = 0; i <= 600; i++) { const q = curve.getPointAtLength(len * i / 600); up[Math.round((q.x - 2) / 116 * N)] = q.y; }
+  const T = { y: 0, r: 0, bare: false, fit, set }, was = { tile: [], play: [] };
+  let dx = 0, dy = 0, line = [0, 0];
+
+  function fit(under) {
+    over.style.setProperty('--top', under + (small() ? 18 : 28) + 'px');
+    el.forEach((e) => e.classList.remove('no-pic')); over.classList.remove('is-bare');
+    over.style.removeProperty('--foot'); pic[0].style.removeProperty('--cw');
+    over.style.setProperty('--foot', Math.max(txt[2].offsetHeight, txt[3].offsetHeight) + 'px'); // both names on one line
+    const c = getComputedStyle(pic[0]); dx = parseFloat(c.getPropertyValue('--dx')); dy = parseFloat(c.getPropertyValue('--dy'));
+    // The covers keep clear of the words above them.
+    const room = pic[0].offsetHeight - (small() ? 15 : 20) - 10 + 2 * dy, wide = covers[0].offsetWidth;
+    if (room < wide * .513) pic[0].style.setProperty('--cw', Math.max(0, room / .513) + 'px');
+    [room, pic[1].offsetHeight - 26, pic[2].offsetHeight - 17, pic[3].offsetHeight - 24].forEach((r, i) => el[i].classList.toggle('no-pic', r < 34));
+    line = [beat.parentElement.offsetWidth, beat.parentElement.offsetHeight];
+    T.y = over.offsetTop + over.offsetHeight / 2; T.r = hub.offsetWidth / 2;
+    // Too little room (a phone on its side, a very short screen): words only, and the mark steps back.
+    T.bare = !T.r || txt[1].offsetTop + txt[1].offsetHeight > el[1].offsetHeight - T.r * .8;
+    over.classList.toggle('is-bare', T.bare);
+    was.tile = []; was.play = []; was.hub = -1;
+  }
+
+  const play = [(v) => { // six covers, one after the other; the one that's done goes to the back
+    const u = v * 5, j = Math.floor(u), at = j + ease(seg(u - j, .3, 1));
+    covers.forEach((c, k) => {
+      let d = (k - at + 12) % 6, o = d < 2 ? 1 - .2 * d : Math.max(0, .6 * (3 - d)), x = d * dx, y = d * dy, s = 1 - .085 * d, z = 6 - Math.ceil(d);
+      if (d > 5) { const e = 6 - d; o = 1 - seg(e, .35, .85); x = 0; y = -22 * e; s = 1; z = 9; }
+      c.style.opacity = o.toFixed(3); c.style.zIndex = z; c.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${s.toFixed(3)})`;
+    });
+  }, (v) => { // a flat line that comes back to life
+    beat.style.clipPath = v < 1 ? `inset(-12px ${((1 - v * .98) * 100).toFixed(2)}% -12px -12px)` : '';
+    const x = 2 + v * 116; head.style.opacity = seg(v, 0, .04);
+    head.style.transform = `translate3d(${(x / 120 * line[0]).toFixed(1)}px, ${(up[Math.round(v * N)] / 56 * line[1]).toFixed(1)}px, 0)`;
+  }, (v) => { // one dot for each founder
+    const n = Math.round(185 * (1 - Math.pow(1 - v, 2)));
+    if (n === was.n) return; was.n = n;
+    lit.setAttribute('d', dots.slice(0, n).join('') || 'M0 0'); num.textContent = n < 185 ? n : '185+';
+  }, (v) => { // rings that travel out from him
+    face.style.transform = `translate(-50%, -50%) scale(${(.86 + .14 * ease(seg(v, 0, .3))).toFixed(3)})`;
+    rings.forEach((r, i) => { const u = seg(v, .12 + i * .24, .4 + i * .24); r.style.opacity = (u * (1 - i * .28)).toFixed(3); r.style.transform = `scale(${(.86 + .14 * u).toFixed(3)})`; });
+  }];
+
+  function set(p) {
+    el.forEach((e, i) => {
+      const a = ease(seg(p, .17 + i * .022, .25 + i * .022)), l = ease(seg(p, .652 + (3 - i) * .008, .704 + (3 - i) * .008)), o = a * (1 - l), key = a - l;
+      if (was.tile[i] !== key) {
+        was.tile[i] = key;
+        e.style.opacity = o.toFixed(3); e.style.visibility = o > .01 ? 'visible' : 'hidden';
+        e.style.transform = `translate3d(${((1 - a) * (i % 2 ? 48 : -48)).toFixed(1)}px, ${((1 - a) * (i < 2 ? -16 : 56) - l * 26).toFixed(1)}px, 0) scale(${(.95 + .05 * o).toFixed(3)})`;
+      }
+      const v = seg(p, .25 + i * .075, .41 + i * .075);
+      if (was.play[i] !== v) {
+        was.play[i] = v; play[i](v);
+        const reach = v * 1.08 * words[i].length;
+        words[i].forEach((w, n) => { const g = .36 + .64 * clamp(reach - n); w.style.opacity = g === 1 ? '' : g.toFixed(2); });
+      }
+    });
+    const h = ease(seg(p, .19, .28)) * (1 - ease(seg(p, .655, .71)));
+    if (was.hub !== h) { was.hub = h; hub.style.opacity = h.toFixed(3); hub.style.transform = `scale(${(.7 + .3 * h).toFixed(3)})`; }
+  }
+  return T;
 }
