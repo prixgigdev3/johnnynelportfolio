@@ -1,0 +1,673 @@
+[
+ {
+  "name": "Wondershare Filmora",
+  "logo": "wondershare-filmora.svg",
+  "ar": 1.0,
+  "box": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "name": "SOMNDEEP",
+  "logo": "somndeep.webp",
+  "ar": 7.317,
+  "box": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "name": "Flova AI",
+  "logo": "flova-ai.webp",
+  "ar": 4.444,
+  "box": [
+   0.038,
+   0.0,
+   0.998,
+   0.807
+  ]
+ },
+ {
+  "name": "LootBar",
+  "logo": "lootbar.svg",
+  "ar": 1.0,
+  "box": [
+   0.07,
+   0.217,
+   0.93,
+   0.783
+  ]
+ },
+ {
+  "name": "Fish Audio",
+  "logo": "fish-audio.svg",
+  "ar": 1.0,
+  "box": [
+   0.073,
+   0.342,
+   0.923,
+   0.657
+  ]
+ },
+ {
+  "name": "Skywork",
+  "logo": "skywork.webp",
+  "ar": 4.545,
+  "box": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "name": "MiniMax",
+  "logo": "minimax.webp",
+  "ar": 2.778,
+  "box": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "name": "Teable",
+  "logo": "teable.webp",
+  "ar": 1.0,
+  "box": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "name": "Cinna",
+  "logo": "cinna.webp",
+  "ar": 3.279,
+  "box": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "name": "Puter",
+  "logo": "puter.svg",
+  "ar": 1.0,
+  "box": [
+   0.027,
+   0.047,
+   0.973,
+   0.953
+  ]
+ },
+ {
+  "name": "Runable",
+  "logo": "runable.svg",
+  "ar": 1.109,
+  "box": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "name": "MonkeyCode",
+  "logo": "monkeycode.webp",
+  "ar": 0.997,
+  "box": [
+   0.0,
+   0.002,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "name": "Lessie AI",
+  "logo": "lessie-ai.svg",
+  "ar": 4.545,
+  "box": [
+   0.0,
+   0.0,
+   0.995,
+   1.0
+  ]
+ },
+ {
+  "name": "DataForSEO",
+  "logo": "dataforseo.webp",
+  "ar": 5.357,
+  "box": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "name": "Jobright.ai",
+  "logo": "jobright-ai.svg",
+  "ar": 4.0,
+  "box": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "name": "Wizstar AI",
+  "logo": "wizstar-ai-light.svg",
+  "ar": 5.405,
+  "box": [
+   0.0,
+   0.0,
+   0.997,
+   0.982
+  ]
+ },
+ {
+  "name": "OpenBMB",
+  "logo": "openbmb.webp",
+  "ar": 1.0,
+  "box": [
+   0.187,
+   0.177,
+   0.845,
+   0.833
+  ]
+ },
+ {
+  "name": "Typeless",
+  "logo": "typeless.webp",
+  "ar": 1.0,
+  "box": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "name": "Retell AI",
+  "logo": "retell-ai.svg",
+  "ar": 3.593,
+  "box": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "name": "Teamily AI",
+  "logo": "teamily-ai.webp",
+  "ar": 1.0,
+  "box": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "name": "Screenpipe",
+  "logo": "screenpipe.webp",
+  "ar": 1.0,
+  "box": [
+   0.023,
+   0.012,
+   0.977,
+   0.975
+  ]
+ },
+ {
+  "name": "TruthAgent",
+  "logo": "truthagent.svg",
+  "ar": 1.0,
+  "box": [
+   0.14,
+   0.215,
+   0.86,
+   0.853
+  ]
+ },
+ {
+  "name": "Logen",
+  "logo": "logen-v2.svg",
+  "ar": 1.0,
+  "box": [
+   0.12,
+   0.24,
+   0.88,
+   0.8
+  ]
+ },
+ {
+  "name": "Morph Studio",
+  "logo": "morph-studio.webp",
+  "ar": 3.488,
+  "box": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "name": "Abacus.AI",
+  "logo": "abacus-ai.webp",
+  "ar": 5.714,
+  "box": [
+   0.0,
+   0.01,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "name": "OiiOii",
+  "logo": "oiioii.webp",
+  "ar": 3.015,
+  "box": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "name": "CapCut",
+  "logo": "capcut.svg",
+  "ar": 5.31,
+  "box": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "name": "Base44",
+  "logo": "base44.svg",
+  "ar": 4.255,
+  "box": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "name": "Whacka",
+  "logo": "whacka.svg",
+  "ar": 1.0,
+  "box": [
+   0.018,
+   0.018,
+   0.903,
+   0.905
+  ]
+ },
+ {
+  "name": "Mosaic",
+  "logo": "mosaic.svg",
+  "ar": 4.412,
+  "box": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "name": "SnapDev",
+  "logo": "snapdev.svg",
+  "ar": 3.896,
+  "box": [
+   0.0,
+   0.0,
+   0.997,
+   0.968
+  ]
+ },
+ {
+  "name": "Alibaba.com",
+  "logo": "alibaba-com.webp",
+  "ar": 8.219,
+  "box": [
+   0.0,
+   0.0,
+   1.0,
+   0.986
+  ]
+ },
+ {
+  "name": "Auten",
+  "logo": "auten.svg",
+  "ar": 1.0,
+  "box": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "name": "Julius AI",
+  "logo": "julius-ai.webp",
+  "ar": 3.226,
+  "box": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "name": "SerpApi",
+  "logo": "serpapi.svg",
+  "ar": 3.488,
+  "box": [
+   0.0,
+   0.006,
+   0.998,
+   0.994
+  ]
+ },
+ {
+  "name": "Tipsy.chat",
+  "logo": "tipsy-chat.svg",
+  "ar": 2.419,
+  "box": [
+   0.0,
+   0.0,
+   0.985,
+   1.0
+  ]
+ },
+ {
+  "name": "BeePOP",
+  "logo": "beepop.svg",
+  "ar": 1.0,
+  "box": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "name": "Median.co",
+  "logo": "median.svg",
+  "ar": 5.263,
+  "box": [
+   0.0,
+   0.0,
+   0.997,
+   0.807
+  ]
+ },
+ {
+  "name": "RockAI",
+  "logo": "rockai.webp",
+  "ar": 4.918,
+  "box": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "name": "Tulvo",
+  "logo": "tulvo.svg",
+  "ar": 4.8,
+  "box": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "name": "Mukiya",
+  "logo": "mukiya.webp",
+  "ar": 3.846,
+  "box": [
+   0.002,
+   0.006,
+   0.998,
+   1.0
+  ]
+ },
+ {
+  "name": "Agentplace",
+  "logo": "agentplace.webp",
+  "ar": 9.836,
+  "box": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "name": "Vina AI",
+  "logo": "vina-ai.svg",
+  "ar": 9.231,
+  "box": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "name": "RunningHub",
+  "logo": "runninghub.webp",
+  "ar": 6.593,
+  "box": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "name": "Atoms",
+  "logo": "atoms.svg",
+  "ar": 3.297,
+  "box": [
+   0.018,
+   0.066,
+   0.982,
+   0.934
+  ]
+ },
+ {
+  "name": "Dzine AI",
+  "logo": "dzine-ai.svg",
+  "ar": 4.167,
+  "box": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "name": "Kylon",
+  "logo": "kylon.svg",
+  "ar": 2.174,
+  "box": [
+   0.0,
+   0.272,
+   0.975,
+   0.859
+  ]
+ },
+ {
+  "name": "LincPlus",
+  "logo": "lincplus.webp",
+  "ar": 3.125,
+  "box": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "name": "Offloop",
+  "logo": "offloop.svg",
+  "ar": 1.0,
+  "box": [
+   0.05,
+   0.0,
+   0.953,
+   1.0
+  ]
+ },
+ {
+  "name": "NoteGPT",
+  "logo": "notegpt.webp",
+  "ar": 1.0,
+  "box": [
+   0.003,
+   0.003,
+   0.997,
+   0.997
+  ]
+ },
+ {
+  "name": "MakeSong",
+  "logo": "makesong.webp",
+  "ar": 0.927,
+  "box": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "name": "OpenArt",
+  "logo": "openart.webp",
+  "ar": 6.0,
+  "box": [
+   0.0,
+   0.0,
+   0.998,
+   1.0
+  ]
+ },
+ {
+  "name": "Faved",
+  "logo": "faved.webp",
+  "ar": 4.878,
+  "box": [
+   0.0,
+   0.0,
+   0.998,
+   1.0
+  ]
+ },
+ {
+  "name": "Bluedot",
+  "logo": "bluedot.webp",
+  "ar": 6.522,
+  "box": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "name": "BrainCo",
+  "logo": "brainco.webp",
+  "ar": 5.357,
+  "box": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "name": "Unlimit",
+  "logo": "unlimit.svg",
+  "ar": 4.255,
+  "box": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "name": "Stardock Clairvoyance",
+  "logo": "stardock-clairvoyance.webp",
+  "ar": 4.412,
+  "box": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "name": "WhisPrompt",
+  "logo": "whisprompt.svg",
+  "ar": 7.317,
+  "box": [
+   0.0,
+   0.0,
+   1.0,
+   0.963
+  ]
+ },
+ {
+  "name": "Factor",
+  "logo": "factor.svg",
+  "ar": 7.317,
+  "box": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "name": "freebeat.AI",
+  "logo": "freebeat-ai.svg",
+  "ar": 6.522,
+  "box": [
+   0.007,
+   0.022,
+   0.993,
+   0.978
+  ]
+ },
+ {
+  "name": "SKRSAN",
+  "logo": "skrsan.webp",
+  "ar": 7.595,
+  "box": [
+   0.002,
+   0.013,
+   0.998,
+   0.987
+  ]
+ }
+]

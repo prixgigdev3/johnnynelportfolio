@@ -1,0 +1,39 @@
+#!/usr/bin/env node
+// Checks dist/ after a build: every link and image on the site points to a
+// file that exists, nothing is left unfilled, open questions are out of the
+// public build, structured data parses, and the copy has no em or en dashes.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const DIST = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'dist');
+const files = [];
+(function walk(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); e.isDirectory() ? walk(f) : files.push(f); } })(DIST);
+const review = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8').includes('class="review"');
+const problems = [];
+for (const f of files.filter((x) => x.endsWith('.html'))) {
+  const rel = '/' + path.relative(DIST, f);
+  const html = fs.readFileSync(f, 'utf8');
+  if (/\{\{\w+\}\}|<!--#(include|block)/.test(html)) problems.push(`${rel}: unfilled template text`);
+  if (!review && /data-open=/.test(html)) problems.push(`${rel}: an open question is in the public build`);
+  const text = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>/g, ' ');
+  if (/[–—]/.test(text)) problems.push(`${rel}: has an em or en dash in the copy`);
+  for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) { try { JSON.parse(m[1]); } catch { problems.push(`${rel}: structured data does not parse`); } }
+  // srcset holds several files, each followed by its width.
+  const refs = [...html.matchAll(/\s(?:href|src)="(\/[^"#?]*)/g)].map((m) => m[1]);
+  for (const m of html.matchAll(/\ssrcset="([^"]*)"/g)) for (const part of m[1].split(',')) { const u = part.trim().split(/\s+/)[0]; if (u.startsWith('/')) refs.push(u.split(/[?#]/)[0]); }
+  for (const ref of refs) {
+    let target = path.join(DIST, ref);
+    if (ref.endsWith('/')) target = path.join(target, 'index.html');
+    if (!fs.existsSync(target)) problems.push(`${rel}: ${ref} does not exist`);
+  }
+  if (!/<title>[^<]{10,}<\/title>/.test(html)) problems.push(`${rel}: missing a title`);
+  if (!/<meta name="description" content="[^"]{40,}"/.test(html)) problems.push(`${rel}: missing a description`);
+  if ((html.match(/<h1[\s>]/g) || []).length !== 1) problems.push(`${rel}: should have exactly one h1`);
+  for (const m of html.matchAll(/<img\b(?![^>]*\balt=)[^>]*>/g)) problems.push(`${rel}: an image has no alt text`);
+}
+for (const f of files.filter((x) => x.endsWith('.css'))) {
+  for (const m of fs.readFileSync(f, 'utf8').matchAll(/url\("?(\/[^")]+)"?\)/g)) if (!fs.existsSync(path.join(DIST, m[1]))) problems.push(`${path.relative(DIST, f)}: ${m[1]} does not exist`);
+}
+if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
+console.log(`Checked ${files.length} files in the ${review ? 'review' : 'public'} build: no problems.`);
