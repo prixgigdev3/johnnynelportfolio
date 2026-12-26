@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Text sizes</title></head><body><pre id="o">measuring</pre><script>
+const P=new URLSearchParams(location.search).get('p')||'index.html',W=[[402,760],[375,620],[820,1100],[1440,860]],R=new Map();let left=W.length;
+fetch('../../'+P+'?t='+Date.now()).then(r=>r.text()).then(h=>{h=h.replace('<head>','<head><base href="'+new URL('../../'+P,location.href)+'">');
+W.forEach(([w,H],k)=>{const f=document.createElement('iframe');f.width=w;f.height=H;f.style.border=0;f.srcdoc=h;document.body.append(f);
+f.onload=()=>setTimeout(()=>{const d=f.contentDocument,g=f.contentWindow;let sec='';
+d.querySelectorAll('main section, main *, header *, footer *').forEach(e=>{if(e.tagName==='SECTION'){sec=e.id||e.className.split(' ')[0];}
+const t=[...e.childNodes].filter(n=>n.nodeType===3).map(n=>n.data.trim()).join(' ').trim();if(!t||e.closest('svg,script,style'))return;const c=g.getComputedStyle(e);if(c.display==='none')return;
+const s=e.closest('section'),cls=(typeof e.className==='string'?e.className:'').split(' ').filter(x=>!/^(sc-|is-)/.test(x)).join('.'),par=e.parentElement,pc=(par.className||'').toString().split(' ').filter(x=>!/^(sc-|is-)/.test(x))[0]||'';
+const key=(s?s.id||s.className.split(' ')[0]:'-')+' | '+(e.tagName.toLowerCase()+(cls?'.'+cls:'')+(cls?'':' <'+par.tagName.toLowerCase()+(pc?'.'+pc:'')));
+if(!R.has(key))R.set(key,{t:t.slice(0,26),v:Array(W.length).fill('-')});const v=R.get(key);if(v.v[k]==='-')v.v[k]=(+parseFloat(c.fontSize).toFixed(1))+'/'+(+(parseFloat(c.lineHeight)/parseFloat(c.fontSize)).toFixed(2))+' '+c.fontFamily.slice(0,5).replace(/"/g,'')+c.fontWeight/100});
+if(!--left){document.querySelectorAll('iframe').forEach(x=>x.remove());o.textContent='size/line-height font+weight at '+W.map(a=>a[0]).join(', ')+'\n'+[...R].map(([k,x])=>k+' | '+x.v.join(' | ')+' | '+x.t).join('\n')}},3500)})});
+</script></body></html>
