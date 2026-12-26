@@ -1760,26 +1760,37 @@ a.pill::after { top: 50%; bottom: auto; height: max(100%, 44px); transform: tran
 }
 @media (prefers-reduced-motion: reduce) { .turn__lines .turn__ps p { position: static; margin-bottom: .8rem; } }
 
-/* The closing line. The still sentence comes first; .is-rolling (js/roll.js) lays
-   the same lines around a drum that turns with the scroll. The section is only as
-   tall as the turning needs: the line in the middle holds at mid-screen for half a
-   screen of scrolling, and the sections before and after stay close to it. */
-.verdict { text-align: center; padding: 5rem var(--gutter); }
-.verdict.is-rolling { --hold: 50svh; padding: 0; height: calc(var(--t-h2) + var(--hold)); margin-bottom: calc(var(--t-h2) * 1.25 + 3.5rem); }
-.verdict.is-rolling .verdict__stage { position: sticky; top: calc(50svh - var(--t-h2) / 2); height: var(--t-h2); }
-@media (max-width: 860px) {
-  /* Takes up the empty room under the paragraph above, so the gap reads the same on every phone. */
-  .verdict.is-rolling { margin-top: min(-1.8rem, 96.36vw + 18.2rem - 100svh); }
-}
-.verdict__line { margin: 0 auto; max-width: 15em; font-family: var(--sc-font-display); font-weight: 400; font-size: var(--t-h2); line-height: 1.0625; letter-spacing: -.015em; color: var(--white); text-wrap: balance; }
+/* The closing line, "One becomes many": one AI tile, five lines of light, five jobs.
+   Everything is measured in --u, one 402nd of the drawing's width, so it keeps its
+   shape on every screen. It scrolls with the page and never holds the screen. The
+   finished picture is the default; .is-live (js/fan.js) dims it and lights it up. */
+.verdict { --w: min(100vw, 27rem); --u: calc(var(--w) / 402); position: relative; padding: 5rem 0; text-align: center; overflow-x: clip; }
+.verdict__line { margin: 0; font-family: var(--sc-font-display); font-weight: 400; font-size: var(--t-h2); line-height: 1.0625; letter-spacing: -.015em; color: var(--white); }
 .verdict__line em { font-style: normal; color: var(--amber); }
-.verdict__line > * { white-space: nowrap; }
-.verdict__pic, .verdict__team { display: inline-flex; vertical-align: -.17em; font-style: normal; }
-.verdict__pic { position: relative; width: 1.35em; height: .85em; margin-inline: .06em; border-radius: .28em; overflow: hidden; }
-.verdict__pic img { width: 100%; height: 100%; object-fit: cover; }
-.verdict__pic::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .22), inset 0 1px 1px rgb(255 255 255 / .5), inset 0 -1px 1px rgb(255 255 255 / .2); }
-.verdict__team { margin-inline: .02em; }
-.verdict__team img { width: .85em; height: .85em; border-radius: 50%; box-shadow: 0 0 0 1px rgb(255 255 255 / .3), 0 0 0 .045em #0a1a42; }
-.verdict__team img + img { margin-left: -.33em; }
-.verdict.is-rolling .verdict__line { position: absolute; inset: 0; max-width: none; line-height: 1; }
-.verdict.is-rolling .verdict__line > * { position: absolute; left: 50%; top: 50%; margin-top: -.5em; will-change: transform, opacity; }
+.verdict__half { display: block; margin-inline: auto; padding-inline: var(--gutter); }
+.verdict__half > * { white-space: nowrap; }
+.fan { display: block; position: relative; width: var(--w); height: calc(226 * var(--u)); margin: 1.4rem auto 1.3rem; color: #fff; }
+.fan > *, .fan__jobs > *, .fan__in, .fan__lit, .fan svg { position: absolute; }
+.fan__glow { left: calc(201 * var(--u) - 50vw); width: 100vw; top: calc(-10 * var(--u)); height: calc(400 * var(--u)); background: radial-gradient(calc(300 * var(--u)) 50% at 50% 50%, rgb(255 125 28 / .3), rgb(255 125 28 / .15) 50%, transparent); }
+.fan__lines { left: 0; top: 0; width: 100%; height: calc(104 * var(--u)); fill: none; overflow: visible; }
+.fan > .fan__lines, .fan__wipe, .fan__sparks { left: 0; top: calc(61 * var(--u)); width: 100%; height: calc(104 * var(--u)); }
+.fan__wipe { overflow: hidden; }
+.fan__in { inset: 0; }
+.fan__sparks { opacity: 0; }
+.fan__sparks i { position: absolute; left: -.7rem; top: -.7rem; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: radial-gradient(closest-side, #fff4e6 0 24%, rgb(255 170 90 / .75) 32%, rgb(255 150 60 / .25) 60%, transparent); }
+.fan__ai, .fan__job { width: calc(118 * var(--u)); height: calc(118 * var(--u)); margin: calc(-59 * var(--u)) 0 0 calc(-59 * var(--u)); }
+.fan__ai { left: 50%; top: calc(31 * var(--u)); background: url("../assets/fan/tile-blue.webp") center / 100%; background-image: image-set(url("../assets/fan/tile-blue.avif") type("image/avif"), url("../assets/fan/tile-blue.webp") type("image/webp")); }
+.fan__job { left: calc(var(--x) * var(--u)); top: calc(195 * var(--u)); background: url("../assets/fan/tile-dark.webp") center / 100%; background-image: image-set(url("../assets/fan/tile-dark.avif") type("image/avif"), url("../assets/fan/tile-dark.webp") type("image/webp")); }
+.fan__jobs { inset: 0; }
+.fan__lit { inset: 0; background: url("../assets/fan/tile-orange.webp") center / 100%; background-image: image-set(url("../assets/fan/tile-orange.avif") type("image/avif"), url("../assets/fan/tile-orange.webp") type("image/webp")); }
+.fan__ai svg, .fan__job svg { left: 50%; top: calc(50% - var(--u)); width: calc(27 * var(--u)); height: calc(27 * var(--u)); transform: translate(-50%, -50%); fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.is-live .fan__glow, .is-live .fan__lit, .is-live.verdict .verdict__end { opacity: 0; will-change: opacity; }
+.is-live .fan__wipe, .is-live .fan__in, .is-live .fan__sparks i { will-change: transform; }
+@media (max-width: 860px) {
+  .verdict__half > * { display: block; }
+  /* 80px above and below: the room left under the paragraph before it, and the
+     space above "What I do now", both count towards it. */
+  .verdict { margin-top: calc(-1 * max(0rem, 100svh - (var(--nav-h) + 1.75rem + min((100vw - 2 * var(--gutter) + 1.2rem) / 1.038, 100svh - 21rem) + 1.0625 * var(--t-h2) + .8rem + 6 * var(--t-body)))); padding-bottom: 2rem; }
+}
+@media (min-width: 600px) { .verdict { --w: 34rem; } }
+@media (min-width: 861px) { .verdict { --w: 38rem; padding-block: 4rem; } .verdict__half { max-width: 16em; text-wrap: balance; } .fan { margin-block: 1.6rem 1.5rem; } }
