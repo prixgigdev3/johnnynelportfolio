@@ -1793,4 +1793,9 @@ a.pill::after { top: 50%; bottom: auto; height: max(100%, 44px); transform: tran
   .verdict { margin-top: calc(-1 * max(0rem, 100svh - (var(--nav-h) + 1.75rem + min((100vw - 2 * var(--gutter) + 1.2rem) / 1.038, 100svh - 21rem) + 1.0625 * var(--t-h2) + .8rem + 6 * var(--t-body)))); padding-bottom: 2rem; }
 }
 @media (min-width: 600px) { .verdict { --w: 34rem; } }
-@media (min-width: 861px) { .verdict { --w: 38rem; padding-block: 4rem; } .verdict__half { max-width: 16em; text-wrap: balance; } .fan { margin-block: 1.6rem 1.5rem; } }
+@media (min-width: 861px) {
+  /* The picture before it ends short of the screen, so this moves up to meet it. */
+  .verdict { --w: 38rem; margin-top: calc(1rem - (100svh - min(78svh, 44rem) / 1.038) / 2); padding-bottom: 2.5rem; }
+  .verdict__half { max-width: 16em; text-wrap: balance; }
+  .fan { margin-block: 1.6rem 1.5rem; }
+}

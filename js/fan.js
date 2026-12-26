@@ -10,7 +10,7 @@ if (sec && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'Intersect
   const $ = (q) => sec.querySelector(q), all = (q) => [...sec.querySelectorAll(q)];
   const wipe = $('.fan__wipe'), inner = $('.fan__in'), sparkBox = $('.fan__sparks'), sparks = [...sparkBox.children];
   const lit = all('.fan__lit'), icons = all('.fan__job svg'), glow = $('.fan__glow'), end = $('.verdict__end');
-  const START = .84, DONE = .48; // where the middle of the section is on the screen as it starts and as it's finished
+  const START = .87, DONE = .53; // where the middle of the section is on the screen as it starts and as it's finished
   const FASTEST = 1.25; // the whole thing never plays in less than 0.8 s
   const X = [45, 123, 201, 279, 357];
   const clamp = (x) => Math.min(1, Math.max(0, x)), soft = (a, b, x) => { const u = clamp((x - a) / (b - a)); return u * u * (3 - 2 * u); };
