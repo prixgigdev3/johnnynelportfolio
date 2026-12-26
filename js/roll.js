@@ -50,6 +50,6 @@ if (sec && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'Intersect
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
   new IntersectionObserver((es) => {
     on = es[es.length - 1].isIntersecting;
-    if (on && !going) { going = true; was = 0; cur = target(); requestAnimationFrame(turn); }
+    if (on && !going) { going = true; was = 0; cur = target(); lay(cur); requestAnimationFrame(turn); }
   }, { rootMargin: '25% 0px' }).observe(sec);
 }
