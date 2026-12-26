@@ -1,5 +1,6 @@
 /* The "big difference" line (Johnny picked "The words roll", Dec 26).
-   The sentence is wrapped around a drum that turns with the scroll: the line in
+   The sentence, at the size of every other section heading, is wrapped around a
+   drum that turns with the scroll: the line in
    the middle is full size, the ones above and below lean away and fade. Each
    line slows a little as it reaches the middle, and the orange end of the
    sentence comes to rest before the page moves on. Only transform and opacity
@@ -8,8 +9,8 @@
 const sec = document.querySelector('[data-roll]');
 if (sec && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
   const box = sec.querySelector('.verdict__line'), lines = [...box.children];
-  const STEP = 17.5 * Math.PI / 180, RADIUS = 3.95; // the drum, in letter heights
-  const COMING = -1.4, FIRST = 1, LAST = lines.length - 2; // which line is in the middle: on the way in, as the stage locks, at rest
+  const STEP = 14 * Math.PI / 180, RADIUS = 5; // the drum, in letter heights
+  const COMING = -1.4, FIRST = 0, LAST = lines.length - 2; // which line is in the middle: on the way in, as the stage locks, at rest
   const REST = .86; // the last part of the hold, where nothing turns
   const ease = (x) => x * x * (3 - 2 * x), clamp = (x) => Math.min(1, Math.max(0, x));
   let size = 0, vh = 1, on = false, going = false, cur = null, was = 0;

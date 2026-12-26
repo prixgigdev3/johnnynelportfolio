@@ -437,7 +437,7 @@ ${body}
 }
 
 const invite = (p) => `<aside class="invite" aria-label="Scale Autonomously">
-  <h2 class="h3">Get the setup behind this guide</h2>
+  <h2 class="h2">Get the setup behind this guide</h2>
   <p>${esc(p.invite || TOPICS[p.topic].invite)}</p>
   <a class="button button--amber" href="${site.skoolUrl}" rel="noopener">Join Scale Autonomously free</a>
 </aside>`;
@@ -494,7 +494,7 @@ function coverGrid(list, { fly = false } = {}) {
       : `<span class="rd-cov rd-cov--plain"${fly ? ` data-fly="${c.n}"` : ''}><b>${esc(p.title)}</b></span>`;
     return `<li data-t="${p.topic}" data-q="${esc(q)}"><a href="/blog/${p.slug}/">
     ${art}
-    <h2 class="rd-title">${esc(p.title)}${p.draft ? ' <small data-open="Draft, not on the public site">(draft)</small>' : ''}</h2>
+    <h3 class="rd-title">${esc(p.title)}${p.draft ? ' <small data-open="Draft, not on the public site">(draft)</small>' : ''}</h3>
     <p class="rd-desc">${esc(p.description)}</p>
     <p class="rd-meta"><span class="rd-no">No. ${String(c.n).padStart(2, '0')}</span> ${esc(TOPICS[p.topic].name)}, ${mins} min read</p></a></li>`;
   }).join('\n')}</ol>`;
@@ -507,11 +507,11 @@ function blogIndex({ topic } = {}) {
   const list = topic ? posts.filter((p) => p.topic === topic) : posts;
   const t = topic && TOPICS[topic];
   if (t) return `<section class="rd rd--topic"><div class="wrap rd-head"><h1 class="h2">${esc(t.name)}</h1><p class="lede">${esc(t.blurb)}</p></div>
-<div class="wrap rd-body">${rdPills(topic)}${coverGrid(list)}</div></section>${rdBand}`;
+<div class="wrap rd-body"><h2 class="visually-hidden">Posts</h2>${rdPills(topic)}${coverGrid(list)}</div></section>${rdBand}`;
   return `<section class="rd" data-rundown>
 <div class="rd-pin"><div class="rd-stage">
 <div class="rd-hero"><div class="rd-say"><p class="rd-eye">${esc(BLOG_HERO.eyebrow)}</p><h1>${esc(BLOG_HERO.title)}</h1><p class="lede">${esc(BLOG_HERO.lede)}</p><div class="rd-two"><a class="button button--amber" href="#guides">${esc(BLOG_HERO.button)}</a><a class="button rd-ghost" href="${site.skoolUrl}" rel="noopener">${esc(BLOG_HERO.second)}</a></div></div></div>
-<div class="wrap rd-first" id="guides">${rdPills()}<div class="rd-tools" hidden><p class="rd-count" aria-live="polite">${list.length} posts</p><label><span class="visually-hidden">Search posts</span><input type="search" placeholder="Search posts" autocomplete="off"></label></div><ol class="rd-grid rd-grid--top"></ol></div>
+<div class="wrap rd-first" id="guides"><h2 class="visually-hidden">All posts</h2>${rdPills()}<div class="rd-tools" hidden><p class="rd-count" aria-live="polite">${list.length} posts</p><label><span class="visually-hidden">Search posts</span><input type="search" placeholder="Search posts" autocomplete="off"></label></div><ol class="rd-grid rd-grid--top"></ol></div>
 </div></div>
 <div class="wrap rd-body">${coverGrid(list, { fly: true })}<p class="rd-none" hidden>No posts match that. Try another word or topic.</p></div></section>${rdBand}
 <script src="/js/rundown.js" defer></script>`;
