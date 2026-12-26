@@ -1,8 +1,0 @@
-<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Herald</title><body style="margin:8px;background:#777;display:flex;gap:10px;font:12px monospace"><script>
-const q=new URLSearchParams(location.search),W=(q.get('w')||'418,960').split(',').map(Number);
-for(const w of W){const f=document.createElement('iframe');f.width=w;f.height=874;f.style.cssText='border:0;flex:none';f.src='../../?v='+q.get('v');document.body.append(f);
-f.onload=()=>{const d=f.contentDocument,win=f.contentWindow;let n=0,ok=0;const box=d.querySelector('.agents'),r=[...d.querySelectorAll('.agents__row')].pop(),i=r.querySelector('img');
-win.scrollTo({top:box.getBoundingClientRect().top+win.scrollY-120,behavior:'instant'});
-const t=setInterval(()=>{const b=i.getBoundingClientRect(),B=box.getBoundingClientRect(),full=+win.getComputedStyle(r).opacity>.98&&b.bottom<B.bottom-90&&r.querySelector('time').getBoundingClientRect().width>0&&+win.getComputedStyle(r.querySelector('time')).opacity>.9;
-if(full)ok++;else win.scrollBy({top:60,behavior:'instant'});if(ok>5||++n>120){clearInterval(t);const s=document.createElement('pre');s.textContent=w+' '+i.getAttribute('src')+' '+i.complete+' '+i.naturalWidth+' shown '+Math.round(b.width)+' n'+n;document.body.append(s)}},100)}}
-</script>
