@@ -354,11 +354,11 @@ function ytShelfCard(v) {
 
 const blocks = {
   'person-jsonld': `<script type="application/ld+json">${personLd}</script>`,
-  'cover-stats': `<ul class="stats" data-sc-cue="0 0.8 0" aria-label="What I've built so far">${[
-    ['29', 'AI agents running my one-person business'],
+  'cover-stats': `<ul class="stats" data-sc-cue="0 2 0 0" aria-label="What I've built so far">${[
+    ['29+', 'AI employees running my <span class="nb">one-person</span> business'],
     ['25B+', 'tokens of AI work spent building and testing my agents'],
     ['185+', 'founders helped through the Scale Autonomously community']]
-    .map(([n, l]) => `<li class="stat glass"><b>${n}</b><span>${l}</span></li>`).join('')}</ul>`,
+    .map(([n, l]) => `<li class="stat"><b>${n}</b><span>${l}</span></li>`).join('')}</ul>`,
   'kit-stats': `<ul class="kit-stats" aria-label="YouTube channel">${statTiles([
     [channel.subscribers, 'YouTube subscribers', 1], [channel.views, 'total views', 1], [channel.videos, 'videos', 1],
     [topVideo.views, 'views on my top video', 1], [brandVideos.length, `videos past ${site.brandKitMinViews.toLocaleString('en-US')} views`, 1]], 'kit-stat')}</ul>
@@ -410,7 +410,7 @@ function render(html, page) {
   if (REVIEW) html = html.replace('<html lang="en">', '<html lang="en" class="review">');
   else html = stripOpen(html);
   // Leave out the scripts for parts a page doesn't have (the 3D ones pull in three.js).
-  const only = { '/js/wm-logo.js': 'id="work-with-me"', '/js/scenes.js': 'data-scene=', '/js/outcome.js': 'data-outcome', '/js/story.js': 'data-story', '/js/fan.js': 'data-fan' };
+  const only = { '/js/sunrise.js': 'class="cover"', '/js/wm-logo.js': 'id="work-with-me"', '/js/scenes.js': 'data-scene=', '/js/outcome.js': 'data-outcome', '/js/story.js': 'data-story', '/js/fan.js': 'data-fan' };
   for (const [src, mark] of Object.entries(only)) if (!html.includes(mark)) html = html.replace(new RegExp(`<script[^>]*src="${src}"[^>]*></script>\\n?`), '');
   return html;
 }
