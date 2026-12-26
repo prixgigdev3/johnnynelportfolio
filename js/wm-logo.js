@@ -204,7 +204,7 @@ export function tiles(over) {
     // The covers keep clear of the words above them.
     const room = pic[0].offsetHeight - (small() ? 15 : 20) - 10 + 2 * dy, wide = covers[0].offsetWidth;
     if (room < wide * .513) pic[0].style.setProperty('--cw', Math.max(0, room / .513) + 'px');
-    [room, pic[1].offsetHeight - 26, pic[2].offsetHeight - 17, pic[3].offsetHeight - 10].forEach((r, i) => el[i].classList.toggle('no-pic', r < 34));
+    [room, pic[1].offsetHeight - 26, pic[2].offsetHeight - 17, pic[3].offsetHeight - 24].forEach((r, i) => el[i].classList.toggle('no-pic', r < 34));
     line = [beat.parentElement.offsetWidth, beat.parentElement.offsetHeight];
     T.y = over.offsetTop + over.offsetHeight / 2; T.r = hub.offsetWidth / 2;
     // Too little room (a phone on its side, a very short screen): words only, and the mark steps back.
