@@ -8,20 +8,20 @@
    No script or reduced motion: one still sentence (css). */
 const sec = document.querySelector('[data-roll]');
 if (sec && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
-  const box = sec.querySelector('.verdict__line'), lines = [...box.children];
+  const stage = sec.querySelector('.verdict__stage'), box = sec.querySelector('.verdict__line'), lines = [...box.children];
   const STEP = 14 * Math.PI / 180, RADIUS = 5; // the drum, in letter heights
-  const COMING = -1.4, FIRST = 0, LAST = lines.length - 2; // which line is in the middle: on the way in, as the stage locks, at rest
-  const REST = .86; // the last part of the hold, where nothing turns
+  const COMING = -.5, FIRST = 0, LAST = lines.length - 2; // which line is in the middle: on the way in, as the stage locks, at rest
+  const REST = .9; // after this share of the hold nothing turns
   const ease = (x) => x * x * (3 - 2 * x), clamp = (x) => Math.min(1, Math.max(0, x));
-  let size = 0, vh = 1, on = false, going = false, cur = null, was = 0;
+  let size = 0, vh = 1, lock = 0, hold = 1, on = false, going = false, cur = null, was = 0;
 
-  function measure() { size = parseFloat(getComputedStyle(box).fontSize) || 64; vh = box.offsetHeight || innerHeight; if (cur !== null) lay(cur); }
+  function measure() { size = parseFloat(getComputedStyle(box).fontSize) || 64; vh = innerHeight; lock = parseFloat(getComputedStyle(stage).top) || 0; hold = Math.max(1, sec.offsetHeight - stage.offsetHeight); if (cur !== null) lay(cur); }
 
   // Which line belongs in the middle at this scroll position.
   function target() {
-    const r = sec.getBoundingClientRect();
-    if (r.top > 0) return COMING + (FIRST - COMING) * clamp(1 - r.top / vh);
-    const n = LAST - FIRST, x = clamp(-r.top / Math.max(1, r.height - vh) / REST) * n, i = Math.min(n - 1, Math.floor(x)), f = x - i;
+    const past = lock - sec.getBoundingClientRect().top;
+    if (past < 0) return COMING + (FIRST - COMING) * clamp(1 + past / Math.max(1, vh - lock));
+    const n = LAST - FIRST, x = clamp(past / hold / REST) * n, i = Math.min(n - 1, Math.floor(x)), f = x - i;
     return FIRST + i + f * .55 + ease(f) * .45;
   }
 
@@ -47,7 +47,7 @@ if (sec && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'Intersect
 
   sec.classList.add('is-rolling');
   measure(); cur = target(); lay(cur);
-  new ResizeObserver(measure).observe(box);
+  new ResizeObserver(measure).observe(sec); addEventListener('resize', measure, { passive: true });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
   new IntersectionObserver((es) => {
     on = es[es.length - 1].isIntersecting;
