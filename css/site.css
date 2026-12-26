@@ -933,9 +933,8 @@ body.home { background: transparent; }
 
 /* ================================================================== help ==
    "I'll help you build your own agents". --w (0-1) writes the signature left
-   to right; --r (0-1) lifts Johnny up from below and brings him into focus.
-   His lower half fades into the blue through two masks: the stand fades the
-   bottom of the viewport and the photo fades its own legs. */
+   to right; --r (0-1) lifts Johnny up from below. His lower half turns to clear
+   air in the picture itself, and the stand fades the bottom of the viewport. */
 .help [data-sc-stage] { --w: clamp(0, calc((var(--sc-p, 0) - .1) / .45), 1); --r: clamp(0, calc((var(--sc-p, 0) + .15) / .6), 1);
   height: 100svh; display: flex; flex-direction: column; align-items: center; text-align: center; overflow: clip;
   padding: calc(var(--nav-h) + clamp(1rem, 3vh, 2.5rem)) var(--gutter) 0; }
@@ -944,25 +943,21 @@ body.home { background: transparent; }
 .help__sub { margin: clamp(.9rem, 2.2vh, 1.5rem) 0 0; max-width: 33rem; font-size: var(--t-intro); line-height: 1.55; color: var(--white-soft); text-wrap: balance; }
 .help__sig { width: clamp(8.5rem, min(16vw, 22vh), 15rem); height: auto; margin-top: clamp(.4rem, 1.5vh, 1rem);
   clip-path: inset(-12% calc((1 - var(--w)) * 102%) -12% -2%); filter: drop-shadow(0 0 12px rgb(214 232 255 / .35)); }
-.help__stand { position: relative; z-index: 1; flex: 1 1 auto; min-height: 0; width: 100%; margin-top: -5rem;
-  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 98%); mask-image: linear-gradient(to bottom, #000 55%, transparent 98%); }
+.help__stand { position: relative; z-index: 1; flex: 1 1 auto; min-height: 0; width: calc(100% + 2 * var(--gutter)); margin: -5rem calc(var(--gutter) * -1) 0;
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%); mask-image: linear-gradient(to bottom, #000 72%, transparent 100%); }
+/* The photo's own frame, 900 x 1792. The still and the live glass are both laid
+   out in it and reach past it on either side, because the ribbon does. */
 .help__man { position: absolute; left: 50%; top: 4.4rem; height: 165%; aspect-ratio: 900 / 1792;
-  translate: -50% calc((1 - var(--r)) * 16vh); opacity: calc(.15 + var(--r) * .85); will-change: transform, opacity; }
-/* The frosted-glass patches through him are in the photo itself (no live blur
-   to pay for), and its lower half is really see-through, so the blue shows. */
-/* He comes into focus: a tiny soft copy fades into the sharp photo. (A live blur
-   on a photo this size stalled Safari for up to a second.) */
-.help__man .help__soft, .help__man .help__sharp { position: absolute; inset: 0; will-change: opacity; }
-.help__soft { opacity: clamp(0, calc((1 - var(--r)) * 2), 1); }
-.help__sharp { opacity: clamp(0, calc(var(--r) * 1.6 - .3), 1); }
-.help__man img { position: relative; width: 100%; height: 100%; display: block;
-  -webkit-mask-image: linear-gradient(to bottom, #000 52%, transparent 84%); mask-image: linear-gradient(to bottom, #000 52%, transparent 84%);
-}
+  translate: -50% calc((1 - var(--r)) * 16vh); opacity: clamp(0, calc(var(--r) * 1.5 - .1), 1); will-change: transform, opacity; }
+.help__still, .help__gl { position: absolute; display: block; max-width: none; top: -.558%; height: 56.36%; }
+.help__still { left: -105.56%; width: 311.11%; }
+.help__man.is-gl .help__still { visibility: hidden; }
 @media (max-width: 860px) {
   .help__h { font-size: var(--t-h2); max-width: 11ch; }
   .help__sub { font-size: var(--t-body); max-width: 22rem; }
   .help__sig { width: clamp(7.5rem, 34vw, 10rem); }
   .help__man { height: 150%; }
+  .help__still { left: -50%; width: 200%; }
 }
 @media (prefers-reduced-motion: reduce) { .help [data-sc-stage] { --w: 1; --r: 1; } }
 
