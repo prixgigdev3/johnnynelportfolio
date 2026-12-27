@@ -118,7 +118,7 @@ export function makeWays({ THREE, renderer, tw, lap, tex, shadows = 1024 }) {
         const o2 = { name: id, keyed, wear: { enamel: .10, nickel: .05, alu: .02, pad: .02, keytop: .1, bezel: 0, screen: 0 }[n] ?? .16 };
         if (n === 'keytop') o2.extra = { glow: 'totalEmissiveRadiance += diffuseColor.rgb * vec3(1., .42, .08) * vKey * 1.6;' };
         if (SPILL[n] && who === 'lap') { o2.uniforms = { uOn: scr.uOn, uSpill: scr.uSpill }; o2.extra = { head: 'uniform float uOn; uniform vec3 uSpill;', glow: `totalEmissiveRadiance += uSpill * uOn * ${SPILL[n]} * exp(-1.15 * (vAt.z + 1.05)) * (1. - smoothstep(.9, 1.75, abs(vAt.x))) * smoothstep(.0, .13, vAt.y) * vShade;` }; }
-        if (n === 'screen') { o2.uniforms = scr; o2.extra = { head: 'uniform float uOn; varying vec2 vS;\n' + GLSL, glow: `float pw = max(fwidth(vS.x), fwidth(vS.y)); vec3 dk = deskAt(vS, 1., pw) * shadeAt(vS); totalEmissiveRadiance += sRGBTransferEOTF(vec4(dk, 1.)).rgb * uOn;` }; }
+        if (n === 'screen') { o2.uniforms = scr; o2.extra = { head: 'uniform float uOn; varying vec2 vS;\n' + GLSL, glow: `float pw = max(fwidth(vS.x), fwidth(vS.y)); vec3 dk = deskAt(vS, 1., pw, dFdx(vS), dFdy(vS)) * shadeAt(vS); totalEmissiveRadiance += sRGBTransferEOTF(vec4(dk, 1.)).rgb * uOn;` }; }
         surface(m, who, o2);
         if (n === 'screen') { const f = m.onBeforeCompile; m.onBeforeCompile = (s) => { f(s); s.vertexShader = s.vertexShader.replace('varying float vShade;', 'varying float vShade; attribute vec2 uv; varying vec2 vS;'.replace('attribute vec2 uv; ', '')).replace('vShade = shade;', 'vShade = shade; vS = uv * vec2(336., 210.);'); }; }
       }
