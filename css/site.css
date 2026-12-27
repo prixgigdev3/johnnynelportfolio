@@ -1879,7 +1879,11 @@ html.lenis, html.lenis body { height: auto; }
 .rd-tools { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.2rem; color: var(--paper-soft); }
 .rd-tools[hidden] { display: none; }
 .rd-count { margin: 0; }
-.rd-tools input { min-height: 46px; width: min(18rem, 52vw); border: 1px solid rgb(11 20 40 / .16); border-radius: 12px; padding: 0 .9rem; background: #fff; font: inherit; font-size: var(--t-body); color: inherit; }
+/* The search box is the same clear glass as the pills above it (Johnny, Dec 27). */
+.rd-tools .glass { --glass-r: 999px; display: block; color: var(--paper-soft); box-shadow: 0 3px 16px rgb(11 20 40 / .14); }
+.rd-tools .glass:not(.is-lens) { background: rgb(255 255 255 / .6); box-shadow: inset 0 0 0 1px rgb(11 20 40 / .12), 0 3px 16px rgb(11 20 40 / .14); }
+.rd-tools .glass:focus-within { outline: 2px solid var(--amber-hi); outline-offset: 2px; }
+.rd-tools input { display: block; min-height: 46px; width: min(18rem, 52vw); -webkit-appearance: none; appearance: none; color-scheme: light; border: 0; border-radius: 999px; outline: 0; padding: 0 1.15rem; background: none; font: inherit; font-size: var(--t-body); color: inherit; }
 .rd-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem 1.3rem; }
 .rd-grid a { display: block; color: inherit; text-decoration: none; }
 .rd-title { font: 400 var(--t-h3)/1.1 var(--sc-font-display); letter-spacing: -.01em; margin: .85rem 0 .4rem; text-wrap: pretty; }

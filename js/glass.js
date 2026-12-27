@@ -1,14 +1,13 @@
 /* The same liquid glass as the three number cards, on everything with class
    "glass": the menu, the agent board, the wheel's card, the testimonials, the
    outcome cards, the four tiles, the community card and the blog's filter pills
-   (Johnny, Dec 26 and 27). The rim
-   bends what is really there: the pictures, words and cards beside it or passing
+   and search box (Johnny, Dec 26 and 27). The rim bends what is really there: the pictures, words and cards beside it or passing
    by. No browser can bend a live page inside an edge (only Chrome comes close), so
    this keeps a small painting of what lies round each piece, redrawn only when
    something there moves, and js/lens.js looks through it.
    The clear middle is the page itself; only the rim is drawn. Without WebGL 2 the
    plain glass in site.css stays. No GSAP. */
-import { LENS, program, square } from './lens.js?v=2900134074';
+import { LENS, program, square } from './lens.js?v=b905a38055';
 const PAD = 120, SPRITE = 320;                       // how far round a piece it looks; the longest side of a picture kept
 const VERT = `#version 300 es
 in vec2 a; uniform vec2 uC; uniform vec4 uBox; uniform float uTurn, uFlip; out vec2 P, Q;
@@ -102,7 +101,7 @@ function* walk(el, inText) {
   if (tag === 'img') { add(el, 'img', { fit: cs.objectFit, radius: cs.borderTopLeftRadius }); return; }
   const bg = colour(cs.backgroundColor), im = cs.backgroundImage, pane = el.matches('.glass,.stat');
   const line = parseFloat(cs.borderTopWidth) && parseFloat(cs.borderLeftWidth) ? colour(cs.borderTopColor) : [0, 0, 0, 0];
-  if (pane) add(el, 'box', { fill: [.03, .08, .2, .45], edge: [.74, .85, 1, .5], radius: cs.borderTopLeftRadius, pill: !!el.closest('.rd-pills') });
+  if (pane) add(el, 'box', { fill: [.03, .08, .2, .45], edge: [.74, .85, 1, .5], radius: cs.borderTopLeftRadius, pill: !!el.closest('.rd-pills, .rd-tools') });
   else if (/gradient|url\(/.test(im) && !/text/.test(cs.webkitBackgroundClip || '')) add(el, 'bg', { bg, im, edge: line, radius: cs.borderTopLeftRadius });
   else if (bg[3] > .02 || line[3] > .05) add(el, 'box', { fill: bg, edge: line, radius: cs.borderTopLeftRadius });
   const words = !inText && [...el.childNodes].some((t) => t.nodeType === 3 && t.data.trim()); if (words) add(el, 'text');
@@ -198,7 +197,7 @@ function open(over) {
   // The menu is drawn straight on its own canvas, since it changes on every step of the scroll. The rest share one.
   const mine = menu ? sheetFor() : null, S = menu ? studio(mine) : null; if (menu && !S) return null;
   let R = null, ended = false;
-  const glass = panes.map((el) => ({ el, n: node(el), cv: el === menu ? mine : null, own: el === menu, row: el.closest('.rd-pills'), fine: el === menu, near: el === menu, last: 0, sig: 0, light: el.classList.contains('on-light') ? 1 : 0, shown: false }));
+  const glass = panes.map((el) => ({ el, n: node(el), cv: el === menu ? mine : null, own: el === menu, row: el.closest('.rd-pills, .rd-tools'), fine: el === menu, near: el === menu, last: 0, sig: 0, light: el.classList.contains('on-light') ? 1 : 0, shown: false }));
   const eye = new IntersectionObserver((es) => es.forEach((e) => { glass.forEach((g) => { if ((g.row || g.el) !== e.target) return; g.near = e.isIntersecting; if (g.near) wake(); else if (g.cv && !g.own) { g.el.classList.remove('is-lens'); g.cv.width = g.cv.height = 0; g.sig = 0; g.shown = false; } }); }), { rootMargin: '30% 0px' });
   glass.forEach((g) => { if (!g.own) eye.observe(g.row || g.el); });   // a row that scrolls sideways is ready as a whole, before a pill comes in
   const wide = () => !matchMedia('(max-aspect-ratio: 4/5)').matches;
