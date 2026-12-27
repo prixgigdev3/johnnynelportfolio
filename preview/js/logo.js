@@ -2,7 +2,7 @@
    The Scale Autonomously mark is built as four glossy extruded petals. It
    turns into view, then the petals pull apart and each one opens a card on
    one side of the community. They close back up before the two ways in. */
-import { THREE, stage, seg, ease, lerp, small } from './common.js?v=legal2';
+import { THREE, stage, seg, ease, lerp, small } from './common.js?v=offer1';
 
 function petalShape() {
   // Rounded triangle: wide end out, rounded point toward the centre.
