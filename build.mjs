@@ -349,7 +349,15 @@ function ytShelfCard(v) {
     <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>${shortText(v.views)}</p></li>`;
 }
 
+// Outline icons for the Brand kit: Google's Material Symbols (Apache 2.0, licence in src/icons/),
+// the same family as the ones in YouTube Studio. YouTube's own icon files are not used.
+const icon = (n) => fs.readFileSync(path.join(SRC, 'icons', n + '.svg'), 'utf8').trim().replace(/ width="48" height="48"/, '').replace('<svg ', '<svg aria-hidden="true" ');
+// One of the glossy pieces in assets/kit (own 3D drawings).
+const kitArt = (n, w, h, alt = '') => `<picture><source type="image/avif" srcset="/assets/kit/${n}.avif"><img src="/assets/kit/${n}.webp" alt="${alt}" width="${w}" height="${h}" loading="lazy" decoding="async"></picture>`;
+
 const blocks = {
+  'art-camera': kitArt('camera', 638, 493), 'art-advert': kitArt('advert', 611, 495), 'art-clapper': kitArt('clapper', 558, 692),
+  'art-seasons': [1, 3, 6, 9, 12].map((n) => kitArt('cal' + n, 555, 605).replace('<picture>', `<picture data-cal="${n}"${n === 1 ? ' class="is-on"' : ''}>`)).join(''),
   'person-jsonld': `<script type="application/ld+json">${personLd}</script>`,
   'cover-stats': `<ul class="stats" data-sc-cue="0 2 0 0" aria-label="What I've built so far">${[
     ['29+', 'AI employees running my <span class="nb">one-person</span> business'],
@@ -389,6 +397,7 @@ const partial = (name) => fs.readFileSync(path.join(SRC, 'partials', name + '.ht
 function render(html, page) {
   html = html.replace(/<!--#include ([\w-]+)-->/g, (_, n) => partial(n));
   html = html.replace(/<!--#block ([\w-]+)-->/g, (_, n) => {
+    if (n.startsWith('ic-')) return icon(n.slice(3));
     if (!(n in blocks)) throw new Error(`Unknown block ${n}`);
     return blocks[n];
   });
@@ -407,7 +416,7 @@ function render(html, page) {
   if (REVIEW) html = html.replace('<html lang="en">', '<html lang="en" class="review">');
   else html = stripOpen(html);
   // Leave out the scripts for parts a page doesn't have (the 3D ones pull in three.js).
-  const only = { '/js/sunrise.js': 'class="cover"', '/js/wm-logo.js': 'id="work-with-me"', '/js/scenes.js': 'data-scene=', '/js/outcome.js': 'data-outcome', '/js/story.js': 'data-story', '/js/fan.js': 'data-fan' };
+  const only = { '/js/sunrise.js': 'class="cover"', '/js/wm-logo.js': 'id="work-with-me"', '/js/scenes.js': 'data-scene=', '/js/outcome.js': 'data-outcome', '/js/story.js': 'data-story', '/js/fan.js': 'data-fan', '/js/kit-pick.js': 'data-pick' };
   for (const [src, mark] of Object.entries(only)) if (!html.includes(mark)) html = html.replace(new RegExp(`<script[^>]*src="${src}"[^>]*></script>\\n?`), '');
   return html;
 }
@@ -562,7 +571,7 @@ function postPage(p) {
 // -------------------------------------------------------------------- build --
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
-copyDir(SRC, OUT, (a, e) => e.isDirectory() ? e.name === 'partials' : a.endsWith('.html'));
+copyDir(SRC, OUT, (a, e) => e.isDirectory() ? e.name === 'partials' || e.name === 'icons' : a.endsWith('.html'));
 
 const pages = [
   { file: 'index.html', path: '/', nav: 'home' },
