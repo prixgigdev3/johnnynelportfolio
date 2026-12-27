@@ -84,8 +84,8 @@ a { color: inherit; }
 @media (min-aspect-ratio: 4/5) { .glass { --glass-r: 28px; } }
 
 /* -------------------------------------------------------------------- nav --
-   One pill with the three page links, top middle, on every page and every
-   screen (Johnny, Dec 26). */
+   One pill with the three page links, top middle on every screen (Johnny,
+   Dec 26). The Brand kit has it at the bottom, see its own rules further down. */
 .nav {
   position: fixed; inset: max(0.7rem, env(safe-area-inset-top)) var(--gutter) auto;
   z-index: 50; display: flex; align-items: center; justify-content: center;
@@ -1565,8 +1565,14 @@ html.lenis, html.lenis body { height: auto; }
 /* The footer runs edge to edge, outside the channel page's centred column */
 .ytl > section.close { width: 100%; max-width: none; margin-inline: 0; }
 /* Brand kit: clear space above the banner for the menu */
-.kit-yt .ytl-head { padding-top: calc(var(--nav-h) + 2rem); }
-@media (max-width: 760px) { .kit-yt .ytl-head { padding-top: calc(max(.7rem, env(safe-area-inset-top)) + 3.3rem); } }
+/* Here the menu stands at the bottom of the screen, on every screen; Home and Blog keep it
+   at the top (Johnny, Dec 27). It tucks away downwards, the page starts higher, and the
+   small print ends above it. */
+.kit-yt .nav { inset: auto var(--gutter) max(.8rem, env(safe-area-inset-bottom)); }
+.kit-yt .nav--hidden > * { transform: translateY(calc(100% + 1.5rem)); }
+.kit-yt .ytl-head { padding-top: max(1rem, env(safe-area-inset-top)); }
+.kit-yt .ytl [id] { scroll-margin-top: 1.5rem; }
+.kit-yt .close .foot { padding-bottom: calc(max(.8rem, env(safe-area-inset-bottom)) + 2.5rem + 1.25rem); }
 /* Brand kit: channel numbers, logo disclaimer, ways to work with us */
 .ytl-disclaimer { margin: .9rem 0 0; max-width: 46rem; font-size: var(--t-micro); line-height: 1.45; color: var(--y-soft); }
 /* Numbers, laid out like the metric row and report cards in YouTube Studio */
