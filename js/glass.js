@@ -7,7 +7,7 @@
    something there moves, and js/lens.js looks through it.
    The clear middle is the page itself; only the rim is drawn. Without WebGL 2 the
    plain glass in site.css stays. No GSAP. */
-import { LENS, program, square } from './lens.js';
+import { LENS, program, square } from './lens.js?v=lens2';
 const PAD = 120, SPRITE = 320;                       // how far round a piece it looks; the longest side of a picture kept
 const VERT = `#version 300 es
 in vec2 a; uniform vec2 uC; uniform vec4 uBox; uniform float uTurn, uFlip; out vec2 P, Q;
@@ -29,20 +29,20 @@ void main() {
 }`;
 const RIM = `#version 300 es
 precision highp float; in vec2 P, Q; out vec4 o;
-uniform sampler2D uScene; uniform vec2 uH, uFrom, uSize; uniform vec4 uTint; uniform vec3 uLens; uniform float uLight;
+uniform sampler2D uScene; uniform vec2 uH, uFrom, uSize; uniform vec4 uTint; uniform vec3 uLens; uniform float uLight, uSoft;
 vec3 at(vec2 p, float lod) { return textureLod(uScene, (p - uFrom) / uSize, lod).rgb; }
 ${LENS}
-vec3 scene(vec2 p, float blur) { return at(p, blur * blur * 4.); }   // softer towards the very edge, where the view is squeezed most
+vec3 scene(vec2 p, float blur) { return at(p, max(min(blur * 5., 3.2), uSoft)); }   // soft, so words and pictures come through as colour and light, never as stretched shapes
 // Something bright flares as it goes through the rim.
-vec3 spark(vec2 p, float x) { vec3 c = at(p, 1.); return c * smoothstep(.42, 1., max(c.r, max(c.g, c.b))) * .7 * x * (1. - uLight); }
+vec3 spark(vec2 p, float x) { vec3 c = at(p, 1.); return c * smoothstep(.42, 1., max(c.r, max(c.g, c.b))) * .18 * x * (1. - uLight); }
 void main() {
   float d = box(Q, uH, uLens.x), cover = clamp(.5 - d / uLens.z, 0., 1.); if (cover <= 0.) { o = vec4(0.); return; }
   vec4 body = vec4(uTint.rgb * uTint.a, uTint.a); if (-d >= uLens.y) { o = body * cover; return; }
-  vec4 g = glass(Q, vec2(0.), uH, uLens.x, uLens.y, max(-d, 0.), .55, 1., uLight, uTint, mix(.24, .1, uLight));
+  vec4 g = glass(Q, vec2(0.), uH, uLens.x, uLens.y, max(-d, 0.), .55, 1., uLight, uTint, mix(.17, .07, uLight), 1.);
   // And it reflects what is further off: only what is brighter than here, softly.
   vec2 n = normalize(vec2(box(Q + vec2(.6, 0.), uH, uLens.x) - box(Q - vec2(.6, 0.), uH, uLens.x), box(Q + vec2(0., .6), uH, uLens.x) - box(Q - vec2(0., .6), uH, uLens.x)) + 1e-5);
   vec3 here = at(Q + n * 6., 5.), far = vec3(0.); for (int i = 0; i < 4; i++) { float r = 22. + 24. * float(i); far += max(at(Q + n * r, 3.4) - here, 0.) * (1. - .2 * float(i)); }
-  g.rgb += far * .55 * g.a * g.a * (1. - uLight);
+  g.rgb += far * .2 * g.a * g.a * (1. - uLight);
   o = mix(body, vec4(g.rgb, 1.), smoothstep(0., .22, g.a)) * cover;
 }`;
 
@@ -151,7 +151,7 @@ function raster(t) {
 function studio(cv) {
   const gl = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'default' }); if (!gl) return null;
   const A = program(gl, VERT, PAINT, ['uC', 'uFlip', 'uTurn', 'uBox', 'uClip', 'uFill', 'uEdge', 'uUV', 'uA', 'uB', 'uView', 'uR', 'uKind', 'uK', 'uTex']);
-  const B = program(gl, VERT, RIM, ['uC', 'uFlip', 'uTurn', 'uBox', 'uScene', 'uH', 'uFrom', 'uSize', 'uTint', 'uLens', 'uLight']);
+  const B = program(gl, VERT, RIM, ['uC', 'uFlip', 'uTurn', 'uBox', 'uScene', 'uH', 'uFrom', 'uSize', 'uTint', 'uLens', 'uLight', 'uSoft']);
   square(gl); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   const set = (mip) => { const T = gl.TEXTURE_2D; gl.texParameteri(T, gl.TEXTURE_MIN_FILTER, mip ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); gl.texParameteri(T, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(T, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(T, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); };
   const room = gl.createTexture(), fb = gl.createFramebuffer(), tex = new Map(), none = gl.createTexture(); let rw = 0, rh = 0, most = 0, count = 0;
@@ -185,7 +185,7 @@ function studio(cv) {
         if (++count > 40) { if (most * 2 < cv.width * cv.height) { cv.width = cw; cv.height = ch; } most = count = 0; }
       }
       u = B.u; gl.useProgram(B.pr); gl.viewport(0, 0, cw, ch); gl.uniform2f(u.uC, w, h); gl.uniform1f(u.uFlip, -1); gl.uniform1f(u.uTurn, 0); gl.uniform4f(u.uBox, w / 2, h / 2, w / 2, h / 2);
-      gl.uniform1i(u.uScene, 0); gl.uniform2f(u.uH, w / 2, h / 2); gl.uniform2f(u.uFrom, -W / 2, -H / 2); gl.uniform2f(u.uSize, W, H); gl.uniform4f(u.uTint, ...g.tint); gl.uniform3f(u.uLens, Math.min(g.r, w / 2, h / 2), g.b, 1 / k); gl.uniform1f(u.uLight, g.light); quad();
+      gl.uniform1i(u.uScene, 0); gl.uniform2f(u.uH, w / 2, h / 2); gl.uniform2f(u.uFrom, -W / 2, -H / 2); gl.uniform2f(u.uSize, W, H); gl.uniform4f(u.uTint, ...g.tint); gl.uniform3f(u.uLens, Math.min(g.r, w / 2, h / 2), g.b, 1 / k); gl.uniform1f(u.uLight, g.light); gl.uniform1f(u.uSoft, g.own ? 3.3 : 0); quad();   // the menu's middle is frosted, so its rim is too
       if (!g.own) { if (g.cv.width !== cw || g.cv.height !== ch) { g.cv.width = cw; g.cv.height = ch; } else g.ink.clearRect(0, 0, cw, ch); g.ink.drawImage(cv, 0, cv.height - ch, cw, ch, 0, 0, cw, ch); }
     },
   };

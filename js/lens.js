@@ -18,18 +18,19 @@ vec3 scene(vec2 p, float blur);                  // what is there, at p
 vec3 spark(vec2 p, float x);                     // its brightest lines, so their colours split wider
 float box(vec2 p, vec2 h, float r) { vec2 q = abs(p) - h + r; vec2 m = max(q, 0.); return pow(pow(m.x, 2.4) + pow(m.y, 2.4), 1. / 2.4) + min(max(q.x, q.y), 0.) - r; }
 /* The glass at q from the middle c of a card of half size h: corner R, rim B wide, d px in from its edge.
+   calm: 0 the full lens of the hero cards, 1 the same glass with quieter reflections, for everything else (Johnny, Dec 27).
    low: how strong the two lower lights are. zoom: how much the clear middle enlarges. light: 1 over white. smoke darkens (or lightens) the middle.
    Gives the colour, and how far into the rim this is (0 the clear middle, 1 the very edge). */
-vec4 glass(vec2 q, vec2 c, vec2 h, float R, float B, float d, float low, float zoom, float light, vec4 smoke, float dark) {
+vec4 glass(vec2 q, vec2 c, vec2 h, float R, float B, float d, float low, float zoom, float light, vec4 smoke, float dark, float calm) {
   float g = .6; vec2 n = vec2(box(q + vec2(g, 0.), h, R) - box(q - vec2(g, 0.), h, R), box(q + vec2(0., g), h, R) - box(q - vec2(0., g), h, R)); n /= max(length(n), 1e-4);
   float t = clamp(d / B, 0., 1.), x = 1. - t, k = B / 16.;
   // The rim is a rounded edge: towards it the view swings outwards, past the card, and in the last hair it folds back in.
-  float bend = B * (.6 * x + 3.2 * x * x * x), fold = smoothstep(2.4, .5, d);
+  float bend = B * (.6 * x + 3.2 * x * x * x) * (1. - .74 * calm), fold = smoothstep(2.4, .5, d);
   vec2 base = c + q * zoom; vec3 col;
   if (x > 0.) {
-    vec3 sum = vec3(0.), wt = vec3(0.); float glow = smoothstep(0., .2, x) * (1. - fold) * mix(1., -.62, light), split = 1.3 * x * x + .5 * x;
+    vec3 sum = vec3(0.), wt = vec3(0.); float glow = smoothstep(0., .2, x) * (1. - fold) * mix(1., -.62, light) * (1. - .5 * calm), split = (1.3 * x * x + .5 * x) * (1. - .5 * calm);
     for (int i = 0; i < N; i++) {
-      float s = float(i) / float(N - 1); vec3 w = hue(s); float b = mix(bend * (1. + split * (s - .5)), -B * (1.4 + 1.6 * s), fold);
+      float s = float(i) / float(N - 1); vec3 w = hue(s); float b = mix(bend * (1. + split * (s - .5)), -B * (1.4 + 1.6 * s) * (1. - .7 * calm), fold);
       vec2 z = base + n * b, o = z - c;
       // Where a bright edge crosses the rim, every colour lands in a place of its own: the rainbow streaks.
       sum += (scene(z, .8 * x) + spark(z, x) + glow * (strip(o, h, R, vec2(-.68, -.733), 12., 9.5, k) + low * (.62 * strip(o, h, R, vec2(.8, .6), 11., 8., k) + .4 * strip(o, h, R, vec2(-.86, .51), 12., 5.5, k)))) * w; wt += w;

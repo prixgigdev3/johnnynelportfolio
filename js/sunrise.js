@@ -9,7 +9,7 @@
    middle, bent and split into colours at the rim. Only the cards show the sun. It draws only when the glasses move. Where
    it can't run (no WebGL 2, data saver) the cards keep the plain look in
    site.css. It gives its graphics memory back when the hero is far away. */
-import { LENS, program, square } from './lens.js';
+import { LENS, program, square } from './lens.js?v=lens2';
 export const VERT = `#version 300 es
 in vec2 a; uniform vec2 uC; out vec2 P; void main() { P = (a * vec2(.5, -.5) + .5) * uC; gl_Position = vec4(a, 0., 1.); }`;
 export const FRAG = `#version 300 es
@@ -48,7 +48,7 @@ void main() {
   // Outside the glass there is only the cards' soft shadow: the sun lives inside them (Johnny, Dec 26).
   vec4 out4 = vec4(0., 0., 0., sh); if (cover <= 0.) { o = out4; return; }
   vec2 q = P - c;
-  vec4 g = glass(q, c, h, R, B, max(-near, 0.), uSun.w, .97, 0., vec4(0., 0., 0., (1. - uSmoke) * (1. - smoothstep(0., .5, q.y / h.y))), .24);
+  vec4 g = glass(q, c, h, R, B, max(-near, 0.), uSun.w, .97, 0., vec4(0., 0., 0., (1. - uSmoke) * (1. - smoothstep(0., .5, q.y / h.y))), .24, 0.);
   o = mix(out4, vec4(g.rgb, 1.), cover);
 }`;
 
