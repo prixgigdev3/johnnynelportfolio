@@ -5,5 +5,15 @@
   "callUrl": "https://cal.com/johnnynel/ai-accelerator-mentorship",
   "youtubeUrl": "https://www.youtube.com/@johnnynelofficial",
   "channelId": "UCLajqQlKVsV7aqZ4I-BjdaQ",
+  "legal": {
+    "privacy": "https://prixgig.com/policies/privacy",
+    "terms": "https://prixgig.com/policies/terms",
+    "cookie": "https://prixgig.com/policies/cookie",
+    "dmca": "https://prixgig.com/policies/dmca",
+    "popia": "https://prixgig.com/policies/popia",
+    "refund": "https://prixgig.com/policies/cancellation-refund",
+    "spam": "https://prixgig.com/policies/anti-spam",
+    "earnings": "https://prixgig.com/policies/earnings-disclaimer"
+  },
   "brandKitMinViews": 3000
 }

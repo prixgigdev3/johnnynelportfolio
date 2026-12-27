@@ -258,6 +258,7 @@ const posts = fs.existsSync(postsDir) ? fs.readdirSync(postsDir).filter((f) => f
 
 // ------------------------------------------------------------------ blocks --
 const vars = {
+  ...Object.fromEntries(Object.entries(site.legal).map(([k, url]) => ['legal_' + k, url])),
   site_url: site.url, email: site.email, skool_url: site.skoolUrl, call_url: site.callUrl,
   youtube_url: site.youtubeUrl, year: String(new Date().getFullYear()),
 };
@@ -384,7 +385,7 @@ const blocks = {
 };
 
 // ------------------------------------------------------------------- pages --
-const partial = (name) => fs.readFileSync(path.join(SRC, 'partials', name + '.html'), 'utf8');
+const partial = (name) => fs.readFileSync(path.join(SRC, 'partials', name + '.html'), 'utf8').replace(/\n?<!--#include ([\w-]+)-->/g, (_, n) => '\n' + partial(n).trimEnd());
 function render(html, page) {
   html = html.replace(/<!--#include ([\w-]+)-->/g, (_, n) => partial(n));
   html = html.replace(/<!--#block ([\w-]+)-->/g, (_, n) => {
