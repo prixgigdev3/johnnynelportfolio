@@ -246,7 +246,7 @@ function open(over) {
     if (look(g.n).a < .02 || g.n.cs.visibility === 'hidden') return false;
     g.x = r.left; g.y = r.top; g.w = g.el.offsetWidth; g.h = g.el.offsetHeight; if (Math.abs(g.w - r.width) > 1) { g.x = (r.left + r.right - g.w) / 2; g.y = (r.top + r.bottom - g.h) / 2; }
     const D = g.own ? S : crowd(); if (!D || D.gl.isContextLost()) { end('lost'); return false; }
-    const to = g.el.classList.contains('on-light') ? 1 : 0, was = g.light; g.light += Math.max(-.12, Math.min(.12, to - g.light));
+    const to = g.el.classList.contains('on-light') ? 1 : 0, was = g.light; g.light = g.row ? to : was + Math.max(-.12, Math.min(.12, to - was));   // a filter pill turns in one go with its words
     if (!g.cs) { g.cs = 1; g.r = parseFloat(g.n.cs.borderTopLeftRadius); g.smoke = parseFloat(g.n.cs.getPropertyValue('--smoke')) || .3; }
     const slim = g.own || g.row; g.b = slim ? Math.min(12, g.h * .3) : big ? 20 : 16; g.b = Math.min(g.b, g.w / 5, g.h / 3.2); g.k = Math.min(slim ? 3 : 2, Math.max(1, devicePixelRatio || 1));
     const L = g.light; g.tint = [.012 + L * .988, .04 + L * .96, .12 + L * .88, g.smoke + (.5 - g.smoke) * L];
@@ -261,14 +261,16 @@ function open(over) {
     F++; late = false; budget = 1; let moved = false, n = 0; readGround(); if (++ago > 5) sift();
     if (menu && !hidden()) moved = show(glass.find((g) => g.own));
     // The cards take turns, two drawings a frame at most, so a crowd of them never slows the scroll.
-    const c = glass.filter((g) => g.near && !g.own); for (let i = 0; i < Math.min(c.length, 6) && n < 2; i++) { turn = (turn + 1) % c.length; if (!ended && show(c[turn])) { n++; moved = true; } }
+    const c = glass.filter((g) => g.near && !g.own);
+    for (const g of c) if (g.row && !ended && g.shown && g.light !== (g.el.classList.contains('on-light') ? 1 : 0) && show(g)) { n++; moved = true; }   // a pill that was just picked goes first
+    for (let i = 0; i < Math.min(c.length, 6) && n < 2; i++) { turn = (turn + 1) % c.length; if (!ended && show(c[turn])) { n++; moved = true; } }
     quiet = moved || late ? 0 : quiet + 1; if (quiet < 24) requestAnimationFrame(frame); else going = false;
   }
   function wake() { if (ended || !ready) return; quiet = 0; if (!going) { going = true; requestAnimationFrame(frame); } }
   const beat = setInterval(() => { if (!document.hidden && glass.some((g) => g.near && !g.own)) wake(); }, 400);
   const resized = () => { big = wide(); glass.forEach((g) => { g.cs = 0; g.sig = 0; }); items.forEach((t) => { t.tries = 0; }); ago = 99; wake(); };
   addEventListener('scroll', wake, { passive: true }); addEventListener('resize', resized); addEventListener('pageshow', resized); document.addEventListener('visibilitychange', resized); // a phone can empty a canvas while you're in another app
-   if (nav) nav.addEventListener('transitionrun', wake);
+   if (nav) nav.addEventListener('transitionrun', wake); document.querySelectorAll('.rd-pills').forEach((e) => e.addEventListener('click', wake));
   function lost(e) { if (e) e.preventDefault(); end('lost'); }
   if (mine) mine.addEventListener('webglcontextlost', lost);
   // The turning mark is a live 3D drawing: js/wm-logo.js hands it over each time it is drawn.
