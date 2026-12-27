@@ -48,7 +48,7 @@ void main() {
   // Outside the glass there is only the cards' soft shadow: the sun lives inside them (Johnny, Dec 26).
   vec4 out4 = vec4(0., 0., 0., sh); if (cover <= 0.) { o = out4; return; }
   vec2 q = P - c;
-  vec4 g = glass(q, c, h, R, B, max(-near, 0.), uSun.w, .97, 0., vec4(0., 0., 0., (1. - uSmoke) * (1. - smoothstep(0., .5, q.y / h.y))), .24);
+  vec4 g = glass(q, c, h, R, B, max(-near, 0.), uSun.w, .97, 0., vec4(0., 0., 0., (1. - uSmoke) * (1. - smoothstep(0., .5, q.y / h.y))), .24, 0.);
   o = mix(out4, vec4(g.rgb, 1.), cover);
 }`;
 

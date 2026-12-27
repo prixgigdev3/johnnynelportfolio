@@ -39,22 +39,22 @@ vec3 deskAt(vec2 s, float mag, float px) {
 float pill(vec2 p, vec2 h) { vec2 q = abs(p) - h + h.y; return length(max(q, 0.)) + min(max(q.x, q.y), 0.) - h.y; }
 // Under the lens: its soft shadow.
 float shadeAt(vec2 s) { float d = pill(s - LC - vec2(0., 5.), LH - 3.); return 1. - uIn * .42 * (1. - smoothstep(-6., 20., d)); }
-// Through the lens, lp from its middle: the same liquid glass as every card on the site (js/lens.js), clear and
+// Through the lens, lp from its middle: the same quiet liquid glass as every card below the hero (js/lens.js), clear and
 // larger in the middle, the rim bending what passes and splitting it into colours. Here the rim is 9 wide.
 vec3 lensAt(vec2 lp, float px) {
   const float B = 9., K = B / 16.; float d = max(-pill(lp, LH), 0.), x = 1. - clamp(d / B, 0., 1.); vec2 s = LC + lp;
   vec2 n = normalize(vec2(pill(lp + vec2(.5, 0.), LH) - pill(lp - vec2(.5, 0.), LH), pill(lp + vec2(0., .5), LH) - pill(lp - vec2(0., .5), LH)) + 1e-5); vec3 c;
   if (x > 0.) {
-    float bend = B * (.6 * x + 3.2 * x * x * x), fold = smoothstep(1.4, .3, d), split = 1.3 * x * x + .5 * x, glow = smoothstep(0., .2, x) * (1. - fold); vec3 sum = vec3(0.), wt = vec3(0.);
+    float bend = B * (.6 * x + 3.2 * x * x * x) * .3, fold = smoothstep(1.4, .3, d), split = .65 * x * x + .25 * x, glow = smoothstep(0., .2, x) * (1. - fold) * .5; vec3 sum = vec3(0.), wt = vec3(0.);
     for (int i = 0; i < 9; i++) {
-      float t = float(i) / 8.; vec3 w = hue(t); vec2 o = lp + n * mix(bend * (1. + split * (t - .5)), -B * (1.4 + 1.6 * t), fold);
+      float t = float(i) / 8.; vec3 w = hue(t); vec2 o = lp + n * mix(bend * (1. + split * (t - .5)), -B * (1.4 + 1.6 * t) * .3, fold);
       sum += (deskAt(LC + o, uZoom, px * (1. + 2. * x)) + glow * (strip(o, LH, LH.y, vec2(-.68, -.733), 12., 9.5, K) + .34 * strip(o, LH, LH.y, vec2(.8, .6), 11., 8., K) + .22 * strip(o, LH, LH.y, vec2(-.86, .51), 12., 5.5, K))) * w; wt += w;
     }
     c = sum / wt;
   } else c = deskAt(s, uZoom, px);
   float tl = max(dot(n, normalize(vec2(-.6, -.8))), 0.), br = max(dot(n, normalize(vec2(.6, .8))), 0.), tr = max(dot(n, normalize(vec2(.8, -.6))), 0.);
   c += exp(-pow((d - vec3(.75, 1.05, 1.5) * .8) / max(.5, px), vec3(2.))) * vec3(.85, .92, 1.) * (.62 * tl * tl * tl + .3 * tr * tr * tr + .34 * br * br * br + .07);
-  c *= 1. - .24 * smoothstep(.9, 3., d) * smoothstep(B, B * .5, d) * (.25 + .75 * n.y * n.y);
+  c *= 1. - .17 * smoothstep(.9, 3., d) * smoothstep(B, B * .5, d) * (.25 + .75 * n.y * n.y);
   return mix(c, vec3(0., .01, .04), .6 * smoothstep(.5, 0., d));
 }
 `;
