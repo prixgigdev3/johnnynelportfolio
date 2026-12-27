@@ -1370,13 +1370,32 @@ html.lenis, html.lenis body { height: auto; }
    fast scroll and drops for a moment (close-lag.js), black shows under his
    feet, never the page behind. */
 .close { overflow: hidden; }
-.close::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 55%; background: #020203; }
+.close::before { content: ""; position: absolute; left: 0; right: 0; top: 4rem; bottom: 0; background: #020203; }
 .close .close__name { display: flex; flex-direction: column; align-items: center; top: 8%; font-size: min(30vw, 33svh); color: rgb(255 255 255 / .09); -webkit-mask-image: none; mask-image: none; }
 .close__me::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
   background: linear-gradient(90deg, #020203 0%, rgb(2 2 3 / .92) 12%, rgb(2 2 3 / 0) 34%, rgb(2 2 3 / 0) 66%, rgb(2 2 3 / .92) 88%, #020203 100%); }
 @media (max-width: 760px) {
   .close .close__name { top: 27%; font-size: 26vw; }
   .close__me::after { background: linear-gradient(90deg, #020203 0%, rgb(2 2 3 / .9) 7%, rgb(2 2 3 / 0) 26%, rgb(2 2 3 / 0) 74%, rgb(2 2 3 / .9) 93%, #020203 100%); }
+}
+
+
+/* Legal links and small print (Johnny, Dec 27): under the footer's own links, on
+   every page. Links are the small size, the print is the micro size, and the
+   rows keep the relaxed leading of apple-DESIGN.md's footer. Where each link
+   goes is set in site.config.json under "legal". */
+.foot__legal, .foot__print { flex: 1 0 100%; min-width: 0; }
+.foot .foot__legal { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 2rem; padding-top: 1.1rem; border-top: 1px solid rgb(11 20 40 / .1); }
+.foot__head { margin: 0; font-weight: 600; color: var(--paper-ink); line-height: 2.41; }
+.foot__legal ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 1.4rem; }
+.foot__legal a { display: block; line-height: 2.41; }
+.foot__print { display: grid; grid-template-columns: 2fr 3fr; gap: .75rem 3rem; font-size: var(--t-micro); line-height: 1.5; }
+.foot__print p { margin: 0; text-wrap: pretty; }
+.foot .foot__print a { text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 760px) {
+  .foot .foot__legal { display: block; padding-top: .8rem; margin-top: .4rem; }
+  .foot__legal ul { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, auto); grid-auto-flow: column; gap: 0 1rem; }
+  .foot__print { grid-template-columns: 1fr; }
 }
 
 
