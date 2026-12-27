@@ -105,8 +105,9 @@ a { color: inherit; }
 }
 .pill--links a:hover { color: var(--white); }
 .pill--links a[aria-current="page"] { color: var(--white); background: rgb(255 255 255 / 0.14); }
-/* The menu is small and words run under it, so its middle is a touch frosted. */
-.nav .glass { --smoke: .3; --glass-r: 999px; -webkit-backdrop-filter: blur(8px) saturate(135%); backdrop-filter: blur(8px) saturate(135%); transition: color .3s; }
+/* The menu is small and words run under it, so its middle is a touch frosted. Blur only:
+   a colour boost here shows as a bluer patch inside the pill, since the rim isn't boosted (Johnny, Dec 27). */
+.nav .glass { --smoke: .3; --glass-r: 999px; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: color .3s; }
 /* Over a light section (site.js adds .on-light). */
 .nav .glass.on-light { color: var(--paper-ink); box-shadow: 0 3px 16px rgb(11 20 40 / .14); }
 .nav .glass.on-light:not(.is-lens), .kit-yt .nav .glass:not(.is-lens) { background: rgb(255 255 255 / .6); box-shadow: inset 0 0 0 1px rgb(11 20 40 / .12), 0 3px 16px rgb(11 20 40 / .14); }
@@ -957,7 +958,9 @@ body.home { background: transparent; }
 /* ================================================================= proof ==
    Twelve real quotes in two rows that slide in opposite directions. Each
    track holds its cards twice and moves by half its width, so the loop never
-   jumps. Edges fade out with a mask; hovering a row pauses it. */
+   jumps. Edges fade out with a mask; hovering a row pauses it. Sizes follow
+   Samsoe's review cards: 14 px words on every screen, cards about 270 px wide on
+   a phone (Johnny, Dec 27: "it looks quite big on mobile"). */
 .proof { overflow: clip; }
 .proof__head { text-align: center; margin-bottom: clamp(2rem, 5vh, 3.5rem); }
 .proof__head .h2 { margin-inline: auto; max-width: 20ch; text-wrap: balance; }
@@ -967,20 +970,20 @@ body.home { background: transparent; }
           mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent); }
 .proof__track { display: flex; gap: var(--gap); width: max-content; margin: 0; padding: 0; list-style: none;
   will-change: transform; -webkit-backface-visibility: hidden; backface-visibility: hidden;
-  -webkit-animation: proof-slide-left 70s linear infinite; animation: proof-slide-left 70s linear infinite; }
-.proof__row--right .proof__track { -webkit-animation: proof-slide-right 80s linear infinite; animation: proof-slide-right 80s linear infinite; }
+  -webkit-animation: proof-slide-left 61s linear infinite; animation: proof-slide-left 61s linear infinite; }
+.proof__row--right .proof__track { -webkit-animation: proof-slide-right 70s linear infinite; animation: proof-slide-right 70s linear infinite; }
 /* Pause on hover only with a real mouse: on phones a tap leaves :hover stuck and froze the row. */
 @media (hover: hover) and (pointer: fine) { .proof__row:hover .proof__track { animation-play-state: paused; } }
 @-webkit-keyframes proof-slide-left { from { -webkit-transform: translate3d(0,0,0); } to { -webkit-transform: translate3d(calc(-50% - var(--gap) / 2),0,0); } }
 @keyframes proof-slide-left { from { transform: translate3d(0,0,0); } to { transform: translate3d(calc(-50% - var(--gap) / 2),0,0); } }
 @-webkit-keyframes proof-slide-right { from { -webkit-transform: translate3d(calc(-50% - var(--gap) / 2),0,0); } to { -webkit-transform: translate3d(0,0,0); } }
 @keyframes proof-slide-right { from { transform: translate3d(calc(-50% - var(--gap) / 2),0,0); } to { transform: translate3d(0,0,0); } }
-.proof__card.glass { flex: 0 0 auto; width: clamp(18rem, 26vw, 23rem); box-sizing: border-box; display: flex; }
-.proof__inner { position: relative; flex: 1; display: flex; flex-direction: column; padding: clamp(1.3rem, 1.8vw, 1.7rem);
+.proof__card.glass { flex: 0 0 auto; width: 20rem; box-sizing: border-box; display: flex; }
+.proof__inner { position: relative; flex: 1; display: flex; flex-direction: column; padding: 1.25rem;
   background: none; color: var(--white, #fff); }
-.proof__badge { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: .55rem; margin-bottom: 1rem;
+.proof__badge { display: inline-grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: .5rem; margin-bottom: .8rem;
   background: rgb(255 255 255 / .1); color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .2); }
-.proof__q { margin: 0 0 1.2rem; flex: 1; font-size: var(--t-body); line-height: 1.5; color: rgb(255 255 255 / .94);
+.proof__q { margin: 0 0 1rem; flex: 1; font-size: var(--t-small); line-height: 1.45; color: rgb(255 255 255 / .94);
   text-shadow: 0 1px 2px rgb(0 0 0 / .25); }
 .proof__who { display: flex; align-items: center; gap: .8rem; padding-top: .85rem; border-top: 1px solid rgb(255 255 255 / .16); }
 .proof__who b { display: block; font-size: var(--t-small); font-weight: 600; color: #fff; }
@@ -988,10 +991,10 @@ body.home { background: transparent; }
 .proof__stars { margin-left: auto; color: #f5a524; font-size: var(--t-micro); letter-spacing: .08em; white-space: nowrap; }
 .proof__note { margin-top: clamp(1.8rem, 4vh, 2.8rem); text-align: center; font-size: var(--t-micro); line-height: 1.5; color: var(--white-soft); opacity: .75; max-width: 46rem; }
 @media (max-width: 860px) {
-  .proof__card.glass { width: min(78vw, 19rem); }
+  .proof__card.glass { width: 17rem; }
   .proof__row { --fade: 2.8rem; }
-  .proof__track { -webkit-animation-duration: 55s; animation-duration: 55s; }
-  .proof__row--right .proof__track { -webkit-animation-duration: 62s; animation-duration: 62s; }
+  .proof__track { -webkit-animation-duration: 50s; animation-duration: 50s; }
+  .proof__row--right .proof__track { -webkit-animation-duration: 56s; animation-duration: 56s; }
 }
 @media (prefers-reduced-motion: reduce) {
   .proof__track, .proof__row--right .proof__track { -webkit-animation: none; animation: none; }
