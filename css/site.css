@@ -4,12 +4,12 @@
 
 @font-face {
   font-family: "Instrument Serif";
-  src: url("../assets/fonts/instrumentserif-latin.woff2") format("woff2");
+  src: url("../assets/fonts/instrumentserif-latin.woff2?v=5eb09b5ac0") format("woff2");
   font-weight: 400; font-style: normal; font-display: swap;
 }
 @font-face {
   font-family: "Geist";
-  src: url("../assets/fonts/geist-latin.woff2") format("woff2");
+  src: url("../assets/fonts/geist-latin.woff2?v=19f9c92546") format("woff2");
   font-weight: 100 900; font-style: normal; font-display: swap;
 }
 
@@ -155,7 +155,7 @@ a { color: inherit; }
 .cover__body { position: absolute; left: 0; right: 0; top: 0; bottom: calc(var(--rise) * -1 - 2px);
   transform: translateY(calc(var(--e) * .016 * var(--S))); will-change: transform; }
 .cover__body::before { content: ""; position: absolute; inset: calc(var(--S) * .86) calc(var(--S) * -.06) 0;
-  background: url("../assets/hero/arms.webp") 0 0 / 100% calc(var(--S) * .27) no-repeat,
+  background: url("../assets/hero/arms.webp?v=6d1ee48f30") 0 0 / 100% calc(var(--S) * .27) no-repeat,
     linear-gradient(90deg, transparent 1.6%, rgb(0 1 6) 1.6% 98.05%, transparent 98.05%) 0 calc(var(--S) * .269) no-repeat; }
 .cover__face { position: absolute; left: 0; top: 0; width: 100%; height: var(--S); }
 .cover__glow { opacity: calc(1 - var(--e) * 0.65); will-change: opacity; }
@@ -173,8 +173,8 @@ a { color: inherit; }
    it holds. It turns about the same point as the glasses. */
 .plate > .lens {
   inset: auto; overflow: hidden; left: 31%; top: 33%; width: 38.5%; height: 13%; transform-origin: 50.13% 53.846%;
-  -webkit-mask: url("../assets/hero/lens-panes.webp") 0 0 / 100% 100% no-repeat;
-  mask: url("../assets/hero/lens-panes.webp") 0 0 / 100% 100% no-repeat;
+  -webkit-mask: url("../assets/hero/lens-panes.webp?v=061f8e8584") 0 0 / 100% 100% no-repeat;
+  mask: url("../assets/hero/lens-panes.webp?v=061f8e8584") 0 0 / 100% 100% no-repeat;
 }
 .cover__name {
   position: absolute; left: 0; right: 0; margin: 0;
@@ -297,7 +297,7 @@ h1.h2 { font-size: var(--t-h1); line-height: 1.04; }
    Every paragraph sits in the same grid cell, so the words always keep room for
    the longest one, and the photos are sized from the space that is left: they
    can't reach the words on any screen. */
-@font-face { font-family: "Caveat"; src: url("../assets/fonts/caveat-latin.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Caveat"; src: url("../assets/fonts/caveat-latin.woff2?v=edbfb1a768") format("woff2"); font-weight: 400 700; font-display: swap; }
 .story__track { position: relative; }
 .js-story .story__track { height: calc((var(--len) + 1) * 100svh); }
 .story__stage {
@@ -1097,8 +1097,8 @@ body.home { background: transparent; }
 .out__before::before { content: ""; display: block; height: 1px; margin: 1.125rem 0 1rem; background: rgb(255 255 255 / .12); }
 .out__tag { display: block; margin-bottom: .35rem; font-size: var(--t-micro); font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
 /* The job's glass button, the same one that One becomes many switches on. The picture has room for its glow around it. */
-.out__icon { position: absolute; right: -.45rem; top: -.6rem; width: 5rem; height: 5rem; background: url("../assets/fan/tile-dark.webp") center / 100%; background-image: image-set(url("../assets/fan/tile-dark.avif") type("image/avif"), url("../assets/fan/tile-dark.webp") type("image/webp")); }
-.out__lit { position: absolute; inset: 0; background: url("../assets/fan/tile-orange.webp") center / 100%; background-image: image-set(url("../assets/fan/tile-orange.avif") type("image/avif"), url("../assets/fan/tile-orange.webp") type("image/webp")); }
+.out__icon { position: absolute; right: -.45rem; top: -.6rem; width: 5rem; height: 5rem; background: url("../assets/fan/tile-dark.webp?v=9adc88c06b") center / 100%; background-image: image-set(url("../assets/fan/tile-dark.avif?v=b4e95150fb") type("image/avif"), url("../assets/fan/tile-dark.webp?v=9adc88c06b") type("image/webp")); }
+.out__lit { position: absolute; inset: 0; background: url("../assets/fan/tile-orange.webp?v=7fc4df6fcb") center / 100%; background-image: image-set(url("../assets/fan/tile-orange.avif?v=180108477a") type("image/avif"), url("../assets/fan/tile-orange.webp?v=7fc4df6fcb") type("image/webp")); }
 .out__icon svg { position: absolute; left: 50%; top: calc(50% - .5px); width: 1.2rem; height: 1.2rem; transform: translate(-50%, -50%); }
 .out__icon svg, .see svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
@@ -1409,8 +1409,8 @@ html.lenis, html.lenis body { height: auto; }
    banner fading into the page, round channel photo, name and handle line,
    description, links, pill buttons, the tab row, a featured video and
    horizontal shelves. YouTube's own logo, search and sign-in are left off. */
-@font-face { font-family: "Roboto"; src: url("../assets/fonts/roboto-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: "Roboto Condensed"; src: url("../assets/fonts/robotocondensed-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Roboto"; src: url("../assets/fonts/roboto-latin.woff2?v=1404ca348b") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Roboto Condensed"; src: url("../assets/fonts/robotocondensed-latin.woff2?v=8d230115e5") format("woff2"); font-weight: 100 900; font-display: swap; }
 .kit-yt { --y-bg: #fff; --y-text: #0f0f0f; --y-soft: #606060; --y-chip: rgb(0 0 0 / .05); --y-chip-hi: rgb(0 0 0 / .1); --y-line: rgb(0 0 0 / .1);
   --y-link: #065fd4; --y-sub: #170a33; --y-sub-text: #fff; --y-tint: #e7e3fa; --y-red: #ff0033;
   background: var(--y-bg); color: var(--y-text); font-family: "Roboto", Arial, sans-serif; }
@@ -1982,10 +1982,10 @@ html.lenis, html.lenis body { height: auto; }
 .fan__sparks { opacity: 0; }
 .fan__sparks i { position: absolute; left: -.7rem; top: -.7rem; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: radial-gradient(closest-side, #fff4e6 0 24%, rgb(255 170 90 / .75) 32%, rgb(255 150 60 / .25) 60%, transparent); }
 .fan__ai, .fan__job { width: calc(118 * var(--u)); height: calc(118 * var(--u)); margin: calc(-59 * var(--u)) 0 0 calc(-59 * var(--u)); }
-.fan__ai { left: 50%; top: calc(31 * var(--u)); background: url("../assets/fan/tile-blue.webp") center / 100%; background-image: image-set(url("../assets/fan/tile-blue.avif") type("image/avif"), url("../assets/fan/tile-blue.webp") type("image/webp")); }
-.fan__job { left: calc(var(--x) * var(--u)); top: calc(195 * var(--u)); background: url("../assets/fan/tile-dark.webp") center / 100%; background-image: image-set(url("../assets/fan/tile-dark.avif") type("image/avif"), url("../assets/fan/tile-dark.webp") type("image/webp")); }
+.fan__ai { left: 50%; top: calc(31 * var(--u)); background: url("../assets/fan/tile-blue.webp?v=679235c79f") center / 100%; background-image: image-set(url("../assets/fan/tile-blue.avif?v=4c3434e24d") type("image/avif"), url("../assets/fan/tile-blue.webp?v=679235c79f") type("image/webp")); }
+.fan__job { left: calc(var(--x) * var(--u)); top: calc(195 * var(--u)); background: url("../assets/fan/tile-dark.webp?v=9adc88c06b") center / 100%; background-image: image-set(url("../assets/fan/tile-dark.avif?v=b4e95150fb") type("image/avif"), url("../assets/fan/tile-dark.webp?v=9adc88c06b") type("image/webp")); }
 .fan__jobs { inset: 0; }
-.fan__lit { inset: 0; background: url("../assets/fan/tile-orange.webp") center / 100%; background-image: image-set(url("../assets/fan/tile-orange.avif") type("image/avif"), url("../assets/fan/tile-orange.webp") type("image/webp")); }
+.fan__lit { inset: 0; background: url("../assets/fan/tile-orange.webp?v=7fc4df6fcb") center / 100%; background-image: image-set(url("../assets/fan/tile-orange.avif?v=180108477a") type("image/avif"), url("../assets/fan/tile-orange.webp?v=7fc4df6fcb") type("image/webp")); }
 .fan__ai svg, .fan__job svg { left: 50%; top: calc(50% - var(--u)); width: calc(27 * var(--u)); height: calc(27 * var(--u)); transform: translate(-50%, -50%); fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .is-live .fan__glow, .is-live .fan__lit, .is-live.verdict .verdict__end { opacity: 0; will-change: opacity; }
 .is-live .fan__wipe, .is-live .fan__in, .is-live .fan__sparks i { will-change: transform; }
