@@ -512,7 +512,7 @@ function coverGrid(list, { fly = false } = {}) {
   }).join('\n')}</ol>`;
 }
 function rdPills(current) {
-  return `<nav class="rd-pills" aria-label="Topics"><a href="/blog/" data-t=""${current ? '' : ' aria-current="page"'}>All posts</a>${Object.entries(TOPICS).filter(([slug]) => posts.some((p) => p.topic === slug)).map(([slug, t]) => `<a href="/blog/topic/${slug}/" data-t="${slug}"${current === slug ? ' aria-current="page"' : ''}>${esc(t.name)}</a>`).join('')}</nav>`;
+  return `<nav class="rd-pills" aria-label="Topics"><a class="glass${current ? ' on-light' : ''}" href="/blog/" data-t=""${current ? '' : ' aria-current="page"'}>All posts</a>${Object.entries(TOPICS).filter(([slug]) => posts.some((p) => p.topic === slug)).map(([slug, t]) => `<a class="glass${current === slug ? '' : ' on-light'}" href="/blog/topic/${slug}/" data-t="${slug}"${current === slug ? ' aria-current="page"' : ''}>${esc(t.name)}</a>`).join('')}</nav>`;
 }
 const rdBand = `<section class="rd-band"><div class="wrap"><h2>Every guide here comes from my own business</h2><p>The setups behind them live in Scale Autonomously, which you can join free.</p><a class="button button--amber" href="${site.skoolUrl}" rel="noopener">Join Scale Autonomously free</a></div></section>`;
 function blogIndex({ topic } = {}) {

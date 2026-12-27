@@ -184,7 +184,7 @@
         if (ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
         ev.preventDefault();
         topic = a.dataset.t || '';
-        $$('.rd-pills a', view).forEach(function (x) { if (x === a) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
+        $$('.rd-pills a', view).forEach(function (x) { x.classList.toggle('on-light', x !== a); if (x === a) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
         filter();
       });
     });
