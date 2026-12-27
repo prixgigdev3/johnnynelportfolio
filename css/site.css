@@ -632,6 +632,7 @@ html:not(.js-story) .print { position: static; transform: none; --W: min(14rem, 
 .invite { margin-top: 3.5rem; border-radius: calc(var(--radius) + 4px); padding: clamp(1.8rem, 4vw, 2.6rem); background: var(--ink); color: var(--white); display: grid; gap: 1rem; max-width: 40rem; }
 .invite p { margin: 0; color: var(--white-soft); line-height: 1.6; }
 .invite .button { justify-self: start; }
+.invite .invite__free { font-size: var(--t-small); margin-top: -.35rem; }
 .related { margin-top: 3.5rem; max-width: 40rem; }
 .related h2 { font-family: var(--sc-font-display); font-weight: 400; font-size: var(--t-h2); line-height: 1.0625; letter-spacing: -.015em; margin: 0 0 1.2rem; }
 
@@ -1903,6 +1904,10 @@ html.lenis, html.lenis body { height: auto; }
 .rd-band { background: #050b1a; color: #fff; text-align: center; padding-block: clamp(3rem, 6vw, 5rem); }
 .rd-band h2 { margin: 0; font-family: var(--sc-font-display); font-weight: 400; font-size: var(--t-h2); line-height: 1.0625; letter-spacing: -.015em; text-wrap: balance; }
 .rd-band p { color: #a9b4c9; margin: 1rem auto 1.6rem; font-size: var(--t-intro); line-height: 1.45; }
+.rd-band p { max-width: 38rem; text-wrap: pretty; }
+.rd-said { margin: 2rem auto 0; max-width: 32rem; }
+.rd-said blockquote { margin: 0; color: #fff; font-size: var(--t-body); line-height: 1.45; text-wrap: balance; }
+.rd-said figcaption { margin-top: .4rem; color: #a9b4c9; font-size: var(--t-small); }
 @media (max-width: 1000px) { .rd-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 760px) {
   .rd-hero { min-height: max(560px, 100svh); padding-bottom: 3.4rem; }
