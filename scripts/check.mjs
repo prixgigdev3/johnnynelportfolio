@@ -27,13 +27,15 @@ for (const f of files.filter((x) => x.endsWith('.html'))) {
     if (ref.endsWith('/')) target = path.join(target, 'index.html');
     if (!fs.existsSync(target)) problems.push(`${rel}: ${ref} does not exist`);
   }
+  // A page's own files carry a version, so a changed file is never shown from an old copy.
+  for (const m of html.matchAll(/\s(?:src|href|poster)="(\/(?:assets|css|js|vendor)\/[^"]*)"/g)) if (!/\?v=[0-9a-f]{10}$/.test(m[1])) problems.push(`${rel}: ${m[1]} has no version`);
   if (!/<title>[^<]{10,}<\/title>/.test(html)) problems.push(`${rel}: missing a title`);
   if (!/<meta name="description" content="[^"]{40,}"/.test(html)) problems.push(`${rel}: missing a description`);
   if ((html.match(/<h1[\s>]/g) || []).length !== 1) problems.push(`${rel}: should have exactly one h1`);
   for (const m of html.matchAll(/<img\b(?![^>]*\balt=)[^>]*>/g)) problems.push(`${rel}: an image has no alt text`);
 }
 for (const f of files.filter((x) => x.endsWith('.css'))) {
-  for (const m of fs.readFileSync(f, 'utf8').matchAll(/url\("?(\/[^")]+)"?\)/g)) if (!fs.existsSync(path.join(DIST, m[1]))) problems.push(`${path.relative(DIST, f)}: ${m[1]} does not exist`);
+  for (const m of fs.readFileSync(f, 'utf8').matchAll(/url\("?(\/[^")]+)"?\)/g)) if (!fs.existsSync(path.join(DIST, m[1].split('?')[0]))) problems.push(`${path.relative(DIST, f)}: ${m[1]} does not exist`);
 }
 if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
 console.log(`Checked ${files.length} files in the ${review ? 'review' : 'public'} build: no problems.`);

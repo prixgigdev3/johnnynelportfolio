@@ -10,6 +10,9 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import zlib from 'node:zlib';
+import { createHash } from 'node:crypto';
+import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -335,7 +338,9 @@ function brandStrip() {
 
 // YouTube channel layout for the Brand kit page (Johnny, Dec 23: "make it almost a duplicate").
 const ytAvatar = 'https://yt3.googleusercontent.com/Nwi0yZ5F7428_uqxyOnwUOdELE0iNbGoGm4ybEBnwjuXfkeyLFQj_WdsGpQsiHYEDIS3dVB7KzQ=s900-c-k-c0x00ffffff-no-rj';
-// The strip YouTube shows (middle 424 rows of the 2560x1440 banner, full width). Full banner: portfolio/images/kit-banner-original.jpg.
+// YouTube sends the same photo in any size: small ones for the round picture, sharp up to three dots per point.
+const ytAvatarSet = [240, 480, 900].map((n) => `${ytAvatar.replace('=s900-', `=s${n}-`)} ${n}w`).join(', ');
+// The strip YouTube shows (middle 424 rows of the 2560x1440 banner, full width). Phones get the 800 and 1280 wide copies; remake them if the banner changes. Full banner: portfolio/images/kit-banner-original.jpg.
 const ytBanner = '/assets/kit-banner-strip.webp';
 const icoSubs = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0-6a2 2 0 1 1 0 4 2 2 0 0 1 0-4Zm8 6a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm0-4a1 1 0 1 1 0 2 1 1 0 0 1 0-2ZM9 13c-3.3 0-7 1.6-7 4.5V20h14v-2.5C16 14.6 12.3 13 9 13Zm5 5H4v-.5c0-1.3 2.6-2.5 5-2.5s5 1.2 5 2.5v.5Zm3-5c-.6 0-1.2.1-1.8.2.9.8 1.6 1.9 1.8 3.3H22v-.9c0-1.6-2.4-2.6-5-2.6Z"/></svg>';
 const icoVids = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v14h18V5H3Zm16 12H5V7h14v10Zm-9-8v6l5-3-5-3Z"/></svg>';
@@ -375,6 +380,7 @@ const blocks = {
     <p class="yt-channel__line"><span>${esc(channel.handle)}</span><span>${shortText(channel.subscribers)} subscribers</span><span>${channel.videos} videos</span></p></div></div>`,
   'kit-brands': brandStrip(),
   'kit-yt-avatar': ytAvatar,
+  'kit-yt-avatar-set': ytAvatarSet,
   'kit-yt-banner': ytBanner,
   'kit-yt-subs': `${icoSubs}<span>${shortText(channel.subscribers).replace('K','K')}</span>`,
   'kit-yt-vids': `${icoVids}<span>${channel.videos}</span>`,
@@ -382,7 +388,7 @@ const blocks = {
   'kit-ico-link': icoLink,
   'kit-ico-mail': icoMail,
   'kit-yt-top': `<div class="yt"><button type="button" data-id="${esc(topVideo.id)}" aria-label="Play ${esc(topVideo.title)}">
-    <img src="https://i.ytimg.com/vi/${esc(topVideo.id)}/maxresdefault.jpg" alt="" width="1280" height="720">${topVideo.length ? `<span class="ytl-time">${esc(topVideo.length)}</span>` : ''}</button></div>`,
+    <img src="https://i.ytimg.com/vi/${esc(topVideo.id)}/maxresdefault.jpg" alt="" width="1280" height="720" fetchpriority="high">${topVideo.length ? `<span class="ytl-time">${esc(topVideo.length)}</span>` : ''}</button></div>`,
   'kit-yt-top-title': `<a href="https://www.youtube.com/watch?v=${esc(topVideo.id)}" rel="noopener">${esc(topVideo.title)}</a>`,
   'kit-yt-top-meta': `${topVideo.views.toLocaleString('en-US')} views`,
   'kit-yt-shelf': `<ul class="ytl-shelf">${brandVideos.map(ytShelfCard).join('')}</ul>`,
@@ -605,5 +611,47 @@ write('blog/feed.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel><title>Johnny Nel</title><link>${site.url}/blog/</link><description>Guides for founders on AI agents and automation.</description>
 ${pub.map((p) => `<item><title>${esc(p.title)}</title><link>${site.url}/blog/${p.slug}/</link><guid>${site.url}/blog/${p.slug}/</guid><pubDate>${new Date(p.date + 'T08:00:00Z').toUTCString()}</pubDate><description>${esc(p.description)}</description></item>`).join('\n')}
 </channel></rss>\n`);
+
+// ---------------------------------------------------- versions and packing --
+// Every file a page loads gets ?v= and a short code made from its contents, so
+// a changed file has a new address and nobody is shown an old copy. The scripts
+// and 3D models load one another by name, so they share one code.
+// packed/ holds smaller copies of the text files and the list of codes, which
+// server.mjs reads. It sits beside dist/, so it is never part of the site.
+const PACKED = path.join(ROOT, 'packed');
+const code = (...parts) => { const h = createHash('sha256'); for (const x of parts) h.update(x); return h.digest('hex').slice(0, 10); };
+const all = fs.readdirSync(OUT, { recursive: true, withFileTypes: true }).filter((e) => e.isFile())
+  .map((e) => '/' + path.relative(OUT, path.join(e.parentPath ?? e.path, e.name)).split(path.sep).join('/')).sort();
+const get = (u) => fs.readFileSync(path.join(OUT, u));
+const v = {}, scripts = all.filter((u) => u.endsWith('.js') || u.startsWith('/assets/3d/'));
+const shared = code(...scripts.flatMap((u) => [u, get(u)]));
+const stamp = (u) => (v[u] ? `${u}?v=${v[u]}` : u);
+for (const u of all) if (!/\.(html|css|xml|txt)$/.test(u)) v[u] = scripts.includes(u) ? shared : code(get(u));
+for (const u of scripts.filter((x) => x.endsWith('.js'))) {
+  const s = get(u).toString();
+  // from './x.js' and import('./x.js'), but not import('./x.js' + V), which adds its own.
+  const t = s.replace(/(\bfrom\s*|\bimport\s*\(?\s*)(['"])(\.\.?\/[\w./-]+\.js)\2(?!\s*\+)/g, `$1$2$3?v=${shared}$2`);
+  if (t !== s) write(u.slice(1), t);
+}
+for (const u of all.filter((x) => x.endsWith('.css'))) {
+  write(u.slice(1), get(u).toString().replace(/url\((["']?)(\/[^)"'?#]+)\1\)/g, (_, q, x) => `url(${q}${stamp(x)}${q})`));
+  v[u] = code(get(u));
+}
+for (const u of all.filter((x) => x.endsWith('.html'))) {
+  write(u.slice(1), get(u).toString()
+    .replace(/(\s(?:href|src|poster)=")(\/[^"?#]+)"/g, (_, a, x) => `${a}${stamp(x)}"`)
+    .replace(/(\ssrcset=")([^"]*)"/g, (_, a, set) => `${a}${set.split(/,\s+/).map((x) => { const [f, ...w] = x.trim().split(/\s+/); return [stamp(f), ...w].join(' '); }).join(', ')}"`));
+}
+fs.rmSync(PACKED, { recursive: true, force: true });
+fs.mkdirSync(PACKED);
+fs.writeFileSync(path.join(PACKED, 'files.json'), JSON.stringify(Object.fromEntries(all.map((u) => [u, { tag: code(get(u)), v: v[u] }]))));
+const gzip = promisify(zlib.gzip), brotli = promisify(zlib.brotliCompress);
+await Promise.all(all.filter((u) => /\.(html|css|js|json|svg|xml|txt)$/.test(u)).map(async (u) => {
+  const f = path.join(PACKED, u), body = get(u);
+  if (body.length < 800) return;
+  fs.mkdirSync(path.dirname(f), { recursive: true });
+  const [g, b] = await Promise.all([gzip(body, { level: 9 }), brotli(body, { params: { [zlib.constants.BROTLI_PARAM_SIZE_HINT]: body.length } })]);
+  fs.writeFileSync(f + '.gz', g); fs.writeFileSync(f + '.br', b);
+}));
 
 console.log(`Built ${REVIEW ? 'review' : 'public'} site: ${pages.length} pages, ${posts.length} posts${REVIEW ? ' (drafts included)' : ''}, ${brandVideos.length} brand kit videos.`);
