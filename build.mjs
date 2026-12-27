@@ -523,7 +523,7 @@ function blogIndex({ topic } = {}) {
   return `<section class="rd" data-rundown>
 <div class="rd-pin"><div class="rd-stage">
 <div class="rd-hero"><div class="rd-say"><p class="rd-eye">${esc(BLOG_HERO.eyebrow)}</p><h1>${esc(BLOG_HERO.title)}</h1><p class="lede">${esc(BLOG_HERO.lede)}</p><div class="rd-two"><a class="button button--amber" href="#guides">${esc(BLOG_HERO.button)}</a><a class="button rd-ghost" href="${site.skoolUrl}" rel="noopener">${esc(BLOG_HERO.second)}</a></div></div></div>
-<div class="wrap rd-first" id="guides"><h2 class="visually-hidden">All posts</h2>${rdPills()}<div class="rd-tools" hidden><p class="rd-count" aria-live="polite">${list.length} posts</p><label><span class="visually-hidden">Search posts</span><input type="search" placeholder="Search posts" autocomplete="off"></label></div><ol class="rd-grid rd-grid--top"></ol></div>
+<div class="wrap rd-first" id="guides"><h2 class="visually-hidden">All posts</h2>${rdPills()}<div class="rd-tools" hidden><p class="rd-count" aria-live="polite">${list.length} posts</p><label class="glass on-light"><span class="visually-hidden">Search posts</span><input type="search" placeholder="Search posts" autocomplete="off"></label></div><ol class="rd-grid rd-grid--top"></ol></div>
 </div></div>
 <div class="wrap rd-body">${coverGrid(list, { fly: true })}<p class="rd-none" hidden>No posts match that. Try another word or topic.</p></div></section>${rdBand}
 <script src="/js/rundown.js" defer></script>`;
