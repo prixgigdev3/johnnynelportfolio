@@ -3,7 +3,7 @@
    dives into the left lens. An amber flash carries you through, and on the
    other side the classroom modules float past in a warm tunnel, ending on
    the Scale Autonomously mark before the two ways in. */
-import { THREE, stage, seg, ease, lerp, small, asset, glowTex } from './common.js?v=offer1';
+import { THREE, stage, seg, ease, lerp, small, asset, glowTex } from './common.js?v=offer3';
 import { GLTFLoader } from '../../vendor/three/GLTFLoader.js';
 
 const MODS = ['hermes', 'claude-code', 'openclaw', 'agent-vault', 'builders', 'vibe'];

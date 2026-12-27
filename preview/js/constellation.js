@@ -3,7 +3,7 @@
    deep field. The camera flies through them, then every point travels to its
    place in the Scale Autonomously mark, lines join neighbours, and the count
    comes up underneath. */
-import { THREE, stage, seg, ease, lerp, small, asset, glowTex, loadImage } from './common.js?v=offer1';
+import { THREE, stage, seg, ease, lerp, small, asset, glowTex, loadImage } from './common.js?v=offer3';
 
 const N = 185;
 stage({ length: 620, setup(ctx) {
