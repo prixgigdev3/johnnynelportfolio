@@ -50,7 +50,7 @@
       stage.style.setProperty('--rd-stage-h', first.offsetHeight + 'px');
     }
 
-    var S = null, ticking = false, q = 0;
+    var S = null, ticking = false, q = 0, full = 0, busy = function () { return items.some(function (li) { return li.hidden; }); };
     function build() {
       var born = S ? S.born : performance.now();
       if (S) { S.tiles.forEach(function (t) { t.slot.style.visibility = ''; }); S.layer.remove(); }
@@ -83,7 +83,8 @@
       S.cx = W / 2; S.cy = h.top - st.top + h.height / 2 - (small ? 27 : 32);
       S.H = first.offsetHeight; S.vh = svh();
       S.pinTop = pin.getBoundingClientRect().top + scrollY;
-      S.run = Math.max(1, pin.offsetHeight - S.H);
+      // Few posts make the stage short and the hold longer. The hold stays as long as it is with every post, or the pills and the search box would fade while in use.
+      var run = Math.max(1, pin.offsetHeight - S.H); if (!busy()) full = run; S.run = Math.min(run, full || run);
       var ins = Math.min(small ? 9 : 8, Math.ceil(n / 2)), a = 0, b = 0;
       S.tiles.forEach(function (t) {
         var r = t.slot.getBoundingClientRect();
