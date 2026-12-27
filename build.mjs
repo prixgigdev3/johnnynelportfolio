@@ -27,15 +27,20 @@ const videos = videoData.videos;
 
 const TOPICS = {
   'ai-native-business': { name: 'AI native business', blurb: 'What an AI-native business is and how a business becomes one.',
-    invite: "The agents and processes behind my business are inside Scale Autonomously, so you can see how each piece of work gets handed over, and joining is free." },
+    inviteTitle: "What would your business hand over first?",
+    invite: "Bring one piece of work to Scale Autonomously and ask how other founders handed over theirs." },
   'ai-agents-for-business': { name: 'AI agents for business', blurb: 'Which AI agents are worth paying for, from tools I run in my own business.',
-    invite: "I share the agents I pay for, and how I set each one up, inside Scale Autonomously, and you can join free to see them." },
+    inviteTitle: "Thinking of paying for another agent?",
+    invite: "Tell us the job it's for first. Someone in Scale Autonomously may already do it with a tool you've got." },
   'autonomous-business': { name: 'Autonomous business', blurb: 'Running parts of a business with AI agents.',
-    invite: "Inside Scale Autonomously I show how each part of my business runs on agents, and you can join free and copy the setups that fit yours." },
+    inviteTitle: "One human, a lot of agents",
+    invite: "That's how I run my business, and you can ask me how any part of it works inside Scale Autonomously." },
   'ai-employees-and-automation': { name: 'AI employees and automation', blurb: 'Handing tasks and roles to AI agents and automation.',
-    invite: "The handover steps I use for each task are inside Scale Autonomously, and you can join free and use them on your own work." },
+    inviteTitle: "The handover is where it goes wrong",
+    invite: "Write down how you do the job, post it in Scale Autonomously, and let another founder tell you which step you skipped." },
   'ai-tools-and-updates': { name: 'AI tools and updates', blurb: 'What changed in the AI tools founders use, and whether it matters for your business.',
-    invite: "Inside Scale Autonomously I show which of these updates I actually put to work in my business, and you can join free to see the setups." },
+    inviteTitle: "Does this change anything for you?",
+    invite: "Ask the founders in Scale Autonomously what they changed because of it, if anything." },
 };
 
 // ---------------------------------------------------------------- helpers --
@@ -449,9 +454,10 @@ ${body}
 }
 
 const invite = (p) => `<aside class="invite" aria-label="Scale Autonomously">
-  <h2 class="h2">Get the setup behind this guide</h2>
+  <h2 class="h2">${esc(p.invite_title || TOPICS[p.topic].inviteTitle)}</h2>
   <p>${esc(p.invite || TOPICS[p.topic].invite)}</p>
-  <a class="button button--amber" href="${site.skoolUrl}" rel="noopener">Join Scale Autonomously free</a>
+  <a class="button button--amber" href="${site.skoolUrl}" rel="noopener">Come and ask us</a>
+  <p class="invite__free">Free to join</p>
 </aside>`;
 
 function topicLinks(current) {
@@ -483,9 +489,9 @@ const joinBar = `<aside class="join-bar" aria-label="Scale Autonomously">
 const BLOG_HERO = {
   eyebrow: 'Free guides for founders',
   title: 'Know which AI to pay for and what work to give it',
-  lede: 'I run my business with 29+ AI employees, so these guides give you real prices, setups you can copy and the jobs you should still do yourself. Every guide is free to read, with no sign-up.',
+  lede: 'I run my business with 29+ AI employees, so these guides give you real prices, setups you can copy and the jobs you should still do yourself. They\'re free to read, and if your question isn\'t covered you can ask the founders inside Scale Autonomously.',
   button: 'Pick a guide',
-  second: 'Join Scale Autonomously free',
+  second: 'Ask other founders',
 };
 // Each post's cover on the blog page is its first slide, edge to edge, at the slide's
 // own shape. A post with no slide uses its main picture, or a plain cover with its title.
@@ -514,7 +520,7 @@ function coverGrid(list, { fly = false } = {}) {
 function rdPills(current) {
   return `<nav class="rd-pills" aria-label="Topics"><a class="glass${current ? ' on-light' : ''}" href="/blog/" data-t=""${current ? '' : ' aria-current="page"'}>All posts</a>${Object.entries(TOPICS).filter(([slug]) => posts.some((p) => p.topic === slug)).map(([slug, t]) => `<a class="glass${current === slug ? '' : ' on-light'}" href="/blog/topic/${slug}/" data-t="${slug}"${current === slug ? ' aria-current="page"' : ''}>${esc(t.name)}</a>`).join('')}</nav>`;
 }
-const rdBand = `<section class="rd-band"><div class="wrap"><h2>Every guide here comes from my own business</h2><p>The setups behind them live in Scale Autonomously, which you can join free.</p><a class="button button--amber" href="${site.skoolUrl}" rel="noopener">Join Scale Autonomously free</a></div></section>`;
+const rdBand = `<section class="rd-band"><div class="wrap"><h2>Which job would you hand over first?</h2><p>I've had several founders tell me they don't know yet. I'd start with a boring one you can check in a minute. If you can't see which one that is, come into Scale Autonomously, tell us what fills your week, and we'll work it out with you. Joining is free.</p><a class="button button--amber" href="${site.skoolUrl}" rel="noopener">Let's pick the first job</a><figure class="rd-said"><blockquote>&ldquo;Johnny helped a ton. He brought my OpenClaw back to life when it was down for 2+ days.&rdquo;</blockquote><figcaption>Kevin Carter</figcaption></figure></div></section>`;
 function blogIndex({ topic } = {}) {
   const list = topic ? posts.filter((p) => p.topic === topic) : posts;
   const t = topic && TOPICS[topic];
@@ -589,16 +595,16 @@ for (const p of pages) {
   urls.push({ loc: p.path, lastmod: channel.updated });
 }
 
-write('blog/index.html', render(shell({ title: 'Blog | Johnny Nel', description: 'Guides for founders on AI agents, AI-native businesses and automation, from a founder who runs his business on AI agents.', body: blogIndex() }), { path: '/blog/', nav: 'blog' }));
+write('blog/index.html', render(shell({ title: 'Blog | Johnny Nel', description: 'Guides for founders on AI agents, AI-native businesses and automation, from a founder who runs his business on AI agents.', body: blogIndex(), close: 'close-blog' }), { path: '/blog/', nav: 'blog' }));
 urls.push({ loc: '/blog/', lastmod: posts[0]?.date || channel.updated });
 for (const [slug, t] of Object.entries(TOPICS)) {
-  write(`blog/topic/${slug}/index.html`, render(shell({ title: `${t.name} | Johnny Nel`, description: t.blurb, body: blogIndex({ topic: slug }) }), { path: `/blog/topic/${slug}/`, nav: 'blog' }));
+  write(`blog/topic/${slug}/index.html`, render(shell({ title: `${t.name} | Johnny Nel`, description: t.blurb, body: blogIndex({ topic: slug }), close: 'close-blog' }), { path: `/blog/topic/${slug}/`, nav: 'blog' }));
   if (posts.some((p) => p.topic === slug)) urls.push({ loc: `/blog/topic/${slug}/`, lastmod: posts.find((p) => p.topic === slug).date });
 }
 for (const p of posts) {
   const { body, ld } = postPage(p);
   const title = p.seo_title || (p.title.length > 47 ? p.title : `${p.title} | Johnny Nel`);
-  const html = shell({ title, description: p.description, body, extraHead: `<meta property="article:published_time" content="${p.date}"><meta property="article:modified_time" content="${p.updated || p.date}"><meta property="article:author" content="Johnny Nel"><meta name="author" content="Johnny Nel"><script type="application/ld+json">${ld}</script>` });
+  const html = shell({ title, description: p.description, body, close: 'close-blog', extraHead: `<meta property="article:published_time" content="${p.date}"><meta property="article:modified_time" content="${p.updated || p.date}"><meta property="article:author" content="Johnny Nel"><meta name="author" content="Johnny Nel"><script type="application/ld+json">${ld}</script>` });
   write(`blog/${p.slug}/index.html`, render(html, { path: `/blog/${p.slug}/`, nav: 'blog', og_type: 'article', og_image: p.shareImage }));
   if (!p.draft) urls.push({ loc: `/blog/${p.slug}/`, lastmod: p.updated || p.date, images: p.images });
 }

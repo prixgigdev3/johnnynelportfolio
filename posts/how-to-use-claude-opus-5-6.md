@@ -6,7 +6,8 @@ description: How to use Claude Opus 5.6 well, from the people who build it. Seve
 keywords: Claude Opus 5.6, how to use claude opus 5.6, claude opus pricing, claude prompts, opus 5.6 effort levels
 deck: https://prixgigdev3.github.io/claude-opus-5-6/
 draft: false
-invite: If you want a second pair of eyes on your prompts and rules, join Scale Autonomously free and work on them with other founders.
+invite_title: Got a prompt that won't behave?
+invite: Paste it into Scale Autonomously. Another founder can often see the missing line, because they haven't been staring at it all day.
 ---
 
 To get the most out of Claude Opus 5.6, give it the whole problem, tell it how you'll score the result, and leave the steps to the model. That's the main advice in [the guide from the Claude team](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/), and it's close to the opposite of how most of us learned to prompt.

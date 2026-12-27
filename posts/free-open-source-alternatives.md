@@ -6,7 +6,8 @@ description: 11 free open source alternatives to paid tools like Salesforce, Opu
 keywords: free open source alternatives, open source alternatives, elevenlabs alternative, opus clip alternative, open source crm, free github repos
 deck: https://prixgigdev3.github.io/github-repos-savings/
 draft: false
-invite: Before you spend a Saturday setting one of these up, join Scale Autonomously free and ask whether another founder already has it running.
+invite_title: Before you give up a Saturday
+invite: Ask inside Scale Autonomously whether anyone already runs the tool you picked, and where the setup got them stuck.
 ---
 
 These 11 free open source alternatives live on GitHub, and they can replace paid tools you might be renting right now, from your CRM to your video clipping app. Twenty, OpenWorker, AutoClip and AnythingLLM are the four I'd look at first if you run a small business, because they do a job you'd notice this week.

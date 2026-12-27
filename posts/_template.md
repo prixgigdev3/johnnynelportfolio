@@ -8,7 +8,8 @@ image: Optional. The post's main picture, like /assets/blog/your-post-slug/cover
 image_alt: Needed with image. What the picture shows, in plain words.
 keywords: Optional. The main search phrases for this post, separated by commas.
 draft: true
-invite: Optional. One sentence for the free Scale Autonomously invite at the end of this post. Leave this line out to use the topic's own invite.
+invite_title: Optional. A short heading for the Scale Autonomously invite at the end of this post, picking up where the guide stops. Leave both lines out to use the topic's own invite.
+invite: Optional. One or two sentences under that heading. Name Scale Autonomously and say what to ask or post in there.
 ---
 
 Start with the answer to what the reader searched for, in the first paragraph.

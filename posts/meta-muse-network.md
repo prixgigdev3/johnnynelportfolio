@@ -5,7 +5,8 @@ topic: ai-agents-for-business
 description: Meta Muse Network lets your AI agent plan with someone else's. How to connect two Muses, what stays private, what it costs and the training setting to check.
 keywords: Meta Muse Network, is meta muse safe, meta muse price, what is meta muse used for
 deck: https://prixgigdev3.github.io/meta-muse-network/
-invite: Writing clear rules for an agent gets easier when other founders can read yours, so join Scale Autonomously free and bring your first one.
+invite_title: What would you let your agent say for you?
+invite: Write down your rules and post them in Scale Autonomously. Somebody reading them cold can find the gap before your agent does.
 ---
 
 Meta Muse Network lets your Muse, which is Meta's personal AI agent, talk directly to the Muses of people you trust so the two agents can sort out plans between them. Meta [launched it on December 21, 2026](https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/), and it's rolling out everywhere Muse is available.
