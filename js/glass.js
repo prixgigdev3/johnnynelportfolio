@@ -7,7 +7,7 @@
    something there moves, and js/lens.js looks through it.
    The clear middle is the page itself; only the rim is drawn. Without WebGL 2 the
    plain glass in site.css stays. No GSAP. */
-import { LENS, program, square } from './lens.js?v=0aabeab833';
+import { LENS, program, square } from './lens.js?v=f61f7d581f';
 const PAD = 120, SPRITE = 320;                       // how far round a piece it looks; the longest side of a picture kept
 const VERT = `#version 300 es
 in vec2 a; uniform vec2 uC; uniform vec4 uBox; uniform float uTurn, uFlip; out vec2 P, Q;
@@ -38,7 +38,7 @@ vec3 spark(vec2 p, float x) { vec3 c = at(p, 1.); return c * smoothstep(.42, 1.,
 void main() {
   float d = box(Q, uH, uLens.x), cover = clamp(.5 - d / uLens.z, 0., 1.); if (cover <= 0.) { o = vec4(0.); return; }
   vec4 body = vec4(uTint.rgb * uTint.a, uTint.a); if (-d >= uLens.y) { o = body * cover; return; }
-  vec4 g = glass(Q, vec2(0.), uH, uLens.x, uLens.y, max(-d, 0.), .55, 1., uLight, uTint, mix(.17, .07, uLight), 1.);
+  vec4 g = glass(Q, vec2(0.), uH, uLens.x, uLens.y, max(-d, 0.), .55, 1., uLight, uTint, mix(.17, .025, uLight), 1.);
   // And it reflects what is further off: only what is brighter than here, softly.
   vec2 n = normalize(vec2(box(Q + vec2(.6, 0.), uH, uLens.x) - box(Q - vec2(.6, 0.), uH, uLens.x), box(Q + vec2(0., .6), uH, uLens.x) - box(Q - vec2(0., .6), uH, uLens.x)) + 1e-5);
   vec3 here = at(Q + n * 6., 5.), far = vec3(0.); for (int i = 0; i < 4; i++) { float r = 22. + 24. * float(i); far += max(at(Q + n * r, 3.4) - here, 0.) * (1. - .2 * float(i)); }
