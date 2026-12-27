@@ -1,13 +1,14 @@
 /* The same liquid glass as the three number cards, on everything with class
    "glass": the menu, the agent board, the wheel's card, the testimonials, the
-   outcome cards, the four tiles and the community card (Johnny, Dec 26). The rim
+   outcome cards, the four tiles, the community card and the blog's filter pills
+   (Johnny, Dec 26 and 27). The rim
    bends what is really there: the pictures, words and cards beside it or passing
    by. No browser can bend a live page inside an edge (only Chrome comes close), so
    this keeps a small painting of what lies round each piece, redrawn only when
    something there moves, and js/lens.js looks through it.
    The clear middle is the page itself; only the rim is drawn. Without WebGL 2 the
    plain glass in site.css stays. No GSAP. */
-import { LENS, program, square } from './lens.js?v=e49ff39351';
+import { LENS, program, square } from './lens.js?v=2900134074';
 const PAD = 120, SPRITE = 320;                       // how far round a piece it looks; the longest side of a picture kept
 const VERT = `#version 300 es
 in vec2 a; uniform vec2 uC; uniform vec4 uBox; uniform float uTurn, uFlip; out vec2 P, Q;
@@ -101,7 +102,7 @@ function* walk(el, inText) {
   if (tag === 'img') { add(el, 'img', { fit: cs.objectFit, radius: cs.borderTopLeftRadius }); return; }
   const bg = colour(cs.backgroundColor), im = cs.backgroundImage, pane = el.matches('.glass,.stat');
   const line = parseFloat(cs.borderTopWidth) && parseFloat(cs.borderLeftWidth) ? colour(cs.borderTopColor) : [0, 0, 0, 0];
-  if (pane) add(el, 'box', { fill: [.03, .08, .2, .45], edge: [.74, .85, 1, .5], radius: cs.borderTopLeftRadius });
+  if (pane) add(el, 'box', { fill: [.03, .08, .2, .45], edge: [.74, .85, 1, .5], radius: cs.borderTopLeftRadius, pill: !!el.closest('.rd-pills') });
   else if (/gradient|url\(/.test(im) && !/text/.test(cs.webkitBackgroundClip || '')) add(el, 'bg', { bg, im, edge: line, radius: cs.borderTopLeftRadius });
   else if (bg[3] > .02 || line[3] > .05) add(el, 'box', { fill: bg, edge: line, radius: cs.borderTopLeftRadius });
   const words = !inText && [...el.childNodes].some((t) => t.nodeType === 3 && t.data.trim()); if (words) add(el, 'text');
@@ -185,7 +186,7 @@ function studio(cv) {
         if (++count > 40) { if (most * 2 < cv.width * cv.height) { cv.width = cw; cv.height = ch; } most = count = 0; }
       }
       u = B.u; gl.useProgram(B.pr); gl.viewport(0, 0, cw, ch); gl.uniform2f(u.uC, w, h); gl.uniform1f(u.uFlip, -1); gl.uniform1f(u.uTurn, 0); gl.uniform4f(u.uBox, w / 2, h / 2, w / 2, h / 2);
-      gl.uniform1i(u.uScene, 0); gl.uniform2f(u.uH, w / 2, h / 2); gl.uniform2f(u.uFrom, -W / 2, -H / 2); gl.uniform2f(u.uSize, W, H); gl.uniform4f(u.uTint, ...g.tint); gl.uniform3f(u.uLens, Math.min(g.r, w / 2, h / 2), g.b, 1 / k); gl.uniform1f(u.uLight, g.light); gl.uniform1f(u.uSoft, g.own ? 3.3 : 0); quad();   // the menu's middle is frosted, so its rim is too
+      gl.uniform1i(u.uScene, 0); gl.uniform2f(u.uH, w / 2, h / 2); gl.uniform2f(u.uFrom, -W / 2, -H / 2); gl.uniform2f(u.uSize, W, H); gl.uniform4f(u.uTint, ...g.tint); gl.uniform3f(u.uLens, Math.min(g.r, w / 2, h / 2), g.b, 1 / k); gl.uniform1f(u.uLight, g.light); gl.uniform1f(u.uSoft, g.own || g.row ? 3.3 : 0); quad();   // the menu's middle is frosted, so its rim is too
       if (!g.own) { if (g.cv.width !== cw || g.cv.height !== ch) { g.cv.width = cw; g.cv.height = ch; } else g.ink.clearRect(0, 0, cw, ch); g.ink.drawImage(cv, 0, cv.height - ch, cw, ch, 0, 0, cw, ch); }
     },
   };
@@ -197,9 +198,9 @@ function open(over) {
   // The menu is drawn straight on its own canvas, since it changes on every step of the scroll. The rest share one.
   const mine = menu ? sheetFor() : null, S = menu ? studio(mine) : null; if (menu && !S) return null;
   let R = null, ended = false;
-  const glass = panes.map((el) => ({ el, n: node(el), cv: el === menu ? mine : null, own: el === menu, fine: el === menu, near: el === menu, last: 0, sig: 0, light: el.classList.contains('on-light') ? 1 : 0, shown: false }));
-  const eye = new IntersectionObserver((es) => es.forEach((e) => { const g = glass.find((x) => x.el === e.target); g.near = e.isIntersecting; if (g.near) wake(); else if (g.cv && !g.own) { g.el.classList.remove('is-lens'); g.cv.width = g.cv.height = 0; g.sig = 0; g.shown = false; } }), { rootMargin: '30% 0px' });
-  glass.forEach((g) => { if (!g.own) eye.observe(g.el); });
+  const glass = panes.map((el) => ({ el, n: node(el), cv: el === menu ? mine : null, own: el === menu, row: el.closest('.rd-pills'), fine: el === menu, near: el === menu, last: 0, sig: 0, light: el.classList.contains('on-light') ? 1 : 0, shown: false }));
+  const eye = new IntersectionObserver((es) => es.forEach((e) => { glass.forEach((g) => { if ((g.row || g.el) !== e.target) return; g.near = e.isIntersecting; if (g.near) wake(); else if (g.cv && !g.own) { g.el.classList.remove('is-lens'); g.cv.width = g.cv.height = 0; g.sig = 0; g.shown = false; } }); }), { rootMargin: '30% 0px' });
+  glass.forEach((g) => { if (!g.own) eye.observe(g.row || g.el); });   // a row that scrolls sideways is ready as a whole, before a pill comes in
   const wide = () => !matchMedia('(max-aspect-ratio: 4/5)').matches;
   let big = wide();
 
@@ -218,17 +219,18 @@ function open(over) {
     const x0 = g.x - PAD, y0 = g.y - PAD, x1 = g.x + g.w + PAD, y1 = g.y + g.h + PAD, list = []; let s = sum + (ground.layers ? Math.round(g.y / 24) : 0) | 0;
     const mix = (v) => { s = s * 31 + (v | 0) | 0; };
     for (const t of near) {
-      if (t.own === g.el) continue; const r = rect(t.n); if (r.right < x0 || r.left > x1 || r.bottom < y0 || r.top > y1 || r.width < 1 || r.height < 1) continue;
-      const n = look(t.n), c = t.n.up && t.n.up.c; if (n.a < .02 || n.cs.visibility === 'hidden') continue; if (c && (c[2] < x0 || c[0] > x1 || c[3] < y0 || c[1] > y1)) continue;
+      if (t.own === g.el || g.row && t.el.contains(g.row)) continue; const r = rect(t.n); if (r.right < x0 || r.left > x1 || r.bottom < y0 || r.top > y1 || r.width < 1 || r.height < 1) continue;
+      const n = look(t.n), c = g.row && t.own && g.row.contains(t.own) ? null : t.n.up && t.n.up.c; if (n.a < .02 || n.cs.visibility === 'hidden') continue; if (c && (c[2] < x0 || c[0] > x1 || c[3] < y0 || c[1] > y1)) continue;
       const d = { x: (r.left + r.right) / 2, y: (r.top + r.bottom) / 2, w: r.width / 2, h: r.height / 2, a: n.a, c, r: t.radius ? (t.radius.endsWith('%') ? parseFloat(t.radius) / 100 * r.width : parseFloat(t.radius)) : 0 };
       if (Math.abs(n.t) > .01) { // turned: its own size, not the box round it
         const a = Math.abs(Math.cos(n.t)), b = Math.abs(Math.sin(n.t)), w = t.el.offsetWidth || (t.size ? t.size[0] : r.width), h = t.el.offsetHeight || (t.size ? t.size[1] : r.height), z = r.width / (w * a + h * b) / 2; d.w = w * z; d.h = h * z; d.turn = n.t;
       }
       if (t.kind === 'text') { d.w += 4; d.h += 4; }
       if (t.kind !== 'box' && t.kind !== 'live') {
-        const key = t.kind === 'img' ? t.el.currentSrc : t.kind === 'text' ? Math.round(t.el.offsetWidth / 3) + '' : '1';
+        const key = t.kind === 'img' ? t.el.currentSrc : t.kind === 'text' ? Math.round(t.el.offsetWidth / 3) + (t.own && t.own.classList.contains('on-light') ? 'l' : '') : '1';
         if (!D.tex.has(t) || t.key !== key) { if (budget > 0 && t.tries < 90) { budget--; t.tries++; let ok = false; try { ok = raster(t); if (ok) D.keep(t, pad); } catch (e) { t.tries = 99; } if (ok) { t.key = key; t.tries = 0; mix(7); } else if (!D.tex.has(t)) { late = true; continue; } } else if (!D.tex.has(t)) { late = late || t.tries < 90; continue; } }
       }
+      if (t.pill) { const on = t.el.classList.contains('on-light'); t.fill = on ? [1, 1, 1, .6] : [.04, .08, .16, .9]; t.edge = on ? [.6, .66, .76, .5] : [.04, .08, .16, .9]; mix(on ? 3 : 5); }
       t.d = d; list.push(t); mix((r.left - g.x) * 3); mix((r.top - g.y) * 3); mix(r.width * 3); mix(r.height * 2); mix(n.a * 60); if (d.turn) mix(d.turn * 60); if (t.beat) mix(t.beat);
     }
     return [list, s];
@@ -241,17 +243,18 @@ function open(over) {
   }
   const nav = document.querySelector('.nav'), hidden = () => nav && nav.classList.contains('nav--hidden');
   function show(g) {
-    const r = rect(g.n); if (r.width < 4 || r.bottom < -20 || r.top > innerHeight + 20 || r.right < -20 || r.left > innerWidth + 20) return false;
+    const r = rect(g.n); if (r.width < 4 || r.bottom < -20 || r.top > innerHeight + 20 || !g.row && (r.right < -20 || r.left > innerWidth + 20)) return false;
     if (look(g.n).a < .02 || g.n.cs.visibility === 'hidden') return false;
     g.x = r.left; g.y = r.top; g.w = g.el.offsetWidth; g.h = g.el.offsetHeight; if (Math.abs(g.w - r.width) > 1) { g.x = (r.left + r.right - g.w) / 2; g.y = (r.top + r.bottom - g.h) / 2; }
     const D = g.own ? S : crowd(); if (!D || D.gl.isContextLost()) { end('lost'); return false; }
     const to = g.el.classList.contains('on-light') ? 1 : 0, was = g.light; g.light += Math.max(-.12, Math.min(.12, to - g.light));
     if (!g.cs) { g.cs = 1; g.r = parseFloat(g.n.cs.borderTopLeftRadius); g.smoke = parseFloat(g.n.cs.getPropertyValue('--smoke')) || .3; }
-    g.b = g.own ? Math.min(12, g.h * .3) : big ? 20 : 16; g.b = Math.min(g.b, g.w / 5, g.h / 3.2); g.k = Math.min(g.own ? 3 : 2, Math.max(1, devicePixelRatio || 1));
+    const slim = g.own || g.row; g.b = slim ? Math.min(12, g.h * .3) : big ? 20 : 16; g.b = Math.min(g.b, g.w / 5, g.h / 3.2); g.k = Math.min(slim ? 3 : 2, Math.max(1, devicePixelRatio || 1));
     const L = g.light; g.tint = [.012 + L * .988, .04 + L * .96, .12 + L * .88, g.smoke + (.5 - g.smoke) * L];
     const [list, s0] = around(g, D), s = (s0 * 31 + g.w * 7 + g.h | 0) + Math.round(L * 50); if (s === g.sig && g.shown && was === g.light) return false;
     if (!g.cv) { g.cv = sheetFor(); g.ink = g.cv.getContext('2d'); } if (!g.cv.isConnected) g.el.appendChild(g.cv);
-    D.draw(g, list, ground); g.sig = s; if (!g.shown) { g.shown = true; g.el.classList.add('is-lens'); } return true;
+    // The filter pills stand on white that goes on past the screen's edge. The chosen one is dark glass, so its rim looks through grey, not white, and no blue shows (Johnny on the menu, Dec 27).
+    D.draw(g, list, g.row ? { flat: [.34, .36, .41].map((v) => v + (1 - v) * L) } : ground); g.sig = s; if (!g.shown) { g.shown = true; g.el.classList.add('is-lens'); } return true;
   }
   const crowd = () => { if (!R && (R = studio(document.createElement('canvas')))) R.cv.addEventListener('webglcontextlost', lost); return R; };
   function frame() {

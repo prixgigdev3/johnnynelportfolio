@@ -9,7 +9,7 @@
    middle, bent and split into colours at the rim. Only the cards show the sun. It draws only when the glasses move. Where
    it can't run (no WebGL 2, data saver) the cards keep the plain look in
    site.css. It gives its graphics memory back when the hero is far away. */
-import { LENS, program, square } from './lens.js?v=e49ff39351';
+import { LENS, program, square } from './lens.js?v=2900134074';
 export const VERT = `#version 300 es
 in vec2 a; uniform vec2 uC; out vec2 P; void main() { P = (a * vec2(.5, -.5) + .5) * uC; gl_Position = vec4(a, 0., 1.); }`;
 export const FRAG = `#version 300 es

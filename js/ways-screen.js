@@ -3,7 +3,7 @@
    middle. Drawn in the shader, so it is as sharp as the device it is on.
    Pictures: assets/3d/ways-wall.webp (the desktop) and ways-type.webp (the
    phrases, red = letters, green = marks). Units: the screen is 336 x 210, y down. */
-import { LIGHT } from './lens.js?v=e49ff39351';
+import { LIGHT } from './lens.js?v=2900134074';
 export const LENS = { w: 308, h: 56, x: 168, y: 107 };
 export const GLSL = `
 ${LIGHT}
