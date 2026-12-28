@@ -53,7 +53,7 @@ The brand kit lists videos with at least `brandKitMinViews` views (3,000, set in
 
 ## Settings
 
-`site.config.json` holds the domain, enquiry email, Scale Autonomously link, paid call link and YouTube channel. Its `legal` part says where the eight Legal links in the footer go; their words and the small print are in `src/partials/legal.html`.
+`site.config.json` holds the domain, enquiry email, Scale Autonomously link, paid call link and YouTube channel. Its `legal` part says where the eight Legal links in the footer go; their words and the small print are in `src/partials/foot.html`.
 
 ## Copy still open
 
