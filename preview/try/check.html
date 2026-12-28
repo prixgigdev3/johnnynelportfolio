@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>Footer check</title>
+<style>body{margin:0;background:#c9ced8;font:12px/1.4 monospace;color:#111}#r{display:flex;gap:16px;padding:12px;justify-content:center}iframe{border:0;display:block;background:#fff;flex:none}pre{white-space:pre-wrap;padding:12px;margin:0}</style></head><body><div id="r"></div><pre id="o">working</pre>
+<script>
+const q=new URLSearchParams(location.search),w=+(q.get('w')||440),h=+(q.get('h')||956),bare=q.has('bare');
+const P={home:'home.html',blog:'blog.html',post:'post.html',kit:'kit.html',404:'404.html'};
+const names=(q.get('f')||'home,blog,post,kit').split(','),out={};const nap=t=>new Promise(r=>setTimeout(r,t));
+function measure(d,win){
+  const R=e=>{const b=e.getBoundingClientRect();return [b.left,b.top,b.right,b.bottom].map(n=>Math.round(n*10)/10)};
+  const T=e=>{const r=d.createRange();r.selectNodeContents(e);return R(r)};
+  const f=d.querySelector('.foot'),a=[...f.querySelectorAll('ul a')],box=R(f);
+  const cells=a.map(e=>({t:e.textContent,x:R(e),tx:T(e)}));
+  const over=cells.filter(c=>c.tx[2]>c.x[2]+.5||c.tx[3]-c.tx[1]>24).map(c=>c.t);
+  const clash=[];cells.forEach((c,i)=>cells.forEach((e,j)=>{if(j>i&&c.tx[0]<e.x[2]-.5&&e.tx[0]<c.tx[2]-.5&&c.x[1]<e.x[3]-1&&e.x[1]<c.x[3]-1)clash.push(c.t+'/'+e.t)}));
+  const last=[...f.querySelectorAll('.foot__print p')].pop(),nav=d.querySelector('.nav .pill');
+  const cs=e=>{const s=win.getComputedStyle(e);return s.fontSize+' '+s.fontWeight+' '+s.lineHeight+' '+s.color};
+  return {w:win.innerWidth,sideways:d.documentElement.scrollWidth-win.innerWidth,foot:box,gap:win.getComputedStyle(f).gap,pad:win.getComputedStyle(f).padding,
+    heads:[...f.querySelectorAll('.foot__head')].map(e=>[e.textContent,...T(e)]),cells:cells.map(c=>c.t+' '+c.tx.join(',')),print:[...f.querySelectorAll('.foot__print p')].map(e=>R(e).join(',')),
+    size:{head:cs(f.querySelector('.foot__head')),link:cs(a[0]),print:cs(last)},wrapsOrSpills:over,clash,nav:nav&&R(nav).join(','),footEndsAt:box[3],viewport:win.innerHeight,hrefs:a.slice(0,3).map(e=>e.getAttribute('href')).join(' ')};
+}
+Promise.all(names.map(async n=>{const f=document.createElement('iframe');f.width=w;f.height=h;f.src=P[n]+'?v='+(q.get('v')||'c');document.getElementById('r').append(f);
+  await new Promise(r=>{f.onload=r;setTimeout(r,20000)});const win=f.contentWindow,d=f.contentDocument;
+  for(let i=0;i<8;i++){win.scrollTo({top:d.documentElement.scrollHeight,behavior:'instant'});await nap(700)}
+  await nap(1500);try{out[n]=measure(d,win)}catch(e){out[n]=String(e)}})).then(()=>{if(bare)document.getElementById('o').textContent='';else document.getElementById('o').textContent='DONE '+JSON.stringify(out,null,0)});
+</script></body></html>
