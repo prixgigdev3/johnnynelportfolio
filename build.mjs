@@ -372,7 +372,7 @@ const blocks = {
   'cover-stats': `<ul class="stats" data-sc-cue="0 2 0 0" aria-label="What I've built so far">${[
     ['29+', 'AI employees running my <span class="nb">one-person</span> business'],
     ['25B+', 'tokens of AI work spent building and testing my agents'],
-    ['185+', 'founders helped through the Scale Autonomously community']]
+    ['199+', 'founders helped through the Scale Autonomously community']]
     .map(([n, l]) => `<li class="stat"><b>${n}</b><span>${l}</span></li>`).join('')}</ul>`,
   'kit-stats': `<ul class="kit-stats" aria-label="YouTube channel">${statTiles([
     [channel.subscribers, 'YouTube subscribers', 1], [channel.views, 'total views', 1], [channel.videos, 'videos', 1],

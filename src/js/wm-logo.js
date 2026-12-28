@@ -193,7 +193,7 @@ export function tiles(over) {
       n.replaceWith(f); });
     return out; });
   const covers = [...pic[0].querySelectorAll('img')], beat = pic[1].querySelector('.c3__beat'), head = pic[1].querySelector('i'), curve = beat.lastElementChild;
-  const lit = pic[2].querySelector('.c3__lit'), dots = lit.getAttribute('d').match(/M[^M]+/g), num = el[2].querySelector('.c3__num [aria-hidden]');
+  const lit = pic[2].querySelector('.c3__lit'), dots = lit.getAttribute('d').match(/M[^M]+/g), num = el[2].querySelector('.c3__num [aria-hidden]'), full = num.textContent;
   const rings = [...pic[3].querySelectorAll('.c3__wave circle')], face = pic[3].querySelector('img');
   // How high the line is at each step across, read once from its own path.
   const N = 160, len = curve.getTotalLength(), up = new Float32Array(N + 1).fill(34);
@@ -231,9 +231,9 @@ export function tiles(over) {
     const x = 2 + v * 116; head.style.opacity = seg(v, 0, .04);
     head.style.transform = `translate3d(${(x / 120 * line[0]).toFixed(1)}px, ${(up[Math.round(v * N)] / 56 * line[1]).toFixed(1)}px, 0)`;
   }, (v) => { // one dot for each founder
-    const n = Math.round(185 * (1 - Math.pow(1 - v, 2)));
+    const n = Math.round(dots.length * (1 - Math.pow(1 - v, 2)));
     if (n === was.n) return; was.n = n;
-    lit.setAttribute('d', dots.slice(0, n).join('') || 'M0 0'); num.textContent = n < 185 ? n : '185+';
+    lit.setAttribute('d', dots.slice(0, n).join('') || 'M0 0'); num.textContent = n < dots.length ? n : full;
   }, (v) => { // rings that travel out from him
     face.style.transform = `translate(-50%, -50%) scale(${(.86 + .14 * ease(seg(v, 0, .3))).toFixed(3)})`;
     rings.forEach((r, i) => { const u = seg(v, .12 + i * .24, .4 + i * .24); r.style.opacity = (u * (1 - i * .28)).toFixed(3); r.style.transform = `scale(${(.86 + .14 * u).toFixed(3)})`; });
