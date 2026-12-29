@@ -2039,12 +2039,12 @@ html.lenis, html.lenis body { height: auto; }
 :is(h1, h2):has(.inpic) { line-height: 1.16; }
 .inpic { display: inline-block; white-space: nowrap; line-height: 1; padding: .02em .3em .07em .2em; border-radius: 1em;
   background: rgb(255 255 255 / .13); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .16); }
-.inpic__set { display: inline-flex; vertical-align: -.16em; margin-right: .2em; }
+.inpic__set { display: inline-flex; vertical-align: -.16em; margin-right: .2em; translate: calc(var(--hov) * -.08em) 0; }
 .inpic__p { display: block; box-sizing: border-box; flex: none; overflow: hidden; width: .84em; height: .84em; border-radius: .21em; background: #fff;
   box-shadow: 0 0 0 .035em #fff, 0 .06em .16em rgb(5 11 26 / .28);
   transform: rotate(calc(var(--tilt, 0deg) * var(--fan) + var(--turn, 0deg) * var(--hov)))
     translate(calc(var(--in, 0em) * (1 - var(--fan)) + var(--out, 0em) * var(--hov)), calc(var(--down, 0em) * var(--fan) - .1em * var(--hov)))
-    scale(calc(1 + .2 * var(--hov))); }
+    scale(calc(1 + .16 * var(--hov))); }
 .inpic__p + .inpic__p { margin-left: -.2em; }
 .inpic__p > * { display: block; width: 100%; height: 100%; object-fit: cover; }
 .inpic__p:first-child { --tilt: -9deg; --in: .2em; --turn: -9deg; --out: -.1em; }
