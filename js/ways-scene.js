@@ -3,7 +3,7 @@
    roll through a glass lens on its screen (js/ways-screen.js). Models: assets/3d/typewriter.glb and
    laptop.glb (made for this page, sizes in decimetres). Shade baked into the
    vertices; light, shadows and reflections are live. js/ways.js runs it. */
-import { GLSL, LENS } from './ways-screen.js?v=3d4d43da41';
+import { GLSL, LENS } from './ways-screen.js?v=d55934c07f';
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const seg = (p, a, b) => clamp((p - a) / (b - a));

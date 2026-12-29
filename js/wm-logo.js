@@ -4,8 +4,8 @@
    four tiles, whose small pictures play with the scroll (Johnny, Dec 26:
    "Live tiles"), then it leaves with them and the community card comes in. No GSAP. No
    WebGL or reduced motion: the plain layout stays, every picture finished. */
-import * as THREE from '../vendor/three/three.module.min.js?v=3d4d43da41';
-import { RoomEnvironment } from '../vendor/three/RoomEnvironment.js?v=3d4d43da41';
+import * as THREE from '../vendor/three/three.module.min.js?v=d55934c07f';
+import { RoomEnvironment } from '../vendor/three/RoomEnvironment.js?v=d55934c07f';
 
 const clamp = (x) => Math.min(1, Math.max(0, x));
 const seg = (p, a, b) => clamp((p - a) / (b - a));
