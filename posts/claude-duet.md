@@ -6,7 +6,7 @@ description: Claude Duet is Anthropic's always-on assistant, with its own app. W
 keywords: Claude Duet, what is claude duet, claude duet app, claude duet price, claude duet desktop
 deck: https://prixgigdev3.github.io/claude-duet-upgrade/
 invite_title: What would you trust an assistant with?
-invite: Ask the founders in Scale Autonomously what they handed over first, and what they still do themselves.
+invite: Ask the founders in the Scale Autonomously community what they handed over first, and what they still do themselves.
 ---
 
 Claude Duet is an assistant from Anthropic that keeps working between your messages, sends you a morning brief, and checks in when something needs a decision. It's [included with the Pro, Max, Ultra and Team plans](https://support.claude.com/en/articles/17631495) at no extra cost, and it's been generally available since December 10, 2026.

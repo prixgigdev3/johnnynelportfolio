@@ -7,7 +7,7 @@ keywords: what to do after a data breach, check if my data was breached, credit 
 deck: https://prixgigdev3.github.io/data-breaches/
 draft: false
 invite_title: Letting an AI agent near customer data?
-invite: Keeping agents in check is what people ask me about most. Ask inside Scale Autonomously how other founders keep their customer data out of reach.
+invite: Keeping agents in check is what people ask me about most. Ask inside the Scale Autonomously community how other founders keep their customer data out of reach.
 ---
 
 What to do after a data breach comes down to five steps. Check which breaches your email is in, change the passwords you reused, turn on passkeys or an authenticator app, freeze your credit, and hang up on anybody who calls you about it. All five are free, and you can finish most of them in one evening.

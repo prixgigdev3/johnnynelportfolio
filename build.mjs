@@ -28,19 +28,19 @@ const videos = videoData.videos;
 const TOPICS = {
   'ai-native-business': { name: 'AI native business', blurb: 'What an AI-native business is and how a business becomes one.',
     inviteTitle: "What would your business hand over first?",
-    invite: "Bring one piece of work to Scale Autonomously and ask how other founders handed over theirs." },
+    invite: "Bring one piece of work to the Scale Autonomously community and ask how other founders handed over theirs." },
   'ai-agents-for-business': { name: 'AI agents for business', blurb: 'Which AI agents are worth paying for, from tools I run in my own business.',
     inviteTitle: "Thinking of paying for another agent?",
-    invite: "Tell us the job it's for first. Someone in Scale Autonomously may already do it with a tool you've got." },
+    invite: "Tell us the job it's for first. Someone in the Scale Autonomously community may already do it with a tool you've got." },
   'autonomous-business': { name: 'Autonomous business', blurb: 'Running parts of a business with AI agents.',
     inviteTitle: "One human, a lot of agents",
-    invite: "That's how I run my business, and you can ask me how any part of it works inside Scale Autonomously." },
+    invite: "That's how I run my business, and you can ask me how any part of it works inside the Scale Autonomously community." },
   'ai-employees-and-automation': { name: 'AI employees and automation', blurb: 'Handing tasks and roles to AI agents and automation.',
     inviteTitle: "The handover is where it goes wrong",
-    invite: "Write down how you do the job, post it in Scale Autonomously, and let another founder tell you which step you skipped." },
+    invite: "Write down how you do the job, post it in the Scale Autonomously community, and let another founder tell you which step you skipped." },
   'ai-tools-and-updates': { name: 'AI tools and updates', blurb: 'What changed in the AI tools founders use, and whether it matters for your business.',
     inviteTitle: "Does this change anything for you?",
-    invite: "Ask the founders in Scale Autonomously what they changed because of it, if anything." },
+    invite: "Ask the founders in the Scale Autonomously community what they changed because of it, if anything." },
 };
 
 // ---------------------------------------------------------------- helpers --
@@ -489,7 +489,7 @@ const joinBar = `<aside class="join-bar" aria-label="Scale Autonomously">
 const BLOG_HERO = {
   eyebrow: 'Free guides for founders',
   title: 'Know which AI to pay for and what work to give it',
-  lede: 'I run my business with 29+ AI employees, so these guides give you real prices, setups you can copy and the jobs you should still do yourself. They\'re free to read, and if your question isn\'t covered you can ask the founders inside Scale Autonomously.',
+  lede: 'I run my business with 29+ AI employees, so these guides give you real prices, setups you can copy and the jobs you should still do yourself. If your question isn\'t covered, ask it inside [the Scale Autonomously community]. It\'s free to join, and I build AI agents live in there with other founders.', // words in [ ] become the link to the community
   button: 'Pick a guide',
   second: 'Ask other founders',
 };
@@ -520,7 +520,7 @@ function coverGrid(list, { fly = false } = {}) {
 function rdPills(current) {
   return `<nav class="rd-pills" aria-label="Topics"><a class="glass${current ? ' on-light' : ''}" href="/blog/" data-t=""${current ? '' : ' aria-current="page"'}>All posts</a>${Object.entries(TOPICS).filter(([slug]) => posts.some((p) => p.topic === slug)).map(([slug, t]) => `<a class="glass${current === slug ? '' : ' on-light'}" href="/blog/topic/${slug}/" data-t="${slug}"${current === slug ? ' aria-current="page"' : ''}>${esc(t.name)}</a>`).join('')}</nav>`;
 }
-const rdBand = `<section class="rd-band"><div class="wrap"><h2>Which job would you hand over first?</h2><p>I've had several founders tell me they don't know yet. I'd start with a boring one you can check in a minute. If you can't see which one that is, come into Scale Autonomously, tell us what fills your week, and we'll work it out with you. Joining is free.</p><a class="button button--amber" href="${site.skoolUrl}" rel="noopener">Let's pick the first job</a><figure class="rd-said"><blockquote>&ldquo;Johnny helped a ton. He brought my OpenClaw back to life when it was down for 2+ days.&rdquo;</blockquote><figcaption>Kevin Carter</figcaption></figure></div></section>`;
+const rdBand = `<section class="rd-band"><div class="wrap"><h2>Which job would you hand over first?</h2><p>I've had several founders tell me they don't know yet. I'd start with a boring one you can check in a minute. If you can't see which one that is, come into the Scale Autonomously community, tell us what fills your week, and we'll work it out with you. Joining is free.</p><a class="button button--amber" href="${site.skoolUrl}" rel="noopener">Let's pick the first job</a><figure class="rd-said"><blockquote>&ldquo;Johnny helped a ton. He brought my OpenClaw back to life when it was down for 2+ days.&rdquo;</blockquote><figcaption>Kevin Carter</figcaption></figure></div></section>`;
 function blogIndex({ topic } = {}) {
   const list = topic ? posts.filter((p) => p.topic === topic) : posts;
   const t = topic && TOPICS[topic];
@@ -528,7 +528,7 @@ function blogIndex({ topic } = {}) {
 <div class="wrap rd-body"><h2 class="visually-hidden">Posts</h2>${rdPills(topic)}${coverGrid(list)}</div></section>${rdBand}`;
   return `<section class="rd" data-rundown>
 <div class="rd-pin"><div class="rd-stage">
-<div class="rd-hero"><div class="rd-say"><p class="rd-eye">${esc(BLOG_HERO.eyebrow)}</p><h1>${esc(BLOG_HERO.title)}</h1><p class="lede">${esc(BLOG_HERO.lede)}</p><div class="rd-two"><a class="button button--amber" href="#guides">${esc(BLOG_HERO.button)}</a><a class="button rd-ghost" href="${site.skoolUrl}" rel="noopener">${esc(BLOG_HERO.second)}</a></div></div></div>
+<div class="rd-hero"><div class="rd-say"><p class="rd-eye">${esc(BLOG_HERO.eyebrow)}</p><h1>${esc(BLOG_HERO.title)}</h1><p class="lede">${esc(BLOG_HERO.lede).replace(/\[(.+?)\]/, `<a href="${site.skoolUrl}" rel="noopener">$1</a>`)}</p><div class="rd-two"><a class="button button--amber" href="#guides">${esc(BLOG_HERO.button)}</a><a class="button rd-ghost" href="${site.skoolUrl}" rel="noopener">${esc(BLOG_HERO.second)}</a></div></div></div>
 <div class="wrap rd-first" id="guides"><h2 class="visually-hidden">All posts</h2>${rdPills()}<div class="rd-tools" hidden><p class="rd-count" aria-live="polite">${list.length} posts</p><label class="glass on-light"><span class="visually-hidden">Search posts</span><input type="search" placeholder="Search posts" autocomplete="off"></label></div><ol class="rd-grid rd-grid--top"></ol></div>
 </div></div>
 <div class="wrap rd-body">${coverGrid(list, { fly: true })}<p class="rd-none" hidden>No posts match that. Try another word or topic.</p></div></section>${rdBand}

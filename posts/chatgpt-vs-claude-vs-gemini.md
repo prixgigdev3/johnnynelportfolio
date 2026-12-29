@@ -6,7 +6,7 @@ description: ChatGPT vs Claude vs Gemini in December 2026, with GPT-6.3 Astra, O
 keywords: ChatGPT vs Claude vs Gemini, claude vs chatgpt, claude vs gemini, best ai model, claude opus 5.6 vs gpt-6.3 astra
 deck: https://prixgigdev3.github.io/opus-vs-astra-vs-gemini/
 invite_title: Still can't choose?
-invite: Tell us the job you want it for. In Scale Autonomously you can ask a founder who does the same kind of work what they pay for and why.
+invite: Tell us the job you want it for. In the Scale Autonomously community you can ask a founder who does the same kind of work what they pay for and why.
 ---
 
 On ChatGPT vs Claude vs Gemini in December 2026, Claude has the highest independent score with Opus 5.6. ChatGPT now runs GPT-6.3 Astra, which takes audio and video, and Gemini 4 Neon has the lowest token price and is very good at automation. For most founders a $20 plan from any of them is enough, and your own work should decide which one.

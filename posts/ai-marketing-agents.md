@@ -6,7 +6,7 @@ description: "AI marketing agents do better work as a team. How to build one in 
 keywords: AI marketing agents, ai marketing team, ai marketing agent, grok bot marketing, how much does an ai agent cost
 deck: https://prixgigdev3.github.io/grok-university-marketing-team/
 invite_title: Building your first marketing bot?
-invite: Post its brief in Scale Autonomously before you switch it on, so another founder can spot what you've left out.
+invite: Post its brief in the Scale Autonomously community before you switch it on, so another founder can spot what you've left out.
 ---
 
 AI marketing agents are bots that each own one marketing job, such as research, web pages or ads. To build a team of them with Grok Bot, give each bot one job, start with research, and keep every publish, send and dollar of ad spend behind your own approval. The makers of Grok Bot teach this setup in [a free course](https://learn.grok.com/courses/grok-bot-for-marketing) and [a written guide](https://grok.com/guides/bot/grok-bot-for-marketing), and I've pulled out what matters if you run a small business.

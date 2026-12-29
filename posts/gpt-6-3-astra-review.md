@@ -7,7 +7,7 @@ keywords: GPT-6.3 Astra, gpt-6.3 astra review, gpt-6.3 astra price, gpt-6.3 astr
 deck: https://prixgigdev3.github.io/gpt-6-3-astra/
 draft: false
 invite_title: Would you let it near your customers yet?
-invite: Ask the founders in Scale Autonomously what they let a new model do in its first week, and what still waits for their yes.
+invite: Ask the founders in the Scale Autonomously community what they let a new model do in its first week, and what still waits for their yes.
 ---
 
 GPT-6.3 Astra fixes most of what people disliked about 6.2, it's one of the best models you can get for hard coding, and it still makes things up more often than its closest rivals. I'd use it for a difficult build or for a video I need it to watch, and I wouldn't leave it alone with anything that sends, pays or deletes.
