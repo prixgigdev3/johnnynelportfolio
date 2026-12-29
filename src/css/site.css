@@ -232,9 +232,9 @@ a { color: inherit; }
     --fs: 20cqw;
     --cap-top: max(9cqh, 3.6rem);
     /* His head comes up to just under the headline (Johnny, Dec 26): the room between
-       the two, with three lines of headline, less the gap that stays. His head starts
+       the two, with three lines of headline (--h1: four on a phone), less the gap that stays. His head starts
        11.7% down the plate. No room, no rise. */
-    --rise: max(0px, 100cqh - .883 * var(--S) - (var(--cap-top) + .8 * var(--fs) + 1.9rem + 3.12 * var(--t-h1)) - 1.75rem);
+    --rise: max(0px, 100cqh - .883 * var(--S) - (var(--cap-top) + .8 * var(--fs) + 1.9rem + var(--h1, 3.3) * var(--t-h1)) - 1.75rem);
   }
   .cover__copy { top: calc(var(--cap-top) + 0.8 * var(--fs)); bottom: auto; left: var(--gutter); right: var(--gutter); width: auto; text-align: center; }
   .cover__kicker { margin: 0 0 .6rem; }
@@ -246,6 +246,7 @@ a { color: inherit; }
     min-height: min(10.25rem, calc(.321 * var(--S) + var(--rise) - 3.6cqh - .55rem)); }
   .stat > span { line-height: 1.3; max-width: none; }
 }
+@media (max-aspect-ratio: 4/5) and (max-width: 480px) { .cover [data-sc-stage] { --h1: 4; } }
 @media (max-aspect-ratio: 4/5) and (max-height: 700px) { .stat { padding: .65rem .55rem 1.5rem .7rem; border-radius: 22px; min-height: 0; } .stat b { font-size: var(--t-stat); } }
 @media (max-aspect-ratio: 4/5) and (max-height: 740px) { .cover__sub { display: none; } }
 /* A low, wide screen, such as a phone on its side: the numbers start under the menu, not behind it. */
@@ -927,7 +928,7 @@ body.home { background: transparent; }
   height: 100svh; display: flex; flex-direction: column; align-items: center; text-align: center; overflow: clip;
   padding: calc(var(--nav-h) + clamp(1rem, 3vh, 2.5rem)) var(--gutter) 0; }
 .help__copy { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; }
-.help__h { max-width: 12.5ch; margin: 0; text-wrap: balance; }
+.help__h { max-width: 19ch; margin: 0; text-wrap: balance; }
 .help__sub { margin: clamp(.9rem, 2.2vh, 1.5rem) 0 0; max-width: 33rem; font-size: var(--t-intro); line-height: 1.45; color: var(--white-soft); text-wrap: balance; }
 .help__sig { width: clamp(8.5rem, min(16vw, 22vh), 15rem); height: auto; margin-top: clamp(.4rem, 1.5vh, 1rem);
   clip-path: inset(-12% calc((1 - var(--w)) * 102%) -12% -2%); filter: drop-shadow(0 0 12px rgb(214 232 255 / .35)); }
@@ -2026,4 +2027,41 @@ html.lenis, html.lenis body { height: auto; }
   .verdict { --w: 21rem; margin-top: 0; padding-top: 3.5rem; }
   .verdict__half { max-width: 16em; text-wrap: balance; }
   .verdict__half > * { display: inline; }
+}
+
+/* ================================================ pictures in the headings ==
+   {{pic:kind|words}} in a heading (build.mjs): the words sit in a soft pill with
+   their picture in front, sized by the heading's own letters. --fan (0-1) spreads
+   the cards: once as the page opens in the two heroes, with the scroll elsewhere. */
+@property --fan { syntax: "<number>"; inherits: true; initial-value: 1; }
+:is(h1, h2):has(.inpic) { line-height: 1.16; }
+.inpic { display: inline-block; white-space: nowrap; line-height: 1; padding: .02em .3em .07em .2em; border-radius: 1em;
+  background: rgb(255 255 255 / .13); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .16); }
+.inpic__set { display: inline-flex; vertical-align: -.16em; margin-right: .2em; }
+.inpic__p { display: block; box-sizing: border-box; flex: none; overflow: hidden; width: .84em; height: .84em; border-radius: .21em; background: #fff;
+  box-shadow: 0 0 0 .035em #fff, 0 .06em .16em rgb(5 11 26 / .28);
+  transform: rotate(calc(var(--tilt, 0deg) * var(--fan))) translate(calc(var(--in, 0em) * (1 - var(--fan))), calc(var(--down, 0em) * var(--fan))); }
+.inpic__p + .inpic__p { margin-left: -.2em; }
+.inpic__p > * { display: block; width: 100%; height: 100%; object-fit: cover; }
+.inpic__p:first-child { --tilt: -9deg; --in: .2em; }
+.inpic__p:nth-child(2) { --down: -.03em; z-index: 1; }
+.inpic__p:nth-child(3) { --tilt: 9deg; --in: -.2em; }
+.inpic--ai .inpic__p > svg { box-sizing: border-box; padding: 17%; }
+.inpic--card .inpic__p { width: .69em; height: .897em; border-radius: .14em; }
+.inpic--card .inpic__p + .inpic__p { margin-left: -.25em; }
+.inpic--card .inpic__p:first-child { --tilt: -13deg; --down: .03em; } .inpic--card .inpic__p:nth-child(3) { --tilt: 13deg; --down: .03em; }
+.inpic--face .inpic__p { border-radius: 50%; --tilt: 0deg; --down: 0em; }
+.inpic--face .inpic__p + .inpic__p { margin-left: -.26em; }
+.inpic--invite .inpic__p:nth-child(2) { width: 1.1em; height: .8em; margin: .02em 0 0 -.3em; --tilt: 8deg; --in: -.2em; }
+/* Home's headline takes four lines on a phone, so they sit a little closer: his head starts right under them (--h1 above). */
+@media (max-aspect-ratio: 4/5) { .cover h1:has(.inpic) { line-height: 1.1; } }
+/* On white. */
+.rd-say .inpic, .paper .inpic { background: #eef2f8; box-shadow: inset 0 0 0 1px rgb(11 20 40 / .06); }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes inpic-fan { from { --fan: 0; } to { --fan: 1; } }
+  .rd-say .inpic__set, .cover .inpic__set { animation: inpic-fan .9s cubic-bezier(.3, 1.5, .5, 1) .5s both; }
+  @supports (animation-timeline: view()) {
+    :is(.rd-band, .proof, .out) .inpic__set { animation: inpic-fan linear both; animation-timeline: view(); animation-range: entry 0% cover 34%; }
+  }
+  .help .inpic__set { --fan: var(--r); }
 }

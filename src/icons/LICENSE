@@ -200,3 +200,7 @@
    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
    See the License for the specific language governing permissions and
    limitations under the License.
+
+
+logo-chatgpt.svg, logo-claude.svg, logo-gemini.svg: from @lobehub/icons-static-svg 1.107.0 (MIT License, Copyright (c) LobeHub).
+The names and marks belong to OpenAI, Anthropic and Google. They only show which tools the guides are about.

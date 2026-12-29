@@ -403,6 +403,33 @@ const blocks = {
   'latest-posts': postList(posts.slice(0, 3)),
 };
 
+// ------------------------------------------------- pictures in the headings --
+// Johnny, Dec 29: "When you actually talk about something, it shows it within the copy,
+// especially with the heading." In any heading, {{pic:kind|words}} puts those words in a
+// soft pill with their picture in front. One picture for one thing on every page:
+// ai (the tools), agents (faces), work (job cards), me (Johnny), invite (an envelope).
+// The words stay real text; the pictures are hidden from screen readers.
+const picSvg = (box, inner) => `<svg viewBox="${box}">${inner}</svg>`;
+const picFace = (n) => `<img src="/assets/agents/${n}.webp" width="128" height="128" alt="" decoding="async">`;
+const picTick = (y) => `<rect x="7" y="${y}" width="8" height="8" rx="2.6" fill="#0568c4"/><path d="m9 ${y + 4.2} 1.5 1.5 2.7-3" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="18.5" y="${y + 2.4}" width="14" height="3.2" rx="1.6" fill="#c3cfe2"/>`;
+const PICS = {
+  ai: ['tile', ['chatgpt', 'claude', 'gemini'].map((n) => fs.readFileSync(path.join(SRC, 'icons', `logo-${n}.svg`), 'utf8').trim())],
+  agents: ['face', ['donna', 'herald', 'nova'].map(picFace)],
+  work: ['card', [
+    picSvg('0 0 40 52', '<rect width="40" height="52" fill="#ff8a1f"/><rect x="7" y="16" width="26" height="19" rx="3.4" fill="#fff"/><path d="m8.6 18.6 11.4 8.6 11.4-8.6" fill="none" stroke="#ff8a1f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'),
+    picSvg('0 0 40 52', `<rect width="40" height="52" fill="#fff"/>${picTick(9)}${picTick(22)}<rect x="7.7" y="35.7" width="6.6" height="6.6" rx="2" fill="none" stroke="#9fb0c9" stroke-width="1.4"/><rect x="18.5" y="37.4" width="10" height="3.2" rx="1.6" fill="#dbe3ef"/>`),
+    picSvg('0 0 40 52', '<rect width="40" height="52" fill="#0b1428"/><rect x="8" y="29" width="5.4" height="11" rx="1.8" fill="#3f8fe0"/><rect x="17.3" y="21" width="5.4" height="19" rx="1.8" fill="#8cc0f5"/><rect x="26.6" y="12" width="5.4" height="28" rx="1.8" fill="#ff8a1f"/>'),
+  ]],
+  me: ['face', ['<img src="/assets/pic/johnny.webp" width="192" height="192" alt="" decoding="async">']],
+  invite: ['tile', ['<img src="/assets/pic/community.webp" width="144" height="144" alt="" decoding="async">',
+    picSvg('0 0 55 40', '<rect width="55" height="40" fill="#fff"/><path d="M3 38 21 21M52 38 34 21" stroke="#c9d5e7" stroke-width="2" stroke-linecap="round"/><path d="M2 2.5 27.5 24 53 2.5" fill="#eef2f8" stroke="#8ea2c2" stroke-width="2.2" stroke-linejoin="round"/><circle cx="27.5" cy="22.5" r="5.8" fill="#ff8a1f"/>')]],
+};
+const pics = (html) => html.replace(/\{\{pic:(\w+)\|([^}]+)\}\}/g, (_, kind, words) => {
+  if (!PICS[kind]) throw new Error(`Unknown picture ${kind}`);
+  const [shape, set] = PICS[kind];
+  return `<span class="inpic inpic--${shape} inpic--${kind}"><span class="inpic__set" aria-hidden="true">${set.map((x) => `<span class="inpic__p">${x}</span>`).join('')}</span>${words}</span>`;
+});
+
 // ------------------------------------------------------------------- pages --
 const partial = (name) => fs.readFileSync(path.join(SRC, 'partials', name + '.html'), 'utf8').replace(/\n?<!--#include ([\w-]+)-->/g, (_, n) => '\n' + partial(n).trimEnd());
 function render(html, page) {
@@ -412,6 +439,7 @@ function render(html, page) {
     if (!(n in blocks)) throw new Error(`Unknown block ${n}`);
     return blocks[n];
   });
+  html = pics(html);
   const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || 'Johnny Nel';
   const description = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '';
   const v = {
@@ -488,7 +516,7 @@ const joinBar = `<aside class="join-bar" aria-label="Scale Autonomously">
 // The hero words live here so they are easy to swap.
 const BLOG_HERO = {
   eyebrow: 'Free guides for founders',
-  title: 'Know which AI to pay for and what work to give it',
+  title: 'Know which {{pic:ai|AI}} to pay for and what {{pic:work|work}} to give it', // {{pic:…}} puts a picture in front of those words
   lede: 'If you\'re paying for AI and still babysitting it, start with one of these guides. I run my business with 29+ AI employees, so you get real prices and setups you can copy. When you get stuck, ask inside [the Scale Autonomously community], where I build this stuff live alongside other founders.', // words in [ ] become the link to the community
   button: 'Find my guide',
   second: 'Build with us',
@@ -520,7 +548,7 @@ function coverGrid(list, { fly = false } = {}) {
 function rdPills(current) {
   return `<nav class="rd-pills" aria-label="Topics"><a class="glass${current ? ' on-light' : ''}" href="/blog/" data-t=""${current ? '' : ' aria-current="page"'}>All posts</a>${Object.entries(TOPICS).filter(([slug]) => posts.some((p) => p.topic === slug)).map(([slug, t]) => `<a class="glass${current === slug ? '' : ' on-light'}" href="/blog/topic/${slug}/" data-t="${slug}"${current === slug ? ' aria-current="page"' : ''}>${esc(t.name)}</a>`).join('')}</nav>`;
 }
-const rdBand = `<section class="rd-band"><div class="wrap"><h2>Which job would you hand over first?</h2><p>I've had several founders tell me they don't know yet. I'd start with a boring one you can check in a minute. If you can't see which one that is, come into the Scale Autonomously community, tell us what fills your week, and we'll work it out with you. Joining is free.</p><a class="button button--amber" href="${site.skoolUrl}" rel="noopener">Let's pick the first job</a><figure class="rd-said"><blockquote>&ldquo;Johnny helped a ton. He brought my OpenClaw back to life when it was down for 2+ days.&rdquo;</blockquote><figcaption>Kevin Carter</figcaption></figure></div></section>`;
+const rdBand = `<section class="rd-band"><div class="wrap"><h2>Which {{pic:work|job}} would you hand over first?</h2><p>I've had several founders tell me they don't know yet. I'd start with a boring one you can check in a minute. If you can't see which one that is, come into the Scale Autonomously community, tell us what fills your week, and we'll work it out with you. Joining is free.</p><a class="button button--amber" href="${site.skoolUrl}" rel="noopener">Let's pick the first job</a><figure class="rd-said"><blockquote>&ldquo;Johnny helped a ton. He brought my OpenClaw back to life when it was down for 2+ days.&rdquo;</blockquote><figcaption>Kevin Carter</figcaption></figure></div></section>`;
 function blogIndex({ topic } = {}) {
   const list = topic ? posts.filter((p) => p.topic === topic) : posts;
   const t = topic && TOPICS[topic];
