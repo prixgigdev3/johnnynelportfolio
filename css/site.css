@@ -915,7 +915,7 @@ body.home { background: transparent; }
 .intro-curtain__line { width: min(40vw, 22rem); height: 1px; background: linear-gradient(90deg, transparent, var(--amber-hi), transparent); transform-origin: 50% 50%; }
 .cover__name .intro-line, .cover h1 .intro-line { display: block; }
 /* The rising headings are masked line by line; room below the line keeps the tails of g, p and y, and room above lets the pictures in the headings lift. */
-.ln-mask { padding-block: .3em .16em; margin-block: -.3em -.16em; }
+.ln-mask { position: relative; top: .16em; padding-block: .3em .16em; margin-top: -.46em; }
 .fly__node .fly__ico--yt path { fill: #FF0000; stroke: none; }
 /* agents circle: solid black behind the logo so it never shows empty blue */
 .fly__node--agents { background: #000; }
@@ -2039,7 +2039,7 @@ html.lenis, html.lenis body { height: auto; }
 :is(h1, h2):has(.inpic) { line-height: 1.16; }
 .inpic { display: inline-block; white-space: nowrap; line-height: 1; padding: .02em .3em .07em .2em; border-radius: 1em;
   background: rgb(255 255 255 / .13); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .16); }
-.inpic__set { display: inline-flex; vertical-align: -.16em; margin-right: .2em; translate: calc(var(--hov) * -.08em) 0; }
+.inpic__set { display: inline-flex; vertical-align: -.16em; margin-right: .2em; }
 .inpic__p { display: block; box-sizing: border-box; flex: none; overflow: hidden; width: .84em; height: .84em; border-radius: .21em; background: #fff;
   box-shadow: 0 0 0 .035em #fff, 0 .06em .16em rgb(5 11 26 / .28);
   transform: rotate(calc(var(--tilt, 0deg) * var(--fan) + var(--turn, 0deg) * var(--hov)))
@@ -2047,9 +2047,9 @@ html.lenis, html.lenis body { height: auto; }
     scale(calc(1 + .16 * var(--hov))); }
 .inpic__p + .inpic__p { margin-left: -.2em; }
 .inpic__p > * { display: block; width: 100%; height: 100%; object-fit: cover; }
-.inpic__p:first-child { --tilt: -9deg; --in: .2em; --turn: -9deg; --out: -.1em; }
+.inpic__p:first-child { --tilt: -9deg; --in: .2em; --turn: -8deg; --out: -.04em; }
 .inpic__p:nth-child(2) { --down: -.03em; --i: 1; z-index: 1; }
-.inpic__p:nth-child(3) { --tilt: 9deg; --in: -.2em; --i: 2; --turn: 9deg; --out: .06em; }
+.inpic__p:nth-child(3) { --tilt: 9deg; --in: -.2em; --i: 2; --turn: 8deg; }
 .inpic--ai .inpic__p > svg { box-sizing: border-box; padding: 17%; }
 .inpic--card .inpic__p { width: .69em; height: .897em; border-radius: .14em; }
 .inpic--card .inpic__p + .inpic__p { margin-left: -.25em; }
