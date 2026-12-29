@@ -5,9 +5,9 @@
       turning into view and following the pointer.
    Each canvas only draws while it is on screen. Without WebGL the page keeps
    its poster versions, so nothing is ever missing. */
-import * as THREE from '../vendor/three/three.module.min.js?v=37ff684d1e';
-import { GLTFLoader } from '../vendor/three/GLTFLoader.js?v=37ff684d1e';
-import { RoomEnvironment } from '../vendor/three/RoomEnvironment.js?v=37ff684d1e';
+import * as THREE from '../vendor/three/three.module.min.js?v=e8c6697bec';
+import { GLTFLoader } from '../vendor/three/GLTFLoader.js?v=e8c6697bec';
+import { RoomEnvironment } from '../vendor/three/RoomEnvironment.js?v=e8c6697bec';
 
 const dbg = (m) => window.__dbg && window.__dbg(m);
 dbg('scenes.js loaded');

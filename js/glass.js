@@ -7,7 +7,7 @@
    something there moves, and js/lens.js looks through it.
    The clear middle is the page itself; only the rim is drawn. Without WebGL 2 the
    plain glass in site.css stays. No GSAP. */
-import { LENS, program, square } from './lens.js?v=37ff684d1e';
+import { LENS, program, square } from './lens.js?v=e8c6697bec';
 const PAD = 120, SPRITE = 320;                       // how far round a piece it looks; the longest side of a picture kept
 const VERT = `#version 300 es
 in vec2 a; uniform vec2 uC; uniform vec4 uBox; uniform float uTurn, uFlip; out vec2 P, Q;
