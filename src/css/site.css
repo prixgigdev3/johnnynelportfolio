@@ -1932,7 +1932,6 @@ html.lenis, html.lenis body { height: auto; }
   .rd-hero { min-height: max(690px, 100svh); }
   .rd-say h1 { max-width: 8.6em; }
   .rd-say .lede { max-width: 20.5rem; }
-  .rd-two .rd-ghost { display: none; }
 }
 
 /* Held stage (js/rundown.js adds .rd--pin): the hero and the first screen of the grid

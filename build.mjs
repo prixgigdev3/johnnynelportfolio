@@ -489,9 +489,9 @@ const joinBar = `<aside class="join-bar" aria-label="Scale Autonomously">
 const BLOG_HERO = {
   eyebrow: 'Free guides for founders',
   title: 'Know which AI to pay for and what work to give it',
-  lede: 'I run my business with 29+ AI employees, so these guides give you real prices, setups you can copy and the jobs you should still do yourself. If your question isn\'t covered, ask it inside [the Scale Autonomously community]. It\'s free to join, and I build AI agents live in there with other founders.', // words in [ ] become the link to the community
-  button: 'Pick a guide',
-  second: 'Ask other founders',
+  lede: 'If you\'re paying for AI and still babysitting it, start with one of these guides. I run my business with 29+ AI employees, so you get real prices and setups you can copy. When you get stuck, ask inside [the Scale Autonomously community], where I build this stuff live alongside other founders.', // words in [ ] become the link to the community
+  button: 'Find my guide',
+  second: 'Build with us',
 };
 // Each post's cover on the blog page is its first slide, edge to edge, at the slide's
 // own shape. A post with no slide uses its main picture, or a plain cover with its title.
