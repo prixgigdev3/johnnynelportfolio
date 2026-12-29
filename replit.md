@@ -4,7 +4,7 @@ Johnny Nel's personal site: Home, Blog and Brand kit. Plain HTML, CSS and JavaSc
 
 ## How it runs
 
-- Run button: `npm start` builds the site into `dist/` and serves it on port 3000.
+- Run button: `PORT=5000 npm start` builds the public site into `dist/` and serves it in Preview. Restart after source edits to rebuild. Outside Replit, `npm start` defaults to port 3000.
 - Deployment: Cloud Run, build `node build.mjs`, run `node server.mjs`. This is already set in `.replit`.
 - Optional Secret: `YOUTUBE_API_KEY`, used only by `npm run refresh`.
 

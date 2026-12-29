@@ -17,8 +17,8 @@ There is nothing to install: the site has no packages, only Node 18 or newer.
 ## Put it on Replit
 
 1. In Replit, choose Create App, then Import from GitHub, and pick this repository.
-2. Press Run. It runs `npm start` and opens the site on port 3000.
-3. Press Deploy (or Publish). `.replit` already sets it up: Cloud Run, build `node build.mjs`, run `node server.mjs`.
+2. Press Run. It runs `npm start` on port 5000 and opens the site in Preview.
+3. Press Publish. `.replit` already sets it up: Cloud Run, build `node build.mjs`, run `node server.mjs`.
 4. In the deployment's settings, choose Link a domain, enter `johnnynel.com` and add the DNS records Replit shows at the place where the domain is registered.
 5. Once the domain works, add `https://johnnynel.com/sitemap.xml` in Google Search Console.
 
