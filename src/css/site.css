@@ -1765,7 +1765,7 @@ html.lenis, html.lenis body { height: auto; }
 .post-fig img { display: block; width: 100%; height: auto; margin: 0; border-radius: 16px; border: 1px solid rgb(11 20 40 / .08); background: #fff; }
 .post-fig figcaption { margin-top: .7rem; font-size: var(--t-small); line-height: 1.5; color: var(--paper-soft); }
 .post-fig--hero { margin: clamp(2rem, 5vw, 3rem) 0 0; max-width: 56rem; }
-.post-fig--missing div { aspect-ratio: 16 / 9; display: grid; place-content: center; gap: .4rem; padding: 1.5rem; text-align: center; border: 2px dashed rgb(194 95 0 / .45); border-radius: 16px; font-size: var(--t-small); color: var(--paper-soft); }
+.post-fig--missing div { aspect-ratio: 16 / 9; display: grid; place-content: center; gap: .4rem; padding: 1.5rem; text-align: center; border: 2px dashed rgb(5 104 196 / .45); border-radius: 16px; font-size: var(--t-small); color: var(--paper-soft); }
 .post-fig--missing b { color: var(--blue); }
 .toc { margin: clamp(2rem, 5vw, 3rem) 0 0; max-width: 40rem; padding: 1.1rem 1.3rem; border-radius: 16px; background: #fff; border: 1px solid rgb(11 20 40 / .08); }
 .toc__title { margin: 0 0 .5rem; font-size: var(--t-small); font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: var(--paper-soft); }
@@ -1781,7 +1781,7 @@ html.lenis, html.lenis body { height: auto; }
 .post-stats strong { display: block; font-family: var(--sc-font-display); font-weight: 400; font-size: var(--t-stat); line-height: 1; color: var(--blue); margin-bottom: .45rem; }
 .post-stats span { font-size: var(--t-small); color: #1d2a44; }
 .post-timeline ol { position: relative; }
-.post-timeline ol::before { content: ""; position: absolute; left: .45rem; top: .6rem; bottom: .6rem; width: 2px; background: rgb(194 95 0 / .3); }
+.post-timeline ol::before { content: ""; position: absolute; left: .45rem; top: .6rem; bottom: .6rem; width: 2px; background: rgb(5 104 196 / .3); }
 .article__body .post-timeline li { position: relative; margin: 0; padding: 0 0 1.1rem 2rem; display: grid; gap: .1rem; }
 .post-timeline li::before { content: ""; position: absolute; left: 0; top: .45rem; width: 1rem; height: 1rem; border-radius: 50%; background: #fff; border: 3px solid var(--blue); box-sizing: border-box; }
 .post-timeline__when { font-weight: 500; color: var(--paper-ink); }
@@ -1817,7 +1817,7 @@ html.lenis, html.lenis body { height: auto; }
 .post-flow ol { counter-reset: flow; display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1.6rem; }
 .article__body .post-flow li { counter-increment: flow; position: relative; }
 .post-flow li::before { content: counter(flow); display: grid; place-items: center; width: 1.7rem; height: 1.7rem; margin-bottom: .55rem; border-radius: 50%; background: var(--blue); color: #fff; font-size: var(--t-small); font-weight: 500; }
-.post-flow li + li::after { content: ""; position: absolute; left: -1.25rem; top: 50%; width: .85rem; height: .85rem; border-top: 2px solid rgb(194 95 0 / .55); border-right: 2px solid rgb(194 95 0 / .55); transform: translateY(-50%) rotate(45deg); }
+.post-flow li + li::after { content: ""; position: absolute; left: -1.25rem; top: 50%; width: .85rem; height: .85rem; border-top: 2px solid rgb(5 104 196 / .55); border-right: 2px solid rgb(5 104 196 / .55); transform: translateY(-50%) rotate(45deg); }
 .post-checklist ul { display: grid; gap: .45rem; }
 .article__body .post-checklist li { margin: 0; position: relative; padding-left: 2rem; line-height: 1.55; }
 .post-checklist li::before { content: ""; position: absolute; left: 0; top: .2rem; width: 1.25rem; height: 1.25rem; border-radius: 6px; background: var(--blue); }
@@ -1828,7 +1828,7 @@ html.lenis, html.lenis body { height: auto; }
 .post-bars__value { font-weight: 500; color: var(--paper-ink); font-variant-numeric: tabular-nums; }
 .post-bars__track { grid-column: 1 / -1; height: .65rem; border-radius: 99px; background: rgb(11 20 40 / .07); overflow: hidden; }
 .post-bars__fill { display: block; height: 100%; border-radius: inherit; background: var(--blue); }
-.post-callout { padding: 1.1rem 1.3rem; border-radius: 16px; background: rgb(255 138 31 / .08); border: 1px solid rgb(194 95 0 / .25); }
+.post-callout { padding: 1.1rem 1.3rem; border-radius: 16px; background: rgb(255 138 31 / .08); border: 1px solid rgb(255 138 31 / .35); }
 .post-callout p:last-child { margin-bottom: 0; }
 @media (max-width: 760px) {
   .post-compare ul { grid-template-columns: 1fr; }
