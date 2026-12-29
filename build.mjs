@@ -411,14 +411,14 @@ const blocks = {
 // The words stay real text; the pictures are hidden from screen readers.
 const picSvg = (box, inner) => `<svg viewBox="${box}">${inner}</svg>`;
 const picFace = (n) => `<img src="/assets/agents/${n}.webp" width="128" height="128" alt="" decoding="async">`;
-const picTick = (y) => `<rect x="7" y="${y}" width="8" height="8" rx="2.6" fill="#0568c4"/><path d="m9 ${y + 4.2} 1.5 1.5 2.7-3" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="18.5" y="${y + 2.4}" width="14" height="3.2" rx="1.6" fill="#c3cfe2"/>`;
+const picTick = (y, w, extra = '') => `<rect x="7.7" y="${y + .7}" width="6.6" height="6.6" rx="2" fill="none" stroke="#9fb0c9" stroke-width="1.4"/><g class="inpic__tick${extra}"><rect x="7" y="${y}" width="8" height="8" rx="2.6" fill="#0568c4"/><path d="m9 ${(y + 4.2).toFixed(1)} 1.5 1.5 2.7-3" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="18.5" y="${(y + 2.4).toFixed(1)}" width="${w}" height="3.2" rx="1.6" fill="#c3cfe2"/>`;
 const PICS = {
   ai: ['tile', ['chatgpt', 'claude', 'gemini'].map((n) => fs.readFileSync(path.join(SRC, 'icons', `logo-${n}.svg`), 'utf8').trim())],
   agents: ['face', ['donna', 'herald', 'nova'].map(picFace)],
   work: ['card', [
     picSvg('0 0 40 52', '<rect width="40" height="52" fill="#ff8a1f"/><rect x="7" y="16" width="26" height="19" rx="3.4" fill="#fff"/><path d="m8.6 18.6 11.4 8.6 11.4-8.6" fill="none" stroke="#ff8a1f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'),
-    picSvg('0 0 40 52', `<rect width="40" height="52" fill="#fff"/>${picTick(9)}${picTick(22)}<rect x="7.7" y="35.7" width="6.6" height="6.6" rx="2" fill="none" stroke="#9fb0c9" stroke-width="1.4"/><rect x="18.5" y="37.4" width="10" height="3.2" rx="1.6" fill="#dbe3ef"/>`),
-    picSvg('0 0 40 52', '<rect width="40" height="52" fill="#0b1428"/><rect x="8" y="29" width="5.4" height="11" rx="1.8" fill="#3f8fe0"/><rect x="17.3" y="21" width="5.4" height="19" rx="1.8" fill="#8cc0f5"/><rect x="26.6" y="12" width="5.4" height="28" rx="1.8" fill="#ff8a1f"/>'),
+    picSvg('0 0 40 52', `<rect width="40" height="52" fill="#fff"/>${picTick(9, 14)}${picTick(22, 14)}${picTick(35, 10, ' inpic__tick--last')}`),
+    picSvg('0 0 40 52', '<rect width="40" height="52" fill="#0b1428"/><rect class="inpic__bar" x="8" y="29" width="5.4" height="11" rx="1.8" fill="#3f8fe0"/><rect class="inpic__bar" x="17.3" y="21" width="5.4" height="19" rx="1.8" fill="#8cc0f5"/><rect class="inpic__bar" x="26.6" y="12" width="5.4" height="28" rx="1.8" fill="#ff8a1f"/>'),
   ]],
   me: ['face', ['<img src="/assets/pic/johnny.webp" width="192" height="192" alt="" decoding="async">']],
   invite: ['tile', ['<img src="/assets/pic/community.webp" width="144" height="144" alt="" decoding="async">',
