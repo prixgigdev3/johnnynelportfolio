@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Blog text colours</title>
+<link rel="stylesheet" href="../../vendor/scrollcraft.css">
+<link rel="stylesheet" href="../../css/site.css">
+<style>
+html, body { margin: 0; height: 100%; background: #fff; color: #0b1428; }
+iframe { display: block; width: 100%; height: 100dvh; border: 0; background: #fff; }
+.pick { position: fixed; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 9; display: flex; gap: 2px; padding: 5px; width: min(26rem, calc(100% - 20px)); box-sizing: border-box; background: #fff; border-radius: 22px; box-shadow: 0 0 0 1px rgb(11 20 40 / .12), 0 10px 30px rgb(11 20 40 / .25); }
+.pick button { flex: 1; min-width: 0; min-height: 56px; border: 0; border-radius: 17px; background: none; color: #0b1428; font: 500 .8125rem/1.15 "Geist", system-ui, sans-serif; display: grid; justify-items: center; align-content: center; gap: 5px; cursor: pointer; }
+.pick button[aria-pressed="true"] { background: #e8ecf2; }
+.pick i { width: 20px; height: 20px; border-radius: 50%; }
+/* Side by side, for the pictures (?strip=1,2) */
+.strips { padding: 0 0 8px; }
+.strip { padding: 14px 24px 20px; border-top: 1px solid rgb(11 20 40 / .14); color: #0b1428; }
+.strip:first-child { border-top: 0; }
+.strip__name { margin: 0 0 14px; font: 600 15px/1.2 "Geist", system-ui, sans-serif; color: #fff; background: #0b1428; display: inline-block; padding: 6px 12px; border-radius: 8px; }
+.strip .rd-say { text-align: center; margin: 0 auto; gap: .7rem; }
+.strip .rd-title { margin: 16px 0 2px; }
+</style>
+</head>
+<body>
+<script>
+// Four colours to take the place of the brown text on the Blog and in the guides. The real pages
+// load in the frame and every brown word in their stylesheet gets the colour that is picked.
+var SETS = [
+  { name: 'Blue', dot: '#0568c4', text: '#0568c4', link: 'text-decoration: underline; text-decoration-color: #0568c4; text-decoration-thickness: 1px' },
+  { name: 'Navy', dot: '#0b1428', text: '#0b1428', link: 'text-decoration: underline; text-decoration-color: #ff8a1f; text-decoration-thickness: 2px' },
+  { name: 'Orange tag', dot: '#ff8a1f', text: '#0b1428', shape: '#ff8a1f', link: 'text-decoration: none; background: linear-gradient(transparent 58%, #ffc58f 58%, #ffc58f 94%, transparent 94%); -webkit-box-decoration-break: clone; box-decoration-break: clone',
+    extra: ['.rd-eye { background: #ff8a1f; padding: .28rem .95rem .32rem; border-radius: 999px; }', '.rd-no, .issue__no { display: inline-block; background: #ff8a1f; padding: 0 .55rem .06rem; margin-right: .2rem; border-radius: 999px; line-height: 1.35; }'] },
+  { name: 'Red orange', dot: '#d63a00', text: '#d63a00', link: 'text-decoration: underline; text-decoration-color: #d63a00; text-decoration-thickness: 1px' }
+];
+var BROWN = { 'rgb(168, 79, 0)': 1, 'rgb(194, 95, 0)': 1, 'rgb(178, 86, 0)': 1 };
+function css(d, set, pre) {
+  var out = [], scope = function (s) { return s.split(',').map(function (x) { return (pre || '') + x.trim(); }).join(', '); };
+  var walk = function (rules) {
+    for (var i = 0; i < rules.length; i++) {
+      var r = rules[i];
+      if (r.cssRules && !r.style) { walk(r.cssRules); continue; }
+      if (!r.style) continue;
+      var sel = r.selectorText, st = r.style, isLink = /\ba(:hover)?$/.test(sel);
+      if (BROWN[st.color]) out.push(scope(sel) + ' { color: ' + set.text + '; ' + (isLink && !/__meta/.test(sel) ? set.link : '') + ' }');
+      if (BROWN[st.backgroundColor]) out.push(scope(sel) + ' { background-color: ' + (set.shape || set.text) + '; }');
+      if (BROWN[st.borderTopColor]) out.push(scope(sel) + ' { border-color: ' + (set.shape || set.text) + '; }');
+      if (/post-bars__fill/.test(sel) && st.backgroundImage) out.push(scope(sel) + ' { background: ' + (set.shape || set.text) + '; }');
+    }
+  };
+  for (var k = 0; k < d.styleSheets.length; k++) { try { walk(d.styleSheets[k].cssRules); } catch (e) { /* a sheet from elsewhere */ } }
+  (set.extra || []).forEach(function (x) { var m = x.match(/^([^{]+)(\{.*)$/); out.push(scope(m[1]) + ' ' + m[2]); });
+  return out.join('\n');
+}
+var q = new URLSearchParams(location.search), strip = q.get('strip');
+if (strip) {
+  addEventListener('load', function () {
+    var box = document.createElement('div'), sheet = '';
+    box.className = 'strips';
+    strip.split(',').forEach(function (n) {
+      var set = SETS[n - 1];
+      box.insertAdjacentHTML('beforeend', '<div class="strip s' + n + '"><p class="strip__name">' + n + '. ' + set.name + '</p><div class="rd-say"><p class="rd-eye">Free guides for founders</p><h1>Know which AI to pay for and what work to give it</h1><p class="lede">When you get stuck, ask inside <a href="#">the Scale Autonomously community</a>, where I build this stuff live alongside other founders.</p><div class="rd-two"><a class="button button--amber" href="#">Find my guide</a><a class="button rd-ghost" href="#">Build with us</a></div></div><h3 class="rd-title">AI marketing agents: build a team with Grok Bot</h3><p class="rd-meta"><span class="rd-no">No. 17</span> AI employees and automation, 6 min read</p></div>');
+      sheet += css(document, set, '.s' + n + ' ') + '\n';
+    });
+    var s = document.createElement('style'); s.textContent = sheet; document.head.append(s); document.body.append(box);
+  });
+} else {
+  var now = Math.min(SETS.length, Math.max(1, +q.get('c') || 1)), f = document.createElement('iframe'), bar = document.createElement('div');
+  f.title = 'Your Blog'; f.src = '../../' + (q.get('p') || 'blog/index.html');
+  bar.className = 'pick'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Colour');
+  var paint = function () {
+    var d; try { d = f.contentDocument; } catch (e) { return; }
+    if (d && d.head) { var s = d.getElementById('pick'); if (!s) { s = d.createElement('style'); s.id = 'pick'; } s.textContent = ''; s.textContent = css(d, SETS[now - 1]); d.head.append(s); }
+    bar.querySelectorAll('button').forEach(function (b, i) { b.setAttribute('aria-pressed', i + 1 === now); });
+  };
+  SETS.forEach(function (s, i) { var b = document.createElement('button'); b.type = 'button'; b.innerHTML = '<i style="background:' + s.dot + '"></i>' + (i + 1) + '. ' + s.name; b.onclick = function () { now = i + 1; paint(); }; bar.append(b); });
+  f.onload = paint; document.body.append(f, bar); paint();
+}
+</script>
+</body>
+</html>
