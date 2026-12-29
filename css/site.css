@@ -232,9 +232,9 @@ a { color: inherit; }
     --fs: 20cqw;
     --cap-top: max(9cqh, 3.6rem);
     /* His head comes up to just under the headline (Johnny, Dec 26): the room between
-       the two, with three lines of headline, less the gap that stays. His head starts
+       the two, with three lines of headline (--h1: four on a phone under 431px), less the gap that stays. His head starts
        11.7% down the plate. No room, no rise. */
-    --rise: max(0px, 100cqh - .883 * var(--S) - (var(--cap-top) + .8 * var(--fs) + 1.9rem + 3.12 * var(--t-h1)) - 1.75rem);
+    --rise: max(0px, 100cqh - .883 * var(--S) - (var(--cap-top) + .8 * var(--fs) + 1.9rem + var(--h1, 3.3) * var(--t-h1)) - 1.75rem);
   }
   .cover__copy { top: calc(var(--cap-top) + 0.8 * var(--fs)); bottom: auto; left: var(--gutter); right: var(--gutter); width: auto; text-align: center; }
   .cover__kicker { margin: 0 0 .6rem; }
@@ -246,6 +246,7 @@ a { color: inherit; }
     min-height: min(10.25rem, calc(.321 * var(--S) + var(--rise) - 3.6cqh - .55rem)); }
   .stat > span { line-height: 1.3; max-width: none; }
 }
+@media (max-aspect-ratio: 4/5) and (max-width: 430px) { .cover [data-sc-stage] { --h1: 4.4; } }
 @media (max-aspect-ratio: 4/5) and (max-height: 700px) { .stat { padding: .65rem .55rem 1.5rem .7rem; border-radius: 22px; min-height: 0; } .stat b { font-size: var(--t-stat); } }
 @media (max-aspect-ratio: 4/5) and (max-height: 740px) { .cover__sub { display: none; } }
 /* A low, wide screen, such as a phone on its side: the numbers start under the menu, not behind it. */
@@ -2036,22 +2037,27 @@ html.lenis, html.lenis body { height: auto; }
 :is(h1, h2):has(.inpic) { line-height: 1.16; }
 .inpic { display: inline-block; white-space: nowrap; line-height: 1; padding: .02em .3em .07em .2em; border-radius: 1em;
   background: rgb(255 255 255 / .13); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .16); }
-.inpic__set { display: inline-flex; vertical-align: -.13em; margin-right: .16em; }
-.inpic__p { display: block; box-sizing: border-box; flex: none; overflow: hidden; width: .8em; height: .8em; border-radius: .2em; background: #fff;
+.inpic__set { display: inline-flex; vertical-align: -.16em; margin-right: .2em; }
+.inpic__p { display: block; box-sizing: border-box; flex: none; overflow: hidden; width: .84em; height: .84em; border-radius: .21em; background: #fff;
   box-shadow: 0 0 0 .035em #fff, 0 .06em .16em rgb(5 11 26 / .28);
   transform: rotate(calc(var(--tilt, 0deg) * var(--fan))) translate(calc(var(--in, 0em) * (1 - var(--fan))), calc(var(--down, 0em) * var(--fan))); }
 .inpic__p + .inpic__p { margin-left: -.2em; }
 .inpic__p > * { display: block; width: 100%; height: 100%; object-fit: cover; }
-.inpic__p:first-child { --tilt: -9deg; --in: .5em; }
+.inpic__p:first-child { --tilt: -9deg; --in: .2em; }
 .inpic__p:nth-child(2) { --down: -.03em; z-index: 1; }
-.inpic__p:nth-child(3) { --tilt: 9deg; --in: -.5em; }
+.inpic__p:nth-child(3) { --tilt: 9deg; --in: -.2em; }
 .inpic--ai .inpic__p > svg { box-sizing: border-box; padding: 17%; }
-.inpic--card .inpic__p { width: .64em; height: .832em; border-radius: .13em; }
-.inpic--card .inpic__p + .inpic__p { margin-left: -.22em; }
+.inpic--card .inpic__p { width: .69em; height: .897em; border-radius: .14em; }
+.inpic--card .inpic__p + .inpic__p { margin-left: -.25em; }
 .inpic--card .inpic__p:first-child { --tilt: -13deg; --down: .03em; } .inpic--card .inpic__p:nth-child(3) { --tilt: 13deg; --down: .03em; }
 .inpic--face .inpic__p { border-radius: 50%; --tilt: 0deg; --down: 0em; }
 .inpic--face .inpic__p + .inpic__p { margin-left: -.26em; }
-.inpic--invite .inpic__p:nth-child(2) { --tilt: 8deg; --in: -.5em; }
+.inpic--invite .inpic__p:nth-child(2) { width: 1.1em; height: .8em; margin: .02em 0 0 -.3em; --tilt: 8deg; --in: -.2em; }
+/* Home's headline on a phone: two faces, so it stays at three lines on a big one. */
+@media (max-aspect-ratio: 4/5) and (max-width: 760px) {
+  .cover h1:has(.inpic) { line-height: 1.1; }
+  .cover .inpic { padding-inline: .14em .24em; } .cover .inpic__set { margin-right: .13em; } .cover .inpic__p:nth-child(3) { display: none; }
+}
 /* On white. */
 .rd-say .inpic, .paper .inpic { background: #eef2f8; box-shadow: inset 0 0 0 1px rgb(11 20 40 / .06); }
 @media (prefers-reduced-motion: no-preference) {
