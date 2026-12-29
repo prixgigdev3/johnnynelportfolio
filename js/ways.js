@@ -41,7 +41,7 @@
   async function start() {
     const names = ['keys', 'kb', 'wall', 'type', 'page', 'floor'];
     const [THREE, { GLTFLoader }, { MeshoptDecoder }, { makeWays }, tw, lap, ...maps] = await Promise.all([
-      import('../vendor/three/three.module.min.js?v=d55934c07f'), import('../vendor/three/GLTFLoader.js?v=d55934c07f'), import('../vendor/three/meshopt_decoder.js?v=d55934c07f'), import('./ways-scene.js' + V),
+      import('../vendor/three/three.module.min.js?v=37ff684d1e'), import('../vendor/three/GLTFLoader.js?v=37ff684d1e'), import('../vendor/three/meshopt_decoder.js?v=37ff684d1e'), import('./ways-scene.js' + V),
       unpack('typewriter.bin'), unpack('laptop.bin'), ...names.map((n) => picture('ways-' + n + '.webp'))]);
     const read = (b) => new Promise((ok, no) => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parse(b, '', ok, no));
     await calm(); const twm = await read(tw); await calm(); const lapm = await read(lap); await calm();

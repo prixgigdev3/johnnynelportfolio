@@ -914,8 +914,8 @@ body.home { background: transparent; }
 .intro-curtain { position: fixed; inset: 0; z-index: 90; background: var(--ink); display: grid; place-items: center; pointer-events: none; clip-path: inset(0 0 0 0); }
 .intro-curtain__line { width: min(40vw, 22rem); height: 1px; background: linear-gradient(90deg, transparent, var(--amber-hi), transparent); transform-origin: 50% 50%; }
 .cover__name .intro-line, .cover h1 .intro-line { display: block; }
-/* The rising headings are masked line by line; room below the line keeps the tails of g, p and y. */
-.ln-mask { padding-bottom: .16em; margin-bottom: -.16em; }
+/* The rising headings are masked line by line; room below the line keeps the tails of g, p and y, and room above lets the pictures in the headings lift. */
+.ln-mask { padding-block: .3em .16em; margin-block: -.3em -.16em; }
 .fly__node .fly__ico--yt path { fill: #FF0000; stroke: none; }
 /* agents circle: solid black behind the logo so it never shows empty blue */
 .fly__node--agents { background: #000; }
@@ -2034,18 +2034,22 @@ html.lenis, html.lenis body { height: auto; }
    their picture in front, sized by the heading's own letters. --fan (0-1) spreads
    the cards: once as the page opens in the two heroes, with the scroll elsewhere. */
 @property --fan { syntax: "<number>"; inherits: true; initial-value: 1; }
+/* --hov (0-1): a mouse on the pill, or a tap (.is-on, js/site.js), lifts and spreads them. */
+@property --hov { syntax: "<number>"; inherits: true; initial-value: 0; }
 :is(h1, h2):has(.inpic) { line-height: 1.16; }
 .inpic { display: inline-block; white-space: nowrap; line-height: 1; padding: .02em .3em .07em .2em; border-radius: 1em;
   background: rgb(255 255 255 / .13); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .16); }
 .inpic__set { display: inline-flex; vertical-align: -.16em; margin-right: .2em; }
 .inpic__p { display: block; box-sizing: border-box; flex: none; overflow: hidden; width: .84em; height: .84em; border-radius: .21em; background: #fff;
   box-shadow: 0 0 0 .035em #fff, 0 .06em .16em rgb(5 11 26 / .28);
-  transform: rotate(calc(var(--tilt, 0deg) * var(--fan))) translate(calc(var(--in, 0em) * (1 - var(--fan))), calc(var(--down, 0em) * var(--fan))); }
+  transform: rotate(calc(var(--tilt, 0deg) * var(--fan) + var(--turn, 0deg) * var(--hov)))
+    translate(calc(var(--in, 0em) * (1 - var(--fan)) + var(--out, 0em) * var(--hov)), calc(var(--down, 0em) * var(--fan) - .1em * var(--hov)))
+    scale(calc(1 + .2 * var(--hov))); }
 .inpic__p + .inpic__p { margin-left: -.2em; }
 .inpic__p > * { display: block; width: 100%; height: 100%; object-fit: cover; }
-.inpic__p:first-child { --tilt: -9deg; --in: .2em; }
-.inpic__p:nth-child(2) { --down: -.03em; z-index: 1; }
-.inpic__p:nth-child(3) { --tilt: 9deg; --in: -.2em; }
+.inpic__p:first-child { --tilt: -9deg; --in: .2em; --turn: -9deg; --out: -.1em; }
+.inpic__p:nth-child(2) { --down: -.03em; --i: 1; z-index: 1; }
+.inpic__p:nth-child(3) { --tilt: 9deg; --in: -.2em; --i: 2; --turn: 9deg; --out: .06em; }
 .inpic--ai .inpic__p > svg { box-sizing: border-box; padding: 17%; }
 .inpic--card .inpic__p { width: .69em; height: .897em; border-radius: .14em; }
 .inpic--card .inpic__p + .inpic__p { margin-left: -.25em; }
@@ -2060,8 +2064,43 @@ html.lenis, html.lenis body { height: auto; }
 @media (prefers-reduced-motion: no-preference) {
   @keyframes inpic-fan { from { --fan: 0; } to { --fan: 1; } }
   .rd-say .inpic__set, .cover .inpic__set { animation: inpic-fan .9s cubic-bezier(.3, 1.5, .5, 1) .5s both; }
+  .cover .inpic__set { animation-delay: 1.5s; } /* after the curtain */
   @supports (animation-timeline: view()) {
     :is(.rd-band, .proof, .out) .inpic__set { animation: inpic-fan linear both; animation-timeline: view(); animation-range: entry 0% cover 34%; }
   }
   .help .inpic__set { --fan: var(--r); }
+
+  /* Each picture keeps moving, and does what it stands for (Johnny, Dec 29: "so it just
+     doesn't look too static, but it looks dynamic"). Tools: each logo takes its turn in
+     front. Agents: a wave along the faces. Work: the list ticks itself off and the bars
+     grow. Me: a nod. Invitation: the card comes out of its envelope. They use translate,
+     rotate and scale, so the spread above (transform) carries on under them, and they
+     rest while the heading is off the screen (.pics-rest, js/site.js). */
+  .inpic__p { animation: 3.8s ease-in-out calc(var(--i, 0) * .2s + 2.4s) infinite backwards; }
+  .inpic--ai .inpic__p { animation-name: inpic-front; animation-duration: 4.8s; animation-delay: calc(var(--i, 0) * 1.6s + 1.8s); }
+  @keyframes inpic-front { 0%, 34%, 100% { translate: 0 0; scale: 1; z-index: 0; } 1% { z-index: 2; } 9%, 24% { translate: 0 -.09em; scale: 1.2; z-index: 2; } 33% { z-index: 2; } }
+  .inpic--agents .inpic__p { animation-name: inpic-wave; }
+  .inpic--card .inpic__p { animation-name: inpic-wave; animation-duration: 5.4s; }
+  @keyframes inpic-wave { 0%, 26%, 100% { translate: 0 0; scale: 1; } 10% { translate: 0 -.14em; scale: 1.08; } 19% { translate: 0 .02em; scale: .99; } }
+  .inpic--me .inpic__p { animation-name: inpic-nod; }
+  @keyframes inpic-nod { 0%, 40%, 100% { rotate: 0deg; scale: 1; } 9% { rotate: -11deg; scale: 1.12; } 20% { rotate: 9deg; scale: 1.12; } 30% { rotate: -4deg; scale: 1.05; } }
+  .inpic--invite .inpic__p:first-child { animation-name: inpic-out; } .inpic--invite .inpic__p:nth-child(2) { animation-name: inpic-shake; animation-delay: 2.4s; }
+  @keyframes inpic-out { 0%, 8%, 62%, 100% { translate: 0 0; rotate: 0deg; } 24%, 48% { translate: .06em -.24em; rotate: -7deg; } }
+  @keyframes inpic-shake { 0%, 24%, 100% { rotate: 0deg; } 5% { rotate: -6deg; } 11% { rotate: 5deg; } 17% { rotate: -3deg; } }
+  .inpic__tick { transform-box: fill-box; transform-origin: 50% 50%; animation: inpic-tick 5.4s ease-out calc(var(--n, 0) * .5s + 2.4s) infinite backwards; }
+  .inpic__tick:nth-of-type(2) { --n: 1; } .inpic__tick:nth-of-type(3) { --n: 2; }
+  @keyframes inpic-tick { 0%, 3% { opacity: 0; transform: scale(.3); } 9% { opacity: 1; transform: scale(1.25); } 13%, 70% { opacity: 1; transform: none; } 76%, 100% { opacity: 0; transform: scale(.3); } }
+  .inpic__bar { transform-box: fill-box; transform-origin: 50% 100%; animation: inpic-bar 5.4s ease-in-out calc(var(--n, 0) * .18s + 2.4s) infinite backwards; }
+  .inpic__bar:nth-of-type(3) { --n: 1; } .inpic__bar:nth-of-type(4) { --n: 2; }
+  @keyframes inpic-bar { 0%, 6%, 100% { transform: scaleY(.3); } 24%, 78% { transform: none; } }
+  .pics-rest .inpic :is(.inpic__p, .inpic__tick, .inpic__bar) { animation-play-state: paused; }
+  .inpic { transition: --hov .5s cubic-bezier(.3, 1.7, .5, 1), scale .5s cubic-bezier(.3, 1.7, .5, 1), background-color .3s; }
+}
+.inpic__tick--last { opacity: 0; }
+.c3__head .inpic { pointer-events: auto; }
+.inpic.is-on { --hov: 1; scale: 1.03; background-color: rgb(255 255 255 / .22); }
+.rd-say .inpic.is-on { background-color: #e0e9f6; }
+@media (hover: hover) and (pointer: fine) {
+  .inpic:hover { --hov: 1; scale: 1.03; background-color: rgb(255 255 255 / .22); }
+  .rd-say .inpic:hover { background-color: #e0e9f6; }
 }

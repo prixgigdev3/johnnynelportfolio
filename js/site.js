@@ -192,3 +192,20 @@
   new MutationObserver(check).observe(turn, { attributes: true, attributeFilter: ['style'] });
   check();
 })();
+
+/* The pictures in the headings (build.mjs, PICS). CSS moves them. Here they rest while
+   their heading is off the screen, and a tap lifts and spreads them like a mouse does. */
+(function () {
+  var heads = [].filter.call(document.querySelectorAll('h1, h2'), function (h) { return h.querySelector('.inpic'); });
+  if (!heads.length) return;
+  if (window.IntersectionObserver) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('pics-rest', !e.isIntersecting); }); });
+    heads.forEach(function (h) { io.observe(h); });
+  }
+  document.addEventListener('pointerup', function (e) {
+    var p = e.pointerType !== 'mouse' && e.target.closest && e.target.closest('.inpic');
+    if (!p) return;
+    p.classList.add('is-on');
+    clearTimeout(p._off); p._off = setTimeout(function () { p.classList.remove('is-on'); }, 1400);
+  });
+})();
