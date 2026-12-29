@@ -52,13 +52,14 @@ try {
 
   const videos = [];
   for (let i = 0; i < ids.length; i += 50) {
-    const v = await get('videos', { part: 'snippet,statistics,contentDetails', id: ids.slice(i, i + 50).join(',') });
+    const v = await get('videos', { part: 'snippet,statistics,contentDetails,status', id: ids.slice(i, i + 50).join(',') });
     for (const it of v.items) {
       const secs = (() => { const m = it.contentDetails.duration.match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/) || []; return (+(m[1] || 0)) * 3600 + (+(m[2] || 0)) * 60 + (+(m[3] || 0)); })();
       if (secs <= 180) continue; // leave Shorts out of the feeds
       videos.push({
         id: it.id, title: it.snippet.title, views: Number(it.statistics.viewCount || 0),
         length: duration(it.contentDetails.duration), publishedAt: it.snippet.publishedAt.slice(0, 10),
+        ...(it.status?.embeddable === false && { embeds: false }), // build.mjs links these to YouTube
       });
     }
   }

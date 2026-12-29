@@ -271,14 +271,19 @@ const vars = {
   youtube_url: site.youtubeUrl, year: String(new Date().getFullYear()),
 };
 
+// A video plays on the page, unless YouTube's "Allow embedding" is off for it ("embeds": false
+// in data/videos.json). Then the picture opens the video on YouTube instead of an error.
+const playBox = (v, inside) => v.embeds === false
+  ? `<a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener" aria-label="Watch ${esc(v.title)} on YouTube">${inside}</a>`
+  : `<button type="button" data-id="${esc(v.id)}" aria-label="Play ${esc(v.title)}">${inside}</button>`;
 const playIcon = '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2.5v11l9-5.5z"/></svg>';
 function videoCard(v, { lazy = true, cls = 'vcard' } = {}) {
   const views = shortText(v.views);
   return `<article class="${cls}">
-  <div class="yt"><button type="button" data-id="${esc(v.id)}" aria-label="Play ${esc(v.title)}">
+  <div class="yt">${playBox(v, `
     <img src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" width="480" height="360"${lazy ? ' loading="lazy"' : ''}>
     <span class="yt__play glass">${playIcon}Play</span><span class="yt__views glass">${views} views</span>
-  </button></div>
+  `)}</div>
   <h3><a class="text-link" href="https://www.youtube.com/watch?v=${esc(v.id)}" rel="noopener" style="text-decoration:none">${esc(v.title)}</a></h3>
   <p>${v.views.toLocaleString('en-US')} views${v.length ? ` · ${esc(v.length)}` : ''}</p>
 </article>`;
@@ -352,9 +357,9 @@ const icoVids = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v14h18
 const icoLink = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.4 7.6 16 6a4 4 0 1 1 5.7 5.7l-3 3a4 4 0 0 1-5.6 0l1.4-1.4a2 2 0 0 0 2.8 0l3-3A2 2 0 1 0 17.4 7.5l-1.6 1.5-1.4-1.4Zm-4.8 8.8L8 18a2 2 0 1 1-2.8-2.8l3-3a2 2 0 0 1 2.8 0l1.4-1.4a4 4 0 0 0-5.6 0l-3 3A4 4 0 1 0 9.4 19.4l1.6-1.6-1.4-1.4Z"/><path d="m8.5 14.1 5.6-5.6 1.4 1.4-5.6 5.6z"/></svg>';
 const icoMail = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v14h18V5H3Zm16 2v.5l-7 4.4-7-4.4V7h14ZM5 17V9.9l7 4.4 7-4.4V17H5Z"/></svg>';
 function ytShelfCard(v) {
-  return `<li class="ytl-card"><div class="yt"><button type="button" data-id="${esc(v.id)}" aria-label="Play ${esc(v.title)}">
+  return `<li class="ytl-card"><div class="yt">${playBox(v, `
     <img src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy">
-    ${v.length ? `<span class="ytl-time">${esc(v.length)}</span>` : ''}</button></div>
+    ${v.length ? `<span class="ytl-time">${esc(v.length)}</span>` : ''}`)}</div>
     <h3><a href="https://www.youtube.com/watch?v=${esc(v.id)}" rel="noopener">${esc(v.title)}</a></h3>
     <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>${shortText(v.views)}</p></li>`;
 }
@@ -392,8 +397,8 @@ const blocks = {
   'kit-yt-handle': esc(channel.handle),
   'kit-ico-link': icoLink,
   'kit-ico-mail': icoMail,
-  'kit-yt-top': `<div class="yt"><button type="button" data-id="${esc(topVideo.id)}" aria-label="Play ${esc(topVideo.title)}">
-    <img src="https://i.ytimg.com/vi/${esc(topVideo.id)}/maxresdefault.jpg" alt="" width="1280" height="720" fetchpriority="high">${topVideo.length ? `<span class="ytl-time">${esc(topVideo.length)}</span>` : ''}</button></div>`,
+  'kit-yt-top': `<div class="yt">${playBox(topVideo, `
+    <img src="https://i.ytimg.com/vi/${esc(topVideo.id)}/maxresdefault.jpg" alt="" width="1280" height="720" fetchpriority="high">${topVideo.length ? `<span class="ytl-time">${esc(topVideo.length)}</span>` : ''}`)}</div>`,
   'kit-yt-top-title': `<a href="https://www.youtube.com/watch?v=${esc(topVideo.id)}" rel="noopener">${esc(topVideo.title)}</a>`,
   'kit-yt-top-meta': `${topVideo.views.toLocaleString('en-US')} views`,
   'kit-yt-shelf': `<ul class="ytl-shelf">${brandVideos.map(ytShelfCard).join('')}</ul>`,

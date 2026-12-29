@@ -12,7 +12,19 @@ Johnny Nel's personal site: Home, Blog and Brand kit. Plain HTML, CSS and JavaSc
 | `npm run check` | Checks `dist/` for broken links, missing alt text, leftover template text, dashes and open notes |
 | `npm run refresh` | Pulls fresh YouTube numbers and videos (needs the key below) |
 
-On Replit, the Run button runs `npm start`. Deployments build with `node build.mjs` and serve with `node server.mjs`.
+There is nothing to install: the site has no packages, only Node 18 or newer.
+
+## Put it on Replit
+
+1. In Replit, choose Create App, then Import from GitHub, and pick this repository.
+2. Press Run. It runs `npm start` and opens the site on port 3000.
+3. Press Deploy (or Publish). `.replit` already sets it up: Cloud Run, build `node build.mjs`, run `node server.mjs`.
+4. In the deployment's settings, choose Link a domain, enter `johnnynel.com` and add the DNS records Replit shows at the place where the domain is registered.
+5. Once the domain works, add `https://johnnynel.com/sitemap.xml` in Google Search Console.
+
+To bring later changes from GitHub into Replit, open the Git pane, press Pull, then deploy again.
+
+Optional: add a Secret named `YOUTUBE_API_KEY` for fresh YouTube numbers (see below).
 
 ## Add a blog post
 
@@ -39,13 +51,15 @@ The build writes the sitemap, RSS feed (`/blog/feed.xml`) and topic pages for yo
 
 ## YouTube data
 
-The brand kit and the home page read `data/channel.json` and `data/videos.json`. The copies in the repo are a snapshot from 16 December 2026.
+The brand kit and the home page read `data/channel.json` and `data/videos.json`. The copies in the repo are a saved snapshot.
 
 To keep them live:
 
 1. Make a free YouTube Data API key in Google Cloud (YouTube Data API v3).
 2. Add it in Replit as a Secret named `YOUTUBE_API_KEY`.
 3. Run `npm run refresh`, then rebuild. A scheduled deployment can run `npm run refresh && node build.mjs` daily.
+
+A video with `"embeds": false` in `data/videos.json` can't play on other sites, so its picture opens YouTube instead. `npm run refresh` sets this by itself. To make such a video play on the page, turn on "Allow embedding" for it in YouTube Studio, then refresh.
 
 If the key is missing or the call fails, the script keeps the saved data and the site still builds.
 
@@ -55,16 +69,15 @@ The brand kit lists videos with at least `brandKitMinViews` views (3,000, set in
 
 `site.config.json` holds the domain, enquiry email, Scale Autonomously link, paid call link and YouTube channel. Its `legal` part says where the eight Legal links in the footer go; their words and the small print are in `src/partials/foot.html`.
 
-## Copy still open
+## What is where
 
-These items are marked in the review build and removed from the public build until confirmed:
+| Folder | What it holds |
+| --- | --- |
+| `src/` | Pages, styles, scripts, fonts and pictures |
+| `src/partials/` | Parts that every page shares, such as the footer |
+| `posts/` | The blog posts, one Markdown file each |
+| `data/` | The saved YouTube numbers and videos |
+| `scripts/` | The site check and the YouTube refresh |
+| `build.mjs`, `server.mjs` | Build the site and serve it |
 
-- The near-bankruptcy and consulting part of the story
-- A proof point for the story section
-- YouTube Studio audience figures (only with Johnny's OK)
-- Partnership steps 2 to 5, formats and lead time
-- The 40% search figure in the brand kit
-
-## Still to come
-
-- Sculta 3D objects (the closing glasses object is a tilted image for now)
+`dist/` and `packed/` are made by the build, so they are not in the repository.
