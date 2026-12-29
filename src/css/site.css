@@ -235,19 +235,21 @@ a { color: inherit; }
        the two, with three lines of headline (--h1: four on a phone), less the gap that stays. His head starts
        11.7% down the plate. No room, no rise. */
     --rise: max(0px, 100cqh - .883 * var(--S) - (var(--cap-top) + .8 * var(--fs) + 1.9rem + var(--h1, 3.3) * var(--t-h1)) - 1.75rem);
+    --foot: 3.6cqh; --chin: .55rem; /* the room under the number cards, and between them and his chin */
   }
   .cover__copy { top: calc(var(--cap-top) + 0.8 * var(--fs)); bottom: auto; left: var(--gutter); right: var(--gutter); width: auto; text-align: center; }
   .cover__kicker { margin: 0 0 .6rem; }
   .cover__sub { margin-inline: auto; }
   .cover__shade { height: calc(30cqh + var(--rise)); }
   /* As tall as the room under his chin allows. The sun fills what the words leave free. */
-  .stats { left: var(--gutter); right: var(--gutter); width: auto; bottom: 3.6cqh; grid-template-columns: repeat(3, 1fr); gap: .45rem; }
+  .stats { left: var(--gutter); right: var(--gutter); width: auto; bottom: var(--foot); grid-template-columns: repeat(3, 1fr); gap: .45rem; }
   .stat { justify-content: flex-start; gap: .2rem; padding: .8rem .75rem .75rem .85rem; border-radius: 26px;
-    min-height: min(10.25rem, calc(.321 * var(--S) + var(--rise) - 3.6cqh - .55rem)); }
+    min-height: min(10.25rem, calc(.321 * var(--S) + var(--rise) - var(--foot) - var(--chin))); }
   .stat > span { line-height: 1.3; max-width: none; }
 }
-@media (max-aspect-ratio: 4/5) and (max-width: 480px) { .cover [data-sc-stage] { --h1: 4; } }
-@media (max-aspect-ratio: 4/5) and (max-height: 700px) { .stat { padding: .65rem .55rem 1.5rem .7rem; border-radius: 22px; min-height: 0; } .stat b { font-size: var(--t-stat); } }
+/* On a phone the fourth line of headline takes 32px from the cards: they reach lower and closer to his chin, so the sun keeps its room (Johnny, Dec 29). */
+@media (max-aspect-ratio: 4/5) and (max-width: 480px) { .cover [data-sc-stage] { --h1: 4; --foot: 1.7cqh; --chin: -.15rem; } .stat { padding-top: .7rem; } }
+@media (max-aspect-ratio: 4/5) and (max-height: 700px) { .stat { padding: .65rem .55rem calc(1.5rem + 3.6cqh - var(--foot)) .7rem; border-radius: 22px; min-height: 0; } .stat b { font-size: var(--t-stat); } }
 @media (max-aspect-ratio: 4/5) and (max-height: 740px) { .cover__sub { display: none; } }
 /* A low, wide screen, such as a phone on its side: the numbers start under the menu, not behind it. */
 @media (min-aspect-ratio: 4/5) and (max-height: 640px) { .stats { bottom: 1rem; gap: .5rem; width: 17.5rem; } .stat { min-height: 0; padding: .7rem 1.1rem; border-radius: 22px; } .stat b { font-size: var(--t-stat); } }

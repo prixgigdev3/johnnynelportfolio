@@ -103,15 +103,15 @@ function start(sec, over) {
     gl.uniform4fv(u.uBox, r.flatMap((b) => [b[0] - x0 + b[2] / 2, b[1] - y0 + b[3] / 2, b[2] / 2, b[3] / 2]));
     gl.uniform4f(u.uIn, -M, -M, box[2], box[3]); gl.uniform3f(u.uLens, R, Math.min(B, min / 5), 1 / k);
     const words = r.map((b, i) => { const s = cards[i].lastElementChild.getBoundingClientRect(), l = s.left - st.left, z = l + s.width; return [s.bottom - st.top, l < W / 2 && z > W / 2 ? 0 : Math.min(Math.abs(l - W / 2), Math.abs(z - W / 2))]; });
-    G = { smoke: tall && r[1][1] < py + S * .69 ? .42 : .84, words, sig, W, H, S, x0, y0, w, h, tall, r, shade: [shade.offsetTop - y0, shade.offsetHeight] };
+    G = { smoke: tall && r[1][1] < py + S * .66 ? .42 : .84, words, sig, W, H, S, x0, y0, w, h, tall, r, shade: [shade.offsetTop - y0, shade.offsetHeight] };
     return true;
   }
   // Where the sun is. t: 0 hidden, 1 fully out.
   function sun(t) {
     const g = G, b = g.r[1], foot = Math.max(...g.r.map((c) => c[1] + c[3]));
     if (g.tall) {
-      // As high as it can go with every line of every card still clear of it.
-      const R = g.W * 1.02, high = Math.min(foot - 20, Math.max(...g.words.map(([y, dx]) => y + 9 - (R - Math.sqrt(R * R - dx * dx))))), low = foot + 34;
+      // As high as it can go with every line of every card still clear of it. Its edge falls away to the sides, so under a side card's words it can come closer.
+      const R = g.W * 1.02, high = Math.min(foot - 20, Math.max(...g.words.map(([y, dx]) => y + (dx ? 2 : 5) - (R - Math.sqrt(R * R - dx * dx))))), low = foot + 34;
       return [g.W / 2 - g.x0, low + (high - low) * t + R - g.y0, R, g.W * .66];
     }
     // On a computer it comes up out of the bottom right corner, behind the free side of the cards.
