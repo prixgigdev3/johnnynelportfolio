@@ -246,7 +246,7 @@ a { color: inherit; }
     min-height: min(10.25rem, calc(.321 * var(--S) + var(--rise) - 3.6cqh - .55rem)); }
   .stat > span { line-height: 1.3; max-width: none; }
 }
-@media (max-aspect-ratio: 4/5) and (max-width: 480px) { .cover [data-sc-stage] { --h1: 4.4; } }
+@media (max-aspect-ratio: 4/5) and (max-width: 480px) { .cover [data-sc-stage] { --h1: 4; } }
 @media (max-aspect-ratio: 4/5) and (max-height: 700px) { .stat { padding: .65rem .55rem 1.5rem .7rem; border-radius: 22px; min-height: 0; } .stat b { font-size: var(--t-stat); } }
 @media (max-aspect-ratio: 4/5) and (max-height: 740px) { .cover__sub { display: none; } }
 /* A low, wide screen, such as a phone on its side: the numbers start under the menu, not behind it. */
