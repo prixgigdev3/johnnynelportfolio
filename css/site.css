@@ -254,6 +254,9 @@ a { color: inherit; }
 /* A low, wide screen, such as a phone on its side: the numbers start under the menu, not behind it. */
 @media (min-aspect-ratio: 4/5) and (max-height: 640px) { .stats { bottom: 1rem; gap: .5rem; width: 17.5rem; } .stat { min-height: 0; padding: .7rem 1.1rem; border-radius: 22px; } .stat b { font-size: var(--t-stat); } }
 @media (min-aspect-ratio: 4/5) and (max-height: 400px) { .stats { bottom: .75rem; gap: .4rem; } .stat { padding-block: .5rem; border-radius: 20px; } }
+/* The headline takes all the room beside his head, so it stays under his name and off the menu. */
+@media (min-aspect-ratio: 4/5) and (max-height: 640px) { .cover__copy { bottom: 1rem; width: min(31rem, 50cqw - .2 * var(--S) - var(--gutter)); } .cover__kicker { margin-bottom: .4rem; }
+  .cover h1 { font-size: min(var(--t-h1), 9.5cqh, 4.6cqw); } .stats { width: min(17.5rem, 50cqw - .2 * var(--S) - var(--gutter)); } }
 @media (prefers-reduced-motion: reduce) { .cover [data-sc-stage] { --e: 0; } .lens { opacity: 0; } }
 
 /* -------------------------------------------------------- shared sections -- */
@@ -407,13 +410,14 @@ h1.h2 { font-size: var(--t-h1); line-height: 1.04; }
   .story__chapters { margin-top: 1.25rem; }
   .story__p + .story__p { margin-top: .5rem; }
 }
-@media (min-width: 861px) and (max-height: 500px) {
-  .story__stage { gap: 2rem; padding: 3.25rem max(var(--gutter), env(safe-area-inset-left)) 1rem; }
+@media (min-width: 600px) and (max-height: 500px) {
+  .story__stage { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: none; align-items: center;
+    gap: 2rem; padding: 3.25rem max(var(--gutter), env(safe-area-inset-left)) 1rem; }
   .story__chapters { margin-top: 0; }
   .js-story .story__ps { display: grid; }
   .js-story .story__p { grid-area: 1 / 1; margin: 0; }
   .js-story .story__p.is-past { opacity: 0; transition: opacity .2s ease; }
-  .story__table { height: 100%; }
+  .story__table { order: 0; height: 100%; }
   .print { --near: .5; --cap: 2.4rem; --pad: .5rem; --W: min(15rem, 62cqw, (100cqh - var(--cap) - var(--pad)) / 1.5); }
   .print figcaption { font-size: 1.1rem; }
 }
@@ -532,9 +536,9 @@ html:not(.js-story) .print { position: static; transform: none; --W: min(14rem, 
   position: relative; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #000;
   border: 1px solid rgb(255 255 255 / .12); box-shadow: 0 18px 40px rgb(2 6 18 / .35);
 }
-.yt button { all: unset; position: absolute; inset: 0; cursor: pointer; }
+.yt button, .yt > a { all: unset; position: absolute; inset: 0; cursor: pointer; }
 .yt img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
-.yt button:hover img { transform: scale(1.035); }
+.yt :is(button, a):hover img { transform: scale(1.035); }
 .yt__play {
   position: absolute; left: 1rem; bottom: 1rem; display: inline-flex; align-items: center; gap: .5rem;
   height: 2.6rem; padding: 0 1rem 0 .85rem; border-radius: 999px; color: var(--white); font-size: var(--t-small); font-weight: 500;
@@ -542,7 +546,7 @@ html:not(.js-story) .print { position: static; transform: none; --W: min(14rem, 
 .yt__play svg { width: .9rem; height: .9rem; }
 .yt__views { position: absolute; right: 1rem; bottom: 1rem; height: 2.6rem; display: inline-flex; align-items: center; padding: 0 1rem; border-radius: 999px; font-size: var(--t-small); font-weight: 500; color: var(--white); }
 .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.yt button:focus-visible { outline: 2px solid var(--amber-hi); outline-offset: -4px; border-radius: 18px; }
+.yt :is(button, a):focus-visible { outline: 2px solid var(--amber-hi); outline-offset: -4px; border-radius: 18px; }
 
 /* ------------------------------------------------------------------ posts -- */
 .posts { list-style: none; margin: clamp(2.5rem, 5vw, 4rem) 0 0; padding: 0; display: grid; gap: 0; }
@@ -616,6 +620,7 @@ html:not(.js-story) .print { position: static; transform: none; --W: min(14rem, 
 .article__meta a { color: var(--blue); text-decoration: none; }
 .article h1 { margin: 0; font-family: var(--sc-font-display); font-weight: 400; font-size: var(--t-h1); line-height: 1.04; letter-spacing: -.015em; max-width: 16em; text-wrap: balance; }
 .article__body { margin-top: clamp(2rem, 5vw, 3.5rem); max-width: 40rem; font-size: var(--t-body); line-height: 1.75; color: #1d2a44; }
+.article__body [id] { scroll-margin-top: 1.5rem; }
 .article__body h2 { font-family: var(--sc-font-display); font-weight: 400; font-size: var(--t-h2); line-height: 1.0625; letter-spacing: -.015em; text-wrap: balance; margin: 1.6em 0 .5em; color: var(--paper-ink); }
 .article__body h3 { font-family: var(--sc-font-display); font-weight: 400; font-size: var(--t-h3); line-height: 1.1; letter-spacing: -.01em; margin: 1.7em 0 .5em; color: var(--paper-ink); }
 .article__body a { color: var(--blue); text-underline-offset: .2em; }
@@ -794,12 +799,21 @@ html:not(.js-story) .print { position: static; transform: none; --W: min(14rem, 
   .fly__steps { width: 100%; }
   .fly__step { padding: 1.1rem 1.2rem 1.2rem; }
 }
-/* Phones: the heading of a held section, scrolling by before it (js/site.js). */
-@media (max-height: 500px) and (min-width: 861px) {
-  .now [data-sc-stage] { grid-template-columns: 1fr; justify-items: center; padding-block: 3.25rem 1rem; }
-  .now .agents { justify-self: center; height: calc(100svh - 4.25rem); }
-  .fly [data-sc-stage] { padding-block: 3.25rem 1rem; grid-template-rows: auto; }
-  .fly__steps { grid-row: 1; align-self: center; } .fly__seat { grid-row: 1; }
+/* Phones: the heading of a held section, scrolling by before it (js/site.js). On its
+   side, Hale's name sits beside her picture, so her team keeps its room, and the wheel
+   stands beside its words. */
+@media (max-height: 500px) and (min-width: 600px) {
+  .now [data-sc-stage] { display: grid; grid-template-columns: 1fr; justify-items: center; padding-block: 3.25rem 1rem; }
+  .now .agents { --face: 2.4rem; position: relative; justify-self: center; width: min(100%, 27rem); height: calc(100svh - 4.25rem); padding: .7rem .9rem; }
+  .agents__bar { position: absolute; left: .9rem; right: .9rem; top: .9rem; }
+  .agents__lead { grid-template-columns: auto auto; justify-content: center; justify-items: start; align-content: center; column-gap: .7rem; row-gap: 0; padding-bottom: .5rem; text-align: left; }
+  .agents__ring { grid-row: 1 / 3; width: 3.1rem; height: 3.1rem; padding: 3px; } .agents__ring img { border-width: 2px; }
+  .agents__star { width: 1.2rem; height: 1.2rem; border-width: 2px; } .agents__star svg { width: .55rem; height: .55rem; }
+  .agents__lead b { align-self: end; } .agents__brief { align-self: start; }
+  .agents__row { padding: .35rem .2rem; }
+  .agents__search { padding-top: .45rem; } .agents__grid { width: 2.4rem; height: 2.4rem; } .agents__find { height: 2.4rem; }
+  .fly [data-sc-stage] { display: grid; align-items: center; padding: 3.25rem var(--gutter) 1rem; grid-template-rows: auto; }
+  .fly__steps { grid-row: 1; align-self: center; } .fly__seat { grid-row: 1; max-height: none; container-type: normal; }
   .fly__wheel { --W: min(42vw, calc(100svh - 5.5rem)); }
 }
 @media (max-width: 860px), (max-height: 500px) {
@@ -811,6 +825,14 @@ html:not(.js-story) .print { position: static; transform: none; --W: min(14rem, 
   .fly__comet { animation: none; display: none; }
   .fly__node { --on: 1; }
   .fly__step { --on: 1; grid-area: auto; pointer-events: auto; margin-bottom: .8rem; }
+  /* Everything shows at once, which can be taller than the screen: these two sections grow with it instead of being held and cut. */
+  .now [data-sc-act], .fly [data-sc-act] { height: auto !important; }
+  .now [data-sc-stage], .fly [data-sc-stage] { height: auto; min-height: 100svh; overflow: visible; }
+  .now .agents { height: auto; max-height: none; flex: none; } .agents__list { overflow: visible; -webkit-mask-image: none; mask-image: none; }
+  .agents__ring { --fill: 1; } .b-wait { opacity: 0; } .b-done { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 860px) and (min-height: 501px) {
+  .fly__seat { flex: none; max-height: none; container-type: inline-size; } .fly__wheel { --W: min(84cqw, 22rem); }
 }
 
 /* ================================================================== flow ==
@@ -1464,7 +1486,7 @@ html.lenis, html.lenis body { height: auto; }
 /* Featured video */
 .ytl-featured { display: grid; grid-template-columns: minmax(0, 26.5rem) minmax(0, 1fr); gap: 1.5rem; padding: 1.5rem clamp(0rem, 3vw, 2.5rem) 0; }
 .ytl .yt { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: var(--y-chip); border: 0; box-shadow: none; }
-.ytl .yt button { all: unset; position: absolute; inset: 0; cursor: pointer; }
+.ytl .yt :is(button, a) { all: unset; position: absolute; inset: 0; cursor: pointer; }
 .ytl .yt img { width: 100%; height: 100%; object-fit: cover; }
 .ytl .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .ytl-time { position: absolute; right: .5rem; bottom: .5rem; padding: .15rem .3rem; border-radius: 4px; background: rgb(0 0 0 / .6); color: #fff; font-size: var(--t-micro); font-weight: 500; line-height: 1.2; }
@@ -2030,6 +2052,8 @@ html.lenis, html.lenis body { height: auto; }
   .verdict__half { max-width: 16em; text-wrap: balance; }
   .verdict__half > * { display: inline; }
 }
+/* Reduced motion: the paragraphs before it stand under one another, so there is no gap to close. */
+@media (prefers-reduced-motion: reduce) { .verdict { margin-top: 1rem; } }
 
 /* ================================================ pictures in the headings ==
    {{pic:kind|words}} in a heading (build.mjs): the words sit in a soft pill with
