@@ -1907,6 +1907,7 @@ html.lenis, html.lenis body { height: auto; }
 .rd-pills .glass.on-light { color: var(--paper-ink); box-shadow: 0 3px 16px rgb(11 20 40 / .14); }
 .rd-pills .glass.on-light:not(.is-lens) { background: rgb(255 255 255 / .6); box-shadow: inset 0 0 0 1px rgb(11 20 40 / .12), 0 3px 16px rgb(11 20 40 / .14); }
 @media (hover: hover) { .rd-pills .glass.on-light:hover { background: rgb(11 20 40 / .1); } }
+@media (min-width: 1200px) { .rd-pills .glass { padding: 0 1rem; } }
 .rd-tools { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.2rem; color: var(--paper-soft); }
 .rd-tools[hidden] { display: none; }
 .rd-count { margin: 0; }

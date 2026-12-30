@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<title>LM Studio vs Ollama: which one to install | Johnny Nel</title>
+<meta name="description" content="LM Studio vs Ollama for people who don't code. Price, speed, privacy, whether they're safe with client files, and which AI model to load first.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050b1a">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("js-intro");setTimeout(function(){document.documentElement.classList.remove("js-intro")},4000)}</script>
+<meta name="author" content="Johnny Nel">
+<link rel="icon" href="../../assets/favicon-48.png?v=1b3121dadf" sizes="48x48" type="image/png">
+<link rel="icon" href="../../assets/favicon.svg?v=0da4836a29" sizes="any" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png?v=287adf7857">
+<link rel="preload" href="../../assets/fonts/instrumentserif-latin.woff2?v=5eb09b5ac0" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2?v=19f9c92546" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../vendor/scrollcraft.css?v=e19eb3aa73">
+<link rel="stylesheet" href="../../css/site.css?v=9b5f72e760">
+<meta property="og:site_name" content="Johnny Nel">
+<meta property="og:type" content="article">
+<meta property="og:title" content="LM Studio vs Ollama: which one to install | Johnny Nel">
+<meta property="og:description" content="LM Studio vs Ollama for people who don't code. Price, speed, privacy, whether they're safe with client files, and which AI model to load first.">
+<meta property="og:url" content="https://johnnynel.com/blog/lm-studio-vs-ollama/">
+<meta property="og:image" content="https://johnnynel.com/assets/blog/lm-studio-vs-ollama/side-by-side.webp">
+<meta property="og:image:alt" content="LM Studio and Ollama compared: LM Studio is best for chatting and trying out models, Ollama for running a model for other programs, and both are free on your own computer">
+<meta property="og:image:width" content="1464">
+<meta property="og:image:height" content="732">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LM Studio vs Ollama: which one to install | Johnny Nel">
+<meta name="twitter:description" content="LM Studio vs Ollama for people who don't code. Price, speed, privacy, whether they're safe with client files, and which AI model to load first.">
+<meta name="twitter:image" content="https://johnnynel.com/assets/blog/lm-studio-vs-ollama/side-by-side.webp">
+<meta name="twitter:image:alt" content="LM Studio and Ollama compared: LM Studio is best for chatting and trying out models, Ollama for running a model for other programs, and both are free on your own computer">
+<link rel="canonical" href="https://johnnynel.com/blog/lm-studio-vs-ollama/">
+<link rel="alternate" type="application/rss+xml" title="Johnny Nel blog" href="https://johnnynel.com/blog/feed.xml">
+
+<meta property="article:published_time" content="2026-12-30"><meta property="article:modified_time" content="2026-12-30"><meta property="article:author" content="Johnny Nel"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://johnnynel.com/blog/lm-studio-vs-ollama/#post","headline":"LM Studio vs Ollama: which one to install","description":"LM Studio vs Ollama for people who don't code. Price, speed, privacy, whether they're safe with client files, and which AI model to load first.","datePublished":"2026-12-30","dateModified":"2026-12-30","mainEntityOfPage":"https://johnnynel.com/blog/lm-studio-vs-ollama/","inLanguage":"en","author":{"@type":"Person","@id":"https://johnnynel.com/#johnny","name":"Johnny Nel","url":"https://johnnynel.com/","sameAs":["https://www.youtube.com/@johnnynelofficial"]},"publisher":{"@type":"Person","@id":"https://johnnynel.com/#johnny","name":"Johnny Nel","url":"https://johnnynel.com/","sameAs":["https://www.youtube.com/@johnnynelofficial"]},"image":[{"@type":"ImageObject","url":"https://johnnynel.com/assets/blog/lm-studio-vs-ollama/side-by-side.webp","contentUrl":"https://johnnynel.com/assets/blog/lm-studio-vs-ollama/side-by-side.webp","width":1464,"height":732,"description":"LM Studio and Ollama compared: LM Studio is best for chatting and trying out models, Ollama for running a model for other programs, and both are free on your own computer","caption":"Same models, same speed, different job."},{"@type":"ImageObject","url":"https://johnnynel.com/assets/blog/lm-studio-vs-ollama/first-day-settings.webp","contentUrl":"https://johnnynel.com/assets/blog/lm-studio-vs-ollama/first-day-settings.webp","width":1464,"height":760,"description":"First day settings: LM Studio reads about 6,000 words and four requests at once, Ollama reads about 3,000 words and one request at a time, until you change it","caption":"You can change all of these, but only if you know they're there."}],"wordCount":1553,"articleSection":"Open source AI","keywords":"lm studio vs ollama, ollama vs lm studio, ollama alternatives, lm studio alternatives, is ollama safe, is ollama free, what is ollama, is lm studio safe","isPartOf":{"@type":"Article","@id":"https://johnnynel.com/blog/topic/open-source-ai/#post","headline":"Open source AI: the complete guide for business owners","url":"https://johnnynel.com/blog/topic/open-source-ai/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://johnnynel.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://johnnynel.com/blog/"},{"@type":"ListItem","position":3,"name":"Open source AI","item":"https://johnnynel.com/blog/topic/open-source-ai/"},{"@type":"ListItem","position":4,"name":"LM Studio vs Ollama: which one to install","item":"https://johnnynel.com/blog/lm-studio-vs-ollama/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is LM Studio better than Ollama?","acceptedAnswer":{"@type":"Answer","text":"For chatting and trying out models, yes, because everything is in one window and it warns you when a model is too big. Ollama is better when other programs need to use the model."}},{"@type":"Question","name":"Is Ollama free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Running models on your own computer is free and unlimited. You only pay if you choose its cloud models."}},{"@type":"Question","name":"Is Ollama safe?","acceptedAnswer":{"@type":"Answer","text":"Yes, for normal use on your own computer, with a current version. It has no password, so don't make it reachable from the internet."}},{"@type":"Question","name":"Do I need both Ollama and LM Studio?","acceptedAnswer":{"@type":"Answer","text":"No. Some people keep LM Studio for testing models and Ollama for their agents. They each keep their own copy of a model, so watch your disk space."}},{"@type":"Question","name":"Is LM Studio based on Ollama?","acceptedAnswer":{"@type":"Answer","text":"No. They're separate apps from separate companies that happen to use the same engine, llama.cpp."}}]}]}</script>
+</head>
+<body>
+<span data-sc-progress></span>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <nav class="pill pill--links glass" aria-label="Main">
+    <a href="../../index.html">Home</a>
+    <a href="../../blog/index.html" aria-current="page">Blog</a>
+    <a href="../../brand-kit/index.html">Brand kit</a>
+  </nav>
+</header>
+
+<main id="main">
+<article class="paper article"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../../blog/index.html">Blog</a></li><li><a href="../../blog/topic/open-source-ai/index.html">Open source AI</a></li></ol></nav>
+  <h1>LM Studio vs Ollama: which one to install</h1>
+  <p class="article__meta"><span class="article__by">By <a href="../../index.html" rel="author">Johnny Nel</a></span><time datetime="2026-12-30">December 30, 2026</time><a href="../../blog/topic/open-source-ai/index.html">Open source AI</a><span>7 min read</span></p>
+  
+  <nav class="toc" aria-label="In this post"><p class="toc__title">In this post</p><ol><li><a href="#lm-studio-vs-ollama-at-a-glance">LM Studio vs Ollama at a glance</a></li><li><a href="#what-are-these-two-apps">What are these two apps?</a></li><li><a href="#which-one-is-faster">Which one is faster?</a></li><li><a href="#is-ollama-free-and-is-lm-studio-free-for-work">Is Ollama free, and is LM Studio free for work?</a></li><li><a href="#are-ollama-and-lm-studio-safe">Are Ollama and LM Studio safe?</a></li><li><a href="#which-model-should-you-load-first">Which model should you load first?</a></li><li><a href="#how-do-you-set-it-up">How do you set it up?</a></li><li><a href="#is-there-anything-better-than-these-two">Is there anything better than these two?</a></li><li><a href="#quick-answers">Quick answers</a></li></ol></nav>
+  <div class="article__body"><p>If you want to open an app and start chatting with an AI model on your own computer, install LM Studio. If you want a model running in the background for an AI agent or another program to use, install Ollama. Both are free, both run the same models at about the same speed, and you can have both on one computer.</p>
+<p>I've used both on my Mac Studio, where a small local model does the background work for my agents. Most owners who are only trying this out will be happier in LM Studio for the first week.</p>
+<h2 id="lm-studio-vs-ollama-at-a-glance">LM Studio vs Ollama at a glance</h2>
+<div class="table-wrap table-wrap--c3" tabindex="0" role="region" aria-label=", LM Studio, Ollama table"><table><thead><tr><th scope="col"></th><th scope="col">LM Studio</th><th scope="col">Ollama</th></tr></thead><tbody><tr><th scope="row">Best at</th><td>Chatting and trying out models</td><td>Running a model for other programs</td></tr><tr><th scope="row">Price on your own computer</th><td>Free, at home and at work</td><td>Free</td></tr><tr><th scope="row">Paid extras</th><td>Cloud models, from $20 a month</td><td>Cloud models, from about $17 a month</td></tr><tr><th scope="row">Code</th><td>Closed, made by one company</td><td>Open source, under the MIT licence</td></tr><tr><th scope="row">Runs on</th><td>Mac with an Apple chip, Windows, Linux</td><td>Mac, Windows, Linux</td></tr><tr><th scope="row">How you add a model</th><td>Search and click</td><td>Type one line, or pick it in the app</td></tr><tr><th scope="row">Text it takes in at first, on a small computer</th><td>8,192 tokens</td><td>4,096 tokens</td></tr></tbody></table></div>
+<figure class="post-fig post-fig--phone"><a class="post-fig__zoom" href="../../assets/blog/lm-studio-vs-ollama/side-by-side.webp?v=f7df1cab5b" aria-label="Open the full-size image: LM Studio and Ollama compared: LM Studio is best for chatting and trying out models, Ollama for running a model for other programs, and both are free on your own computer"><picture><source media="(max-width: 760px)" srcset="../../assets/blog/lm-studio-vs-ollama/side-by-side-phone.webp?v=68b05b331d" width="900" height="1225"><img src="../../assets/blog/lm-studio-vs-ollama/side-by-side.webp?v=f7df1cab5b" srcset="../../assets/blog/lm-studio-vs-ollama/side-by-side-800.webp?v=4b4f419e88 800w, ../../assets/blog/lm-studio-vs-ollama/side-by-side.webp?v=f7df1cab5b 1464w" sizes="(max-width: 760px) 92vw, 40rem" alt="LM Studio and Ollama compared: LM Studio is best for chatting and trying out models, Ollama for running a model for other programs, and both are free on your own computer" width="1464" height="732" loading="lazy" decoding="async"></picture></a><figcaption>Same models, same speed, different job.</figcaption></figure>
+<h2 id="what-are-these-two-apps">What are these two apps?</h2>
+<p>An AI model is a large file, and it can't do anything until a program loads it and passes your question to it. LM Studio and Ollama are both that program. You download a model once, and from then on it works on your computer without the internet.</p>
+<p>LM Studio looks like ChatGPT. It has a chat window, a search page for models and a warning when a model is too big for your machine. Ollama is quieter, since it sits in the background and waits for other apps to ask it something, although it has a simple chat window of its own now.</p>
+<p>LM Studio isn't based on Ollama, which is something a lot of people ask. They're made by different companies, and both use the same free engine underneath, called llama.cpp. On a Mac, both can also use Apple's own engine, MLX.</p>
+<h2 id="which-one-is-faster">Which one is faster?</h2>
+<p>Neither, if you give them the same file and the same settings. <a href="https://kextcache.com/lm-studio-vs-ollama/" rel="noopener">A test from December 20</a> ran one model through both on a Mac mini with 16GB of memory. Ollama wrote 26.9 tokens a second and LM Studio wrote 27.2, and you'd never notice that difference.</p>
+<p>What you'd notice is how they're set up on the first day.</p>
+<div class="table-wrap table-wrap--c2" tabindex="0" role="region" aria-label="LM Studio, Ollama table"><table><thead><tr><th scope="col">LM Studio</th><th scope="col">Ollama</th></tr></thead><tbody><tr><th scope="row">Takes in 8,192 tokens, which is about 6,000 words</th><td>Takes in 4,096 tokens, which is about 3,000 words</td></tr><tr><th scope="row">Handles four requests at the same time</th><td>Handles one request at a time</td></tr><tr><th scope="row">Refused a model that was too big for the Mac</th><td>Loaded the same big model, and the Mac gave no answer in 15 minutes</td></tr></tbody></table></div>
+<figure class="post-fig post-fig--phone"><a class="post-fig__zoom" href="../../assets/blog/lm-studio-vs-ollama/first-day-settings.webp?v=77de7d1c75" aria-label="Open the full-size image: First day settings: LM Studio reads about 6,000 words and four requests at once, Ollama reads about 3,000 words and one request at a time, until you change it"><picture><source media="(max-width: 760px)" srcset="../../assets/blog/lm-studio-vs-ollama/first-day-settings-phone.webp?v=f4ec0b91dc" width="900" height="1166"><img src="../../assets/blog/lm-studio-vs-ollama/first-day-settings.webp?v=77de7d1c75" srcset="../../assets/blog/lm-studio-vs-ollama/first-day-settings-800.webp?v=beb4779b5d 800w, ../../assets/blog/lm-studio-vs-ollama/first-day-settings.webp?v=77de7d1c75 1464w" sizes="(max-width: 760px) 92vw, 40rem" alt="First day settings: LM Studio reads about 6,000 words and four requests at once, Ollama reads about 3,000 words and one request at a time, until you change it" width="1464" height="760" loading="lazy" decoding="async"></picture></a><figcaption>You can change all of these, but only if you know they're there.</figcaption></figure>
+<p>The first of those matters most. When the test pasted in a text of 6,066 tokens, Ollama read 2,050 of them and gave no warning, and LM Studio read all of it. If you hand Ollama a long contract without changing that setting, it can answer from a part of the contract and sound completely sure of itself. The setting is called the context length, and it's <a href="https://docs.ollama.com/context-length" rel="noopener">a slider in the Ollama app</a>. Bigger machines start higher, at 32,000 tokens or more.</p>
+<p>It matters even more for agents. Hermes Agent needs at least 64,000 tokens, and if you miss that, it forgets what it was doing without telling you.</p>
+<h2 id="is-ollama-free-and-is-lm-studio-free-for-work">Is Ollama free, and is LM Studio free for work?</h2>
+<p>Yes to both. Ollama's own page says local use is always unlimited, and <a href="https://lmstudio.ai/blog/free-for-work" rel="noopener">LM Studio has been free for work since July 2025</a>, with no form to fill in.</p>
+<p>They earn their money from the cloud. Ollama Pro costs $200 a year, which comes to $16.67 a month, and it lets you use large models on Ollama's servers. LM Studio has a separate agent app called Bionic, where the paid plans start at $20 a month. You don't need either of them to run a model at home.</p>
+<h2 id="are-ollama-and-lm-studio-safe">Are Ollama and LM Studio safe?</h2>
+<p>For private files they're about as safe as your computer is, because the model runs there and your text stays there. Ollama says &quot;We don't see your prompts or data when you run locally&quot;, and <a href="https://lmstudio.ai/app-privacy" rel="noopener">LM Studio's privacy policy</a> says that none of your messages, chat histories and documents are sent from your system when you use a local model.</p>
+<p>Three things can change that.</p>
+<div class="post-block post-checklist"><p class="post-block__title">Before you open a client's file</p><ul><li>Check that the model you picked is a local one. Both apps also offer cloud models, and those do send your text away.</li><li>Keep the app up to date. Ollama had a serious hole that was made public in October 2026 and fixed in version 0.35.0.</li><li>Leave Ollama on its normal setting, where only your own computer can reach it. It has no password, so never open it to your office network or the internet without help from somebody technical.</li></ul></div>
+<p>If you never want Ollama's cloud, you can switch it off completely, and <a href="https://docs.ollama.com/faq" rel="noopener">its FAQ shows the setting</a>. I'd do that on any computer that holds client work, because then nobody can pick a cloud model by accident.</p>
+<h2 id="which-model-should-you-load-first">Which model should you load first?</h2>
+<p>That depends on how much memory your computer has. These are safe first choices, and each one leaves room for the rest of your work.</p>
+<div class="table-wrap table-wrap--c3 table-wrap--tight" tabindex="0" role="region" aria-label="Your memory, First model, Download table"><table><thead><tr><th scope="col">Your memory</th><th scope="col">First model</th><th scope="col">Download</th></tr></thead><tbody><tr><th scope="row">8GB</th><td>Qwen3.5 4B</td><td>about 4GB</td></tr><tr><th scope="row">16GB</th><td>Qwen3.5 9B</td><td>about 7GB</td></tr><tr><th scope="row">32GB</th><td>Muse Glimmer 1.5</td><td>19GB</td></tr><tr><th scope="row">48GB or more</th><td>Qwen4 35B</td><td>37GB</td></tr></tbody></table></div>
+<p>I've explained the choices, and what each size can and can't do, in <a href="../../blog/best-local-llm/index.html">the best local LLM for your RAM</a>. For <a href="../../blog/qwen4/index.html">Qwen4</a> there's a separate guide, since it's new and the file is so big.</p>
+<h2 id="how-do-you-set-it-up">How do you set it up?</h2>
+<div class="post-block post-steps"><p class="post-block__title">LM Studio, for a first evening</p><ol><li><strong>Download it from lmstudio.ai</strong><span>You need a Mac with an Apple chip, or a Windows computer with 16GB of memory.</span></li><li><strong>Search for a model from the table</strong><span>The app tells you whether it fits your machine.</span></li><li><strong>Open a chat and paste in something you know well</strong><span>Last month's meeting notes are ideal.</span></li><li><strong>Turn off your Wi-Fi and ask again</strong><span>It still answers, and you've seen for yourself that nothing leaves the computer.</span></li></ol></div>
+<p>For Ollama, download the app from ollama.com, open it and pick a model there. Or type one line in the terminal, which downloads the model the first time and starts it.</p>
+<pre><code>ollama run qwen3.5:9b</code></pre>
+<p>After that, an agent such as <a href="../../blog/hermes-agent-vs-openclaw/index.html">Hermes</a> can use it by picking Ollama as its provider. When I ran 17 agents on OpenClaw I had a small model in Ollama do the part that lets agents search their own notes, and that part cost me nothing per use.</p>
+<h2 id="is-there-anything-better-than-these-two">Is there anything better than these two?</h2>
+<p>For most owners, no. The alternatives are good at narrower things, and I'd only look at them once you've hit a limit.</p>
+<ul><li><strong>Jan:</strong> an open source chat app that looks a lot like LM Studio, for people who want the code to be public.</li><li><strong>Strata and AnythingLLM:</strong> two free apps for private files, which I cover in <a href="../../blog/free-open-source-alternatives/index.html">11 free open source alternatives</a>.</li><li><strong>Open WebUI:</strong> a chat page that sits on top of Ollama, useful when several people in the office share one machine.</li><li><strong>llama.cpp:</strong> the engine underneath, for technical people who want every setting.</li><li><strong>vLLM:</strong> for developers who serve a model to a lot of people at once.</li></ul>
+<div class="post-block post-takeaway" role="note"><p class="post-block__title">The short answer</p><p>Install LM Studio if you want to chat with a model and see what your computer can do. Install Ollama when an agent or another app needs a model, and raise its context length on the first day. Whichever you choose, pick a model that fits your memory with room to spare.</p></div>
+<a class="post-read" href="../../blog/best-local-llm/index.html"><img src="../../assets/blog/best-local-llm/by-memory-800.webp?v=b2d7c5efb2" alt="" width="800" height="437" loading="lazy" decoding="async"><span><b>The best local LLM for 8GB, 16GB, 32GB, 64GB and 128GB of RAM</b><small>Open source AI, 6 min read</small></span></a>
+<h2 id="quick-answers">Quick answers</h2>
+<h3 id="is-lm-studio-better-than-ollama">Is LM Studio better than Ollama?</h3>
+<p>For chatting and trying out models, yes, because everything is in one window and it warns you when a model is too big. Ollama is better when other programs need to use the model.</p>
+<h3 id="is-ollama-free">Is Ollama free?</h3>
+<p>Yes. Running models on your own computer is free and unlimited. You only pay if you choose its cloud models.</p>
+<h3 id="is-ollama-safe">Is Ollama safe?</h3>
+<p>Yes, for normal use on your own computer, with a current version. It has no password, so don't make it reachable from the internet.</p>
+<h3 id="do-i-need-both-ollama-and-lm-studio">Do I need both Ollama and LM Studio?</h3>
+<p>No. Some people keep LM Studio for testing models and Ollama for their agents. They each keep their own copy of a model, so watch your disk space.</p>
+<h3 id="is-lm-studio-based-on-ollama">Is LM Studio based on Ollama?</h3>
+<p>No. They're separate apps from separate companies that happen to use the same engine, llama.cpp.</p></div>
+  <aside class="invite" aria-label="Scale Autonomously">
+  <h2 class="h2">Running your first model at home?</h2>
+  <p>Tell the Scale Autonomously community which computer you have and what you want the model to do, and ask which one people with the same machine have settled on.</p>
+  <a class="button button--amber" href="https://www.skool.com/scaleautonomously" rel="noopener">Come and ask us</a>
+</aside>
+  <a class="hub-link" href="../../blog/topic/open-source-ai/index.html"><span>The full guide</span><b>Open source AI: the complete guide for business owners</b><span>Open source AI models explained for business owners. Which ones to use, what your computer can run, what they cost, and when a paid plan is still better.</span></a>
+  <nav class="related" aria-label="Related posts"><h2>Related posts</h2><ul class="posts"><li class="post-row"><a href="../../blog/best-local-llm/index.html">
+    <time datetime="2026-12-30">December 30, 2026</time>
+    <span class="h3">The best local LLM for 8GB, 16GB, 32GB, 64GB and 128GB of RAM</span>
+    <span class="topic">Open source AI</span></a></li><li class="post-row"><a href="../../blog/best-open-source-llm/index.html">
+    <time datetime="2026-12-30">December 30, 2026</time>
+    <span class="h3">The best open source LLM for each job in your business</span>
+    <span class="topic">Open source AI</span></a></li><li class="post-row"><a href="../../blog/chinese-ai-models/index.html">
+    <time datetime="2026-12-30">December 30, 2026</time>
+    <span class="h3">Chinese AI models: which to use, and are they safe for a business?</span>
+    <span class="topic">Open source AI</span></a></li></ul></nav>
+</div></article>
+<section class="close" id="contact" data-tone="#050b1a #050b1a" aria-label="Get in touch">
+  <div class="close__me">
+    <p class="close__name" aria-hidden="true"><span>Johnny</span><span>Nel</span></p>
+    <img class="close__photo" src="../../assets/footer/johnny.webp?v=b53846f81d" alt="Johnny Nel in profile" width="624" height="1189" loading="lazy" decoding="async">
+  </div>
+  <div class="close__card paper">
+    <div class="close__inner">
+      <p class="close__line">I built this site with AI agents, the same way I run the rest of my business.</p>
+    </div>
+    <footer class="foot">
+      <nav class="foot__group" aria-labelledby="foot-contact">
+        <p class="foot__head" id="foot-contact">Contact</p>
+        <ul>
+          <li><a href="https://www.youtube.com/@johnnynelofficial" rel="noopener">YouTube</a></li>
+          <li><a href="https://www.skool.com/scaleautonomously" rel="noopener">Scale Autonomously</a></li>
+          <li><a href="mailto:support@johnnynel.com">support@johnnynel.com</a></li>
+        </ul>
+      </nav>
+      <nav class="foot__group foot__group--legal" aria-labelledby="foot-legal">
+        <p class="foot__head" id="foot-legal">Legal</p>
+        <ul>
+          <li><a href="https://prixgig.com/policies/privacy" rel="noopener">Privacy Policy</a></li>
+          <li><a href="https://prixgig.com/policies/terms" rel="noopener">Terms of Use</a></li>
+          <li><a href="https://prixgig.com/policies/cookie" rel="noopener">Cookie Policy</a></li>
+          <li><a href="https://prixgig.com/policies/dmca" rel="noopener">DMCA</a></li>
+          <li><a href="https://prixgig.com/policies/popia" rel="noopener">POPIA</a></li>
+          <li><a href="https://prixgig.com/policies/cancellation-refund" rel="noopener">Cancellation &amp; Refund</a></li>
+          <li><a href="https://prixgig.com/policies/anti-spam" rel="noopener">Anti-Spam</a></li>
+          <li><a href="https://prixgig.com/policies/earnings-disclaimer" rel="noopener">Earnings Disclaimer</a></li>
+        </ul>
+      </nav>
+      <div class="foot__print">
+        <p>By providing your information you agree to allow Johnny Nel, Scale Autonomously, PRIXGIG LLC and/or its partners to contact you by mail, phone, email, or text even if the phone number is present on a state or national Do Not Call list. By submitting this information you agree to our <a href="https://prixgig.com/policies/privacy" rel="noopener">Privacy Policy</a> and <a href="https://prixgig.com/policies/terms" rel="noopener">Terms of Service</a>.</p>
+        <p>Copyright © 2027 PRIXGIG. All rights reserved. PRIXGIG is an AI consultancy and implementation company. We believe, with the right AI systems, business leaders can be better prepared to make growth decisions. Success is dependent on external factors such as implementation and effort of the participating business. We do not make claims on what you should expect to achieve without proper implementation. All material is intellectual property and protected by copyright. Any duplication, reproduction, or distribution is strictly prohibited.</p>
+      </div>
+    </footer>
+  </div>
+</section>
+
+</main>
+<script src="../../vendor/scrollcraft.js?v=86e08e8d60" defer></script>
+<script src="../../js/cover.js?v=86e08e8d60" defer></script>
+<script type="module" src="../../js/glass.js?v=86e08e8d60"></script>
+<script src="../../js/analytics.js?v=86e08e8d60" defer></script>
+<script src="../../js/site.js?v=86e08e8d60" defer></script>
+<script src="../../vendor/gsap/gsap.min.js?v=86e08e8d60" defer></script>
+<script src="../../vendor/gsap/ScrollTrigger.min.js?v=86e08e8d60" defer></script>
+<script src="../../vendor/gsap/SplitText.min.js?v=86e08e8d60" defer></script>
+<script src="../../vendor/lenis/lenis.min.js?v=86e08e8d60" defer></script>
+<script src="../../js/smooth.js?v=86e08e8d60" defer></script>
+<script src="../../js/intro.js?v=86e08e8d60" defer></script>
+<script src="../../js/close-lag.js?v=86e08e8d60" defer></script>
+<script src="../../js/nav-hide.js?v=86e08e8d60" defer></script>
+<script type="module" src="../../js/ways.js?v=86e08e8d60"></script>
+<script type="module" src="../../js/help-glass.js?v=86e08e8d60"></script>
+
+</body>
+</html>
