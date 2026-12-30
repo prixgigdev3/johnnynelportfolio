@@ -83,6 +83,9 @@ AI is a big part of it. TechCrunch reported an FBI warning that ARTEX, an open-s
 
 Companies used to have weeks to install a fix and now they have minutes. You can't change that from your side, which is why the five steps assume that a breach will happen again.
 
+:::video xyYbxyvfQUQ
+:::
+
 ## How do stolen details reach a scammer?
 
 Often through a company you've never heard of. You book a flight or order dinner, and the brand you trust passes your details to a payment service in the middle. That company gets breached, your details land on a list, and somebody uses the list to call you.

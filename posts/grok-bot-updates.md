@@ -28,6 +28,9 @@ There have been more than a dozen releases in five weeks, and most of the notes 
 - December 16, version 1.12.1 | Cards for code changes, and more shortcuts.
 :::
 
+:::video qgRbKLXE_yo
+:::
+
 ## What are event-based routines?
 
 A normal routine runs on a timer. It wakes up every five minutes, finds nothing new and goes back to sleep, and you pay for each of those checks.

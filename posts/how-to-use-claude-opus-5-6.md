@@ -16,6 +16,9 @@ To get the most out of Claude Opus 5.6, give it the whole problem, tell it how y
 
 If you've got long prompts that worked on an older model, some of those instructions could be holding this one back, so this is a good week to look at them again.
 
+:::video NpghYZxHbnc
+:::
+
 ## What can Opus 5.6 do that older models couldn't?
 
 The biggest change is how long it can work on a hard problem and still finish properly. The Claude team tested it against earlier models on odd, difficult jobs with a clear score.

@@ -15,6 +15,9 @@ Most people open it, ask a question, get an answer and close it again. That's a 
 
 I run my own business with 29+ AI employees, so I'll also tell you what it costs me and what broke.
 
+:::video f7bW99xpKNk
+:::
+
 ## What is Grok Bot and what can it do for you?
 
 Grok Bot is an AI agent with its own computer in the cloud. It can open websites, use the apps you connect, make files, keep a memory and run jobs on a schedule while you're busy with something else.

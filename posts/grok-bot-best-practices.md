@@ -25,6 +25,9 @@ One bot that does everything ends up with a muddled memory, because your invoice
 
 Your primary bot acts as a Chief of Staff. It sorts requests, knows who does what and sends you a daily summary. When a task clearly belongs to one specialist, go straight to that bot, since routing everything through the front door slows you down.
 
+:::video cPOhbaKFyFg
+:::
+
 ## 3. Write a four-line brief
 
 The course on [best practices](https://learn.grok.com/learn/article/grok-bot-best-practices) suggests a name, a job, what the bot reads and returns, and a line that starts with "Never". I wouldn't skip that last line, because it's much easier to say what a bot mustn't do on day one than to clean up afterwards. Reopen the bot once you've saved it and check that the brief is still there.

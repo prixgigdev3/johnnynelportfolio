@@ -13,6 +13,9 @@ AI agents for small business work best when you add them in the order your busin
 
 The seats in a growing business haven't changed much. You still need somebody on operations, marketing, delivery and money. What's changed is that an agent can fill a lot of those seats before you can afford a person.
 
+:::video Vg2DK7CLV4A
+:::
+
 ## What is an AI agent, and what can it do for a small business?
 
 An AI agent is software that you give a goal to, and it works out the steps, uses your apps and comes back with a result. A chatbot only answers you, and normal automation repeats the same fixed steps. These are the jobs small businesses hand over most often.

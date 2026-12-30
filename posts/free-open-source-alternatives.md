@@ -16,6 +16,9 @@ Free means that the software costs nothing. You'll still spend time setting it u
 
 Star counts and licences are from GitHub on December 23, 2026.
 
+:::video TNweE90BpiA
+:::
+
 ## Free open source alternatives, and what each one replaces
 
 ![Eleven free GitHub repos with a short description of each and the paid tool it replaces](/assets/blog/free-open-source-alternatives/slide-02.webp "All eleven repos, with the paid tool each one can stand in for.")

@@ -14,6 +14,9 @@ Hermes Desktop is a free, open-source app from Nous Research for running AI agen
 
 The agent behind it, [Hermes Agent](https://github.com/NousResearch/hermes-agent), is one of the most starred projects on GitHub. Until this month you had to be comfortable in a terminal to get much out of it, and the new app changes that for most of the everyday work.
 
+:::video 0hWIgxEdehQ
+:::
+
 ## What is Hermes Desktop used for?
 
 You use it to talk to your agents, give them jobs, put those jobs on a schedule and see what they did. The agents can run on the laptop in front of you, on a server at home or in the cloud, and they all show up in the same place.

@@ -1,5 +1,5 @@
 {
- "source": "vidIQ channel read, December 16, 2026 (seed). scripts/refresh-youtube.mjs replaces this from YouTube.",
+ "source": "vidIQ channel read, December 16, 2026 (seed), with 8 videos and 12 publish dates added from YouTube on December 30, 2026. scripts/refresh-youtube.mjs replaces this from YouTube.",
  "updated": "2026-12-16",
  "videos": [
   {
@@ -73,7 +73,7 @@
    "views": 5800,
    "length": "23:41",
    "ageDays": 30,
-   "publishedAt": null
+   "publishedAt": "2026-10-24T19:55:27Z"
   },
   {
    "id": "0hWIgxEdehQ",
@@ -81,7 +81,7 @@
    "views": 5600,
    "length": "13:49",
    "ageDays": 11,
-   "publishedAt": null
+   "publishedAt": "2026-12-04T08:35:58Z"
   },
   {
    "id": "zazESn3PAg4",
@@ -97,7 +97,7 @@
    "views": 5500,
    "length": "18:24",
    "ageDays": 11,
-   "publishedAt": null
+   "publishedAt": "2026-12-05T03:59:10Z"
   },
   {
    "id": "Ncw24jkPKmU",
@@ -169,7 +169,7 @@
    "views": 2700,
    "length": "22:38",
    "ageDays": 3,
-   "publishedAt": null
+   "publishedAt": "2026-12-12T19:34:07Z"
   },
   {
    "id": "CHhZAcwmxR4",
@@ -364,6 +364,13 @@
    "publishedAt": null
   },
   {
+   "id": "xyYbxyvfQUQ",
+   "title": "ai cyber war has begun, it's going to get worse before it gets better",
+   "views": 1100,
+   "length": "16:38",
+   "publishedAt": "2026-12-14T12:22:11Z"
+  },
+  {
    "id": "mPfFsV1GDHk",
    "title": "Don't Touch Opus 5 Until You Understand This... (And Nobody Is Saying It)",
    "views": 1000,
@@ -386,6 +393,55 @@
    "length": "15:03",
    "ageDays": 60,
    "publishedAt": null
+  },
+  {
+   "id": "f7bW99xpKNk",
+   "title": "Grok Bot Has 5 Levels. Most People Never Get Past Level 1 (Beginner to Advanced)",
+   "views": 808,
+   "length": "19:21",
+   "publishedAt": "2026-12-18T17:12:12Z"
+  },
+  {
+   "id": "TNweE90BpiA",
+   "title": "I Priced the Software These 11 Free GitHub Repos Could Replace ($6,045 a Year)",
+   "views": 732,
+   "length": "16:31",
+   "publishedAt": "2026-12-06T15:59:19Z"
+  },
+  {
+   "id": "cPOhbaKFyFg",
+   "title": "Stop Adding Grok Bots Until You Do This (28 Agents, One Boss)",
+   "views": 540,
+   "length": "18:56",
+   "publishedAt": "2026-11-06T10:19:34Z"
+  },
+  {
+   "id": "qgRbKLXE_yo",
+   "title": "GrokBot's Latest Update Is INSANE!",
+   "views": 485,
+   "length": "22:15",
+   "publishedAt": "2026-12-03T17:46:11Z"
+  },
+  {
+   "id": "XzUsPCrOJvs",
+   "title": "ChatGPT Skydive Is INSANE! (Everything You Need to Know)",
+   "views": 418,
+   "length": "15:43",
+   "publishedAt": "2026-12-15T11:57:47Z"
+  },
+  {
+   "id": "Vg2DK7CLV4A",
+   "title": "My Grok Bot Setup as a Business Owner (What I’d Delegate at $10K, $50K and $300K)",
+   "views": 386,
+   "length": "31:41",
+   "publishedAt": "2026-12-08T12:14:07Z"
+  },
+  {
+   "id": "NpghYZxHbnc",
+   "title": "Claude Opus 5.6 Is INSANE! (Everything You Need to Know)",
+   "views": 198,
+   "length": "18:22",
+   "publishedAt": "2026-12-22T10:13:55Z"
   }
  ]
 }

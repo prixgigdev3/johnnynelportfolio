@@ -16,6 +16,9 @@ GPT-6.3 Astra fixes most of what people disliked about 6.2, it's one of the best
 
 I've built this review from published tests and OpenAI's own notes, and I say which is which as we go. I haven't run the benchmarks again myself.
 
+:::video WIohglNlyuI
+:::
+
 ## What's new in GPT-6.3 Astra?
 
 There are four changes that you'd notice.

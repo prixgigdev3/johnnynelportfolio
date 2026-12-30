@@ -14,6 +14,9 @@ OpenAI Skydive is a feature in the ChatGPT desktop app that lets ChatGPT see you
 
 You say what you want, it moves the mouse and types, and you can interrupt it halfway through with a correction. I haven't tested it myself yet, so this is built from OpenAI's own documents and published tests, and I've kept the company's claims marked as claims.
 
+:::video XzUsPCrOJvs
+:::
+
 ## What can you use Skydive for?
 
 It suits work that's spread across apps that don't talk to each other. Think of copying figures from a PDF into a spreadsheet, cleaning up a slide deck, filling in a long form, or finding your way around software you've never used before.

@@ -65,6 +65,9 @@ If you hit your limit earlier than you used to, that could be why. Look at the u
 
 ## What arrived in November that you may have missed?
 
+:::video 9SRwtle66lE
+:::
+
 - **ChatGPT Space** replaced the Library on November 20. It holds pages, slides, images and files, and you can invite people to edit with you.
 - **[Images 2.6](https://openai.com/index/introducing-images-2-6/)** arrived on November 4 for every plan. It keeps details steady between edits, makes looping GIFs, and lets you save a photo once and call it by name, so you stop uploading the same picture in every chat.
 - **[Business Hub](https://openai.com/index/introducing-businesses-chatgpt/)** opened in beta on November 10, so you can claim your business and correct what ChatGPT says about it.
