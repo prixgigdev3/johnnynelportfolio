@@ -28,6 +28,8 @@ Optional: add a Secret named `YOUTUBE_API_KEY` for fresh YouTube numbers (see be
 
 ## Add a blog post
 
+**Standing instruction:** Every time the owner supplies articles for installation, complete the [blog release checklist](#blog-release-checklist) for **every article**, including every item in a batch. Do this without waiting for a separate SEO, metadata or verification request.
+
 1. Copy `posts/_template.md` to `posts/your-post-slug.md`. Files that start with `_` are never published.
 2. Fill in the front matter:
 
@@ -53,6 +55,26 @@ The build writes the sitemap, RSS feed (`/blog/feed.xml`) and topic pages for yo
 ## Add a hub guide
 
 A topic page such as `/blog/topic/ai-agents-for-business/` lists the topic's posts. To turn it into a complete guide, copy `hubs/_template.md` to `hubs/<topic>.md`, write it like a post and set `draft: false`. The page then shows the guide with its contents list, followed by a card for every post on the topic, and each of those posts links back to the guide.
+
+## Blog release checklist
+
+Use the existing templates and shared partials. Preserve the author's voice, approved copy, site design, routes, functionality and dependencies. Do not rewrite substantive claims or publish drafts without approval.
+
+### For each article
+
+- [ ] **Install:** Check for an existing post before creating a new one. Use a unique, descriptive slug, the right topic, accurate dates and the intended draft status. Keep existing URLs stable when updating a post. Remove template instructions and placeholders.
+- [ ] **SEO:** Identify the reader's main search question. Write a unique, accurate search title and meta description. Use `seo_title` when the search title should differ from the visible headline. Check one descriptive H1, logical headings, relevant internal links and the Scale Autonomously invitation.
+- [ ] **Answer and AI search (AEO/GEO):** Make the answer clear in the opening paragraph. Keep key facts in readable HTML, not only in slides. Use meaningful subheadings, comparisons, steps and visible Q&A where useful. Check sources for claims, prices and benchmarks. Flag missing evidence or approval needs rather than inventing details.
+- [ ] **Images and sharing:** Check the cover, slide order, mobile assets and descriptive alt text. Verify the rendered Open Graph and X/Twitter title, description, absolute image URL and image alt text. Check the image loads and its dimensions match. Prefer an article-specific image; verify the branded fallback when none is supplied.
+- [ ] **Structured data:** Parse the generated JSON-LD. Check `BlogPosting` and `BreadcrumbList` against the visible page, including author, headline, dates, image, topic and URL. Only use `FAQPage` for matching visible questions and answers.
+- [ ] **Discovery:** For public articles, verify `/blog/<slug>/` returns 200 with readable article text, one self-referencing HTTPS canonical, no `noindex` and no crawler block. Confirm inclusion in the blog, topic listing, site search, sitemap and RSS feed. Keep drafts out of all public outputs.
+
+### Before handing off each batch
+
+1. If reviewing drafts, use `npm run review` first. Finish with `npm run build` and then `npm run check` on the **public** build. Fix issues in source, rebuild and repeat the checks. The built-in check does not cover every item above.
+2. Restart Preview with the public build. Inspect each new public article on desktop and mobile. Check links, media, search, topic filtering and the invitation. Verify draft-only articles in review mode instead.
+3. Check **every generated HTML page**, including Home, Brand kit, Blog, topics, posts and 404, for the current SVG and PNG favicons, Apple Touch icon, correct page metadata, and exactly one copy each of the existing custom analytics and SiteBehaviour loaders. Confirm icon files load. Reuse the shared partials; do not reinstall scripts or redesign icons on each import. Preserve the 404 page's `noindex`.
+4. Report article URLs and draft status, changed files, check results and any unresolved issues. Distinguish Preview from production. Publishing requires separate approval. After publication, verify live URLs and sitemap access, and check indexing in Google Search Console when available. Never report indexing, ranking or AI citations as confirmed from a successful build alone.
 
 ## YouTube data
 

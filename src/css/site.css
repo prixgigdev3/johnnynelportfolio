@@ -1767,7 +1767,7 @@ html.lenis, html.lenis body { height: auto; }
 
 /* ---------------------------------------------------------------- blog --
    Posts listed like newsletter issues; the only call to action on the blog is
-   the free Scale Autonomously community (Johnny, Dec 23). */
+   the Scale Autonomously community (Johnny, Dec 23). */
 .join-bar { margin-top: 1.6rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; padding: 1.2rem 1.4rem; border-radius: calc(var(--radius) - 4px); background: var(--ink); color: var(--white); max-width: 52rem; }
 .join-bar p { margin: 0; flex: 1 1 22rem; color: var(--white-soft); line-height: 1.55; }
 .issues { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; max-width: 52rem; }

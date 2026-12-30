@@ -313,7 +313,8 @@ function readAll(dir, need) {
     if (meta.cover && !imgSize(meta.cover)) throw new Error(`${name}: the cover ${meta.cover} isn't in src${meta.cover}`);
     const words = body.replace(/^:::.*$/gm, '').replace(/!\[[^\]]*\]\([^)]*\)/g, '').split(/\s+/).filter(Boolean).length;
     const html = markdown(body, name), pictures = imagesOf(html), images = pictures.map((x) => x.src);
-    return { ...meta, slug: dir === 'hubs' ? `topic/${meta.topic}` : meta.slug || f.replace(/\.md$/, ''), file: f, name, draft: meta.draft === 'true', html, words, pictures, images, shareImage: meta.cover || meta.image || images[0] };
+    return { ...meta, slug: dir === 'hubs' ? `topic/${meta.topic}` : meta.slug || f.replace(/\.md$/, ''), file: f, name, draft: meta.draft === 'true', html, words, pictures, images, shareImage: meta.cover || meta.image || images[0],
+      shareAlt: esc((meta.cover ? pictures.find((x) => x.src === meta.cover)?.alt || meta.cover_alt : meta.image ? meta.image_alt : pictures[0]?.alt) || meta.title) };
   }).filter((p) => REVIEW || !p.draft);
 }
 const posts = readAll('posts', ['title', 'date', 'topic', 'description']).sort((a, b) => b.date.localeCompare(a.date));
@@ -507,9 +508,13 @@ function render(html, page) {
   html = pics(html);
   const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || 'Johnny Nel';
   const description = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '';
+  const shareImage = page.og_image || '/assets/og.jpg';
+  const size = imgSize(shareImage);
   const v = {
     ...vars, ...page, title, description,
-    canonical: site.url + page.path, og_type: page.og_type || 'website', og_image: page.og_image || '/assets/og.jpg',
+    og_alt: page.og_image ? page.og_alt || title : 'Johnny Nel wearing orange glasses against a blue background',
+    og_dimensions: size ? `<meta property="og:image:width" content="${size.w}">\n<meta property="og:image:height" content="${size.h}">` : '',
+    canonical: site.url + page.path, og_type: page.og_type || 'website', og_image: shareImage,
     cur_home: page.nav === 'home' ? ' aria-current="page"' : '',
     cur_blog: page.nav === 'blog' ? ' aria-current="page"' : '',
     cur_kit: page.nav === 'kit' ? ' aria-current="page"' : '',
@@ -736,12 +741,12 @@ const blogLd = ldTag([{ '@type': 'Blog', '@id': `${site.url}/blog/#blog`, name: 
 write('blog/index.html', render(shell({ ...BLOG, body: blogIndex(), close: 'close-blog', extraHead: blogLd }), { path: '/blog/', nav: 'blog' }));
 urls.push({ loc: '/blog/', lastmod: posts[0]?.date || channel.updated });
 const tabTitle = (p) => p.seo_title || (p.title.length > 47 ? p.title : `${p.title} | Johnny Nel`);
-const articleHead = (p, ld) => `<meta property="article:published_time" content="${p.date}"><meta property="article:modified_time" content="${p.updated || p.date}"><meta property="article:author" content="Johnny Nel"><meta name="author" content="Johnny Nel">${ld}`;
+const articleHead = (p, ld) => `<meta property="article:published_time" content="${p.date}"><meta property="article:modified_time" content="${p.updated || p.date}"><meta property="article:author" content="Johnny Nel">${ld}`;
 for (const [slug, t] of Object.entries(TOPICS)) {
   const h = hubs[slug], list = posts.filter((p) => p.topic === slug), at = { path: `/blog/topic/${slug}/`, nav: 'blog' }, file = `blog/topic/${slug}/index.html`;
   if (h) {
     const { body, ld } = hubPage(h);
-    write(file, render(shell({ title: tabTitle(h), description: h.description, body, close: 'close-blog', extraHead: articleHead(h, ld) }), { ...at, og_type: 'article', og_image: h.shareImage || coverOf(list[0] || h).img }));
+    write(file, render(shell({ title: tabTitle(h), description: h.description, body, close: 'close-blog', extraHead: articleHead(h, ld) }), { ...at, og_type: 'article', og_image: h.shareImage || coverOf(list[0] || h).img, og_alt: h.shareImage && h.shareAlt }));
     if (!h.draft) urls.push({ loc: at.path, lastmod: h.updated || h.date, images: h.images });
     continue;
   }
@@ -753,7 +758,7 @@ for (const [slug, t] of Object.entries(TOPICS)) {
 for (const p of posts) {
   const { body, ld } = postPage(p);
   const html = shell({ title: tabTitle(p), description: p.description, body, close: 'close-blog', extraHead: articleHead(p, ld) });
-  write(`blog/${p.slug}/index.html`, render(html, { path: `/blog/${p.slug}/`, nav: 'blog', og_type: 'article', og_image: p.shareImage }));
+  write(`blog/${p.slug}/index.html`, render(html, { path: `/blog/${p.slug}/`, nav: 'blog', og_type: 'article', og_image: p.shareImage, og_alt: p.shareAlt }));
   if (!p.draft) urls.push({ loc: `/blog/${p.slug}/`, lastmod: p.updated || p.date, images: p.images });
 }
 write('404.html', render(shell({ title: 'Page not found | Johnny Nel', description: 'This page is not on johnnynel.com, so try the blog or the brand kit instead.', body: `<section class="paper blog-head" style="min-height:60svh"><div class="wrap"><h1 class="h2">That page isn't here</h1><p class="lede">It may have moved. The <a class="text-link" href="/blog/">blog</a> and the <a class="text-link" href="/brand-kit/">brand kit</a> are good places to start.</p></div></section>` }), { path: '/404.html' }).replace('<link rel="canonical"', '<meta name="robots" content="noindex"><link rel="canonical"'));
