@@ -2130,3 +2130,70 @@ html.lenis, html.lenis body { height: auto; }
   .inpic:hover { --hov: 1; scale: 1.03; background-color: rgb(255 255 255 / .22); }
   .rd-say .inpic:hover { background-color: #e0e9f6; }
 }
+
+/* ------------------------------------------ videos, hub guides, any picture --- */
+/* One of Johnny's videos in a post: the player's own box, edge to edge on phones like the
+   pictures, with the title, length and date under it. js/site.js loads the player on a press. */
+.post-video { margin: 2rem 0; }
+.post-video .yt { border-radius: 16px; border: 0; box-shadow: 0 0 0 1px rgb(11 20 40 / .08), 0 14px 34px rgb(11 20 40 / .14); }
+.article__body .post-video .yt img { margin: 0; border-radius: 0; }
+.post-video .yt :is(button, a):focus-visible { border-radius: 16px; }
+.post-video figcaption { display: grid; gap: .15rem; margin-top: .8rem; font-size: var(--t-small); line-height: 1.5; color: var(--paper-soft); }
+.post-video figcaption a { color: var(--paper-ink); font-weight: 500; text-decoration: none; }
+.post-video figcaption a:hover { color: var(--blue); text-decoration: underline; }
+.article__body .post-video figcaption p { margin: .35rem 0 0; font-size: var(--t-body); line-height: 1.6; color: #1d2a44; }
+/* A picture taller than it is wide stands in the middle of a quiet frame. */
+.post-fig--tall :is(.post-fig__zoom, > picture, > img) { background: #fff; border: 1px solid rgb(11 20 40 / .08); padding: 1.2rem; border-radius: 16px; }
+.post-fig--tall img { width: min(100%, calc(var(--ar) * min(42rem, 80svh))); margin-inline: auto; border-radius: 10px; }
+/* A card for another post, inside a post or a guide. */
+.article__body .post-read { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1.1rem; align-items: center; margin: 1.6rem 0; padding: .7rem; border-radius: 16px; background: #fff; border: 1px solid rgb(11 20 40 / .08); color: var(--paper-ink); text-decoration: none; line-height: 1.4; }
+.article__body .post-read img { width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; object-position: top; margin: 0; border-radius: 9px; }
+.post-read b { display: block; font-weight: 500; text-wrap: pretty; }
+.post-read small { display: block; margin-top: .25rem; font-size: var(--t-small); color: var(--paper-soft); }
+.post-read:hover b { color: var(--blue); text-decoration: underline; text-underline-offset: .15em; }
+/* The way from a post to its topic's full guide. */
+.hub-link { display: grid; gap: .35rem; margin-top: 3.5rem; max-width: 40rem; padding: 1.2rem 1.4rem; border-radius: 16px; background: #fff; border: 1px solid rgb(5 104 196 / .3); color: var(--paper-soft); text-decoration: none; }
+.hub-link span { font-size: var(--t-small); line-height: 1.5; }
+.hub-link span:first-child { color: var(--blue); font-weight: 500; }
+.hub-link b { font: 400 var(--t-h3)/1.1 var(--sc-font-display); letter-spacing: -.01em; color: var(--paper-ink); }
+.hub-link:hover b { text-decoration: underline; text-underline-offset: .15em; }
+.hub-link + .related { margin-top: 2.5rem; }
+/* A topic's full guide. On a computer the contents list stays beside the text and marks the part
+   you're reading (js/site.js); on a phone it sits above it, like in a post. */
+.hub { overflow-x: clip; }
+.hub__head { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2rem, 5vw, 3rem); align-items: center; }
+.hub__head .lede { margin: 1.2rem 0 0; max-width: 34rem; color: var(--paper-soft); }
+.hub__head .article__meta { margin: 1.4rem 0 0; }
+.hub__head .post-fig--hero { margin: 0; }
+.hub__fan { position: relative; display: grid; justify-items: center; width: min(100%, 24rem); margin-inline: auto; padding: 1.6rem 0 2.2rem; }
+.hub__fan img { grid-area: 1 / 1; width: 74%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; object-position: top; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px rgb(11 20 40 / .1), 0 14px 30px rgb(11 20 40 / .16); transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
+.hub__fan img:nth-child(1) { z-index: 3; transform: translate(0, 10%) rotate(-1.5deg); }
+.hub__fan img:nth-child(2) { z-index: 2; transform: translate(-16%, -12%) rotate(-7deg); }
+.hub__fan img:nth-child(3) { z-index: 1; transform: translate(16%, -16%) rotate(6deg); }
+.hub__posts { padding-top: clamp(4rem, 8vw, 7rem); }
+.hub__posts .h2 { text-align: center; margin: 0 0 1.4rem; color: var(--paper-ink); }
+@media (min-width: 1000px) {
+  .hub__head { grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); }
+  .hub__fan { width: 100%; }
+  .hub__grid { display: grid; grid-template-columns: minmax(0, 40rem) minmax(15rem, 22rem); justify-content: space-between; column-gap: 3rem; margin-top: clamp(2rem, 5vw, 3.5rem); }
+  .hub__grid .toc { grid-area: 1 / 2; align-self: start; position: sticky; top: calc(var(--nav-h) + 1.4rem); max-height: calc(100svh - var(--nav-h) - 2.8rem); overflow-y: auto; overscroll-behavior: contain; margin: 0; }
+  .hub__grid .toc ol { columns: 1; padding-left: 1.7em; line-height: 1.4; }
+  .hub__grid .toc li { margin: .5em 0; }
+  .hub__main { grid-area: 1 / 1; }
+  .hub__main .article__body { margin-top: 0; }
+  .hub__main .article__body > :first-child { margin-top: 0; }
+  .hub__grid .toc a[aria-current] { color: var(--blue); font-weight: 500; }
+}
+@media (hover: hover) {
+  .hub__fan:hover img:nth-child(2) { transform: translate(-19%, -16%) rotate(-9deg); }
+  .hub__fan:hover img:nth-child(3) { transform: translate(19%, -20%) rotate(8deg); }
+}
+@media (prefers-reduced-motion: reduce) { .hub__fan img { transition: none; } }
+@media (max-width: 760px) {
+  .article__body .post-video { margin-inline: calc(var(--gutter) * -1); }
+  .post-video .yt { border-radius: 0; box-shadow: none; }
+  .post-video figcaption { padding-inline: var(--gutter); }
+  .post-fig--tall :is(.post-fig__zoom, > picture, > img) { padding: 1rem var(--gutter); }
+  .article__body .post-fig--tall img { width: min(100%, calc(var(--ar) * 86svh)); border-radius: 10px; }
+  .article__body .post-read { grid-template-columns: 6.5rem 1fr; gap: .9rem; }
+}
