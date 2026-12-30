@@ -635,7 +635,6 @@ html:not(.js-story) .print { position: static; transform: none; --W: min(14rem, 
 .invite { margin-top: 3.5rem; border-radius: calc(var(--radius) + 4px); padding: clamp(1.8rem, 4vw, 2.6rem); background: var(--ink); color: var(--white); display: grid; gap: 1rem; max-width: 40rem; }
 .invite p { margin: 0; color: var(--white-soft); line-height: 1.6; }
 .invite .button { justify-self: start; }
-.invite .invite__free { font-size: var(--t-small); margin-top: -.35rem; }
 .related { margin-top: 3.5rem; max-width: 40rem; }
 .related h2 { font-family: var(--sc-font-display); font-weight: 400; font-size: var(--t-h2); line-height: 1.0625; letter-spacing: -.015em; margin: 0 0 1.2rem; }
 

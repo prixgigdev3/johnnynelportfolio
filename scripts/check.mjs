@@ -11,6 +11,7 @@ const files = [];
 (function walk(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); e.isDirectory() ? walk(f) : files.push(f); } })(DIST);
 const review = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8').includes('class="review"');
 const problems = [];
+const titles = new Map(); // page title and heading -> the page that has it
 for (const f of files.filter((x) => x.endsWith('.html'))) {
   const rel = '/' + path.relative(DIST, f);
   const html = fs.readFileSync(f, 'utf8');
@@ -19,6 +20,15 @@ for (const f of files.filter((x) => x.endsWith('.html'))) {
   const text = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>/g, ' ');
   if (/[–—]/.test(text)) problems.push(`${rel}: has an em or en dash in the copy`);
   for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) { try { JSON.parse(m[1]); } catch { problems.push(`${rel}: structured data does not parse`); } }
+  // The community is an invitation, never "free" (Johnny, Dec 30).
+  const free = html.replace(/<[^>]+>/g, ' ').match(/[^.]{0,30}(?:free to join|join(?:ing)?(?: \w+){0,3} (?:for )?free\b|scale autonomously(?: community)?(?: is| for)? free\b|free (?:scale autonomously|community|skool))/i);
+  if (free) problems.push(`${rel}: says the community is free ("${free[0].trim()}")`);
+  // No two pages share a title or a main heading.
+  for (const k of [html.match(/<title>([^<]*)/)?.[1], html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1].replace(/<[^>]+>/g, '')]) {
+    const key = (k || '').replace(/\s+/g, ' ').trim().toLowerCase();
+    if (key && titles.has(key) && titles.get(key) !== rel) problems.push(`${rel}: has the same title as ${titles.get(key)}`);
+    titles.set(key, rel);
+  }
   // srcset holds several files, each followed by its width.
   const refs = [...html.matchAll(/\s(?:href|src)="(\/[^"#?]*)/g)].map((m) => m[1]);
   for (const m of html.matchAll(/\ssrcset="([^"]*)"/g)) for (const part of m[1].split(',')) { const u = part.trim().split(/\s+/)[0]; if (u.startsWith('/')) refs.push(u.split(/[?#]/)[0]); }

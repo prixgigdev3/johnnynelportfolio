@@ -550,7 +550,6 @@ const invite = (p) => `<aside class="invite" aria-label="Scale Autonomously">
   <h2 class="h2">${esc(p.invite_title || TOPICS[p.topic].inviteTitle)}</h2>
   <p>${esc(p.invite || TOPICS[p.topic].invite)}</p>
   <a class="button button--amber" href="${site.skoolUrl}" rel="noopener">Come and ask us</a>
-  <p class="invite__free">Free to join</p>
 </aside>`;
 
 function topicLinks(current) {
@@ -560,7 +559,7 @@ function topicLinks(current) {
 </ul>`;
 }
 // Blog index laid out like newsletter issues (Johnny, Dec 23): every post, and the page itself,
-// sends readers to the free Scale Autonomously community, which is the only destination.
+// sends readers to the Scale Autonomously community, which is the only destination.
 function issueList(list) {
   if (!list.length) return `<p class="empty-note">The first posts are on their way.</p>`;
   const total = posts.length;
@@ -571,8 +570,8 @@ function issueList(list) {
     <span class="issue__desc">${esc(p.description)}</span></a></li>`).join('')}</ol>`;
 }
 const joinBar = `<aside class="join-bar" aria-label="Scale Autonomously">
-  <p>Every guide here comes from my own business, and the setups behind them live in Scale Autonomously, which you can join free.</p>
-  <a class="button button--amber" href="${site.skoolUrl}" rel="noopener">Join Scale Autonomously free</a>
+  <p>Every guide here comes from my own business, and the setups behind them live in Scale Autonomously.</p>
+  <a class="button button--amber" href="${site.skoolUrl}" rel="noopener">Join Scale Autonomously</a>
 </aside>`;
 // Blog page, "The Rundown" layout (Johnny's pick, Dec 25): a hero where every post's cover
 // circles the headline and drops into its place in the grid as you scroll, then topic
@@ -613,7 +612,7 @@ function coverGrid(list, { fly = false } = {}) {
 function rdPills(current) {
   return `<nav class="rd-pills" aria-label="Topics"><a class="glass${current ? ' on-light' : ''}" href="/blog/" data-t=""${current ? '' : ' aria-current="page"'}>All posts</a>${Object.entries(TOPICS).filter(([slug]) => hubs[slug] || posts.some((p) => p.topic === slug)).map(([slug, t]) => `<a class="glass${current === slug ? '' : ' on-light'}" href="/blog/topic/${slug}/" data-t="${slug}"${current === slug ? ' aria-current="page"' : ''}>${esc(t.name)}</a>`).join('')}</nav>`;
 }
-const rdBand = `<section class="rd-band"><div class="wrap"><h2>Which {{pic:work|job}} would you hand over first?</h2><p>I've had several founders tell me they don't know yet. I'd start with a boring one you can check in a minute. If you can't see which one that is, come into the Scale Autonomously community, tell us what fills your week, and we'll work it out with you. Joining is free.</p><a class="button button--amber" href="${site.skoolUrl}" rel="noopener">Let's pick the first job</a><figure class="rd-said"><blockquote>&ldquo;Johnny helped a ton. He brought my OpenClaw back to life when it was down for 2+ days.&rdquo;</blockquote><figcaption>Kevin Carter</figcaption></figure></div></section>`;
+const rdBand = `<section class="rd-band"><div class="wrap"><h2>Which {{pic:work|job}} would you hand over first?</h2><p>I've had several founders tell me they don't know yet. I'd start with a boring one you can check in a minute. If you can't see which one that is, come into the Scale Autonomously community, tell us what fills your week, and we'll work it out with you.</p><a class="button button--amber" href="${site.skoolUrl}" rel="noopener">Let's pick the first job</a><figure class="rd-said"><blockquote>&ldquo;Johnny helped a ton. He brought my OpenClaw back to life when it was down for 2+ days.&rdquo;</blockquote><figcaption>Kevin Carter</figcaption></figure></div></section>`;
 function blogIndex({ topic } = {}) {
   const list = topic ? posts.filter((p) => p.topic === topic) : posts;
   const t = topic && TOPICS[topic];
