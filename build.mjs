@@ -731,7 +731,7 @@ for (const p of pages) {
   urls.push({ loc: p.path, lastmod: channel.updated });
 }
 
-const BLOG = { title: 'Blog | Johnny Nel', description: 'Guides for founders on AI agents, AI-native businesses and automation, from a founder who runs his business on AI agents.' };
+const BLOG = { title: 'Free AI guides for founders | Johnny Nel', description: 'Guides for founders on AI agents, AI-native businesses and automation, from a founder who runs his business on AI agents.' };
 const blogLd = ldTag([{ '@type': 'Blog', '@id': `${site.url}/blog/#blog`, name: 'Johnny Nel blog', description: BLOG.description, url: `${site.url}/blog/`, inLanguage: 'en', author: johnny, publisher: johnny,
   blogPost: posts.filter((p) => !p.draft).map((p) => ({ '@type': 'BlogPosting', '@id': `${site.url}/blog/${p.slug}/#post`, headline: p.title, url: `${site.url}/blog/${p.slug}/`, datePublished: p.date, dateModified: p.updated || p.date, author: { '@id': johnny['@id'] }, ...(p.shareImage ? { image: site.url + p.shareImage } : {}) })) }, crumbsLd()]);
 write('blog/index.html', render(shell({ ...BLOG, body: blogIndex(), close: 'close-blog', extraHead: blogLd }), { path: '/blog/', nav: 'blog' }));
