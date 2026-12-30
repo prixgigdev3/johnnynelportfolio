@@ -8,22 +8,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#050b1a">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("js-intro");setTimeout(function(){document.documentElement.classList.remove("js-intro")},4000)}</script>
-<link rel="icon" href="../../assets/favicon.svg?v=1ad15f7f41" type="image/svg+xml">
+<meta name="author" content="Johnny Nel">
+<link rel="icon" href="../../assets/favicon-48.png?v=1b3121dadf" sizes="48x48" type="image/png">
+<link rel="icon" href="../../assets/favicon.svg?v=0da4836a29" sizes="any" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png?v=287adf7857">
 <link rel="preload" href="../../assets/fonts/instrumentserif-latin.woff2?v=5eb09b5ac0" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/geist-latin.woff2?v=19f9c92546" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../vendor/scrollcraft.css?v=e19eb3aa73">
-<link rel="stylesheet" href="../../css/site.css?v=a221f4a2a4">
+<link rel="stylesheet" href="../../css/site.css?v=bc13a07ebd">
 <meta property="og:site_name" content="Johnny Nel">
 <meta property="og:type" content="article">
 <meta property="og:title" content="NVIDIA NOCA explained, plus 6 GitHub repos | Johnny Nel">
 <meta property="og:description" content="NVIDIA NOCA is a free, open-source agent that uses a computer like a person does. How it works, how it stays inside limits, and six more repos worth opening.">
 <meta property="og:url" content="https://johnnynel.com/blog/nvidia-noca/">
 <meta property="og:image" content="https://johnnynel.com/assets/blog/nvidia-noca/slide-08.webp">
+<meta property="og:image:alt" content="NVIDIA’s recorded NOCA demos, including finding where a photo was taken, booking a train trip and fixing a circuit board">
+<meta property="og:image:width" content="1464">
+<meta property="og:image:height" content="714">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NVIDIA NOCA explained, plus 6 GitHub repos | Johnny Nel">
+<meta name="twitter:description" content="NVIDIA NOCA is a free, open-source agent that uses a computer like a person does. How it works, how it stays inside limits, and six more repos worth opening.">
+<meta name="twitter:image" content="https://johnnynel.com/assets/blog/nvidia-noca/slide-08.webp">
+<meta name="twitter:image:alt" content="NVIDIA’s recorded NOCA demos, including finding where a photo was taken, booking a train trip and fixing a circuit board">
 <link rel="canonical" href="https://johnnynel.com/blog/nvidia-noca/">
 <link rel="alternate" type="application/rss+xml" title="Johnny Nel blog" href="https://johnnynel.com/blog/feed.xml">
 
-<meta property="article:published_time" content="2026-12-23"><meta property="article:modified_time" content="2026-12-23"><meta property="article:author" content="Johnny Nel"><meta name="author" content="Johnny Nel"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://johnnynel.com/blog/nvidia-noca/#post","headline":"NVIDIA NOCA explained, plus 6 GitHub repos","description":"NVIDIA NOCA is a free, open-source agent that uses a computer like a person does. How it works, how it stays inside limits, and six more repos worth opening.","datePublished":"2026-12-23","dateModified":"2026-12-23","mainEntityOfPage":"https://johnnynel.com/blog/nvidia-noca/","inLanguage":"en","author":{"@type":"Person","@id":"https://johnnynel.com/#johnny","name":"Johnny Nel","url":"https://johnnynel.com/","sameAs":["https://www.youtube.com/@johnnynelofficial"]},"publisher":{"@type":"Person","@id":"https://johnnynel.com/#johnny","name":"Johnny Nel","url":"https://johnnynel.com/","sameAs":["https://www.youtube.com/@johnnynelofficial"]},"image":[{"@type":"ImageObject","url":"https://johnnynel.com/assets/blog/nvidia-noca/slide-08.webp","contentUrl":"https://johnnynel.com/assets/blog/nvidia-noca/slide-08.webp","width":1464,"height":714,"description":"NVIDIA’s recorded NOCA demos, including finding where a photo was taken, booking a train trip and fixing a circuit board","caption":"The demo jobs NVIDIA recorded, sped up for the videos."},{"@type":"ImageObject","url":"https://johnnynel.com/assets/blog/nvidia-noca/slide-05.webp","contentUrl":"https://johnnynel.com/assets/blog/nvidia-noca/slide-05.webp","width":1464,"height":714,"description":"NOCA architecture: the host machine keeps the keys, the agent runs in a sandbox, and a separate virtual machine holds the apps it controls","caption":"NOCA keeps the keys, the agent and the target apps in three separate places."},{"@type":"ImageObject","url":"https://johnnynel.com/assets/blog/nvidia-noca/slide-06.webp","contentUrl":"https://johnnynel.com/assets/blog/nvidia-noca/slide-06.webp","width":1464,"height":714,"description":"NOCA’s five safety controls: separation of authority, observation-bound actions, reconciliation, exact-call approvals and evidence-gated completion, plus the limit that it inherits the account’s permissions","caption":"The five controls and the limit that NVIDIA states next to them."},{"@type":"ImageObject","url":"https://johnnynel.com/assets/blog/nvidia-noca/slide-16.webp","contentUrl":"https://johnnynel.com/assets/blog/nvidia-noca/slide-16.webp","width":1464,"height":714,"description":"Which repo to open for which job: NOCA, Cinetic, Harness2, Agentic Awesome Skills, Google Skills, Vibe-Trading and Anarlog, each matched to one task","caption":"Match the job first, then open the repo."}],"wordCount":1183,"articleSection":"AI agents for business","keywords":"NVIDIA NOCA, what is noca ai, nvidia open source ai agent, trending github repos"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://johnnynel.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://johnnynel.com/blog/"},{"@type":"ListItem","position":3,"name":"AI agents for business","item":"https://johnnynel.com/blog/topic/ai-agents-for-business/"},{"@type":"ListItem","position":4,"name":"NVIDIA NOCA explained, plus 6 GitHub repos","item":"https://johnnynel.com/blog/nvidia-noca/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is NVIDIA NOCA free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The code is open source under Apache 2.0. You still pay for the AI model you connect to it and for the machine it runs on."}},{"@type":"Question","name":"Do I need an NVIDIA graphics card for NOCA?","acceptedAnswer":{"@type":"Answer","text":"The project page doesn't list one as a requirement. NOCA calls whichever model endpoint you set up, so the heavy work can happen in the cloud."}},{"@type":"Question","name":"Does NOCA work on Windows?","acceptedAnswer":{"@type":"Answer","text":"Yes, through WSL2, which runs Linux inside Windows. Macs need Apple silicon."}},{"@type":"Question","name":"Is NOCA ready for real business use?","acceptedAnswer":{"@type":"Answer","text":"NVIDIA describes it as experimental and aimed at researchers. Try it on a spare account with test data first."}}]}]}</script>
+<meta property="article:published_time" content="2026-12-23"><meta property="article:modified_time" content="2026-12-23"><meta property="article:author" content="Johnny Nel"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://johnnynel.com/blog/nvidia-noca/#post","headline":"NVIDIA NOCA explained, plus 6 GitHub repos","description":"NVIDIA NOCA is a free, open-source agent that uses a computer like a person does. How it works, how it stays inside limits, and six more repos worth opening.","datePublished":"2026-12-23","dateModified":"2026-12-23","mainEntityOfPage":"https://johnnynel.com/blog/nvidia-noca/","inLanguage":"en","author":{"@type":"Person","@id":"https://johnnynel.com/#johnny","name":"Johnny Nel","url":"https://johnnynel.com/","sameAs":["https://www.youtube.com/@johnnynelofficial"]},"publisher":{"@type":"Person","@id":"https://johnnynel.com/#johnny","name":"Johnny Nel","url":"https://johnnynel.com/","sameAs":["https://www.youtube.com/@johnnynelofficial"]},"image":[{"@type":"ImageObject","url":"https://johnnynel.com/assets/blog/nvidia-noca/slide-08.webp","contentUrl":"https://johnnynel.com/assets/blog/nvidia-noca/slide-08.webp","width":1464,"height":714,"description":"NVIDIA’s recorded NOCA demos, including finding where a photo was taken, booking a train trip and fixing a circuit board","caption":"The demo jobs NVIDIA recorded, sped up for the videos."},{"@type":"ImageObject","url":"https://johnnynel.com/assets/blog/nvidia-noca/slide-05.webp","contentUrl":"https://johnnynel.com/assets/blog/nvidia-noca/slide-05.webp","width":1464,"height":714,"description":"NOCA architecture: the host machine keeps the keys, the agent runs in a sandbox, and a separate virtual machine holds the apps it controls","caption":"NOCA keeps the keys, the agent and the target apps in three separate places."},{"@type":"ImageObject","url":"https://johnnynel.com/assets/blog/nvidia-noca/slide-06.webp","contentUrl":"https://johnnynel.com/assets/blog/nvidia-noca/slide-06.webp","width":1464,"height":714,"description":"NOCA’s five safety controls: separation of authority, observation-bound actions, reconciliation, exact-call approvals and evidence-gated completion, plus the limit that it inherits the account’s permissions","caption":"The five controls and the limit that NVIDIA states next to them."},{"@type":"ImageObject","url":"https://johnnynel.com/assets/blog/nvidia-noca/slide-16.webp","contentUrl":"https://johnnynel.com/assets/blog/nvidia-noca/slide-16.webp","width":1464,"height":714,"description":"Which repo to open for which job: NOCA, Cinetic, Harness2, Agentic Awesome Skills, Google Skills, Vibe-Trading and Anarlog, each matched to one task","caption":"Match the job first, then open the repo."}],"wordCount":1183,"articleSection":"AI agents for business","keywords":"NVIDIA NOCA, what is noca ai, nvidia open source ai agent, trending github repos","isPartOf":{"@type":"Article","@id":"https://johnnynel.com/blog/topic/ai-agents-for-business/#post","headline":"AI agents for business: the complete guide","url":"https://johnnynel.com/blog/topic/ai-agents-for-business/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://johnnynel.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://johnnynel.com/blog/"},{"@type":"ListItem","position":3,"name":"AI agents for business","item":"https://johnnynel.com/blog/topic/ai-agents-for-business/"},{"@type":"ListItem","position":4,"name":"NVIDIA NOCA explained, plus 6 GitHub repos","item":"https://johnnynel.com/blog/nvidia-noca/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is NVIDIA NOCA free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The code is open source under Apache 2.0. You still pay for the AI model you connect to it and for the machine it runs on."}},{"@type":"Question","name":"Do I need an NVIDIA graphics card for NOCA?","acceptedAnswer":{"@type":"Answer","text":"The project page doesn't list one as a requirement. NOCA calls whichever model endpoint you set up, so the heavy work can happen in the cloud."}},{"@type":"Question","name":"Does NOCA work on Windows?","acceptedAnswer":{"@type":"Answer","text":"Yes, through WSL2, which runs Linux inside Windows. Macs need Apple silicon."}},{"@type":"Question","name":"Is NOCA ready for real business use?","acceptedAnswer":{"@type":"Answer","text":"NVIDIA describes it as experimental and aimed at researchers. Try it on a spare account with test data first."}}]}]}</script>
 </head>
 <body>
 <span data-sc-progress></span>
@@ -88,18 +98,17 @@
   <h2 class="h2">Too many repos, one free weekend</h2>
   <p>Ask the founders in the Scale Autonomously community which agents they still run a month later, then pick one and test that.</p>
   <a class="button button--amber" href="https://www.skool.com/scaleautonomously" rel="noopener">Come and ask us</a>
-  <p class="invite__free">Free to join</p>
 </aside>
-  
-  <nav class="related" aria-label="Related posts"><h2>Related posts</h2><ul class="posts"><li class="post-row"><a href="../../blog/ai-agents-for-business-by-stage/index.html">
-    <time datetime="2026-12-23">December 23, 2026</time>
-    <span class="h3">AI agents for small business: what to hand off</span>
-    <span class="topic">AI agents for business</span></a></li><li class="post-row"><a href="../../blog/claude-duet/index.html">
-    <time datetime="2026-12-23">December 23, 2026</time>
-    <span class="h3">What is Claude Duet? Price, features and limits</span>
-    <span class="topic">AI agents for business</span></a></li><li class="post-row"><a href="../../blog/grok-bot-best-practices/index.html">
-    <time datetime="2026-12-23">December 23, 2026</time>
-    <span class="h3">10 Grok Bot best practices from Grok University</span>
+  <a class="hub-link" href="../../blog/topic/ai-agents-for-business/index.html"><span>The full guide</span><b>AI agents for business: the complete guide</b><span>What AI agents for business can do, which one to choose, what they cost and how to set up your first one, from an owner who runs a whole team of them.</span></a>
+  <nav class="related" aria-label="Related posts"><h2>Related posts</h2><ul class="posts"><li class="post-row"><a href="../../blog/grok-bot-vs-claude-duet-dots-muse/index.html">
+    <time datetime="2026-12-30">December 30, 2026</time>
+    <span class="h3">Grok Bot vs Claude Duet vs Dots vs Muse</span>
+    <span class="topic">AI agents for business</span></a></li><li class="post-row"><a href="../../blog/hermes-agent-vs-openclaw/index.html">
+    <time datetime="2026-12-30">December 30, 2026</time>
+    <span class="h3">Hermes Agent vs OpenClaw: which to run in 2027</span>
+    <span class="topic">AI agents for business</span></a></li><li class="post-row"><a href="../../blog/mac-mini-for-ai/index.html">
+    <time datetime="2026-12-30">December 30, 2026</time>
+    <span class="h3">Mac mini for AI: what it can and can't run</span>
     <span class="topic">AI agents for business</span></a></li></ul></nav>
 </div></article>
 <section class="close" id="contact" data-tone="#050b1a #050b1a" aria-label="Get in touch">
@@ -142,20 +151,21 @@
 </section>
 
 </main>
-<script src="../../vendor/scrollcraft.js?v=822ec6ba58" defer></script>
-<script src="../../js/cover.js?v=822ec6ba58" defer></script>
-<script type="module" src="../../js/glass.js?v=822ec6ba58"></script>
-<script src="../../js/site.js?v=822ec6ba58" defer></script>
-<script src="../../vendor/gsap/gsap.min.js?v=822ec6ba58" defer></script>
-<script src="../../vendor/gsap/ScrollTrigger.min.js?v=822ec6ba58" defer></script>
-<script src="../../vendor/gsap/SplitText.min.js?v=822ec6ba58" defer></script>
-<script src="../../vendor/lenis/lenis.min.js?v=822ec6ba58" defer></script>
-<script src="../../js/smooth.js?v=822ec6ba58" defer></script>
-<script src="../../js/intro.js?v=822ec6ba58" defer></script>
-<script src="../../js/close-lag.js?v=822ec6ba58" defer></script>
-<script src="../../js/nav-hide.js?v=822ec6ba58" defer></script>
-<script type="module" src="../../js/ways.js?v=822ec6ba58"></script>
-<script type="module" src="../../js/help-glass.js?v=822ec6ba58"></script>
+<script src="../../vendor/scrollcraft.js?v=86e08e8d60" defer></script>
+<script src="../../js/cover.js?v=86e08e8d60" defer></script>
+<script type="module" src="../../js/glass.js?v=86e08e8d60"></script>
+<script src="../../js/analytics.js?v=86e08e8d60" defer></script>
+<script src="../../js/site.js?v=86e08e8d60" defer></script>
+<script src="../../vendor/gsap/gsap.min.js?v=86e08e8d60" defer></script>
+<script src="../../vendor/gsap/ScrollTrigger.min.js?v=86e08e8d60" defer></script>
+<script src="../../vendor/gsap/SplitText.min.js?v=86e08e8d60" defer></script>
+<script src="../../vendor/lenis/lenis.min.js?v=86e08e8d60" defer></script>
+<script src="../../js/smooth.js?v=86e08e8d60" defer></script>
+<script src="../../js/intro.js?v=86e08e8d60" defer></script>
+<script src="../../js/close-lag.js?v=86e08e8d60" defer></script>
+<script src="../../js/nav-hide.js?v=86e08e8d60" defer></script>
+<script type="module" src="../../js/ways.js?v=86e08e8d60"></script>
+<script type="module" src="../../js/help-glass.js?v=86e08e8d60"></script>
 
 </body>
 </html>

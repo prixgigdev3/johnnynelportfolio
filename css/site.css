@@ -635,7 +635,6 @@ html:not(.js-story) .print { position: static; transform: none; --W: min(14rem, 
 .invite { margin-top: 3.5rem; border-radius: calc(var(--radius) + 4px); padding: clamp(1.8rem, 4vw, 2.6rem); background: var(--ink); color: var(--white); display: grid; gap: 1rem; max-width: 40rem; }
 .invite p { margin: 0; color: var(--white-soft); line-height: 1.6; }
 .invite .button { justify-self: start; }
-.invite .invite__free { font-size: var(--t-small); margin-top: -.35rem; }
 .related { margin-top: 3.5rem; max-width: 40rem; }
 .related h2 { font-family: var(--sc-font-display); font-weight: 400; font-size: var(--t-h2); line-height: 1.0625; letter-spacing: -.015em; margin: 0 0 1.2rem; }
 
@@ -1768,7 +1767,7 @@ html.lenis, html.lenis body { height: auto; }
 
 /* ---------------------------------------------------------------- blog --
    Posts listed like newsletter issues; the only call to action on the blog is
-   the free Scale Autonomously community (Johnny, Dec 23). */
+   the Scale Autonomously community (Johnny, Dec 23). */
 .join-bar { margin-top: 1.6rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; padding: 1.2rem 1.4rem; border-radius: calc(var(--radius) - 4px); background: var(--ink); color: var(--white); max-width: 52rem; }
 .join-bar p { margin: 0; flex: 1 1 22rem; color: var(--white-soft); line-height: 1.55; }
 .issues { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; max-width: 52rem; }
@@ -1871,6 +1870,7 @@ html.lenis, html.lenis body { height: auto; }
   .table-wrap--c2 tbody th { width: 38%; }
   .table-wrap--c4 th, .table-wrap--c4 td { padding: .55rem .5rem; }
   .table-wrap--c4 tbody th { width: 34%; }
+  .table-wrap--c4.table-wrap--tight tbody th { width: 1%; white-space: nowrap; }
   .table-wrap--c5 table { min-width: 34rem; }
   .table-wrap--c5 { background: linear-gradient(90deg, #fff 30%, transparent) left / 2rem 100% no-repeat local, linear-gradient(270deg, #fff 30%, transparent) right / 2rem 100% no-repeat local, radial-gradient(farthest-side at 100% 50%, rgb(11 20 40 / .14), transparent) right / .8rem 100% no-repeat scroll, #fff; }
 }
@@ -1882,6 +1882,9 @@ html.lenis, html.lenis body { height: auto; }
   .article__body .post-fig { margin-inline: calc(var(--gutter) * -1); }
   .article__body .post-fig img, .article__body .post-fig__zoom { border-radius: 0; border-left: 0; border-right: 0; }
   .article__body .post-fig figcaption { padding-inline: var(--gutter); }
+  /* A chart drawn for phones fills its frame to the corner, so its button sits beside the caption. */
+  .article__body .post-fig--phone:has(figcaption) figcaption { min-height: 2rem; padding-right: calc(var(--gutter) + 2.75rem); }
+  .article__body .post-fig--phone:has(figcaption) .post-fig__zoom::after { right: var(--gutter); bottom: auto; top: calc(100% + .55rem); }
 }
 
 /* ------------------------------------------------- blog page: The Rundown --- */
