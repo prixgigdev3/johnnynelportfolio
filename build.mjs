@@ -250,7 +250,8 @@ const posts = fs.existsSync(postsDir) ? fs.readdirSync(postsDir).filter((f) => f
   const words = body.replace(/^:::.*$/gm, '').replace(/!\[[^\]]*\]\([^)]*\)/g, '').split(/\s+/).filter(Boolean).length;
   const html = markdown(body, `posts/${f}`);
   const images = [...html.matchAll(/<figure class="post-fig">(?:<a [^>]*>)?<img src="([^"]+)"/g)].map((m) => m[1]);
-  return { ...meta, slug, file: f, draft: meta.draft === 'true', html, words, images, shareImage: meta.image || images[0] };
+  const shareAlt = meta.image ? esc(meta.image_alt) : html.match(/<figure class="post-fig">(?:<a [^>]*>)?<img [^>]*alt="([^"]*)"/)?.[1];
+  return { ...meta, shareAlt, slug, file: f, draft: meta.draft === 'true', html, words, images, shareImage: meta.image || images[0] };
 }).filter((p) => REVIEW || !p.draft).sort((a, b) => b.date.localeCompare(a.date)) : [];
 
 // A link to a blog post that isn't live yet keeps its words and loses the link,
@@ -447,9 +448,13 @@ function render(html, page) {
   html = pics(html);
   const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || 'Johnny Nel';
   const description = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '';
+  const shareImage = page.og_image || '/assets/og.jpg';
+  const size = imgSize(shareImage);
   const v = {
     ...vars, ...page, title, description,
-    canonical: site.url + page.path, og_type: page.og_type || 'website', og_image: page.og_image || '/assets/og.jpg',
+    og_alt: page.og_image ? page.og_alt || title : 'Johnny Nel wearing orange glasses against a blue background',
+    og_dimensions: size ? `<meta property="og:image:width" content="${size.w}">\n<meta property="og:image:height" content="${size.h}">` : '',
+    canonical: site.url + page.path, og_type: page.og_type || 'website', og_image: shareImage,
     cur_home: page.nav === 'home' ? ' aria-current="page"' : '',
     cur_blog: page.nav === 'blog' ? ' aria-current="page"' : '',
     cur_kit: page.nav === 'kit' ? ' aria-current="page"' : '',
@@ -490,7 +495,6 @@ const invite = (p) => `<aside class="invite" aria-label="Scale Autonomously">
   <h2 class="h2">${esc(p.invite_title || TOPICS[p.topic].inviteTitle)}</h2>
   <p>${esc(p.invite || TOPICS[p.topic].invite)}</p>
   <a class="button button--amber" href="${site.skoolUrl}" rel="noopener">Come and ask us</a>
-  <p class="invite__free">Free to join</p>
 </aside>`;
 
 function topicLinks(current) {
@@ -500,7 +504,7 @@ function topicLinks(current) {
 </ul>`;
 }
 // Blog index laid out like newsletter issues (Johnny, Dec 23): every post, and the page itself,
-// sends readers to the free Scale Autonomously community, which is the only destination.
+// sends readers to the Scale Autonomously community, which is the only destination.
 function issueList(list) {
   if (!list.length) return `<p class="empty-note">The first posts are on their way.</p>`;
   const total = posts.length;
@@ -511,8 +515,8 @@ function issueList(list) {
     <span class="issue__desc">${esc(p.description)}</span></a></li>`).join('')}</ol>`;
 }
 const joinBar = `<aside class="join-bar" aria-label="Scale Autonomously">
-  <p>Every guide here comes from my own business, and the setups behind them live in Scale Autonomously, which you can join free.</p>
-  <a class="button button--amber" href="${site.skoolUrl}" rel="noopener">Join Scale Autonomously free</a>
+  <p>Every guide here comes from my own business, and the setups behind them live in Scale Autonomously.</p>
+  <a class="button button--amber" href="${site.skoolUrl}" rel="noopener">Join Scale Autonomously</a>
 </aside>`;
 // Blog page, "The Rundown" layout (Johnny's pick, Dec 25): a hero where every post's cover
 // circles the headline and drops into its place in the grid as you scroll, then topic
@@ -553,7 +557,7 @@ function coverGrid(list, { fly = false } = {}) {
 function rdPills(current) {
   return `<nav class="rd-pills" aria-label="Topics"><a class="glass${current ? ' on-light' : ''}" href="/blog/" data-t=""${current ? '' : ' aria-current="page"'}>All posts</a>${Object.entries(TOPICS).filter(([slug]) => posts.some((p) => p.topic === slug)).map(([slug, t]) => `<a class="glass${current === slug ? '' : ' on-light'}" href="/blog/topic/${slug}/" data-t="${slug}"${current === slug ? ' aria-current="page"' : ''}>${esc(t.name)}</a>`).join('')}</nav>`;
 }
-const rdBand = `<section class="rd-band"><div class="wrap"><h2>Which {{pic:work|job}} would you hand over first?</h2><p>I've had several founders tell me they don't know yet. I'd start with a boring one you can check in a minute. If you can't see which one that is, come into the Scale Autonomously community, tell us what fills your week, and we'll work it out with you. Joining is free.</p><a class="button button--amber" href="${site.skoolUrl}" rel="noopener">Let's pick the first job</a><figure class="rd-said"><blockquote>&ldquo;Johnny helped a ton. He brought my OpenClaw back to life when it was down for 2+ days.&rdquo;</blockquote><figcaption>Kevin Carter</figcaption></figure></div></section>`;
+const rdBand = `<section class="rd-band"><div class="wrap"><h2>Which {{pic:work|job}} would you hand over first?</h2><p>I've had several founders tell me they don't know yet. I'd start with a boring one you can check in a minute. If you can't see which one that is, come into the Scale Autonomously community, tell us what fills your week, and we'll work it out with you.</p><a class="button button--amber" href="${site.skoolUrl}" rel="noopener">Let's pick the first job</a><figure class="rd-said"><blockquote>&ldquo;Johnny helped a ton. He brought my OpenClaw back to life when it was down for 2+ days.&rdquo;</blockquote><figcaption>Kevin Carter</figcaption></figure></div></section>`;
 function blogIndex({ topic } = {}) {
   const list = topic ? posts.filter((p) => p.topic === topic) : posts;
   const t = topic && TOPICS[topic];
@@ -628,7 +632,7 @@ for (const p of pages) {
   urls.push({ loc: p.path, lastmod: channel.updated });
 }
 
-write('blog/index.html', render(shell({ title: 'Blog | Johnny Nel', description: 'Guides for founders on AI agents, AI-native businesses and automation, from a founder who runs his business on AI agents.', body: blogIndex(), close: 'close-blog' }), { path: '/blog/', nav: 'blog' }));
+write('blog/index.html', render(shell({ title: 'AI agents, automation and tool reviews | Johnny Nel Blog', description: 'Guides for founders on AI agents, AI-native businesses and automation, from a founder who runs his business on AI agents.', body: blogIndex(), close: 'close-blog' }), { path: '/blog/', nav: 'blog' }));
 urls.push({ loc: '/blog/', lastmod: posts[0]?.date || channel.updated });
 for (const [slug, t] of Object.entries(TOPICS)) {
   write(`blog/topic/${slug}/index.html`, render(shell({ title: `${t.name} | Johnny Nel`, description: t.blurb, body: blogIndex({ topic: slug }), close: 'close-blog' }), { path: `/blog/topic/${slug}/`, nav: 'blog' }));
@@ -637,8 +641,8 @@ for (const [slug, t] of Object.entries(TOPICS)) {
 for (const p of posts) {
   const { body, ld } = postPage(p);
   const title = p.seo_title || (p.title.length > 47 ? p.title : `${p.title} | Johnny Nel`);
-  const html = shell({ title, description: p.description, body, close: 'close-blog', extraHead: `<meta property="article:published_time" content="${p.date}"><meta property="article:modified_time" content="${p.updated || p.date}"><meta property="article:author" content="Johnny Nel"><meta name="author" content="Johnny Nel"><script type="application/ld+json">${ld}</script>` });
-  write(`blog/${p.slug}/index.html`, render(html, { path: `/blog/${p.slug}/`, nav: 'blog', og_type: 'article', og_image: p.shareImage }));
+  const html = shell({ title, description: p.description, body, close: 'close-blog', extraHead: `<meta property="article:published_time" content="${p.date}"><meta property="article:modified_time" content="${p.updated || p.date}"><meta property="article:author" content="Johnny Nel"><script type="application/ld+json">${ld}</script>` });
+  write(`blog/${p.slug}/index.html`, render(html, { path: `/blog/${p.slug}/`, nav: 'blog', og_type: 'article', og_image: p.shareImage, og_alt: p.shareAlt }));
   if (!p.draft) urls.push({ loc: `/blog/${p.slug}/`, lastmod: p.updated || p.date, images: p.images });
 }
 write('404.html', render(shell({ title: 'Page not found | Johnny Nel', description: 'This page is not on johnnynel.com, so try the blog or the brand kit instead.', body: `<section class="paper blog-head" style="min-height:60svh"><div class="wrap"><h1 class="h2">That page isn't here</h1><p class="lede">It may have moved. The <a class="text-link" href="/blog/">blog</a> and the <a class="text-link" href="/brand-kit/">brand kit</a> are good places to start.</p></div></section>` }), { path: '/404.html' }).replace('<link rel="canonical"', '<meta name="robots" content="noindex"><link rel="canonical"'));

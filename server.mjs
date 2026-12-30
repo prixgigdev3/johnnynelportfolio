@@ -6,6 +6,7 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
+import { pipeline } from 'node:stream';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -43,18 +44,44 @@ function send(req, res, status, file, version) {
   head['Content-Length'] = fs.statSync(from).size;
   res.writeHead(status, head);
   if (req.method === 'HEAD') { res.end(); return; }
-  fs.createReadStream(from).pipe(res);
+  pipeline(fs.createReadStream(from), res, (err) => {
+    if (err && err.code !== 'ERR_STREAM_PREMATURE_CLOSE' && err.code !== 'ECONNRESET') {
+      console.error('Static file transfer failed:', err);
+    }
+  });
 }
 
-http.createServer((req, res) => {
-  let p, version;
-  try { const u = new URL(req.url, 'http://x'); p = decodeURIComponent(u.pathname); version = u.searchParams.get('v'); } catch { res.writeHead(400).end(); return; }
-  let file = path.normalize(path.join(DIST, p));
+function serve(req, res) {
+  // Validate before URL parsing can normalize away separators or dot segments.
+  const [rawPath, query] = req.url.split(/\?(.*)/s, 2);
+  let p;
+  try { p = decodeURIComponent(rawPath); } catch { res.writeHead(400).end(); return; }
+  if (!p.startsWith('/') || /%2f/i.test(rawPath) || p.includes('//') ||
+      /[\\\x00-\x1f\x7f-\x9f]/.test(p) || p.split('/').some(part => part === '.' || part === '..')) {
+    res.writeHead(400).end();
+    return;
+  }
+  const version = new URLSearchParams(query).get('v');
+  let file = path.join(DIST, p);
   if (file !== DIST && !file.startsWith(DIST + path.sep)) { res.writeHead(403).end(); return; }
   if (fs.existsSync(file) && fs.statSync(file).isDirectory()) {
-    if (!p.endsWith('/')) { res.writeHead(301, { Location: p + '/' }).end(); return; }
+    if (!p.endsWith('/')) {
+      const relative = path.relative(DIST, file).split(path.sep).map(encodeURIComponent).join('/');
+      res.writeHead(301, { Location: `/${relative}/` }).end();
+      return;
+    }
     file = path.join(file, 'index.html');
   }
   if (!fs.existsSync(file)) { send(req, res, 404, path.join(DIST, '404.html')); return; }
   send(req, res, 200, file, version);
+}
+
+http.createServer((req, res) => {
+  try {
+    serve(req, res);
+  } catch (err) {
+    console.error('Static request failed:', err);
+    if (res.headersSent) res.destroy();
+    else res.writeHead(500).end();
+  }
 }).listen(PORT, '0.0.0.0', () => console.log(`Serving dist on port ${PORT}`));
