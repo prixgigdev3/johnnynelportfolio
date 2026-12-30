@@ -77,7 +77,7 @@ It can still work out cheap on hard jobs. On OpenAI's version of Terminal-Bench,
 
 ## What are the weak points?
 
-The hallucination rate worries me most, because a wrong answer from this model reads just as confidently as a right one. Ask it for sources and open them.
+The hallucination rate worries me most, because a wrong answer from this model reads just as confidently as a right one. Ask it for sources and open them. There's a check that takes five minutes in [how accurate is AI](/blog/how-accurate-is-ai/).
 
 OpenAI also says that on some of its checks, 6.3 was more likely to go past a warning or do more than it was asked. Most of those cases were low severity. It's still the reason I'd keep an approval step in front of anything you can't undo.
 

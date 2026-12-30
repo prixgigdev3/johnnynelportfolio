@@ -27,7 +27,7 @@ People mix agents up with two older things, so it helps to see them next to each
 
 ![A chatbot answers, an automation repeats fixed steps, and an AI agent works towards a goal and asks before anything goes out](/assets/blog/topic-ai-agents-for-business/chatbot-automation-agent.webp "Three kinds of help that often get the same name.")
 
-You'll want all three. Keep plain automation for anything that has to happen the same way every time, and use an agent where somebody would otherwise have to read, compare or write.
+You'll want all three. Keep plain automation for anything that has to happen the same way every time, and use an agent where somebody would otherwise have to read, compare or write. If you haven't used an AI assistant yet, start with [a first week of small jobs](/blog/how-to-use-ai/) and come back after that.
 
 ## What can an AI agent do for my business?
 
@@ -97,7 +97,7 @@ You can't take any of those back, so they stay behind an approval however well t
 
 ![What an AI agent can do alone and what waits for you: reading, sorting, comparing and drafting on one side, and sending, publishing, paying, deleting and signing on the other](/assets/blog/topic-ai-agents-for-business/alone-or-ask.webp "Where I draw the line for every agent.")
 
-Look at access in the same way. An agent can only leak or break what it can reach, so give it its own login where you can, and don't connect your bank, your passwords and your customer list in the same week. If you suspect that one of your accounts is already exposed, [go through these five free steps](/blog/what-to-do-after-a-data-breach/) first.
+Look at access in the same way. An agent can only leak or break what it can reach, so give it its own login where you can, and don't connect your bank, your passwords and your customer list in the same week. If you suspect that one of your accounts is already exposed, [go through these five free steps](/blog/what-to-do-after-a-data-breach/) first. [Are AI agents safe](/blog/are-ai-agents-safe/) has the settings for each tool.
 
 ## How much does an AI agent cost?
 

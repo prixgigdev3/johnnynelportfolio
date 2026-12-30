@@ -82,6 +82,8 @@ An agent on your own machine can reach whatever you let it reach. The setting th
 Use a separate user account or an old laptop, keep banking and client files off it, and start with jobs that only read. Give it the ability to send or delete after it has done the reading jobs well for a week.
 :::
 
+[Are AI agents safe](/blog/are-ai-agents-safe/) shows how agents go wrong and what to keep out of their reach.
+
 ## Hermes Desktop or a hosted bot?
 
 | If you want | Pick |

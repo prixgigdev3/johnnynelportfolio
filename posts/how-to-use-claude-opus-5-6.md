@@ -122,7 +122,7 @@ Sonnet 5.6 costs half as much, at $2 in and $10 out, and it's the default on the
 
 Take one job you've already done with an older model, so you know what good looks like. Give Opus 5.6 the same job with no steps, a clear finish line and one sentence on how you'll score it, and compare the two results side by side.
 
-If you use Claude mostly through your inbox and calendar, you can also pick this model inside [Claude Duet](/blog/claude-duet/). And if you're wondering where all of this is heading, read [what Boris Cherny means by the software singularity](/blog/software-singularity/).
+If you use Claude mostly through your inbox and calendar, you can also pick this model inside [Claude Duet](/blog/claude-duet/). And if you're wondering where all of this is heading, read [what Boris Cherny means by the software singularity](/blog/software-singularity/). To give it your own notes to work from, set up [a second brain](/blog/ai-second-brain/).
 
 ## Quick answers
 

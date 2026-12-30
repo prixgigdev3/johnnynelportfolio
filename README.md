@@ -43,7 +43,7 @@ draft: true
 ---
 ```
 
-3. `topic` must be one of: `ai-native-business`, `ai-agents-for-business`, `autonomous-business`, `ai-employees-and-automation`, `open-source-ai`, `ai-tools-and-updates`.
+3. `topic` must be one of: `ai-for-beginners`, `ai-native-business`, `ai-agents-for-business`, `autonomous-business`, `ai-employees-and-automation`, `open-source-ai`, `ai-tools-and-updates`.
 4. While `draft: true` is set, the post shows only in `npm run review`. Set it to `draft: false`, or remove the line, to publish.
 5. Optional fields: `slug`, `image` with `image_alt`, `cover`, `updated`, `keywords`, `seo_title`, `invite_title`, `invite`. `posts/_template.md` shows every designed section (stats, bars, steps, tables, videos, pictures and more).
    Pictures of any shape go in `src/assets/blog/<post slug>/`, each with alt text and an 800 pixel wide copy named `<name>-800.webp` for phones. An optional `<name>-phone.webp` can have a shape of its own.

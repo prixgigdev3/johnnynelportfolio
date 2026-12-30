@@ -115,7 +115,7 @@ You're holding other people's data, so the problem runs in both directions. Thes
 
 If you built an app with an AI tool, check the database as well. [VibeLocked](https://vibelocked.com/study) scanned 2,511 of these apps and says that about one in five of the ones using Supabase had tables anybody could read. It sells a security scanner, so it has a reason to publish that, but checking your own takes ten minutes and you can ask the AI that built it to help.
 
-Giving agents narrow access is a habit worth building early, and I go through it in [what to hand off to AI agents at each stage](/blog/ai-agents-for-business-by-stage/).
+Giving agents narrow access is a habit worth building early, and I go through it in [what to hand off to AI agents at each stage](/blog/ai-agents-for-business-by-stage/). The settings to check in each tool are in [are AI agents safe](/blog/are-ai-agents-safe/).
 
 ## Quick answers
 

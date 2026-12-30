@@ -108,7 +108,7 @@ The fourth step usually decides it, because an answer that's slightly worse and 
 
 If Opus wins your test, the next thing to read is [how to use Opus 5.6](/blog/how-to-use-claude-opus-5-6/), because it wants shorter instructions than the older models did.
 
-All three are closed. [What that means, and when an open model is better](/blog/open-source-vs-closed-source-ai/).
+All three are closed. [What that means, and when an open model is better](/blog/open-source-vs-closed-source-ai/). Whichever you choose, [check what it tells you](/blog/how-accurate-is-ai/) before you use it.
 
 ## Quick answers
 

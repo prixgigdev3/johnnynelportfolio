@@ -96,7 +96,7 @@ These are the ones you can't take back, so they always wait for you.
 - Signing
 :::
 
-In Grok Bot you can write [an "Ask first" rule](https://docs.grok.com/grok-bot/how-grok-bot-works) in plain words, and it stops every matching action. The rules live in Settings under General, and [the help page](https://docs.grok.com/grok-bot/approvals-security-and-privacy) says an Ask first rule wins whenever it clashes with one that allows the action. Be careful with the Always allow button on an approval card, because one tap saves a permanent rule. Loosen a rule for one action only after you've watched three clean runs, and even then keep sends, refunds and deletes behind your yes.
+In Grok Bot you can write [an "Ask first" rule](https://docs.grok.com/grok-bot/how-grok-bot-works) in plain words, and it stops every matching action. The rules live in Settings under General, and [the help page](https://docs.grok.com/grok-bot/approvals-security-and-privacy) says an Ask first rule wins whenever it clashes with one that allows the action. Be careful with the Always allow button on an approval card, because one tap saves a permanent rule. Loosen a rule for one action only after you've watched three clean runs, and even then keep sends, refunds and deletes behind your yes. I've compared this with Claude and ChatGPT in [are AI agents safe](/blog/are-ai-agents-safe/).
 
 ![Five actions that always wait for approval: send, publish, buy, delete and sign, with more freedom only after three clean watched runs](/assets/blog/grok-bot-best-practices/slide-11.webp "The five actions that wait for you, and how a bot earns more room.")
 

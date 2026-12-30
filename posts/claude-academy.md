@@ -83,7 +83,7 @@ A course also can't tell you which job in your company to hand over first. You'l
 
 Take the one for the tool you pay for. Claude Academy is better on the basics, like how to describe a job and check the result, and that carries over to every AI tool. Grok University is better if you want to run a team of bots with schedules.
 
-If you're still choosing the tool, don't take either yet. Read [Grok Bot vs Claude Duet vs dots vs Muse](/blog/grok-bot-vs-claude-duet-dots-muse/) first, and [which Claude plan is worth it](/blog/claude-pro-vs-max-vs-ultra/) if you decide on Claude.
+If you're still choosing the tool, don't take either yet. Read [Grok Bot vs Claude Duet vs dots vs Muse](/blog/grok-bot-vs-claude-duet-dots-muse/) first, and [which Claude plan is worth it](/blog/claude-pro-vs-max-vs-ultra/) if you decide on Claude. If you haven't used AI at all yet, spend [your first week](/blog/how-to-use-ai/) on small jobs before you take a course.
 
 ## After the courses
 

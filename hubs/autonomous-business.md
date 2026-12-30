@@ -101,7 +101,7 @@ It's a business with one owner and no staff, where AI agents do most of the repe
 
 ### How do I start a one-person AI business?
 
-Start with a service or product you can already deliver yourself. Do it by hand for the first customers, write the steps down, and hand them to an agent one job at a time.
+Start with a service or product you can already deliver yourself. Do it by hand for the first customers, write the steps down, and hand them to an agent one job at a time. If you don't have an idea yet, here are [nine that one person can run](/blog/ai-business-ideas/).
 
 ### Can I get ChatGPT Business for one person?
 

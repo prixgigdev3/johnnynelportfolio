@@ -87,7 +87,7 @@ If you're shopping at this level, compare [the DGX Spark and the Mac Studio](/bl
 
 ## Are local LLMs as good as ChatGPT or Claude?
 
-Not as good as the paid ones today, but closer than most people think. The research group Epoch AI worked out in December that [open models small enough for a 48GB laptop](https://epoch.ai/data-insights/laptop-open-models-eci-gap) reach the level of the best paid models after about eleven months. So a good laptop today does roughly what the best model in the world did at the beginning of 2026.
+Not as good as the paid ones today, but closer than most people think. The research group Epoch AI worked out in December that [open models small enough for a 48GB laptop](https://epoch.ai/data-insights/laptop-open-models-eci-gap) reach the level of the best paid models after about eleven months. So a good laptop today does roughly what the best model in the world did at the beginning of 2026. If you're buying one, I've listed [the laptops that make sense for AI](/blog/best-laptop-for-ai/).
 
 They're weakest on facts. On questions they have to answer from memory, the same study puts them more than two years behind, so let them work on documents you hand them and don't use them as a search engine.
 

@@ -26,7 +26,7 @@ If you already own a computer that's big enough, the free one is worth an evenin
 
 ![The two versions of Qwen4 side by side: the 35B one is free, open and runs on your computer, and Max costs $1.50 in and $4.50 out per million tokens and runs on Alibaba Cloud](/assets/blog/qwen4/two-versions.webp "When a video says Qwen4 is free, it means the one on the left.")
 
-A token is a piece of a word, and a thousand of them come to about 750 words. The 35B in the name is the size, 35 billion parameters, and A3B means that only 3 billion of those are active for each token. That's why it's quick for its size.
+[A token](/blog/ai-terms-explained/) is a piece of a word, and a thousand of them come to about 750 words. The 35B in the name is the size, 35 billion parameters, and A3B means that only 3 billion of those are active for each token. That's why it's quick for its size.
 
 The free version reads text, images and video according to [its page on Hugging Face](https://huggingface.co/Qwen/Qwen4-35B-A3B). In Ollama, the app most people will use for it, it reads text and images.
 

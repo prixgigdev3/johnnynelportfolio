@@ -26,6 +26,9 @@ const videoData = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/videos.json')
 const videos = videoData.videos;
 
 const TOPICS = {
+  'ai-for-beginners': { name: 'AI for beginners', blurb: 'How to use AI, how far to trust it and what it means for your work, in plain English.',
+    inviteTitle: "New to all of this?",
+    invite: "So was everybody in the Scale Autonomously community once. Tell us what you'd like AI to help you with, and we'll show you where to begin." },
   'ai-native-business': { name: 'AI native business', blurb: 'What an AI-native business is and how a business becomes one.',
     inviteTitle: "What would your business hand over first?",
     invite: "Bring one piece of work to the Scale Autonomously community and ask how other founders handed over theirs." },

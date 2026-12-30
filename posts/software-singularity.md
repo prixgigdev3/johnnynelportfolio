@@ -80,7 +80,7 @@ He's also open about what's still slow, and it's mostly people. Coordinating bet
 
 The essay doesn't say that, and it describes the work moving rather than disappearing. Engineers on his team spend their time on the problem, the overall design and how to prove the result is right, and then they hand the building to Claude.
 
-He was more direct in [an interview with Platformer in May](https://platformer.news/boris-cherny-interview-ai-jobs), where he said he doesn't think we'll keep calling them engineers. He expects engineers, designers and product managers to blend into one role, which he calls a builder. Some companies will need fewer of them because each person gets more done, and others will hire more because they can finally take on the extra work.
+He was more direct in [an interview with Platformer in May](https://platformer.news/boris-cherny-interview-ai-jobs), where he said he doesn't think we'll keep calling them engineers. He expects engineers, designers and product managers to blend into one role, which he calls a builder. Some companies will need fewer of them because each person gets more done, and others will hire more because they can finally take on the extra work. For every other kind of work, I've put the newest numbers in [AI-proof jobs](/blog/ai-proof-jobs/).
 
 Planning changed as well. The team's first Claude Code roadmap took four to six months to complete, the next took two to three months, the one after that took about a month, and then they stopped writing long ones. He says work that took hundreds of engineers several years now takes a handful of engineers a few months, so they agree on a goal and a shared approach and start.
 

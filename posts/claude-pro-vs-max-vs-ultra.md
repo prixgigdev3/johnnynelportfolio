@@ -83,7 +83,7 @@ Credits are often the cheapest answer. If you go over your Pro limit twice a mon
 
 The monthly price tells you very little by itself. I went through this in October in my video on why I cancelled Claude Code, and the sum I use is the price of one finished piece of work.
 
-Take the last job you gave Claude and ask what it would have cost with credits. As a guide, Opus 5.6 costs $4 for a million tokens going in and $20 for a million coming out, and a token is roughly three quarters of a word.
+Take the last job you gave Claude and ask what it would have cost with credits. As a guide, Opus 5.6 costs $4 for a million tokens going in and $20 for a million coming out, and [a token](/blog/ai-terms-explained/) is roughly three quarters of a word.
 
 :::bars What one job costs in tokens on Opus 5.6
 - **A long report, 200,000 in and 50,000 out:** $1.80

@@ -93,7 +93,7 @@ A direct answer in one or two sentences. The questions under this heading become
 
 Files that start with an underscore, like this one, are never published.
 Delete the draft line, or set it to false, when the post is ready to go live.
-The topic must be one of: ai-native-business, ai-agents-for-business, autonomous-business, ai-employees-and-automation, open-source-ai, ai-tools-and-updates.
+The topic must be one of: ai-for-beginners, ai-native-business, ai-agents-for-business, autonomous-business, ai-employees-and-automation, open-source-ai, ai-tools-and-updates.
 A post with no image uses its first slide as the picture when it's shared. Titles over 47 characters drop " | Johnny Nel" from the browser tab title, or set seo_title to choose it. A link to a blog post that isn't live yet shows as plain text until that post goes live.
 Posts show "By Johnny Nel", breadcrumbs and the article, picture and video data for Google by themselves, so they don't need writing in.
 When a topic's full guide is live (see hubs/_template.md), every post on that topic links to it by itself, above Related posts.

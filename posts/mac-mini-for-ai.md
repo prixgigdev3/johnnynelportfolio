@@ -84,7 +84,7 @@ No. An agent will run on an old laptop, on a small rented server or on the compu
 
 The mini became popular because it's small, quiet, always on, and it works with iMessage, which a rented server can't do. If your customers and your team are on WhatsApp, Slack or Telegram, you don't need a Mac for this.
 
-I run Hermes on a Mac Studio in my office that never switches off, and [Grok Bot](/blog/how-to-use-grok-bot/) in the cloud in front of it. The Mac does the long, repetitive work, and the cloud bots are the ones I talk to.
+I run Hermes on a Mac Studio in my office that never switches off, and [Grok Bot](/blog/how-to-use-grok-bot/) in the cloud in front of it. The Mac does the long, repetitive work, and the cloud bots are the ones I talk to. If you'd rather have something you can carry, read [best laptop for AI](/blog/best-laptop-for-ai/).
 
 ## How to set up a Mac mini for an AI agent
 
