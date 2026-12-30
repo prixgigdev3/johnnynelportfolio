@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<title>AI terms explained: 26 words in plain English | Johnny Nel</title>
+<meta name="description" content="26 AI terms explained in plain English, from tokens and context windows to agents, MCP and RAG, each with an everyday example and why it matters to you.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050b1a">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("js-intro");setTimeout(function(){document.documentElement.classList.remove("js-intro")},4000)}</script>
+<meta name="author" content="Johnny Nel">
+<link rel="icon" href="../../assets/favicon-48.png?v=1b3121dadf" sizes="48x48" type="image/png">
+<link rel="icon" href="../../assets/favicon.svg?v=0da4836a29" sizes="any" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png?v=287adf7857">
+<link rel="preload" href="../../assets/fonts/instrumentserif-latin.woff2?v=5eb09b5ac0" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2?v=19f9c92546" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../vendor/scrollcraft.css?v=e19eb3aa73">
+<link rel="stylesheet" href="../../css/site.css?v=cb02694c0c">
+<meta property="og:site_name" content="Johnny Nel">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI terms explained: 26 words in plain English | Johnny Nel">
+<meta property="og:description" content="26 AI terms explained in plain English, from tokens and context windows to agents, MCP and RAG, each with an everyday example and why it matters to you.">
+<meta property="og:url" content="https://johnnynel.com/blog/ai-terms-explained/">
+<meta property="og:image" content="https://johnnynel.com/assets/blog/ai-terms-explained/what-is-a-token.webp">
+<meta property="og:image:alt" content="What a token is: the sentence &quot;Please book the dentist for Tuesday&quot; cut into small pieces, with 100 tokens being about 75 words">
+<meta property="og:image:width" content="1464">
+<meta property="og:image:height" content="732">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI terms explained: 26 words in plain English | Johnny Nel">
+<meta name="twitter:description" content="26 AI terms explained in plain English, from tokens and context windows to agents, MCP and RAG, each with an everyday example and why it matters to you.">
+<meta name="twitter:image" content="https://johnnynel.com/assets/blog/ai-terms-explained/what-is-a-token.webp">
+<meta name="twitter:image:alt" content="What a token is: the sentence &quot;Please book the dentist for Tuesday&quot; cut into small pieces, with 100 tokens being about 75 words">
+<link rel="canonical" href="https://johnnynel.com/blog/ai-terms-explained/">
+<link rel="alternate" type="application/rss+xml" title="Johnny Nel blog" href="https://johnnynel.com/blog/feed.xml">
+
+<meta property="article:published_time" content="2026-12-30"><meta property="article:modified_time" content="2026-12-30"><meta property="article:author" content="Johnny Nel"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://johnnynel.com/blog/ai-terms-explained/#post","headline":"AI terms explained: 26 words in plain English","description":"26 AI terms explained in plain English, from tokens and context windows to agents, MCP and RAG, each with an everyday example and why it matters to you.","datePublished":"2026-12-30","dateModified":"2026-12-30","mainEntityOfPage":"https://johnnynel.com/blog/ai-terms-explained/","inLanguage":"en","author":{"@type":"Person","@id":"https://johnnynel.com/#johnny","name":"Johnny Nel","url":"https://johnnynel.com/","sameAs":["https://www.youtube.com/@johnnynelofficial"]},"publisher":{"@type":"Person","@id":"https://johnnynel.com/#johnny","name":"Johnny Nel","url":"https://johnnynel.com/","sameAs":["https://www.youtube.com/@johnnynelofficial"]},"image":[{"@type":"ImageObject","url":"https://johnnynel.com/assets/blog/ai-terms-explained/what-is-a-token.webp","contentUrl":"https://johnnynel.com/assets/blog/ai-terms-explained/what-is-a-token.webp","width":1464,"height":732,"description":"What a token is: the sentence \"Please book the dentist for Tuesday\" cut into small pieces, with 100 tokens being about 75 words","caption":"The exact cuts differ from one AI to the next."},{"@type":"ImageObject","url":"https://johnnynel.com/assets/blog/ai-terms-explained/context-window.webp","contentUrl":"https://johnnynel.com/assets/blog/ai-terms-explained/context-window.webp","width":1464,"height":732,"description":"A context window is like a desk: your messages, your files and the AI's answers share the space, and when the desk is full the oldest things drop off","caption":"A fresh chat is a clean desk."},{"@type":"ImageObject","url":"https://johnnynel.com/assets/blog/ai-terms-explained/chatbot-or-agent.webp","contentUrl":"https://johnnynel.com/assets/blog/ai-terms-explained/chatbot-or-agent.webp","width":1464,"height":760,"description":"The difference between a chatbot and an AI agent for the same request about late invoices: one gives you words, the other does the steps and waits for your yes","caption":"The same request, given to both."}],"wordCount":1421,"articleSection":"AI for beginners","keywords":"ai terms, ai terms explained, ai buzzwords, ai cheat sheet, ai glossary, ai terminology, what is a token in ai, what is a context window, ai agent vs chatbot, what is mcp in ai, what is rag in ai, ai jargon","video":[{"@id":"https://johnnynel.com/blog/ai-terms-explained/#video-JWsci8M10jQ"}],"isPartOf":{"@type":"Article","@id":"https://johnnynel.com/blog/topic/ai-for-beginners/#post","headline":"AI for beginners: start here","url":"https://johnnynel.com/blog/topic/ai-for-beginners/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://johnnynel.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://johnnynel.com/blog/"},{"@type":"ListItem","position":3,"name":"AI for beginners","item":"https://johnnynel.com/blog/topic/ai-for-beginners/"},{"@type":"ListItem","position":4,"name":"AI terms explained: 26 words in plain English","item":"https://johnnynel.com/blog/ai-terms-explained/"}]},{"@type":"VideoObject","@id":"https://johnnynel.com/blog/ai-terms-explained/#video-JWsci8M10jQ","name":"I Used 9 Billion Tokens on AI Agents. Here’s What Actually Worked (and what didn't...)","description":"What a token is, and what 9 billion of them bought me in one business.","thumbnailUrl":["https://i.ytimg.com/vi/JWsci8M10jQ/maxresdefault.jpg"],"uploadDate":"2026-11-13T11:47:51Z","duration":"PT17M52S","embedUrl":"https://www.youtube.com/embed/JWsci8M10jQ","url":"https://www.youtube.com/watch?v=JWsci8M10jQ","inLanguage":"en"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What are the most common AI terms?","acceptedAnswer":{"@type":"Answer","text":"Model, LLM, prompt, token, context window, hallucination, agent, connector, MCP and RAG. If you know those ten, you can follow most conversations about AI."}},{"@type":"Question","name":"How many words are 1,000 tokens?","acceptedAnswer":{"@type":"Answer","text":"About 750 English words. Other languages usually need more tokens for the same text."}},{"@type":"Question","name":"What does LLM stand for?","acceptedAnswer":{"@type":"Answer","text":"Large language model. It's the kind of AI behind ChatGPT, Claude, Gemini and Grok."}},{"@type":"Question","name":"Is ChatGPT an AI agent?","acceptedAnswer":{"@type":"Answer","text":"ChatGPT is an assistant. It has an agent too, which is called a dot and can keep working on something between your chats."}},{"@type":"Question","name":"What is a prompt example?","acceptedAnswer":{"@type":"Answer","text":"\"Write a short, friendly email to a customer whose order is three days late. Say sorry once, give the new date, Friday, and don't offer a discount.\""}}]}]}</script>
+</head>
+<body>
+<span data-sc-progress></span>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <nav class="pill pill--links glass" aria-label="Main">
+    <a href="../../index.html">Home</a>
+    <a href="../../blog/index.html" aria-current="page">Blog</a>
+    <a href="../../brand-kit/index.html">Brand kit</a>
+  </nav>
+</header>
+
+<main id="main">
+<article class="paper article"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../../blog/index.html">Blog</a></li><li><a href="../../blog/topic/ai-for-beginners/index.html">AI for beginners</a></li></ol></nav>
+  <h1>AI terms explained: 26 words in plain English</h1>
+  <p class="article__meta"><span class="article__by">By <a href="../../index.html" rel="author">Johnny Nel</a></span><time datetime="2026-12-30">December 30, 2026</time><a href="../../blog/topic/ai-for-beginners/index.html">AI for beginners</a><span>6 min read</span></p>
+  
+  <nav class="toc" aria-label="In this post"><p class="toc__title">In this post</p><ol><li><a href="#the-words-for-the-ai-itself">The words for the AI itself</a></li><li><a href="#the-words-for-using-it">The words for using it</a></li><li><a href="#the-words-for-ai-that-does-things">The words for AI that does things</a></li><li><a href="#the-words-people-use-to-sound-clever">The words people use to sound clever</a></li><li><a href="#quick-answers">Quick answers</a></li></ol></nav>
+  <div class="article__body"><p>These are the 26 AI terms you'll meet most often, each explained in a sentence or two without other jargon. If you only learn five of them, learn prompt, token, context window, hallucination and agent, because those five explain most of what goes right and wrong when you use AI.</p>
+<p>You can read it from top to bottom in about six minutes, or come back when a word turns up in a video and you'd like to know what it means.</p>
+<h2 id="the-words-for-the-ai-itself">The words for the AI itself</h2>
+<div class="table-wrap table-wrap--c2" tabindex="0" role="region" aria-label="Term, In plain English table"><table><thead><tr><th scope="col">Term</th><th scope="col">In plain English</th></tr></thead><tbody><tr><th scope="row">AI (artificial intelligence)</th><td>Software that does things we used to need a person's mind for, like reading, writing or recognising a face</td></tr><tr><th scope="row">Model</th><td>The trained &quot;brain&quot; behind an AI app. Claude Opus 5.6 and GPT-6.3 Astra are models</td></tr><tr><th scope="row">LLM (large language model)</th><td>A model that learned from huge amounts of text, so it can read and write. ChatGPT, Claude, Gemini and Grok run on these</td></tr><tr><th scope="row">Generative AI</th><td>AI that makes something new, such as text, a picture, a voice or a video</td></tr><tr><th scope="row">Chatbot or assistant</th><td>The app you talk to. ChatGPT is the app, and the model is what does the answering inside it</td></tr><tr><th scope="row">Training</th><td>The months in which a model learns from examples, before you ever use it</td></tr><tr><th scope="row">Open model</th><td>A model you can download and run yourself, often called open source or open weight</td></tr></tbody></table></div>
+<p>People often mix up the app and the model. It's like a car and its engine: you can stay with the same car while the company puts in a new engine, and that's why your assistant sometimes behaves differently from one month to the next.</p>
+<p>If open models interest you, <a href="../../blog/topic/open-source-ai/index.html">open source AI</a> has its own guide.</p>
+<h2 id="the-words-for-using-it">The words for using it</h2>
+<div class="table-wrap table-wrap--c2" tabindex="0" role="region" aria-label="Term, In plain English table"><table><thead><tr><th scope="col">Term</th><th scope="col">In plain English</th></tr></thead><tbody><tr><th scope="row">Prompt</th><td>What you type or say to an AI. A clear one says what you want, for whom, and what the result should look like</td></tr><tr><th scope="row">Token</th><td>A small piece of a word. AI reads, writes and is paid for in tokens</td></tr><tr><th scope="row">Context window</th><td>How much the AI can keep in view at once, counting your messages, your files and its own answers</td></tr><tr><th scope="row">Hallucination</th><td>When an AI makes something up and says it as if it were true</td></tr><tr><th scope="row">Memory</th><td>Notes that an assistant keeps about you between chats</td></tr><tr><th scope="row">Reasoning or thinking</th><td>Extra time a model takes to work through a hard question before it answers</td></tr><tr><th scope="row">Multimodal</th><td>It can handle more than text, for example a photo, a recording or a PDF</td></tr></tbody></table></div>
+<h3 id="what-is-a-token-in-ai">What is a token in AI?</h3>
+<p>A token is a piece of text, and in English it's <a href="https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them" rel="noopener">about four letters or three quarters of a word</a>. So 100 tokens are roughly 75 words, and 1,000 tokens are about a page and a half.</p>
+<p>You notice tokens in two places. Free and monthly plans have limits, and long chats with big files use them up faster. Businesses that build on AI pay for each million tokens, both for what the AI reads and for what it writes.</p>
+<figure class="post-fig post-fig--phone"><a class="post-fig__zoom" href="../../assets/blog/ai-terms-explained/what-is-a-token.webp?v=91feb569bc" aria-label="Open the full-size image: What a token is: the sentence &quot;Please book the dentist for Tuesday&quot; cut into small pieces, with 100 tokens being about 75 words"><picture><source media="(max-width: 760px)" srcset="../../assets/blog/ai-terms-explained/what-is-a-token-phone.webp?v=d83fe6ee19" width="900" height="866"><img src="../../assets/blog/ai-terms-explained/what-is-a-token.webp?v=91feb569bc" srcset="../../assets/blog/ai-terms-explained/what-is-a-token-800.webp?v=c0bf2158d8 800w, ../../assets/blog/ai-terms-explained/what-is-a-token.webp?v=91feb569bc 1464w" sizes="(max-width: 760px) 92vw, 40rem" alt="What a token is: the sentence &quot;Please book the dentist for Tuesday&quot; cut into small pieces, with 100 tokens being about 75 words" width="1464" height="732" loading="lazy" decoding="async"></picture></a><figcaption>The exact cuts differ from one AI to the next.</figcaption></figure>
+<p>My own agents had used 9.08 billion of them when I looked in November, and most of that was reading old notes again.</p>
+<figure class="post-video" data-video="JWsci8M10jQ"><div class="yt"><button type="button" data-id="JWsci8M10jQ" aria-label="Play I Used 9 Billion Tokens on AI Agents. Here’s What Actually Worked (and what didn't...)"><img src="https://i.ytimg.com/vi/JWsci8M10jQ/maxresdefault.jpg" srcset="https://i.ytimg.com/vi/JWsci8M10jQ/mqdefault.jpg 320w, https://i.ytimg.com/vi/JWsci8M10jQ/maxresdefault.jpg 1280w" sizes="(max-width: 760px) 100vw, 40rem" alt="I Used 9 Billion Tokens on AI Agents. Here’s What Actually Worked (and what didn't...)" width="1280" height="720" loading="lazy" decoding="async"><span class="yt__play glass"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2.5v11l9-5.5z"/></svg>Play</span></button></div><figcaption><a href="https://www.youtube.com/watch?v=JWsci8M10jQ" rel="noopener">I Used 9 Billion Tokens on AI Agents. Here’s What Actually Worked (and what didn't...)</a><span>17:52, published November 13, 2026</span><p>What a token is, and what 9 billion of them bought me in one business.</p></figcaption></figure>
+<h3 id="what-is-a-context-window">What is a context window?</h3>
+<p>Think of a desk. Everything you've put on it is in view, and when it's full, something has to come off before the next page goes on. That's why a very long chat starts to forget what you said at the beginning. Start a new chat for a new subject and give it only the papers it needs.</p>
+<figure class="post-fig post-fig--phone"><a class="post-fig__zoom" href="../../assets/blog/ai-terms-explained/context-window.webp?v=1e11f494b3" aria-label="Open the full-size image: A context window is like a desk: your messages, your files and the AI's answers share the space, and when the desk is full the oldest things drop off"><picture><source media="(max-width: 760px)" srcset="../../assets/blog/ai-terms-explained/context-window-phone.webp?v=4e643550f6" width="900" height="789"><img src="../../assets/blog/ai-terms-explained/context-window.webp?v=1e11f494b3" srcset="../../assets/blog/ai-terms-explained/context-window-800.webp?v=752e6df7bc 800w, ../../assets/blog/ai-terms-explained/context-window.webp?v=1e11f494b3 1464w" sizes="(max-width: 760px) 92vw, 40rem" alt="A context window is like a desk: your messages, your files and the AI's answers share the space, and when the desk is full the oldest things drop off" width="1464" height="732" loading="lazy" decoding="async"></picture></a><figcaption>A fresh chat is a clean desk.</figcaption></figure>
+<h3 id="why-does-ai-hallucinate">Why does AI hallucinate?</h3>
+<p>It predicts what a good answer looks like, and a wrong one can look just as good. I've written about how often that happens and how to catch it in <a href="../../blog/how-accurate-is-ai/index.html">how accurate is AI</a>.</p>
+<h2 id="the-words-for-ai-that-does-things">The words for AI that does things</h2>
+<div class="table-wrap table-wrap--c2" tabindex="0" role="region" aria-label="Term, In plain English table"><table><thead><tr><th scope="col">Term</th><th scope="col">In plain English</th></tr></thead><tbody><tr><th scope="row">AI agent</th><td>An AI that gets a goal and uses your apps to reach it, step by step</td></tr><tr><th scope="row">Agentic AI</th><td>A salesperson's word for the same thing</td></tr><tr><th scope="row">Automation</th><td>A fixed chain of steps with no thinking in it, such as a receipt that goes out after each payment</td></tr><tr><th scope="row">Skill</th><td>A saved set of instructions for one job, so you don't have to explain it again</td></tr><tr><th scope="row">Connector</th><td>The link between an assistant and one of your apps, like Gmail or your calendar</td></tr><tr><th scope="row">MCP</th><td>A shared standard for those links, so one connector can work with many assistants. Short for Model Context Protocol</td></tr><tr><th scope="row">Harness</th><td>Everything around the model that lets it work: the tools, the rules, the memory and the checks</td></tr><tr><th scope="row">Human in the loop</th><td>You, saying yes or no before something important happens</td></tr></tbody></table></div>
+<h3 id="what-s-the-difference-between-an-ai-agent-and-a-chatbot">What's the difference between an AI agent and a chatbot?</h3>
+<p>A chatbot tells you how to do something, and an agent does it. Ask a chatbot about late invoices and it writes you a reminder. An agent finds out who's late, writes one for each of them, and waits for your yes. There's more in <a href="../../blog/topic/ai-agents-for-business/index.html">AI agents for business</a>.</p>
+<figure class="post-fig post-fig--phone"><a class="post-fig__zoom" href="../../assets/blog/ai-terms-explained/chatbot-or-agent.webp?v=607c2f3a6c" aria-label="Open the full-size image: The difference between a chatbot and an AI agent for the same request about late invoices: one gives you words, the other does the steps and waits for your yes"><picture><source media="(max-width: 760px)" srcset="../../assets/blog/ai-terms-explained/chatbot-or-agent-phone.webp?v=63a155c5c6" width="900" height="1104"><img src="../../assets/blog/ai-terms-explained/chatbot-or-agent.webp?v=607c2f3a6c" srcset="../../assets/blog/ai-terms-explained/chatbot-or-agent-800.webp?v=80afbc8600 800w, ../../assets/blog/ai-terms-explained/chatbot-or-agent.webp?v=607c2f3a6c 1464w" sizes="(max-width: 760px) 92vw, 40rem" alt="The difference between a chatbot and an AI agent for the same request about late invoices: one gives you words, the other does the steps and waits for your yes" width="1464" height="760" loading="lazy" decoding="async"></picture></a><figcaption>The same request, given to both.</figcaption></figure>
+<h3 id="what-is-mcp-in-ai">What is MCP in AI?</h3>
+<p>It's the plug. Before it existed, every assistant needed its own cable for every app. <a href="https://modelcontextprotocol.io/" rel="noopener">MCP is an open standard</a> that both sides can build for once. You'll see the word in settings menus, and all you need to know there is that each one you add gives your AI access to something, so only add the ones you'd trust with that access.</p>
+<h3 id="what-is-a-harness">What is a harness?</h3>
+<p>The same model can be brilliant in one app and clumsy in another, and the harness is the reason. If the model is the engine, the harness is the steering, the brakes and the dashboard. Claude Duet, Grok Bot and Hermes Agent are all harnesses.</p>
+<h2 id="the-words-people-use-to-sound-clever">The words people use to sound clever</h2>
+<div class="table-wrap table-wrap--c2" tabindex="0" role="region" aria-label="Term, In plain English table"><table><thead><tr><th scope="col">Term</th><th scope="col">In plain English</th></tr></thead><tbody><tr><th scope="row">RAG</th><td>The AI looks something up in your documents before it answers. Short for retrieval-augmented generation</td></tr><tr><th scope="row">Vibe coding</th><td>Building software by describing it to an AI, without reading the code</td></tr><tr><th scope="row">Prompt injection</th><td>A trick that hides instructions for the AI inside an email or a web page</td></tr><tr><th scope="row">AGI</th><td>An AI that could do nearly any mental work as well as a person. People disagree on what counts and on when it comes</td></tr></tbody></table></div>
+<p>The last two in that table are worth a moment. Prompt injection is the reason to be careful about what an agent may do with your email, and <a href="../../blog/are-ai-agents-safe/index.html">are AI agents safe</a> explains how it works. AGI is mostly a word for arguments, and it changes nothing about what you should do on Monday.</p>
+<p>When somebody uses three of these in one sentence, ask what it does for a customer. A person who understands it can always tell you.</p>
+<div class="post-block post-takeaway" role="note"><p class="post-block__title">Five to remember</p><p>A prompt is what you ask. Tokens are the pieces it reads and writes in. The context window is how much it can see at once. A hallucination is something it made up. An agent is an AI that does the steps for you.</p></div>
+<a class="post-read" href="../../blog/how-to-use-ai/index.html"><img src="../../assets/blog/how-to-use-ai/seven-days-800.webp?v=55082d5b47" alt="" width="800" height="400" loading="lazy" decoding="async"><span><b>How to use AI: a first week for beginners</b><small>AI for beginners, 7 min read</small></span></a>
+<h2 id="quick-answers">Quick answers</h2>
+<h3 id="what-are-the-most-common-ai-terms">What are the most common AI terms?</h3>
+<p>Model, LLM, prompt, token, context window, hallucination, agent, connector, MCP and RAG. If you know those ten, you can follow most conversations about AI.</p>
+<h3 id="how-many-words-are-1-000-tokens">How many words are 1,000 tokens?</h3>
+<p>About 750 English words. Other languages usually need more tokens for the same text.</p>
+<h3 id="what-does-llm-stand-for">What does LLM stand for?</h3>
+<p>Large language model. It's the kind of AI behind ChatGPT, Claude, Gemini and Grok.</p>
+<h3 id="is-chatgpt-an-ai-agent">Is ChatGPT an AI agent?</h3>
+<p>ChatGPT is an assistant. It has an agent too, which is called a dot and can keep working on something between your chats.</p>
+<h3 id="what-is-a-prompt-example">What is a prompt example?</h3>
+<p>&quot;Write a short, friendly email to a customer whose order is three days late. Say sorry once, give the new date, Friday, and don't offer a discount.&quot;</p></div>
+  <aside class="invite" aria-label="Scale Autonomously">
+  <h2 class="h2">Heard one that isn't on this list?</h2>
+  <p>Ask what it means in the Scale Autonomously community. Somebody will explain it the way they'd explain it to a friend, and nobody there will mind that you asked.</p>
+  <a class="button button--amber" href="https://www.skool.com/scaleautonomously" rel="noopener">Come and ask us</a>
+</aside>
+  <a class="hub-link" href="../../blog/topic/ai-for-beginners/index.html"><span>The full guide</span><b>AI for beginners: start here</b><span>AI for beginners in plain English. What it is, how to use it in a week, how far to trust it, what it means for your job, and where to go after that.</span></a>
+  <nav class="related" aria-label="Related posts"><h2>Related posts</h2><ul class="posts"><li class="post-row"><a href="../../blog/ai-business-ideas/index.html">
+    <time datetime="2026-12-30">December 30, 2026</time>
+    <span class="h3">AI business ideas: 9 you can start on your own</span>
+    <span class="topic">AI for beginners</span></a></li><li class="post-row"><a href="../../blog/ai-proof-jobs/index.html">
+    <time datetime="2026-12-30">December 30, 2026</time>
+    <span class="h3">AI-proof jobs: will AI take mine, and which are safest?</span>
+    <span class="topic">AI for beginners</span></a></li><li class="post-row"><a href="../../blog/ai-second-brain/index.html">
+    <time datetime="2026-12-30">December 30, 2026</time>
+    <span class="h3">How to build an AI second brain with Obsidian and Claude</span>
+    <span class="topic">AI for beginners</span></a></li></ul></nav>
+</div></article>
+<section class="close" id="contact" data-tone="#050b1a #050b1a" aria-label="Get in touch">
+  <div class="close__me">
+    <p class="close__name" aria-hidden="true"><span>Johnny</span><span>Nel</span></p>
+    <img class="close__photo" src="../../assets/footer/johnny.webp?v=b53846f81d" alt="Johnny Nel in profile" width="624" height="1189" loading="lazy" decoding="async">
+  </div>
+  <div class="close__card paper">
+    <div class="close__inner">
+      <p class="close__line">I built this site with AI agents, the same way I run the rest of my business.</p>
+    </div>
+    <footer class="foot">
+      <nav class="foot__group" aria-labelledby="foot-contact">
+        <p class="foot__head" id="foot-contact">Contact</p>
+        <ul>
+          <li><a href="https://www.youtube.com/@johnnynelofficial" rel="noopener">YouTube</a></li>
+          <li><a href="https://www.skool.com/scaleautonomously" rel="noopener">Scale Autonomously</a></li>
+          <li><a href="mailto:support@johnnynel.com">support@johnnynel.com</a></li>
+        </ul>
+      </nav>
+      <nav class="foot__group foot__group--legal" aria-labelledby="foot-legal">
+        <p class="foot__head" id="foot-legal">Legal</p>
+        <ul>
+          <li><a href="https://prixgig.com/policies/privacy" rel="noopener">Privacy Policy</a></li>
+          <li><a href="https://prixgig.com/policies/terms" rel="noopener">Terms of Use</a></li>
+          <li><a href="https://prixgig.com/policies/cookie" rel="noopener">Cookie Policy</a></li>
+          <li><a href="https://prixgig.com/policies/dmca" rel="noopener">DMCA</a></li>
+          <li><a href="https://prixgig.com/policies/popia" rel="noopener">POPIA</a></li>
+          <li><a href="https://prixgig.com/policies/cancellation-refund" rel="noopener">Cancellation &amp; Refund</a></li>
+          <li><a href="https://prixgig.com/policies/anti-spam" rel="noopener">Anti-Spam</a></li>
+          <li><a href="https://prixgig.com/policies/earnings-disclaimer" rel="noopener">Earnings Disclaimer</a></li>
+        </ul>
+      </nav>
+      <div class="foot__print">
+        <p>By providing your information you agree to allow Johnny Nel, Scale Autonomously, PRIXGIG LLC and/or its partners to contact you by mail, phone, email, or text even if the phone number is present on a state or national Do Not Call list. By submitting this information you agree to our <a href="https://prixgig.com/policies/privacy" rel="noopener">Privacy Policy</a> and <a href="https://prixgig.com/policies/terms" rel="noopener">Terms of Service</a>.</p>
+        <p>Copyright © 2027 PRIXGIG. All rights reserved. PRIXGIG is an AI consultancy and implementation company. We believe, with the right AI systems, business leaders can be better prepared to make growth decisions. Success is dependent on external factors such as implementation and effort of the participating business. We do not make claims on what you should expect to achieve without proper implementation. All material is intellectual property and protected by copyright. Any duplication, reproduction, or distribution is strictly prohibited.</p>
+      </div>
+    </footer>
+  </div>
+</section>
+
+</main>
+<script src="../../vendor/scrollcraft.js?v=86e08e8d60" defer></script>
+<script src="../../js/cover.js?v=86e08e8d60" defer></script>
+<script type="module" src="../../js/glass.js?v=86e08e8d60"></script>
+<script src="../../js/analytics.js?v=86e08e8d60" defer></script>
+<script src="../../js/site.js?v=86e08e8d60" defer></script>
+<script src="../../vendor/gsap/gsap.min.js?v=86e08e8d60" defer></script>
+<script src="../../vendor/gsap/ScrollTrigger.min.js?v=86e08e8d60" defer></script>
+<script src="../../vendor/gsap/SplitText.min.js?v=86e08e8d60" defer></script>
+<script src="../../vendor/lenis/lenis.min.js?v=86e08e8d60" defer></script>
+<script src="../../js/smooth.js?v=86e08e8d60" defer></script>
+<script src="../../js/intro.js?v=86e08e8d60" defer></script>
+<script src="../../js/close-lag.js?v=86e08e8d60" defer></script>
+<script src="../../js/nav-hide.js?v=86e08e8d60" defer></script>
+<script type="module" src="../../js/ways.js?v=86e08e8d60"></script>
+<script type="module" src="../../js/help-glass.js?v=86e08e8d60"></script>
+
+</body>
+</html>
