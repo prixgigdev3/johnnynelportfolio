@@ -3,6 +3,7 @@ title: What is an AI-native business?
 date: 2026-12-16
 topic: ai-native-business
 description: An AI-native business is set up so AI agents do the day-to-day work and people decide what gets done. Here's what that means and how a business becomes one.
+keywords: AI-native business, what is an AI-native business, AI-native company, AI-native vs AI-assisted, how to build an AI-native business
 draft: true
 ---
 

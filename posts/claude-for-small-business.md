@@ -2,7 +2,7 @@
 title: "Claude for Small Business: setup, cost, first jobs"
 date: 2026-12-30
 topic: ai-employees-and-automation
-description: Claude for Small Business adds ready-made jobs for finance, sales and admin to a paid Claude plan. What it costs, how to set it up and which three jobs to start with.
+description: Claude for Small Business adds finance, sales and admin jobs to paid Claude plans. What it costs, how to set it up and which three jobs to start with.
 keywords: claude for small business, claude small business, claude for small business pricing, claude small business plugin, is claude free for businesses
 draft: false
 invite_title: Which job would you hand over on Monday?

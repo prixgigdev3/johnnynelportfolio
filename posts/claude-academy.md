@@ -2,7 +2,7 @@
 title: "Claude Academy: which free courses to take first"
 date: 2026-12-30
 topic: ai-tools-and-updates
-description: Claude Academy has 32 free AI courses from Anthropic. The three to take first if you run a business, what to skip, how long they take and whether the badge matters.
+description: Claude Academy has 32 free AI courses from Anthropic. Which three to take first for business, what to skip, how long they take and whether its badge matters.
 keywords: claude academy, is claude academy free, claude courses, claude 101, anthropic academy, claude certification
 draft: false
 invite_title: Learning this on your own?

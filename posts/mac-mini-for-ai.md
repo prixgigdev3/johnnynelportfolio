@@ -2,7 +2,7 @@
 title: "Mac mini for AI: what it can and can't run"
 date: 2026-12-30
 topic: open-source-ai
-description: A Mac mini is enough to run AI agents and small local models. How much memory you need for each, what it costs next to a subscription, and when to buy something else.
+description: A Mac mini can run AI agents and small local models. How much memory you need, what it costs compared with a subscription, and when to buy something else.
 keywords: mac mini for ai, local ai models, mac mini ai agent, best mac mini for ai, openclaw mac mini
 draft: false
 invite_title: About to buy a machine for this?
