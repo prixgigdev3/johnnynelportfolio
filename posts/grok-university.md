@@ -162,7 +162,7 @@ The same session goes through four settings that push your bill up without you n
 
 ![Three things to set up before bed: Always Ask rules, one bot with one task, and usage by bot](/assets/blog/grok-university/slide-24.webp "Tonight’s setup, in the order I’d do it.")
 
-I've gone deeper on two of the courses. [Ten Grok Bot best practices](/blog/grok-bot-best-practices/) covers the habits behind a well-run team, and [AI marketing agents](/blog/ai-marketing-agents/) takes the marketing course through one launch. If you haven't installed the app yet, [the Grok Bot tutorial](/blog/how-to-use-grok-bot/) comes first, and the course doesn't cover every new feature, so keep [the list of Grok Bot updates](/blog/grok-bot-updates/) open next to it. If the coding track is the part that interests you, [the software singularity](/blog/software-singularity/) explains why so many people without a technical background are starting now.
+I've gone deeper on two of the courses. [Ten Grok Bot best practices](/blog/grok-bot-best-practices/) covers the habits behind a well-run team, and [AI marketing agents](/blog/ai-marketing-agents/) takes the marketing course through one launch. If you haven't installed the app yet, [the Grok Bot tutorial](/blog/how-to-use-grok-bot/) comes first, and the course doesn't cover every new feature, so keep [the list of Grok Bot updates](/blog/grok-bot-updates/) open next to it. If the coding track is the part that interests you, [the software singularity](/blog/software-singularity/) explains why so many people without a technical background are starting now. Anthropic has free courses as well, and I've put together [Claude Academy, sorted for business owners](/blog/claude-academy/).
 
 ## Quick answers
 

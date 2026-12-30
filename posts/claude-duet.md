@@ -43,7 +43,7 @@ Saved logins are in beta, for people in the US on a Pro, Max or Ultra plan, and 
 
 ## How much does Claude Duet cost?
 
-You need a paid Claude plan, and the cheapest is [Pro at $20 a month](https://claude.com/pricing), or $17 if you pay for a year. The free plan doesn't include it. For Enterprise it's still in a private beta.
+You need a paid Claude plan, and the cheapest is [Pro at $20 a month](https://claude.com/pricing), or $17 if you pay for a year. The free plan doesn't include it. For Enterprise it's still in a private beta. I've also worked out [which Claude plan is enough](/blog/claude-pro-vs-max-vs-ultra/).
 
 Work that Duet does in the background counts towards your weekly usage limit and not the five-hour one, so a routine that runs every hour uses up part of the same allowance you chat with. Start with one or two routines and see what a normal week looks like.
 
@@ -89,7 +89,7 @@ All four are agents that keep working between your messages. The prices are the 
 | [Meta Muse](/blog/meta-muse-network/) | Free, with a usage limit | Personal plans with family and friends |
 | [Grok Bot](/blog/how-to-use-grok-bot/) | $30 a month | Several bots that each own one job |
 
-Pick the one that's connected to the apps you already live in, because an assistant that can't see your calendar can't do much with your day.
+Pick the one that's connected to the apps you already live in, because an assistant that can't see your calendar can't do much with your day. I've put the four side by side, with prices and a test, in [Grok Bot vs Claude Duet vs dots vs Muse](/blog/grok-bot-vs-claude-duet-dots-muse/).
 
 ## Is Claude Duet worth it?
 

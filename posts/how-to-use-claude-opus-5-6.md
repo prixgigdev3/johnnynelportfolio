@@ -89,11 +89,11 @@ Risky changes are the exception, and there it can check as much as it needs to.
 
 In Claude Code, type `/doctor prompt-audit` and it goes through your saved instructions looking for ones that no longer help. Read the suggestions before you accept them, since it doesn't know which odd-looking rule exists because of a customer.
 
-If you don't use Claude Code, paste your longest saved prompt into a chat and ask which lines tell the model how to do the job and which ones describe the result. Keep the second group.
+If you don't use Claude Code, paste your longest saved prompt into a chat and ask which lines tell the model how to do the job and which ones describe the result. Keep the second group. If it's a job you do every week, save it as a skill, and look at [the best Claude skills for a business](/blog/best-claude-skills-for-business/) for ideas.
 
 ## Claude Opus 5.6 pricing: what does it cost?
 
-Inside the Claude app you need a paid plan, and Pro is $20 a month. If you use the API you pay per token, at $4 per million in and $20 per million out, which is twice what Sonnet 5.6 costs.
+Inside the Claude app you need a paid plan, and Pro is $20 a month. If you use the API you pay per token, at $4 per million in and $20 per million out, which is twice what Sonnet 5.6 costs. If you're not sure which one, I've compared [Claude Pro vs Max vs Ultra](/blog/claude-pro-vs-max-vs-ultra/).
 
 The effort level changes the bill more than most people expect. [Artificial Analysis](https://artificialanalysis.ai/models) measured what one task in its test set cost at each setting.
 

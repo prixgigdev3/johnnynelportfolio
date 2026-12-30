@@ -55,7 +55,7 @@ To start, open your dot in the ChatGPT app or go to chatgpt.com/dots on a comput
 | Salesforce plugin | Read and update your CRM from a chat | Workspaces in the beta |
 | Wallet | Let a dot check out, after you approve the total | US, 18 and over, on Plus and Pro |
 
-Two of these have their own guides, since there's a lot to say about the catches. I've covered [Skydive](/blog/openai-skydive/) and [GPT-6.3 Astra](/blog/gpt-6-3-astra-review/) separately.
+Two of these have their own guides, since there's a lot to say about the catches. I've covered [Skydive](/blog/openai-skydive/) and [GPT-6.3 Astra](/blog/gpt-6-3-astra-review/) separately. If the last column is what you're checking, I've worked out [which ChatGPT plan you need](/blog/chatgpt-go-vs-plus-vs-pro/).
 
 ## What does the shared usage allowance mean for you?
 

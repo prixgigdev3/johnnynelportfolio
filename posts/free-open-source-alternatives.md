@@ -92,7 +92,7 @@ My eleven lean towards AI. For everyday office software, these four projects hav
 | [Listmonk](https://github.com/knadh/listmonk) | Mailchimp | AGPL |
 | [Stirling PDF](https://github.com/Stirling-Tools/Stirling-PDF) | Adobe Acrobat Pro | Open core, so read the licence file |
 
-They're all self-hosted, which means the software runs on a computer or server that you look after. That's where the saving comes from, and it's also why I'd only move one tool at a time. I haven't counted these in the $6,045.
+They're all self-hosted, which means the software runs on a computer or server that you look after. That's where the saving comes from, and it's also why I'd only move one tool at a time. I haven't counted these in the $6,045. I've written separately about [whether you need a Mac mini for it](/blog/mac-mini-for-ai/).
 
 ## Are free open source tools safe to use?
 
@@ -110,7 +110,7 @@ The popular ones usually are, and a high star count still isn't a security check
 
 Take the tool on your card statement that annoys you the most and find it in the table. Run the free version next to the paid one for two weeks, and cancel only when you haven't opened the old one for five working days.
 
-If you're more interested in agents than in savings, I've covered [NVIDIA's open-source agent and six more repos](/blog/nvidia-noca/) separately, along with [Hermes Desktop](/blog/hermes-desktop/), which runs a whole team of agents on your own computer.
+If you're more interested in agents than in savings, I've covered [NVIDIA's open-source agent and six more repos](/blog/nvidia-noca/) separately, along with [Hermes Desktop](/blog/hermes-desktop/), which runs a whole team of agents on your own computer. If you're choosing between the two that I've run myself, read [Hermes Agent vs OpenClaw](/blog/hermes-agent-vs-openclaw/).
 
 ## Quick answers
 

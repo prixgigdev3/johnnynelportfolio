@@ -69,7 +69,7 @@ OpenAI published its own table too, and Astra came first on seven of its nine ro
 
 ## What does GPT-6.3 Astra cost?
 
-In ChatGPT you need Plus, Pro, Business, Edu or Enterprise, and Plus is $20 a month.
+In ChatGPT you need Plus, Pro, Business, Edu or Enterprise, and Plus is $20 a month. If you're choosing between them, read [ChatGPT Go vs Plus vs Pro](/blog/chatgpt-go-vs-plus-vs-pro/).
 
 On the API it's $8 for a million tokens in and $40 for a million out. If you send more than 272,000 tokens in one request, the whole request is charged at $16 and $60, so split long documents where you can.
 

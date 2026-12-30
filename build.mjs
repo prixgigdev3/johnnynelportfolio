@@ -137,7 +137,7 @@ function figure(alt, src, caption, file, { hero = false } = {}) {
   // A picture taller than it is wide stands in the middle of its frame, no taller than a screen.
   const tall = size && size.h > size.w * 1.15;
   // A tap opens the full-size picture, so its small text can be read on a phone.
-  return `<figure class="post-fig${hero ? ' post-fig--hero' : ''}${tall ? ' post-fig--tall' : ''}"${tall ? ` style="--ar:${(size.w / size.h).toFixed(4)}"` : ''}>${hero ? img : `<a class="post-fig__zoom" href="${esc(src)}" aria-label="Open the full-size image: ${esc(alt)}">${img}</a>`}${caption ? `<figcaption>${inline(caption)}</figcaption>` : ''}</figure>`;
+  return `<figure class="post-fig${hero ? ' post-fig--hero' : ''}${tall ? ' post-fig--tall' : ''}${ps ? ' post-fig--phone' : ''}"${tall ? ` style="--ar:${(size.w / size.h).toFixed(4)}"` : ''}>${hero ? img : `<a class="post-fig__zoom" href="${esc(src)}" aria-label="Open the full-size image: ${esc(alt)}">${img}</a>`}${caption ? `<figcaption>${inline(caption)}</figcaption>` : ''}</figure>`;
 }
 // The pictures of an article as image data for search engines: address, size, alt text and caption.
 const unesc = (t) => t.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
@@ -218,7 +218,7 @@ function markdown(md, file = 'post') {
       const head = cells(l); i += 2;
       const rows = [];
       while (i < lines.length && lines[i].trim().startsWith('|')) rows.push(cells(lines[i++]));
-      out.push(`<div class="table-wrap table-wrap--c${Math.min(head.length, 5)}" tabindex="0" role="region" aria-label="${esc(strip(inline(head.join(', '))))} table"><table><thead><tr>${head.map((c) => `<th scope="col">${inline(c)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, k) => k === 0 ? `<th scope="row">${inline(c)}</th>` : `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
+      out.push(`<div class="table-wrap table-wrap--c${Math.min(head.length, 5)}${rows.every((r) => strip(inline(r[0])).length <= 12) ? ' table-wrap--tight' : ''}" tabindex="0" role="region" aria-label="${esc(strip(inline(head.join(', '))))} table"><table><thead><tr>${head.map((c) => `<th scope="col">${inline(c)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, k) => k === 0 ? `<th scope="row">${inline(c)}</th>` : `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
       continue;
     }
     // Designed sections, written as real text (:::stats, :::timeline, :::steps, :::takeaway Title),
@@ -716,7 +716,7 @@ function hubPage(h) {
   <div class="hub__main"><div class="article__body">${h.html}</div>
   ${invite(h)}</div></div>
 </div></article>
-<section class="rd hub__posts"><div class="wrap rd-body"><h2 class="h2">More on ${esc(t.name)}</h2>${rdPills(h.topic)}${coverGrid(list)}</div></section>`;
+${list.length ? `<section class="rd hub__posts"><div class="wrap rd-body"><h2 class="h2">More on ${esc(t.name)}</h2>${rdPills(h.topic)}${coverGrid(list)}</div></section>` : ''}`;
   return { body, ld };
 }
 

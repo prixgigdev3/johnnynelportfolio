@@ -62,7 +62,7 @@ If the result is off, correct that one thing and let the bot carry on, because s
 
 ## 6. Teach a fiddly task by doing it once
 
-Some jobs are easier to show than to explain, especially in software with no connection to Grok Bot. Do the task while the bot records it, save it as a skill, and then add the decisions a recording can't see, like why you picked one supplier over another. Test it on a fresh example before you trust it.
+Some jobs are easier to show than to explain, especially in software with no connection to Grok Bot. Do the task while the bot records it, save it as a skill, and then add the decisions a recording can't see, like why you picked one supplier over another. Test it on a fresh example before you trust it. For ideas, see [the Claude skills I'd start with](/blog/best-claude-skills-for-business/).
 
 ## 7. Put knowledge in the right place
 

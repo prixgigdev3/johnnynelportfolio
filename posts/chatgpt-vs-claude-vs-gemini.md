@@ -73,7 +73,7 @@ So the cheapest price per token ended up costing more than three times as much a
 
 ## ChatGPT vs Claude vs Gemini: which plan should you buy?
 
-You probably won't touch the API, so the monthly plan matters more. [Claude Pro](https://claude.com/pricing) and [ChatGPT Plus](https://chatgpt.com/pricing/) are both $20 a month, and [Google AI Pro](https://gemini.google/subscriptions/) is $19.99. Claude Pro drops to $17 a month if you pay for a year. Astra comes with Plus and isn't on the Free plan or the $8 Go plan, and ChatGPT Pro starts at $100.
+You probably won't touch the API, so the monthly plan matters more. [Claude Pro](https://claude.com/pricing) and [ChatGPT Plus](https://chatgpt.com/pricing/) are both $20 a month, and [Google AI Pro](https://gemini.google/subscriptions/) is $19.99. Claude Pro drops to $17 a month if you pay for a year. Astra comes with Plus and isn't on the Free plan or the $8 Go plan, and ChatGPT Pro starts at $100. I've gone through [the Claude plans](/blog/claude-pro-vs-max-vs-ultra/) and [the ChatGPT plans](/blog/chatgpt-go-vs-plus-vs-pro/) one by one.
 
 ![What about $20 a month buys: Claude Pro includes Opus 5.6, ChatGPT Plus includes GPT-6.3 Astra, and Google AI Pro at $19.99 includes Gemini 4 Neon but not Carbon](/assets/blog/chatgpt-vs-claude-vs-gemini/slide-14.webp "The three $20 plans, and the model you get with each.")
 

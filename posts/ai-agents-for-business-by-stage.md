@@ -3,7 +3,7 @@ title: "AI agents for small business: what to hand off"
 date: 2026-12-23
 topic: ai-agents-for-business
 description: AI agents for small business, by revenue stage. Which agents to create from $0 to $300K a month, what each one owns and the decisions that stay with you.
-keywords: AI agents for small business, ai agents for business, best ai agents for small business, ai agent cost, ai employees
+keywords: AI agents for small business, best ai agents for small business, ai agent cost
 deck: https://prixgigdev3.github.io/ai-agents-by-stage/
 invite_title: Not sure which stage you're at?
 invite: Tell us inside the Scale Autonomously community what still lands on your desk every week, and ask other founders what they'd hand over first.
@@ -25,7 +25,7 @@ An AI agent is software that you give a goal to, and it works out the steps, use
 - **Sales follow-up:** keep the CRM current and remind you who's waiting.
 - **Admin and money:** sort the inbox, chase documents and track spending against a budget.
 
-All of those have a clear result that you can check in a minute, which is what makes a job a good one to start with.
+All of those have a clear result that you can check in a minute, which is what makes a job a good one to start with. If you'd rather not build the first one yourself, there are [ready-made jobs in Claude for Small Business](/blog/claude-for-small-business/).
 
 ## What do you need before you add AI agents for business?
 

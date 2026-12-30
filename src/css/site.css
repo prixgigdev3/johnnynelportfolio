@@ -1870,6 +1870,7 @@ html.lenis, html.lenis body { height: auto; }
   .table-wrap--c2 tbody th { width: 38%; }
   .table-wrap--c4 th, .table-wrap--c4 td { padding: .55rem .5rem; }
   .table-wrap--c4 tbody th { width: 34%; }
+  .table-wrap--c4.table-wrap--tight tbody th { width: 1%; white-space: nowrap; }
   .table-wrap--c5 table { min-width: 34rem; }
   .table-wrap--c5 { background: linear-gradient(90deg, #fff 30%, transparent) left / 2rem 100% no-repeat local, linear-gradient(270deg, #fff 30%, transparent) right / 2rem 100% no-repeat local, radial-gradient(farthest-side at 100% 50%, rgb(11 20 40 / .14), transparent) right / .8rem 100% no-repeat scroll, #fff; }
 }
@@ -1881,6 +1882,9 @@ html.lenis, html.lenis body { height: auto; }
   .article__body .post-fig { margin-inline: calc(var(--gutter) * -1); }
   .article__body .post-fig img, .article__body .post-fig__zoom { border-radius: 0; border-left: 0; border-right: 0; }
   .article__body .post-fig figcaption { padding-inline: var(--gutter); }
+  /* A chart drawn for phones fills its frame to the corner, so its button sits beside the caption. */
+  .article__body .post-fig--phone:has(figcaption) figcaption { min-height: 2rem; padding-right: calc(var(--gutter) + 2.75rem); }
+  .article__body .post-fig--phone:has(figcaption) .post-fig__zoom::after { right: var(--gutter); bottom: auto; top: calc(100% + .55rem); }
 }
 
 /* ------------------------------------------------- blog page: The Rundown --- */

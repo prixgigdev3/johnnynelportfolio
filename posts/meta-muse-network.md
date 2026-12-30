@@ -85,7 +85,7 @@ There's no separate price for the Network. Muse has a free tier with a usage lim
 
 Muse isn't available in every country yet. It reached Australia and the UK in November and the EU in December, and Meta says WhatsApp support for the Network is coming without giving a date.
 
-If you're choosing between assistants on price, Muse is the only one of the big four with a free tier. I've put it next to [Claude Duet, ChatGPT's dots and Grok Bot](/blog/claude-duet/) in one table, and [the December ChatGPT updates](/blog/chatgpt-updates-december-2026/) explain what a dot does.
+If you're choosing between assistants on price, Muse is the only one of the big four with a free tier. I've put it next to [Claude Duet, ChatGPT's dots and Grok Bot](/blog/claude-duet/) in one table, and [the December ChatGPT updates](/blog/chatgpt-updates-december-2026/) explain what a dot does. For the longer version, read [how Muse compares with the other three](/blog/grok-bot-vs-claude-duet-dots-muse/).
 
 ## How I'd try it first
 

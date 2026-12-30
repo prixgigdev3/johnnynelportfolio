@@ -102,7 +102,7 @@ The main risk is a web page or document with hidden instructions in it, because 
 
 If you're on Plus, use the free hour each week until January 2 and time yourself on one task you do often. Do it by hand once, do it with Skydive once, and count the minutes you spent fixing the result.
 
-I wouldn't upgrade to Pro for Skydive alone until it has saved you a few hours in that test. If what you want is work that happens while you're away from your desk, a scheduled agent suits you better, and I explain how those work in [the Grok Bot tutorial](/blog/how-to-use-grok-bot/).
+I wouldn't upgrade to Pro for Skydive alone until it has saved you a few hours in that test. If what you want is work that happens while you're away from your desk, a scheduled agent suits you better, and I explain how those work in [the Grok Bot tutorial](/blog/how-to-use-grok-bot/). I've also compared [what Pro adds over Plus](/blog/chatgpt-go-vs-plus-vs-pro/).
 
 For everything else that changed in the app this month, I keep a running list of [ChatGPT updates for December](/blog/chatgpt-updates-december-2026/).
 

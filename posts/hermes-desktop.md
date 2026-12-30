@@ -92,9 +92,9 @@ Use a separate user account or an old laptop, keep banking and client files off 
 | To be running in fifteen minutes | A hosted bot |
 | An agent that works inside desktop software | [NVIDIA NOCA](/blog/nvidia-noca/), if you have a developer |
 
-I use a hosted setup for my main team, and hosting some of the work yourself comes with a cost I know well. My office Mac went offline for days, and 20 scheduled runs were missed. If you run agents on your own hardware, decide who notices when it stops.
+I use a hosted setup for my main team, and hosting some of the work yourself comes with a cost I know well. My office Mac went offline for days, and 20 scheduled runs were missed. If you run agents on your own hardware, decide who notices when it stops. Before you buy a machine for it, look at [what a Mac mini can run](/blog/mac-mini-for-ai/).
 
-If the hosted route sounds better, start with [the Grok Bot tutorial](/blog/how-to-use-grok-bot/). If you're still deciding what an agent should do for you at all, start with [the stages guide](/blog/ai-agents-for-business-by-stage/).
+If the hosted route sounds better, start with [the Grok Bot tutorial](/blog/how-to-use-grok-bot/). If you're still deciding what an agent should do for you at all, start with [the stages guide](/blog/ai-agents-for-business-by-stage/). And if you haven't picked the agent itself yet, read [Hermes Agent vs OpenClaw](/blog/hermes-agent-vs-openclaw/).
 
 ## Quick answers
 
