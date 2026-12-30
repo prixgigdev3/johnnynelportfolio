@@ -628,6 +628,9 @@ html:not(.js-story) .print { position: static; transform: none; --W: min(14rem, 
 .article__body li { margin: .35em 0; }
 .article__body blockquote { margin: 1.6em 0; padding: .2em 0 .2em 1.2em; border-left: 3px solid var(--amber); color: var(--paper-soft); }
 .article__body code { font-size: .92em; background: rgb(11 20 40 / .06); padding: .1em .35em; border-radius: 6px; }
+/* a block of text to copy, such as a prompt: wraps, so it never runs off the side of a phone */
+.article__body pre { margin: 2rem 0; padding: 1.1rem 1.25rem; border-radius: 16px; background: #fff; border: 1px solid rgb(11 20 40 / .1); font-size: var(--t-small); line-height: 1.6; white-space: pre-wrap; overflow-wrap: break-word; }
+.article__body pre code { padding: 0; background: none; font-size: inherit; }
 .article__body img { border-radius: 14px; margin: 1.6em 0; }
 .invite { margin-top: 3.5rem; border-radius: calc(var(--radius) + 4px); padding: clamp(1.8rem, 4vw, 2.6rem); background: var(--ink); color: var(--white); display: grid; gap: 1rem; max-width: 40rem; }
 .invite p { margin: 0; color: var(--white-soft); line-height: 1.6; }
