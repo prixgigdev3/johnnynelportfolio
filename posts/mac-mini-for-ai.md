@@ -1,9 +1,9 @@
 ---
 title: "Mac mini for AI: what it can and can't run"
 date: 2026-12-30
-topic: ai-agents-for-business
+topic: open-source-ai
 description: A Mac mini is enough to run AI agents and small local models. How much memory you need for each, what it costs next to a subscription, and when to buy something else.
-keywords: mac mini for ai, best local llm, local ai models, mac mini ai agent, best mac mini for ai, openclaw mac mini
+keywords: mac mini for ai, local ai models, mac mini ai agent, best mac mini for ai, openclaw mac mini
 draft: false
 invite_title: About to buy a machine for this?
 invite: Say what you want it to do in the Scale Autonomously community first, and ask who's already running agents on one. You may find out that you can keep your money.
@@ -51,10 +51,12 @@ Shops discount them now and then, so look around before you pay Apple's price. A
 
 Two free models came out in December that changed my answer, because both are good enough for real work and both fit on a mini with enough memory.
 
-- **[Qwen4-35B](https://ollama.com/library/qwen4)** from Alibaba is a 37GB download. It loads about 23GB of that into memory, so it's tight on a 32GB Mac and comfortable on 48GB or more. It's quick, because it only uses a small part of itself for each word.
+- **[Qwen4-35B](https://ollama.com/library/qwen4)** from Alibaba is a 37GB download. It loads about 23GB of that into memory, so it's tight on a 32GB Mac and comfortable on 48GB or more ([more on Qwen4](/blog/qwen4/)). It's quick, because it only uses a small part of itself for each word.
 - **[Muse Glimmer 1.5](https://research.meta.ai/blog/muse-glimmer-1-5)** from Meta is a 30-billion-parameter model that Meta says runs on a Mac with 32GB. It reached about 56 words or word parts a second on a much faster laptop with an M5 Max chip, so expect less on a mini.
 
 Both have the Apache 2.0 licence, which means you can use them in your business for free. On a 16GB Mac you're limited to much smaller models, and those are fine for sorting emails and tagging notes, though I wouldn't let one write to a customer.
+
+If your computer has a different amount of memory, look it up in [the best local LLM for your RAM](/blog/best-local-llm/).
 
 :::callout A quick way to work out what fits
 A compressed model needs a bit more than half a gigabyte of memory for every billion parameters, so a 30-billion one needs about 17GB before it starts working. Add 3GB to 6GB for the conversation, and leave at least 8GB for the Mac itself.
@@ -104,7 +106,7 @@ Plan for the day it stops. My office Mac went offline for days once, and 20 sche
 
 | If you want to | Look at |
 | --- | --- |
-| Run the really large open models | A Mac Studio with 128GB of memory or more |
+| Run the really large open models | A Mac Studio with 128GB of memory or more, and [how it compares with the DGX Spark](/blog/dgx-spark-vs-mac-studio/) |
 | Make a lot of images or video | A PC with an NVIDIA graphics card, which is faster for that |
 | Run agents and never think about hardware | A hosted assistant, from $20 a month |
 | Try all of this first | The computer you already have |

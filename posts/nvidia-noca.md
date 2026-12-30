@@ -10,7 +10,7 @@ invite_title: Too many repos, one free weekend
 invite: Ask the founders in the Scale Autonomously community which agents they still run a month later, then pick one and test that.
 ---
 
-NVIDIA NOCA is a free, open-source AI agent that operates a computer the way a person does, through the desktop, the browser and the terminal. The name stands for NVIDIA-Labs Open Computer Agent, the code is [on GitHub](https://github.com/NVIDIA/NOCA) under the Apache 2.0 licence, and NVIDIA calls it an experimental toolkit for researchers.
+NVIDIA NOCA is a free, open-source AI agent that operates a computer the way a person does, through the desktop, the browser and the terminal. The name stands for NVIDIA-Labs Open Computer Agent, the code is [on GitHub](https://github.com/NVIDIA/NOCA) under the Apache 2.0 licence, and NVIDIA calls it an experimental toolkit for researchers. NVIDIA is also buying [Hugging Face, the site where open models are published](/blog/what-is-hugging-face/).
 
 It was the top trending project on GitHub on December 23, 2026. So before you clear your weekend for it, it helps to know what it does, what it's safe to do with it, and whether one of the other repos trending this month suits you better.
 

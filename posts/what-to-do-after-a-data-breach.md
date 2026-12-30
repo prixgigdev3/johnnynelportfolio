@@ -109,7 +109,7 @@ The same data doesn't expire. Your birthday and your ID number will be just as u
 You're holding other people's data, so the problem runs in both directions. These are the checks I'd do this week.
 
 - Look up your [whole company domain](https://haveibeenpwned.com/DomainSearch) on Have I Been Pwned, since that covers every staff address.
-- Ask what each AI tool keeps and whether it trains on what you paste, before any client data goes in.
+- Ask what each AI tool keeps and whether it trains on what you paste, before any client data goes in. I've looked up [where Chinese AI models keep your data](/blog/chinese-ai-models/).
 - Give each agent only the access that its job needs, and [keep sends, payments and deletes behind your approval](/blog/grok-bot-best-practices/).
 - Remove names and account numbers from client files before you share them with a tool.
 

@@ -69,7 +69,7 @@ The price per token can mislead you, because models use very different amounts o
 | GPT-6.3 Astra, max | $8.06 | About 17 minutes | 61 |
 | Opus 5.6, max | $11.56 | About 26 minutes | 65 |
 
-So the cheapest price per token ended up costing more than three times as much as Opus on high for a slightly lower score. Before you commit to a model for a big job, run ten real examples and look at the bill.
+So the cheapest price per token ended up costing more than three times as much as Opus on high for a slightly lower score. Before you commit to a model for a big job, run ten real examples and look at the bill. There's a much cheaper open model too, and I compare it in [DeepSeek vs Claude](/blog/deepseek-vs-claude/).
 
 ## ChatGPT vs Claude vs Gemini: which plan should you buy?
 
@@ -107,6 +107,8 @@ Benchmarks can't tell you how a model handles your proposals or your support inb
 The fourth step usually decides it, because an answer that's slightly worse and needs no editing beats a brilliant one that takes you twenty minutes to correct.
 
 If Opus wins your test, the next thing to read is [how to use Opus 5.6](/blog/how-to-use-claude-opus-5-6/), because it wants shorter instructions than the older models did.
+
+All three are closed. [What that means, and when an open model is better](/blog/open-source-vs-closed-source-ai/).
 
 ## Quick answers
 

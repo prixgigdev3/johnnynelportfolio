@@ -1,7 +1,7 @@
 ---
 title: 11 free open source alternatives to paid tools
 date: 2026-12-23
-topic: ai-tools-and-updates
+topic: open-source-ai
 description: 11 free open source alternatives to paid tools like Salesforce, OpusClip and ElevenLabs, with real prices, licences and the catch that comes with each one.
 keywords: free open source alternatives, open source alternatives, elevenlabs alternative, opus clip alternative, open source crm, free github repos
 deck: https://prixgigdev3.github.io/github-repos-savings/
@@ -65,7 +65,7 @@ AnythingLLM lets you chat with your own documents in a private workspace, and ha
 
 ### Strata, for running AI models locally
 
-Strata installs open AI models on Windows, Mac or Linux and has 68,300 stars. Nothing leaves your machine, which matters if you work with confidential files, though local models still trail the best cloud ones.
+Strata installs open AI models on Windows, Mac or Linux and has 68,300 stars. Nothing leaves your machine, which matters if you work with confidential files, though local models still trail the best cloud ones. The two best known apps for the same job are in [LM Studio vs Ollama](/blog/lm-studio-vs-ollama/).
 
 ### VoiceStudio, an ElevenLabs alternative
 
@@ -110,7 +110,7 @@ The popular ones usually are, and a high star count still isn't a security check
 
 Take the tool on your card statement that annoys you the most and find it in the table. Run the free version next to the paid one for two weeks, and cancel only when you haven't opened the old one for five working days.
 
-If you're more interested in agents than in savings, I've covered [NVIDIA's open-source agent and six more repos](/blog/nvidia-noca/) separately, along with [Hermes Desktop](/blog/hermes-desktop/), which runs a whole team of agents on your own computer. If you're choosing between the two that I've run myself, read [Hermes Agent vs OpenClaw](/blog/hermes-agent-vs-openclaw/).
+If you're more interested in agents than in savings, I've covered [NVIDIA's open-source agent and six more repos](/blog/nvidia-noca/) separately, along with [Hermes Desktop](/blog/hermes-desktop/), which runs a whole team of agents on your own computer. If you're choosing between the two that I've run myself, read [Hermes Agent vs OpenClaw](/blog/hermes-agent-vs-openclaw/). For the AI models themselves, see [the best open source LLM for each job](/blog/best-open-source-llm/).
 
 ## Quick answers
 

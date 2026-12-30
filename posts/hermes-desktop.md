@@ -70,7 +70,7 @@ To remove it, go to Settings, then About, then Danger zone. You can take off onl
 
 ## Is Hermes Desktop free?
 
-The app is free and open source under the MIT licence. What you pay for is the AI model it calls and any server you rent. If you like that trade, there are [eleven more free tools](/blog/free-open-source-alternatives/) that work the same way.
+The app is free and open source under the MIT licence. What you pay for is the AI model it calls and any server you rent. If you want a free one, I list [the best models for an agent](/blog/best-open-source-llm/). If you like that trade, there are [eleven more free tools](/blog/free-open-source-alternatives/) that work the same way.
 
 That can work out cheaper or more expensive than a subscription, depending on how much your agents do. Set a spending limit with your model provider before you put anything on a schedule, because a routine that loops overnight runs on your card.
 

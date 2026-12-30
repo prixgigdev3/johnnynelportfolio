@@ -89,7 +89,7 @@ Your bill comes from three things, which are the model you choose, how often eac
 4. Read the bill after seven days | Then decide whether to add a third job.
 :::
 
-Both can use a model that runs on your own computer, so nothing is charged per message. You need enough memory for that, and I explain how much in [Mac mini for AI](/blog/mac-mini-for-ai/).
+Both can use a model that runs on your own computer, so nothing is charged per message. You need enough memory for that, and I explain how much in [Mac mini for AI](/blog/mac-mini-for-ai/). [Whether that saves money](/blog/local-ai-vs-cloud-ai/) depends on how much it runs.
 
 ## What breaks when you run your own agents?
 

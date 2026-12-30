@@ -14,7 +14,7 @@ invite_title: Optional. A short heading for the Scale Autonomously invite after 
 invite: Optional. One or two sentences under that heading. Name the Scale Autonomously community.
 ---
 
-A hub guide is one complete guide to a topic. Save it as hubs/<topic>.md, and the file name picks the page: hubs/ai-agents-for-business.md fills johnnynel.com/blog/topic/ai-agents-for-business/. The topics are ai-native-business, ai-agents-for-business, autonomous-business, ai-employees-and-automation and ai-tools-and-updates. Files that start with an underscore, like this one, are never published. While `draft: true` is set, the topic keeps its plain list of posts on the public site.
+A hub guide is one complete guide to a topic. Save it as hubs/<topic>.md, and the file name picks the page: hubs/ai-agents-for-business.md fills johnnynel.com/blog/topic/ai-agents-for-business/. The topics are ai-native-business, ai-agents-for-business, autonomous-business, ai-employees-and-automation, open-source-ai and ai-tools-and-updates. Files that start with an underscore, like this one, are never published. While `draft: true` is set, the topic keeps its plain list of posts on the public site.
 
 ## Each part of the guide gets a ## heading
 
