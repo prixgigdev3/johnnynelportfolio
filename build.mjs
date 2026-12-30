@@ -88,13 +88,19 @@ function stripOpen(html) {
 }
 
 // ------------------------------------------------------------ image size --
-// Reads width and height from a PNG, JPEG or WebP under src/, so every image
+// Reads width and height from a PNG, JPEG, WebP or SVG under src/, so every image
 // in a post has its size set and the page doesn't jump while it loads.
 function imgSize(src) {
   if (!src.startsWith('/')) return null;
   const f = path.join(SRC, src.split('?')[0]);
   if (!fs.existsSync(f)) return null;
   const b = fs.readFileSync(f);
+  if (f.endsWith('.svg')) {
+    const t = (b.toString('utf8').match(/<svg\b[^>]*>/) || [''])[0], n = (k) => parseFloat((t.match(new RegExp(`\\s${k}="([\\d.]+)(?:px)?"`)) || [])[1]);
+    const box = ((t.match(/\sviewBox="([^"]+)"/) || [])[1] || '').trim().split(/[\s,]+/).map(Number);
+    const w = n('width') || box[2], h = n('height') || box[3];
+    return w && h ? { w: Math.round(w), h: Math.round(h) } : null;
+  }
   if (b.readUInt32BE(0) === 0x89504e47) return { w: b.readUInt32BE(16), h: b.readUInt32BE(20) };
   if (b.toString('ascii', 0, 4) === 'RIFF' && b.toString('ascii', 8, 12) === 'WEBP') {
     const t = b.toString('ascii', 12, 16);
@@ -121,13 +127,59 @@ function figure(alt, src, caption, file, { hero = false } = {}) {
     return `<figure class="post-fig post-fig--missing"><div><b>Image to add</b>${esc(src)}<br>${esc(alt)}</div>${caption ? `<figcaption>${inline(caption)}</figcaption>` : ''}</figure>`;
   }
   const dims = size ? ` width="${size.w}" height="${size.h}"` : '';
-  // A phone-sized copy next to the file (name-800.webp) is offered to small screens.
-  const small = src.replace(/(\.\w+)$/, '-800$1');
+  // A phone-sized copy next to the file (name-800.webp) is offered to small screens. A wide chart
+  // can have a phone version of its own shape too (name-phone.webp), drawn with bigger words.
+  const small = src.replace(/(\.\w+)$/, '-800$1'), phone = src.replace(/(\.\w+)$/, '-phone$1'), ps = src.startsWith('/') && imgSize(phone);
   const set = size && size.w > 800 && imgSize(small) ? ` srcset="${esc(small)} 800w, ${esc(src)} ${size.w}w" sizes="(max-width: 760px) 92vw, 40rem"` : '';
   const load = hero ? ' fetchpriority="high"' : ' loading="lazy"';
-  // A tap opens the full-size slide, so its small text can be read on a phone.
-  const img = `<img src="${esc(src)}"${set} alt="${esc(alt)}"${dims}${load} decoding="async">`;
-  return `<figure class="post-fig${hero ? ' post-fig--hero' : ''}">${hero ? img : `<a class="post-fig__zoom" href="${esc(src)}" aria-label="Open the full-size image: ${esc(alt)}">${img}</a>`}${caption ? `<figcaption>${inline(caption)}</figcaption>` : ''}</figure>`;
+  const tag = `<img src="${esc(src)}"${set} alt="${esc(alt)}"${dims}${load} decoding="async">`;
+  const img = ps ? `<picture><source media="(max-width: 760px)" srcset="${esc(phone)}" width="${ps.w}" height="${ps.h}">${tag}</picture>` : tag;
+  // A picture taller than it is wide stands in the middle of its frame, no taller than a screen.
+  const tall = size && size.h > size.w * 1.15;
+  // A tap opens the full-size picture, so its small text can be read on a phone.
+  return `<figure class="post-fig${hero ? ' post-fig--hero' : ''}${tall ? ' post-fig--tall' : ''}"${tall ? ` style="--ar:${(size.w / size.h).toFixed(4)}"` : ''}>${hero ? img : `<a class="post-fig__zoom" href="${esc(src)}" aria-label="Open the full-size image: ${esc(alt)}">${img}</a>`}${caption ? `<figcaption>${inline(caption)}</figcaption>` : ''}</figure>`;
+}
+// The pictures of an article as image data for search engines: address, size, alt text and caption.
+const unesc = (t) => t.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+function imagesOf(html) {
+  return [...html.matchAll(/<figure class="post-fig(?! post-fig--missing)[^>]*>([\s\S]*?)<\/figure>/g)].map(([, f]) => {
+    const t = f.match(/<img [^>]*>/)[0], at = (k) => unesc((t.match(new RegExp(`\\s${k}="([^"]*)"`)) || [])[1] || '');
+    const cap = (f.match(/<figcaption>([\s\S]*?)<\/figcaption>/) || [])[1];
+    return { src: at('src'), w: +at('width'), h: +at('height'), alt: at('alt'), caption: cap ? strip(cap) : '' };
+  });
+}
+
+// ---------------------------------------------------------------- videos --
+// A video plays on the page, unless YouTube's "Allow embedding" is off for it ("embeds": false
+// in data/videos.json). Then the picture opens the video on YouTube instead of an error.
+const playBox = (v, inside) => v.embeds === false
+  ? `<a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener" aria-label="Watch ${esc(v.title)} on YouTube">${inside}</a>`
+  : `<button type="button" data-id="${esc(v.id)}" aria-label="Play ${esc(v.title)}">${inside}</button>`;
+const playIcon = '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2.5v11l9-5.5z"/></svg>';
+const byId = new Map(videos.map((v) => [v.id, v]));
+// YouTube's large picture, or the smaller one that every video has ("thumb": "hqdefault").
+const ytPic = (v) => `https://i.ytimg.com/vi/${v.id}/${v.thumb || 'maxresdefault'}.jpg`;
+// One of Johnny's videos in an article. The title, date and length are YouTube's own, from
+// data/videos.json. The picture loads as the reader gets near it, the player when it's pressed.
+function videoFigure(id, note, file) {
+  const v = byId.get(id);
+  if (!v) { console.warn(`${file}: the video ${id} was left out, because it isn't in data/videos.json`); return ''; }
+  if (!v.publishedAt) console.warn(`${file}: the video ${id} has no publishedAt in data/videos.json, so it has no video data for search engines`);
+  const facts = [v.length, v.publishedAt && `published ${fmtDate(v.publishedAt.slice(0, 10))}`].filter(Boolean).join(', ');
+  const set = v.thumb ? '' : ` srcset="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg 320w, ${esc(ytPic(v))} 1280w" sizes="(max-width: 760px) 100vw, 40rem"`;
+  return `<figure class="post-video" data-video="${esc(v.id)}"><div class="yt">${playBox(v, `<img src="${esc(ytPic(v))}"${set} alt="${esc(v.title)}" width="1280" height="720" loading="lazy" decoding="async"><span class="yt__play glass">${playIcon}${v.embeds === false ? 'Watch on YouTube' : 'Play'}</span>`)}</div><figcaption><a href="https://www.youtube.com/watch?v=${esc(v.id)}" rel="noopener">${esc(v.title)}</a>${facts ? `<span>${facts}</span>` : ''}${note ? `<p>${note}</p>` : ''}</figcaption></figure>`;
+}
+// The same videos as data for search engines. A video that only opens on YouTube has none,
+// because it can't be watched on the page.
+const isoLength = (t) => { const p = String(t || '').split(':').map(Number), [s = 0, m = 0, h = 0] = p.reverse(); return `PT${h ? h + 'H' : ''}${m ? m + 'M' : ''}${s}S`; };
+function videosOf(html, url) {
+  return [...html.matchAll(/<figure class="post-video" data-video="([^"]+)">([\s\S]*?)<\/figure>/g)].map(([, id, f]) => {
+    const v = byId.get(id), note = (f.match(/<p>([\s\S]*?)<\/p>/) || [])[1];
+    if (v.embeds === false || !v.publishedAt) return null;
+    return { '@type': 'VideoObject', '@id': `${url}#video-${v.id}`, name: v.title, description: note ? strip(note) : v.title,
+      thumbnailUrl: [ytPic(v)], uploadDate: v.publishedAt, ...(v.length ? { duration: isoLength(v.length) } : {}),
+      embedUrl: `https://www.youtube.com/embed/${v.id}`, url: `https://www.youtube.com/watch?v=${v.id}`, inLanguage: 'en' };
+  }).filter(Boolean);
 }
 const cells = (row) => row.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
 
@@ -169,13 +221,20 @@ function markdown(md, file = 'post') {
       out.push(`<div class="table-wrap table-wrap--c${Math.min(head.length, 5)}" tabindex="0" role="region" aria-label="${esc(strip(inline(head.join(', '))))} table"><table><thead><tr>${head.map((c) => `<th scope="col">${inline(c)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, k) => k === 0 ? `<th scope="row">${inline(c)}</th>` : `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
       continue;
     }
-    // Designed sections, written as real text: :::stats, :::timeline, :::steps, :::takeaway Title
-    const dir = l.match(/^:::(stats|timeline|steps|takeaway|callout|cards|compare|bars|flow|checklist)\s*(.*)$/);
+    // Designed sections, written as real text (:::stats, :::timeline, :::steps, :::takeaway Title),
+    // one of Johnny's videos (:::video its YouTube id) or a card for another post (:::read its slug).
+    const dir = l.match(/^:::(stats|timeline|steps|takeaway|callout|cards|compare|bars|flow|checklist|video|read)\s*(.*)$/);
     if (dir) {
       const kind = dir[1], title = dir[2].trim(), buf = []; i++;
       while (i < lines.length && lines[i].trim() !== ':::') buf.push(lines[i++]);
       if (i >= lines.length) throw new Error(`${file}: the :::${kind} section needs a closing ::: line`);
       i++;
+      if (kind === 'video') {
+        const id = (title.match(/^(?:https:\/\/(?:youtu\.be\/|www\.youtube\.com\/watch\?v=))?([\w-]{11})\b/) || [])[1];
+        if (!id) throw new Error(`${file}: :::video needs a YouTube video id, like :::video 0hWIgxEdehQ`);
+        out.push(videoFigure(id, inline(buf.join(' ').trim()), file)); continue;
+      }
+      if (kind === 'read') { out.push(`<!--read:${title.replace(/^\/?(?:blog\/)?|\/$/g, '')}-->`); continue; } // filled in once every post is known
       const items = buf.filter((x) => /^\s*([-*]|\d+\.)\s+/.test(x)).map((x) => x.replace(/^\s*([-*]|\d+\.)\s+/, '')).map((x) => {
         // An item is "left | right", "**Left:** right", "**Left.** right" or plain text.
         const k = x.indexOf(' | ');
@@ -238,28 +297,35 @@ function frontMatter(raw, file) {
 }
 
 // ------------------------------------------------------------------- posts --
-const postsDir = path.join(ROOT, 'posts');
-const posts = fs.existsSync(postsDir) ? fs.readdirSync(postsDir).filter((f) => f.endsWith('.md') && !f.startsWith('_')).map((f) => {
-  const { meta, body } = frontMatter(fs.readFileSync(path.join(postsDir, f), 'utf8'), f);
-  for (const k of ['title', 'date', 'topic', 'description']) if (!meta[k]) throw new Error(`posts/${f}: missing "${k}"`);
-  if (!TOPICS[meta.topic]) throw new Error(`posts/${f}: topic must be one of ${Object.keys(TOPICS).join(', ')}`);
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(meta.date)) throw new Error(`posts/${f}: date must look like 2026-12-16`);
-  const slug = meta.slug || f.replace(/\.md$/, '');
-  if (meta.updated && !/^\d{4}-\d{2}-\d{2}$/.test(meta.updated)) throw new Error(`posts/${f}: updated must look like 2026-12-16`);
-  if (meta.image && !meta.image_alt) throw new Error(`posts/${f}: add image_alt to say what the post image shows`);
-  const words = body.replace(/^:::.*$/gm, '').replace(/!\[[^\]]*\]\([^)]*\)/g, '').split(/\s+/).filter(Boolean).length;
-  const html = markdown(body, `posts/${f}`);
-  const images = [...html.matchAll(/<figure class="post-fig">(?:<a [^>]*>)?<img src="([^"]+)"/g)].map((m) => m[1]);
-  return { ...meta, slug, file: f, draft: meta.draft === 'true', html, words, images, shareImage: meta.image || images[0] };
-}).filter((p) => REVIEW || !p.draft).sort((a, b) => b.date.localeCompare(a.date)) : [];
+// Posts live in posts/, one file each. A hub guide lives in hubs/<topic>.md and fills that topic's page.
+const isDay = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d);
+function readAll(dir, need) {
+  const at = path.join(ROOT, dir);
+  if (!fs.existsSync(at)) return [];
+  return fs.readdirSync(at).filter((f) => f.endsWith('.md') && !f.startsWith('_')).map((f) => {
+    const { meta, body } = frontMatter(fs.readFileSync(path.join(at, f), 'utf8'), f), name = `${dir}/${f}`;
+    if (dir === 'hubs') meta.topic = f.replace(/\.md$/, '');
+    for (const k of need) if (!meta[k]) throw new Error(`${name}: missing "${k}"`);
+    if (!TOPICS[meta.topic]) throw new Error(`${name}: ${dir === 'hubs' ? 'the file name' : 'topic'} must be one of ${Object.keys(TOPICS).join(', ')}`);
+    if (!isDay(meta.date)) throw new Error(`${name}: date must look like 2026-12-16`);
+    if (meta.updated && !isDay(meta.updated)) throw new Error(`${name}: updated must look like 2026-12-16`);
+    if (meta.image && !meta.image_alt) throw new Error(`${name}: add image_alt to say what the main image shows`);
+    if (meta.cover && !imgSize(meta.cover)) throw new Error(`${name}: the cover ${meta.cover} isn't in src${meta.cover}`);
+    const words = body.replace(/^:::.*$/gm, '').replace(/!\[[^\]]*\]\([^)]*\)/g, '').split(/\s+/).filter(Boolean).length;
+    const html = markdown(body, name), pictures = imagesOf(html), images = pictures.map((x) => x.src);
+    return { ...meta, slug: dir === 'hubs' ? `topic/${meta.topic}` : meta.slug || f.replace(/\.md$/, ''), file: f, name, draft: meta.draft === 'true', html, words, pictures, images, shareImage: meta.cover || meta.image || images[0] };
+  }).filter((p) => REVIEW || !p.draft);
+}
+const posts = readAll('posts', ['title', 'date', 'topic', 'description']).sort((a, b) => b.date.localeCompare(a.date));
+const hubs = Object.fromEntries(readAll('hubs', ['title', 'date', 'description']).map((h) => [h.topic, h]));
 
 // A link to a blog post that isn't live yet keeps its words and loses the link,
 // so a batch of posts can go live without dead links.
 {
   const live = new Set(posts.map((p) => p.slug));
-  for (const p of posts) p.html = p.html.replace(/<a href="\/blog\/([a-z0-9-]+)\/(#[^"]*)?">([\s\S]*?)<\/a>/g, (m, slug, hash, text) => {
-    if (live.has(slug) || slug === 'topic') return m;
-    console.warn(`posts/${p.file}: the link to /blog/${slug}/ was left as plain text, because that post isn't live`);
+  for (const p of [...posts, ...Object.values(hubs)]) p.html = p.html.replace(/<a href="\/blog\/([a-z0-9-]+)\/(#[^"]*)?">([\s\S]*?)<\/a>/g, (m, slug, hash, text) => {
+    if (live.has(slug)) return m;
+    console.warn(`${p.name}: the link to /blog/${slug}/ was left as plain text, because that post isn't live`);
     return text;
   });
 }
@@ -271,12 +337,6 @@ const vars = {
   youtube_url: site.youtubeUrl, year: String(new Date().getFullYear()),
 };
 
-// A video plays on the page, unless YouTube's "Allow embedding" is off for it ("embeds": false
-// in data/videos.json). Then the picture opens the video on YouTube instead of an error.
-const playBox = (v, inside) => v.embeds === false
-  ? `<a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener" aria-label="Watch ${esc(v.title)} on YouTube">${inside}</a>`
-  : `<button type="button" data-id="${esc(v.id)}" aria-label="Play ${esc(v.title)}">${inside}</button>`;
-const playIcon = '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2.5v11l9-5.5z"/></svg>';
 function videoCard(v, { lazy = true, cls = 'vcard' } = {}) {
   const views = shortText(v.views);
   return `<article class="${cls}">
@@ -526,11 +586,11 @@ const BLOG_HERO = {
   button: 'Find my guide',
   second: 'Build with us',
 };
-// Each post's cover on the blog page is its first slide, edge to edge, at the slide's
-// own shape. A post with no slide uses its main picture, or a plain cover with its title.
+// Each post's cover on the blog page is its first picture, edge to edge, at the picture's own
+// shape. `cover` in the post picks another one, and a post with no picture gets its title as a cover.
 const coverOf = (p) => {
   const n = posts.length - posts.indexOf(p);
-  const full = p.images[0] || p.image || '', fs = full && imgSize(full);
+  const full = p.cover || p.images[0] || p.image || '', fs = full && imgSize(full);
   const small = full ? full.replace(/(\.\w+)$/, '-800$1') : '', ss = small && imgSize(small);
   const img = ss ? small : full, size = ss || fs || null;
   return { n, img: size ? img : '', w: size ? size.w : 0, h: size ? size.h : 0, full: ss && fs && fs.w > ss.w ? full : '', fw: fs ? fs.w : 0 };
@@ -551,7 +611,7 @@ function coverGrid(list, { fly = false } = {}) {
   }).join('\n')}</ol>`;
 }
 function rdPills(current) {
-  return `<nav class="rd-pills" aria-label="Topics"><a class="glass${current ? ' on-light' : ''}" href="/blog/" data-t=""${current ? '' : ' aria-current="page"'}>All posts</a>${Object.entries(TOPICS).filter(([slug]) => posts.some((p) => p.topic === slug)).map(([slug, t]) => `<a class="glass${current === slug ? '' : ' on-light'}" href="/blog/topic/${slug}/" data-t="${slug}"${current === slug ? ' aria-current="page"' : ''}>${esc(t.name)}</a>`).join('')}</nav>`;
+  return `<nav class="rd-pills" aria-label="Topics"><a class="glass${current ? ' on-light' : ''}" href="/blog/" data-t=""${current ? '' : ' aria-current="page"'}>All posts</a>${Object.entries(TOPICS).filter(([slug]) => hubs[slug] || posts.some((p) => p.topic === slug)).map(([slug, t]) => `<a class="glass${current === slug ? '' : ' on-light'}" href="/blog/topic/${slug}/" data-t="${slug}"${current === slug ? ' aria-current="page"' : ''}>${esc(t.name)}</a>`).join('')}</nav>`;
 }
 const rdBand = `<section class="rd-band"><div class="wrap"><h2>Which {{pic:work|job}} would you hand over first?</h2><p>I've had several founders tell me they don't know yet. I'd start with a boring one you can check in a minute. If you can't see which one that is, come into the Scale Autonomously community, tell us what fills your week, and we'll work it out with you. Joining is free.</p><a class="button button--amber" href="${site.skoolUrl}" rel="noopener">Let's pick the first job</a><figure class="rd-said"><blockquote>&ldquo;Johnny helped a ton. He brought my OpenClaw back to life when it was down for 2+ days.&rdquo;</blockquote><figcaption>Kevin Carter</figcaption></figure></div></section>`;
 function blogIndex({ topic } = {}) {
@@ -567,6 +627,16 @@ function blogIndex({ topic } = {}) {
 <div class="wrap rd-body">${coverGrid(list, { fly: true })}<p class="rd-none" hidden>No posts match that. Try another word or topic.</p></div></section>${rdBand}
 <script src="/js/rundown.js" defer></script>`;
 }
+// A card for another post inside an article or a guide (:::read its slug).
+const minutes = (p) => Math.max(1, Math.round(p.words / 230));
+function readCard(slug, from) {
+  const p = posts.find((x) => x.slug === slug);
+  if (!p) { console.warn(`${from}: the card for /blog/${slug}/ was left out, because that post isn't live`); return ''; }
+  const c = coverOf(p);
+  return `<a class="post-read" href="/blog/${p.slug}/">${c.img ? `<img src="${esc(c.img)}" alt="" width="${c.w}" height="${c.h}" loading="lazy" decoding="async">` : ''}<span><b>${esc(p.title)}</b><small>${esc(TOPICS[p.topic].name)}, ${minutes(p)} min read</small></span></a>`;
+}
+for (const p of [...posts, ...Object.values(hubs)]) p.html = p.html.replace(/<!--read:([^>]*?)-->/g, (_, slug) => readCard(slug, p.name));
+
 function strip(h) { return h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim(); }
 // Questions under a "Quick answers" or "FAQ" heading become FAQ data for search and AI answers.
 function faqs(html) {
@@ -575,31 +645,41 @@ function faqs(html) {
   return m[1].split(/(?=<h3 )/).map((part) => part.match(/^<h3 id="[^"]*">([\s\S]*?)<\/h3>([\s\S]*)$/)).filter(Boolean)
     .map(([, q, a]) => ({ q: strip(q), a: strip(a) })).filter((x) => x.a);
 }
-function toc(html) {
+function toc(html, label = 'In this post') {
   const hs = [...html.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)];
   if (hs.length < 3) return '';
-  return `<nav class="toc" aria-label="In this post"><p class="toc__title">In this post</p><ol>${hs.map(([, id, t]) => `<li><a href="#${id}">${t}</a></li>`).join('')}</ol></nav>`;
+  return `<nav class="toc" aria-label="${label}"><p class="toc__title">${label}</p><ol>${hs.map(([, id, t]) => `<li><a href="#${id}">${t}</a></li>`).join('')}</ol></nav>`;
+}
+// ---------------------------------------------------------- structured data --
+// What each page is, for search engines and AI answers. Every fact in it is on the page too.
+const johnny = { '@type': 'Person', '@id': `${site.url}/#johnny`, name: 'Johnny Nel', url: site.url + '/', sameAs: [site.youtubeUrl] };
+const topicUrl = (t) => `${site.url}/blog/topic/${t}/`;
+const ldTag = (graph) => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>`;
+const crumbsLd = (...trail) => ({ '@type': 'BreadcrumbList', itemListElement: [['Home', site.url + '/'], ['Blog', `${site.url}/blog/`], ...trail]
+  .map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) });
+const imageLd = (x) => ({ '@type': 'ImageObject', url: site.url + x.src, contentUrl: site.url + x.src, ...(x.w ? { width: x.w, height: x.h } : {}), ...(x.alt ? { description: x.alt } : {}), ...(x.caption ? { caption: x.caption } : {}) });
+const listLd = (list) => ({ '@type': 'ItemList', numberOfItems: list.length, itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.title, url: `${site.url}/blog/${p.slug}/` })) });
+function articleLd(p, type, url) {
+  const vids = videosOf(p.html, url), qa = faqs(p.html), first = p.shareImage || '/assets/og.jpg', known = new Set(p.images);
+  const size = imgSize(first), pics = [...(known.has(first) ? [] : [{ src: first, w: size?.w, h: size?.h, alt: first === p.image ? p.image_alt : '' }]), ...p.pictures];
+  return [
+    { '@type': type, '@id': `${url}#post`, headline: p.title, description: p.description,
+      datePublished: p.date, dateModified: p.updated || p.date, mainEntityOfPage: url, inLanguage: 'en',
+      author: johnny, publisher: johnny, image: pics.map(imageLd),
+      wordCount: p.words, articleSection: TOPICS[p.topic].name, ...(p.keywords ? { keywords: p.keywords } : {}),
+      ...(vids.length ? { video: vids.map((v) => ({ '@id': v['@id'] })) } : {}) },
+    ...vids,
+    ...(qa.length ? [{ '@type': 'FAQPage', mainEntity: qa.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) }] : []),
+  ];
 }
 function postPage(p) {
   const others = posts.filter((x) => x.slug !== p.slug);
   const related = [...others.filter((x) => x.topic === p.topic), ...others.filter((x) => x.topic !== p.topic)].slice(0, 3);
-  const url = `${site.url}/blog/${p.slug}/`, topic = TOPICS[p.topic];
-  const person = { '@type': 'Person', '@id': `${site.url}/#johnny`, name: 'Johnny Nel', url: site.url + '/', sameAs: [site.youtubeUrl] };
-  const qa = faqs(p.html);
-  const graph = [
-    { '@type': 'BlogPosting', '@id': `${url}#post`, headline: p.title, description: p.description,
-      datePublished: p.date, dateModified: p.updated || p.date, mainEntityOfPage: url, inLanguage: 'en',
-      author: person, publisher: person, image: [...new Set([p.shareImage || '/assets/og.jpg', ...p.images])].map((x) => site.url + x),
-      wordCount: p.words, articleSection: topic.name, ...(p.keywords ? { keywords: p.keywords } : {}) },
-    { '@type': 'BreadcrumbList', itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: site.url + '/' },
-      { '@type': 'ListItem', position: 2, name: 'Blog', item: `${site.url}/blog/` },
-      { '@type': 'ListItem', position: 3, name: topic.name, item: `${site.url}/blog/topic/${p.topic}/` },
-      { '@type': 'ListItem', position: 4, name: p.title, item: url }] },
-  ];
-  if (qa.length) graph.push({ '@type': 'FAQPage', mainEntity: qa.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) });
-  const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
-  const mins = Math.max(1, Math.round(p.words / 230));
+  const url = `${site.url}/blog/${p.slug}/`, topic = TOPICS[p.topic], hub = hubs[p.topic];
+  const [post, ...rest] = articleLd(p, 'BlogPosting', url);
+  if (hub) post.isPartOf = { '@type': 'Article', '@id': `${topicUrl(p.topic)}#post`, headline: hub.title, url: topicUrl(p.topic) };
+  const ld = ldTag([post, crumbsLd([topic.name, topicUrl(p.topic)], [p.title, url]), ...rest]);
+  const mins = minutes(p);
   const body = `<article class="paper article"><div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li><a href="/blog/topic/${p.topic}/">${esc(topic.name)}</a></li></ol></nav>
   <h1>${esc(p.title)}</h1>
@@ -608,8 +688,31 @@ function postPage(p) {
   ${toc(p.html)}
   <div class="article__body">${p.html}</div>
   ${invite(p)}
+  ${hub ? `<a class="hub-link" href="/blog/topic/${p.topic}/"><span>The full guide</span><b>${esc(hub.title)}</b><span>${esc(hub.description)}</span></a>` : ''}
   ${related.length ? `<nav class="related" aria-label="Related posts"><h2>Related posts</h2>${postList(related)}</nav>` : ''}
 </div></article>`;
+  return { body, ld };
+}
+// A topic's page once hubs/<topic>.md is live: a complete guide with its contents list beside
+// it, then a card for every post on the topic. Each of those posts links back to it.
+function hubPage(h) {
+  const t = TOPICS[h.topic], url = topicUrl(h.topic), list = posts.filter((p) => p.topic === h.topic);
+  const fan = h.image ? '' : list.map(coverOf).filter((c) => c.img).slice(0, 3);
+  const [guide, ...rest] = articleLd(h, 'Article', url);
+  if (list.length) guide.hasPart = list.map((p) => ({ '@id': `${site.url}/blog/${p.slug}/#post` }));
+  const ld = ldTag([guide, crumbsLd([t.name, url]), ...(list.length ? [listLd(list)] : []), ...rest]);
+  const body = `<article class="paper article hub"><div class="wrap">
+  <header class="hub__head"><div>
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li></ol></nav>
+  <h1>${esc(h.title)}</h1>
+  ${h.intro ? `<p class="lede">${esc(h.intro)}</p>` : ''}
+  <p class="article__meta"><span class="article__by">By <a href="/" rel="author">Johnny Nel</a></span><time datetime="${h.date}">${fmtDate(h.date)}</time>${h.updated && h.updated !== h.date ? `<span>Updated <time datetime="${h.updated}">${fmtDate(h.updated)}</time></span>` : ''}<span>${minutes(h)} min read</span></p>
+  </div>${h.image ? figure(h.image_alt, h.image, '', h.name, { hero: true }) : fan.length ? `<div class="hub__fan" aria-hidden="true">${fan.map((c) => `<img src="${esc(c.img)}" alt="" width="${c.w}" height="${c.h}" decoding="async">`).join('')}</div>` : ''}</header>
+  <div class="hub__grid">${toc(h.html, 'In this guide')}
+  <div class="hub__main"><div class="article__body">${h.html}</div>
+  ${invite(h)}</div></div>
+</div></article>
+<section class="rd hub__posts"><div class="wrap rd-body"><h2 class="h2">More on ${esc(t.name)}</h2>${rdPills(h.topic)}${coverGrid(list)}</div></section>`;
   return { body, ld };
 }
 
@@ -628,16 +731,29 @@ for (const p of pages) {
   urls.push({ loc: p.path, lastmod: channel.updated });
 }
 
-write('blog/index.html', render(shell({ title: 'Blog | Johnny Nel', description: 'Guides for founders on AI agents, AI-native businesses and automation, from a founder who runs his business on AI agents.', body: blogIndex(), close: 'close-blog' }), { path: '/blog/', nav: 'blog' }));
+const BLOG = { title: 'Blog | Johnny Nel', description: 'Guides for founders on AI agents, AI-native businesses and automation, from a founder who runs his business on AI agents.' };
+const blogLd = ldTag([{ '@type': 'Blog', '@id': `${site.url}/blog/#blog`, name: 'Johnny Nel blog', description: BLOG.description, url: `${site.url}/blog/`, inLanguage: 'en', author: johnny, publisher: johnny,
+  blogPost: posts.filter((p) => !p.draft).map((p) => ({ '@type': 'BlogPosting', '@id': `${site.url}/blog/${p.slug}/#post`, headline: p.title, url: `${site.url}/blog/${p.slug}/`, datePublished: p.date, dateModified: p.updated || p.date, author: { '@id': johnny['@id'] }, ...(p.shareImage ? { image: site.url + p.shareImage } : {}) })) }, crumbsLd()]);
+write('blog/index.html', render(shell({ ...BLOG, body: blogIndex(), close: 'close-blog', extraHead: blogLd }), { path: '/blog/', nav: 'blog' }));
 urls.push({ loc: '/blog/', lastmod: posts[0]?.date || channel.updated });
+const tabTitle = (p) => p.seo_title || (p.title.length > 47 ? p.title : `${p.title} | Johnny Nel`);
+const articleHead = (p, ld) => `<meta property="article:published_time" content="${p.date}"><meta property="article:modified_time" content="${p.updated || p.date}"><meta property="article:author" content="Johnny Nel"><meta name="author" content="Johnny Nel">${ld}`;
 for (const [slug, t] of Object.entries(TOPICS)) {
-  write(`blog/topic/${slug}/index.html`, render(shell({ title: `${t.name} | Johnny Nel`, description: t.blurb, body: blogIndex({ topic: slug }), close: 'close-blog' }), { path: `/blog/topic/${slug}/`, nav: 'blog' }));
-  if (posts.some((p) => p.topic === slug)) urls.push({ loc: `/blog/topic/${slug}/`, lastmod: posts.find((p) => p.topic === slug).date });
+  const h = hubs[slug], list = posts.filter((p) => p.topic === slug), at = { path: `/blog/topic/${slug}/`, nav: 'blog' }, file = `blog/topic/${slug}/index.html`;
+  if (h) {
+    const { body, ld } = hubPage(h);
+    write(file, render(shell({ title: tabTitle(h), description: h.description, body, close: 'close-blog', extraHead: articleHead(h, ld) }), { ...at, og_type: 'article', og_image: h.shareImage || coverOf(list[0] || h).img }));
+    if (!h.draft) urls.push({ loc: at.path, lastmod: h.updated || h.date, images: h.images });
+    continue;
+  }
+  const ld = ldTag([{ '@type': 'CollectionPage', '@id': `${topicUrl(slug)}#page`, name: t.name, description: t.blurb, url: topicUrl(slug), inLanguage: 'en', isPartOf: { '@id': `${site.url}/blog/#blog` }, author: johnny, mainEntity: listLd(list) }, crumbsLd([t.name, topicUrl(slug)])]);
+  // A topic with no posts and no guide has nothing to read yet, so search engines are asked to leave it out.
+  write(file, render(shell({ title: `${t.name} | Johnny Nel`, description: t.blurb, body: blogIndex({ topic: slug }), close: 'close-blog', extraHead: list.length ? ld : '<meta name="robots" content="noindex">' }), at));
+  if (list.length) urls.push({ loc: at.path, lastmod: list[0].date });
 }
 for (const p of posts) {
   const { body, ld } = postPage(p);
-  const title = p.seo_title || (p.title.length > 47 ? p.title : `${p.title} | Johnny Nel`);
-  const html = shell({ title, description: p.description, body, close: 'close-blog', extraHead: `<meta property="article:published_time" content="${p.date}"><meta property="article:modified_time" content="${p.updated || p.date}"><meta property="article:author" content="Johnny Nel"><meta name="author" content="Johnny Nel"><script type="application/ld+json">${ld}</script>` });
+  const html = shell({ title: tabTitle(p), description: p.description, body, close: 'close-blog', extraHead: articleHead(p, ld) });
   write(`blog/${p.slug}/index.html`, render(html, { path: `/blog/${p.slug}/`, nav: 'blog', og_type: 'article', og_image: p.shareImage }));
   if (!p.draft) urls.push({ loc: `/blog/${p.slug}/`, lastmod: p.updated || p.date, images: p.images });
 }

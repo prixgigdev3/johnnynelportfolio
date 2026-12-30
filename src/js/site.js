@@ -199,3 +199,28 @@
     clearTimeout(p._off); p._off = setTimeout(function () { p.classList.remove('is-on'); }, 1400);
   });
 })();
+
+/* A topic's full guide: the contents list beside the text marks the part being read. */
+(function () {
+  var list = document.querySelector('.hub .toc');
+  if (!list) return;
+  var links = [].slice.call(list.querySelectorAll('a[href^="#"]'));
+  var heads = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  var on = -1, queued = false;
+  function mark() {
+    queued = false;
+    var line = innerHeight * .3, cur = -1;
+    heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top <= line) cur = i; });
+    if (cur === on) return;
+    if (links[on]) links[on].removeAttribute('aria-current');
+    on = cur;
+    var a = links[on];
+    if (!a) return;
+    a.setAttribute('aria-current', 'true');
+    // A list longer than the screen keeps the marked line in view.
+    if (list.scrollHeight > list.clientHeight + 4) list.scrollTop = a.offsetTop - list.clientHeight / 2;
+  }
+  addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
+  addEventListener('resize', mark);
+  mark();
+})();

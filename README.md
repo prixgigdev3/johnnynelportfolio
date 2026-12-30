@@ -43,11 +43,16 @@ draft: true
 
 3. `topic` must be one of: `ai-native-business`, `ai-agents-for-business`, `autonomous-business`, `ai-employees-and-automation`, `ai-tools-and-updates`.
 4. While `draft: true` is set, the post shows only in `npm run review`. Set it to `draft: false`, or remove the line, to publish.
-5. Optional fields: `slug`, `image` with `image_alt`, `updated`, `keywords`, `seo_title`, `invite_title`, `invite`. `posts/_template.md` shows every designed section (stats, bars, steps, tables, slides and more).
-   Slides go in `src/assets/blog/<post slug>/slide-NN.webp`, with an 800 pixel wide copy named `slide-NN-800.webp` for phones.
+5. Optional fields: `slug`, `image` with `image_alt`, `cover`, `updated`, `keywords`, `seo_title`, `invite_title`, `invite`. `posts/_template.md` shows every designed section (stats, bars, steps, tables, videos, pictures and more).
+   Pictures of any shape go in `src/assets/blog/<post slug>/`, each with alt text and an 800 pixel wide copy named `<name>-800.webp` for phones. An optional `<name>-phone.webp` can have a shape of its own.
+   A YouTube video goes in with `:::video <its id>`. It must be listed in `data/videos.json` with its `publishedAt`.
 6. Every post ends with the Scale Autonomously invite automatically.
 
 The build writes the sitemap, RSS feed (`/blog/feed.xml`) and topic pages for you.
+
+## Add a hub guide
+
+A topic page such as `/blog/topic/ai-agents-for-business/` lists the topic's posts. To turn it into a complete guide, copy `hubs/_template.md` to `hubs/<topic>.md`, write it like a post and set `draft: false`. The page then shows the guide with its contents list, followed by a card for every post on the topic, and each of those posts links back to the guide.
 
 ## YouTube data
 
@@ -76,6 +81,7 @@ The brand kit lists videos with at least `brandKitMinViews` views (3,000, set in
 | `src/` | Pages, styles, scripts, fonts and pictures |
 | `src/partials/` | Parts that every page shares, such as the footer |
 | `posts/` | The blog posts, one Markdown file each |
+| `hubs/` | The full guide for each topic, one Markdown file each |
 | `data/` | The saved YouTube numbers and videos |
 | `scripts/` | The site check and the YouTube refresh |
 | `build.mjs`, `server.mjs` | Build the site and serve it |

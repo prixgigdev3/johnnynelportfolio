@@ -33,6 +33,16 @@ for (const f of files.filter((x) => x.endsWith('.html'))) {
   if (!/<meta name="description" content="[^"]{40,}"/.test(html)) problems.push(`${rel}: missing a description`);
   if ((html.match(/<h1[\s>]/g) || []).length !== 1) problems.push(`${rel}: should have exactly one h1`);
   for (const m of html.matchAll(/<img\b(?![^>]*\balt=)[^>]*>/g)) problems.push(`${rel}: an image has no alt text`);
+  // An article's own pictures say what they show, and wide ones have a copy for phones.
+  for (const [, f] of html.matchAll(/<figure class="post-fig(?! post-fig--missing)[^>]*>([\s\S]*?)<\/figure>/g)) {
+    const img = f.match(/<img\b[^>]*>/)[0], at = (k) => (img.match(new RegExp(`\\s${k}="([^"]*)"`)) || [])[1] || '', src = at('src').split('?')[0];
+    if (at('alt').trim().length < 12 || /\.(webp|png|jpe?g|svg|avif)$/i.test(at('alt').trim())) problems.push(`${rel}: the picture ${src} needs alt text that says what it shows`);
+    if (!at('width') || !at('height')) problems.push(`${rel}: the picture ${src} has no size, so the page would jump`);
+    if (+at('width') > 800 && !src.endsWith('.svg') && !at('srcset') && !/<source\b/.test(f)) problems.push(`${rel}: the picture ${src} has no phone copy (${src.replace(/(\.\w+)$/, '-800$1')})`);
+  }
+  // Every video that plays on a page has its data for search engines.
+  const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]).join('');
+  for (const [, id, f] of html.matchAll(/<figure class="post-video" data-video="([^"]+)">([\s\S]*?)<\/figure>/g)) if (/<button\b/.test(f) && !ld.includes(`#video-${id}`)) problems.push(`${rel}: the video ${id} has no video data (add its publishedAt to data/videos.json)`);
 }
 for (const f of files.filter((x) => x.endsWith('.css'))) {
   for (const m of fs.readFileSync(f, 'utf8').matchAll(/url\("?(\/[^")]+)"?\)/g)) if (!fs.existsSync(path.join(DIST, m[1].split('?')[0]))) problems.push(`${path.relative(DIST, f)}: ${m[1]} does not exist`);

@@ -58,8 +58,9 @@ try {
       if (secs <= 180) continue; // leave Shorts out of the feeds
       videos.push({
         id: it.id, title: it.snippet.title, views: Number(it.statistics.viewCount || 0),
-        length: duration(it.contentDetails.duration), publishedAt: it.snippet.publishedAt.slice(0, 10),
+        length: duration(it.contentDetails.duration), publishedAt: it.snippet.publishedAt,
         ...(it.status?.embeddable === false && { embeds: false }), // build.mjs links these to YouTube
+        ...(!it.snippet.thumbnails?.maxres && { thumb: 'hqdefault' }), // no large picture for this one
       });
     }
   }
