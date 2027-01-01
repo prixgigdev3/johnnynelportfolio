@@ -699,14 +699,18 @@ function postPage(p) {
   if (hub) post.isPartOf = { '@type': 'Article', '@id': `${topicUrl(p.topic)}#post`, headline: hub.title, url: topicUrl(p.topic) };
   const ld = ldTag([post, crumbsLd([topic.name, topicUrl(p.topic)], [p.title, url]), ...rest]);
   const mins = minutes(p);
-  const body = `<article class="paper article"><div class="wrap">
+  // On a computer the contents list stands beside the title and text. On smaller screens, and in
+  // a post too short for a list, it's all one centred column.
+  const list = toc(p.html), hero = p.image ? figure(p.image_alt, p.image, '', `posts/${p.file}`, { hero: true }) : '';
+  const body = `<article class="paper article post${list ? ' post--toc' : ''}"><div class="wrap">
+  <div class="hub__grid"><header class="post__head">
   <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li><a href="/blog/topic/${p.topic}/">${esc(topic.name)}</a></li></ol></nav>
   <h1>${esc(p.title)}</h1>
-  <p class="article__meta"><span class="article__by">By <a href="/" rel="author">Johnny Nel</a></span><time datetime="${p.date}">${fmtDate(p.date)}</time>${p.updated && p.updated !== p.date ? `<span>Updated <time datetime="${p.updated}">${fmtDate(p.updated)}</time></span>` : ''}<a href="/blog/topic/${p.topic}/">${esc(topic.name)}</a><span>${mins} min read</span></p>
-  ${p.image ? figure(p.image_alt, p.image, '', `posts/${p.file}`, { hero: true }) : ''}
-  ${toc(p.html)}
-  <div class="article__body">${p.html}</div>
-  ${invite(p)}
+  <p class="article__meta"><span class="article__by">By <a href="/" rel="author">Johnny Nel</a></span><time datetime="${p.date}">${fmtDate(p.date)}</time>${p.updated && p.updated !== p.date ? `<span>Updated <time datetime="${p.updated}">${fmtDate(p.updated)}</time></span>` : ''}<a href="/blog/topic/${p.topic}/">${esc(topic.name)}</a><span>${mins} min read</span></p></header>
+  ${hero}
+  ${list}
+  <div class="hub__main"><div class="article__body">${p.html}</div>
+  ${invite(p)}</div></div>
   ${hub ? `<a class="hub-link" href="/blog/topic/${p.topic}/"><span>The full guide</span><b>${esc(hub.title)}</b><span>${esc(hub.description)}</span></a>` : ''}
   ${related.length ? `<nav class="related" aria-label="Related posts"><h2>Related posts</h2>${postList(related)}</nav>` : ''}
 </div></article>`;
