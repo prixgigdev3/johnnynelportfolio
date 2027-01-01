@@ -526,6 +526,15 @@ function render(html, page) {
     cur_kit: page.nav === 'kit' ? ' aria-current="page"' : '',
   };
   html = html.replace(/\{\{(\w+)\}\}/g, (m, k) => (k in v ? v[k] : m));
+  html = html.replace('</head>', `<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-61Y731WD2X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-61Y731WD2X');
+</script>
+</head>`);
   const left = html.match(/\{\{\w+\}\}/);
   if (left) throw new Error(`Unfilled ${left[0]} on ${page.path}`);
   if (REVIEW) html = html.replace('<html lang="en">', '<html lang="en" class="review">');
