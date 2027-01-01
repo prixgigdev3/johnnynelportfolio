@@ -15,7 +15,7 @@
 <link rel="preload" href="../../assets/fonts/instrumentserif-latin.woff2?v=5eb09b5ac0" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/geist-latin.woff2?v=19f9c92546" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../vendor/scrollcraft.css?v=e19eb3aa73">
-<link rel="stylesheet" href="../../css/site.css?v=cb02694c0c">
+<link rel="stylesheet" href="../../css/site.css?v=49c8234c8f">
 <meta property="og:site_name" content="Johnny Nel">
 <meta property="og:type" content="article">
 <meta property="og:title" content="DeepSeek vs Claude: when the cheap model is enough">
@@ -34,6 +34,7 @@
 <link rel="alternate" type="application/rss+xml" title="Johnny Nel blog" href="https://johnnynel.com/blog/feed.xml">
 
 <meta property="article:published_time" content="2026-12-30"><meta property="article:modified_time" content="2026-12-30"><meta property="article:author" content="Johnny Nel"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://johnnynel.com/blog/deepseek-vs-claude/#post","headline":"DeepSeek vs Claude: when the cheap model is enough","description":"DeepSeek vs Claude on price per finished job, quality, speed and privacy, with the work I'd give to each one and what your clients' data has to do with it.","datePublished":"2026-12-30","dateModified":"2026-12-30","mainEntityOfPage":"https://johnnynel.com/blog/deepseek-vs-claude/","inLanguage":"en","author":{"@type":"Person","@id":"https://johnnynel.com/#johnny","name":"Johnny Nel","url":"https://johnnynel.com/","sameAs":["https://www.youtube.com/@johnnynelofficial"]},"publisher":{"@type":"Person","@id":"https://johnnynel.com/#johnny","name":"Johnny Nel","url":"https://johnnynel.com/","sameAs":["https://www.youtube.com/@johnnynelofficial"]},"image":[{"@type":"ImageObject","url":"https://johnnynel.com/assets/blog/deepseek-vs-claude/side-by-side.webp","contentUrl":"https://johnnynel.com/assets/blog/deepseek-vs-claude/side-by-side.webp","width":1464,"height":760,"description":"DeepSeek and Claude compared on price per million tokens, licence, chat app and where your data goes","caption":"Prices from each company's own page on December 30, 2026."},{"@type":"ImageObject","url":"https://johnnynel.com/assets/blog/deepseek-vs-claude/cost-per-job.webp","contentUrl":"https://johnnynel.com/assets/blog/deepseek-vs-claude/cost-per-job.webp","width":1464,"height":732,"description":"Average cost of one finished coding job: 3 cents on DeepSeek at a discount or 11 cents at full price, 17 cents on Claude Sonnet 5.5 and 67 cents on Claude Opus 5.5","caption":"Seven coding jobs, tested by Ryan Doser in December 2026. It's a small test."},{"@type":"ImageObject","url":"https://johnnynel.com/assets/blog/deepseek-vs-claude/who-does-what.webp","contentUrl":"https://johnnynel.com/assets/blog/deepseek-vs-claude/who-does-what.webp","width":1464,"height":680,"description":"Work to give to DeepSeek, such as sorting lists and simple code, and work to keep on Claude, such as client details, proposals and long jobs","caption":"How I'd split the work in a small business."}],"wordCount":1429,"articleSection":"Open source AI","keywords":"deepseek vs claude, claude vs deepseek, qwen vs claude, kimi vs claude, deepseek pricing, is deepseek safe, is deepseek as good as claude","video":[{"@id":"https://johnnynel.com/blog/deepseek-vs-claude/#video-912gvsTMI6Q"}],"isPartOf":{"@type":"Article","@id":"https://johnnynel.com/blog/topic/open-source-ai/#post","headline":"Open source AI: the complete guide for business owners","url":"https://johnnynel.com/blog/topic/open-source-ai/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://johnnynel.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://johnnynel.com/blog/"},{"@type":"ListItem","position":3,"name":"Open source AI","item":"https://johnnynel.com/blog/topic/open-source-ai/"},{"@type":"ListItem","position":4,"name":"DeepSeek vs Claude: when the cheap model is enough","item":"https://johnnynel.com/blog/deepseek-vs-claude/"}]},{"@type":"VideoObject","@id":"https://johnnynel.com/blog/deepseek-vs-claude/#video-912gvsTMI6Q","name":"Why I cancelled Claude Code (and what I'm using instead)","description":"Why I stopped paying for Claude Code, and how I work out what one finished job costs before I pick a model.","thumbnailUrl":["https://i.ytimg.com/vi/912gvsTMI6Q/maxresdefault.jpg"],"uploadDate":"2026-10-06T14:27:44Z","duration":"PT8M50S","embedUrl":"https://www.youtube.com/embed/912gvsTMI6Q","url":"https://www.youtube.com/watch?v=912gvsTMI6Q","inLanguage":"en"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is DeepSeek better than Claude?","acceptedAnswer":{"@type":"Answer","text":"No, not overall. It's much cheaper and does well on routine jobs, but Claude Opus 5.6 scores 65 on the Artificial Analysis index and DeepSeek V4.1 Flash scores 40."}},{"@type":"Question","name":"Is DeepSeek free?","acceptedAnswer":{"@type":"Answer","text":"The chat app is free and the model is free to download. The API is paid, from $0.15 per million tokens in and $0.60 out."}},{"@type":"Question","name":"Can I run DeepSeek on my own computer?","acceptedAnswer":{"@type":"Answer","text":"Not the current one. The files are about 510GB, so it needs a server. These models do fit on a normal computer."}},{"@type":"Question","name":"Is DeepSeek safe for client data?","acceptedAnswer":{"@type":"Answer","text":"I wouldn't put client data into DeepSeek's own app or API, because it's stored in China and may be used for training. A copy hosted by a company you have a contract with is a different matter."}},{"@type":"Question","name":"Is Kimi better than Claude?","acceptedAnswer":{"@type":"Answer","text":"No. Kimi K3.1 Pro is one of the strongest open models, but it scores 43 against 65 for Claude Opus 5.6."}}]}]}</script>
+<!-- Google tag (gtag.js) -->
 </head>
 <body>
 <span data-sc-progress></span>
@@ -47,13 +48,14 @@
 </header>
 
 <main id="main">
-<article class="paper article"><div class="wrap">
+<article class="paper article post post--toc"><div class="wrap">
+  <div class="hub__grid"><header class="post__head">
   <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../../blog/index.html">Blog</a></li><li><a href="../../blog/topic/open-source-ai/index.html">Open source AI</a></li></ol></nav>
   <h1>DeepSeek vs Claude: when the cheap model is enough</h1>
-  <p class="article__meta"><span class="article__by">By <a href="../../index.html" rel="author">Johnny Nel</a></span><time datetime="2026-12-30">December 30, 2026</time><a href="../../blog/topic/open-source-ai/index.html">Open source AI</a><span>6 min read</span></p>
+  <p class="article__meta"><span class="article__by">By <a href="../../index.html" rel="author">Johnny Nel</a></span><time datetime="2026-12-30">December 30, 2026</time><a href="../../blog/topic/open-source-ai/index.html">Open source AI</a><span>6 min read</span></p></header>
   
   <nav class="toc" aria-label="In this post"><p class="toc__title">In this post</p><ol><li><a href="#deepseek-vs-claude-at-a-glance">DeepSeek vs Claude at a glance</a></li><li><a href="#what-does-a-finished-job-cost">What does a finished job cost?</a></li><li><a href="#is-deepseek-as-good-as-claude">Is DeepSeek as good as Claude?</a></li><li><a href="#which-work-would-i-give-to-each">Which work would I give to each?</a></li><li><a href="#what-about-your-data">What about your data?</a></li><li><a href="#how-do-qwen-and-kimi-compare-with-claude">How do Qwen and Kimi compare with Claude?</a></li><li><a href="#how-do-you-try-deepseek-without-breaking-anything">How do you try DeepSeek without breaking anything?</a></li><li><a href="#quick-answers">Quick answers</a></li></ol></nav>
-  <div class="article__body"><p>DeepSeek is far cheaper than Claude and good enough for a lot of routine work. Claude is better on hard jobs, quicker to finish, and the one I'd use for anything with a client's name in it. If you only chat with AI and don't use an API, the price difference hardly matters to you, and I'd stay with Claude.</p>
+  <div class="hub__main"><div class="article__body"><p>DeepSeek is far cheaper than Claude and good enough for a lot of routine work. Claude is better on hard jobs, quicker to finish, and the one I'd use for anything with a client's name in it. If you only chat with AI and don't use an API, the price difference hardly matters to you, and I'd stay with Claude.</p>
 <p>The gap shows up when an agent or an app does thousands of small jobs for you. That's where paying for the best model on every step gets expensive, and where a cheap open model can take over part of the load.</p>
 <h2 id="deepseek-vs-claude-at-a-glance">DeepSeek vs Claude at a glance</h2>
 <div class="table-wrap table-wrap--c3" tabindex="0" role="region" aria-label=", DeepSeek, Claude table"><table><thead><tr><th scope="col"></th><th scope="col">DeepSeek</th><th scope="col">Claude</th></tr></thead><tbody><tr><th scope="row">Made by</th><td>DeepSeek, in China</td><td>Anthropic, in the United States</td></tr><tr><th scope="row">Newest model for this job</th><td>V4.1 Flash, from December 14, 2026</td><td>Opus 5.6 and Sonnet 5.6</td></tr><tr><th scope="row">Price per million tokens in</th><td>$0.15, or $0.30 at busy hours</td><td>$2 for Sonnet, $4 for Opus</td></tr><tr><th scope="row">Price per million tokens out</th><td>$0.60, or $1.20 at busy hours</td><td>$10 for Sonnet, $20 for Opus</td></tr><tr><th scope="row">Can you download it?</th><td>Yes, under the MIT licence</td><td>No</td></tr><tr><th scope="row">Chat app</th><td>Free, with no paid plan</td><td>Free, or Pro from $20 a month</td></tr><tr><th scope="row">Where your data goes</th><td>Servers in China, if you use its app or API</td><td>Anthropic's servers</td></tr></tbody></table></div>
@@ -102,7 +104,7 @@
   <h2 class="h2">Paying more for AI than you'd like?</h2>
   <p>Bring your last bill and the jobs behind it to the Scale Autonomously community, and ask which of them could move to a cheaper model.</p>
   <a class="button button--amber" href="https://www.skool.com/scaleautonomously" rel="noopener">Come and ask us</a>
-</aside>
+</aside></div></div>
   <a class="hub-link" href="../../blog/topic/open-source-ai/index.html"><span>The full guide</span><b>Open source AI: the complete guide for business owners</b><span>Open source AI models explained for business owners. Which ones to use, what your computer can run, what they cost, and when a paid plan is still better.</span></a>
   <nav class="related" aria-label="Related posts"><h2>Related posts</h2><ul class="posts"><li class="post-row"><a href="../../blog/best-local-llm/index.html">
     <time datetime="2026-12-30">December 30, 2026</time>
@@ -155,21 +157,21 @@
 </section>
 
 </main>
-<script src="../../vendor/scrollcraft.js?v=86e08e8d60" defer></script>
-<script src="../../js/cover.js?v=86e08e8d60" defer></script>
-<script type="module" src="../../js/glass.js?v=86e08e8d60"></script>
-<script src="../../js/analytics.js?v=86e08e8d60" defer></script>
-<script src="../../js/site.js?v=86e08e8d60" defer></script>
-<script src="../../vendor/gsap/gsap.min.js?v=86e08e8d60" defer></script>
-<script src="../../vendor/gsap/ScrollTrigger.min.js?v=86e08e8d60" defer></script>
-<script src="../../vendor/gsap/SplitText.min.js?v=86e08e8d60" defer></script>
-<script src="../../vendor/lenis/lenis.min.js?v=86e08e8d60" defer></script>
-<script src="../../js/smooth.js?v=86e08e8d60" defer></script>
-<script src="../../js/intro.js?v=86e08e8d60" defer></script>
-<script src="../../js/close-lag.js?v=86e08e8d60" defer></script>
-<script src="../../js/nav-hide.js?v=86e08e8d60" defer></script>
-<script type="module" src="../../js/ways.js?v=86e08e8d60"></script>
-<script type="module" src="../../js/help-glass.js?v=86e08e8d60"></script>
+<script src="../../vendor/scrollcraft.js?v=57f5f95710" defer></script>
+<script src="../../js/cover.js?v=57f5f95710" defer></script>
+<script type="module" src="../../js/glass.js?v=57f5f95710"></script>
+<script src="../../js/analytics.js?v=57f5f95710" defer></script>
+<script src="../../js/site.js?v=57f5f95710" defer></script>
+<script src="../../vendor/gsap/gsap.min.js?v=57f5f95710" defer></script>
+<script src="../../vendor/gsap/ScrollTrigger.min.js?v=57f5f95710" defer></script>
+<script src="../../vendor/gsap/SplitText.min.js?v=57f5f95710" defer></script>
+<script src="../../vendor/lenis/lenis.min.js?v=57f5f95710" defer></script>
+<script src="../../js/smooth.js?v=57f5f95710" defer></script>
+<script src="../../js/intro.js?v=57f5f95710" defer></script>
+<script src="../../js/close-lag.js?v=57f5f95710" defer></script>
+<script src="../../js/nav-hide.js?v=57f5f95710" defer></script>
+<script type="module" src="../../js/ways.js?v=57f5f95710"></script>
+<script type="module" src="../../js/help-glass.js?v=57f5f95710"></script>
 
 </body>
 </html>

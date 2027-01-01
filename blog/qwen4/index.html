@@ -15,7 +15,7 @@
 <link rel="preload" href="../../assets/fonts/instrumentserif-latin.woff2?v=5eb09b5ac0" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/geist-latin.woff2?v=19f9c92546" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../vendor/scrollcraft.css?v=e19eb3aa73">
-<link rel="stylesheet" href="../../css/site.css?v=cb02694c0c">
+<link rel="stylesheet" href="../../css/site.css?v=49c8234c8f">
 <meta property="og:site_name" content="Johnny Nel">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Qwen4: what it does and which computer runs it | Johnny Nel">
@@ -34,6 +34,7 @@
 <link rel="alternate" type="application/rss+xml" title="Johnny Nel blog" href="https://johnnynel.com/blog/feed.xml">
 
 <meta property="article:published_time" content="2026-12-30"><meta property="article:modified_time" content="2026-12-30"><meta property="article:author" content="Johnny Nel"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://johnnynel.com/blog/qwen4/#post","headline":"Qwen4: what it does and which computer runs it","description":"Qwen4 comes in a free version you can run at home and a paid one that stays with Alibaba. What each one does, the computer you need and what it's good for.","datePublished":"2026-12-30","dateModified":"2026-12-30","mainEntityOfPage":"https://johnnynel.com/blog/qwen4/","inLanguage":"en","author":{"@type":"Person","@id":"https://johnnynel.com/#johnny","name":"Johnny Nel","url":"https://johnnynel.com/","sameAs":["https://www.youtube.com/@johnnynelofficial"]},"publisher":{"@type":"Person","@id":"https://johnnynel.com/#johnny","name":"Johnny Nel","url":"https://johnnynel.com/","sameAs":["https://www.youtube.com/@johnnynelofficial"]},"image":[{"@type":"ImageObject","url":"https://johnnynel.com/assets/blog/qwen4/two-versions.webp","contentUrl":"https://johnnynel.com/assets/blog/qwen4/two-versions.webp","width":1464,"height":732,"description":"The two versions of Qwen4 side by side: the 35B one is free, open and runs on your computer, and Max costs $1.50 in and $4.50 out per million tokens and runs on Alibaba Cloud","caption":"When a video says Qwen4 is free, it means the one on the left."},{"@type":"ImageObject","url":"https://johnnynel.com/assets/blog/qwen4/which-computer.webp","contentUrl":"https://johnnynel.com/assets/blog/qwen4/which-computer.webp","width":1464,"height":700,"description":"Which computers run Qwen4: 16GB only a squeezed copy, 24GB barely, 32GB yes with a smaller file, and 48GB or more comfortably","caption":"Memory decides it. The chip mostly changes the speed."}],"wordCount":1378,"articleSection":"Open source AI","keywords":"qwen4, qwen 4, qwen4 35b, qwen4 max, qwen4 ollama, how to run qwen4, is qwen free, qwen4 ram","isPartOf":{"@type":"Article","@id":"https://johnnynel.com/blog/topic/open-source-ai/#post","headline":"Open source AI: the complete guide for business owners","url":"https://johnnynel.com/blog/topic/open-source-ai/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://johnnynel.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://johnnynel.com/blog/"},{"@type":"ListItem","position":3,"name":"Open source AI","item":"https://johnnynel.com/blog/topic/open-source-ai/"},{"@type":"ListItem","position":4,"name":"Qwen4: what it does and which computer runs it","item":"https://johnnynel.com/blog/qwen4/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Qwen AI free to use?","acceptedAnswer":{"@type":"Answer","text":"The Qwen4-35B-A3B model is free to download and use, also in a business. Qwen4-Max is paid by the token through Alibaba Cloud."}},{"@type":"Question","name":"Is Qwen owned by Alibaba?","acceptedAnswer":{"@type":"Answer","text":"Yes. The Qwen team is part of Alibaba, the Chinese technology company, and it publishes the open versions on Hugging Face."}},{"@type":"Question","name":"How much RAM does Qwen4 need?","acceptedAnswer":{"@type":"Answer","text":"About 24GB for the model itself, so a computer with 32GB is the practical minimum and 48GB is comfortable."}},{"@type":"Question","name":"Is Qwen4-Max open source?","acceptedAnswer":{"@type":"Answer","text":"No. Alibaba hasn't released the files, so it only runs as a hosted service."}},{"@type":"Question","name":"Is Qwen4 better than Claude?","acceptedAnswer":{"@type":"Answer","text":"No, not overall. Claude Opus 5.6 scores 65 on the Artificial Analysis index and Qwen4-35B-A3B scores 24. Qwen4 wins on price and on keeping your files at home."}}]}]}</script>
+<!-- Google tag (gtag.js) -->
 </head>
 <body>
 <span data-sc-progress></span>
@@ -47,13 +48,14 @@
 </header>
 
 <main id="main">
-<article class="paper article"><div class="wrap">
+<article class="paper article post post--toc"><div class="wrap">
+  <div class="hub__grid"><header class="post__head">
   <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../../blog/index.html">Blog</a></li><li><a href="../../blog/topic/open-source-ai/index.html">Open source AI</a></li></ol></nav>
   <h1>Qwen4: what it does and which computer runs it</h1>
-  <p class="article__meta"><span class="article__by">By <a href="../../index.html" rel="author">Johnny Nel</a></span><time datetime="2026-12-30">December 30, 2026</time><a href="../../blog/topic/open-source-ai/index.html">Open source AI</a><span>6 min read</span></p>
+  <p class="article__meta"><span class="article__by">By <a href="../../index.html" rel="author">Johnny Nel</a></span><time datetime="2026-12-30">December 30, 2026</time><a href="../../blog/topic/open-source-ai/index.html">Open source AI</a><span>6 min read</span></p></header>
   
   <nav class="toc" aria-label="In this post"><p class="toc__title">In this post</p><ol><li><a href="#which-qwen4-is-which">Which Qwen4 is which?</a></li><li><a href="#is-qwen4-free">Is Qwen4 free?</a></li><li><a href="#which-computer-can-run-qwen4">Which computer can run Qwen4?</a></li><li><a href="#how-good-is-qwen4">How good is Qwen4?</a></li><li><a href="#what-would-i-use-qwen4-for">What would I use Qwen4 for?</a></li><li><a href="#how-do-you-run-qwen4-on-your-computer">How do you run Qwen4 on your computer?</a></li><li><a href="#is-qwen4-safe-for-customer-data">Is Qwen4 safe for customer data?</a></li><li><a href="#quick-answers">Quick answers</a></li></ol></nav>
-  <div class="article__body"><p>Qwen4 is Alibaba's newest AI model, and it comes in two versions that you shouldn't mix up. Qwen4-35B-A3B is free to download and runs on a Mac with 32GB of memory or more. Qwen4-Max only runs on Alibaba's servers, and you pay for every use.</p>
+  <div class="hub__main"><div class="article__body"><p>Qwen4 is Alibaba's newest AI model, and it comes in two versions that you shouldn't mix up. Qwen4-35B-A3B is free to download and runs on a Mac with 32GB of memory or more. Qwen4-Max only runs on Alibaba's servers, and you pay for every use.</p>
 <p>If you already own a computer that's big enough, the free one is worth an evening of your time. It's good at sorting, tagging, reading screenshots and small coding jobs, and nothing you give it has to leave your machine. For work a customer will read, I'd still use a paid model.</p>
 <h2 id="which-qwen4-is-which">Which Qwen4 is which?</h2>
 <div class="table-wrap table-wrap--c3" tabindex="0" role="region" aria-label=", Qwen4-35B-A3B, Qwen4-Max table"><table><thead><tr><th scope="col"></th><th scope="col">Qwen4-35B-A3B</th><th scope="col">Qwen4-Max</th></tr></thead><tbody><tr><th scope="row">Came out</th><td>December 4, 2026</td><td>November 16, 2026</td></tr><tr><th scope="row">Can you download it?</th><td>Yes</td><td>No</td></tr><tr><th scope="row">Licence</th><td>Apache 2.0, business use allowed</td><td>Alibaba's terms of service</td></tr><tr><th scope="row">What you pay</th><td>Nothing for the model</td><td>$1.50 per million tokens in, $4.50 out</td></tr><tr><th scope="row">Where it runs</th><td>Your computer, or any host you choose</td><td>Alibaba Cloud</td></tr><tr><th scope="row">How much it can read at once</th><td>Up to 1 million tokens</td><td>Up to 1 million tokens</td></tr></tbody></table></div>
@@ -102,7 +104,7 @@
   <h2 class="h2">Got Qwen4 running on your computer?</h2>
   <p>Post your machine, the job you gave it and what came back in the Scale Autonomously community, and compare it with what other owners are getting.</p>
   <a class="button button--amber" href="https://www.skool.com/scaleautonomously" rel="noopener">Come and ask us</a>
-</aside>
+</aside></div></div>
   <a class="hub-link" href="../../blog/topic/open-source-ai/index.html"><span>The full guide</span><b>Open source AI: the complete guide for business owners</b><span>Open source AI models explained for business owners. Which ones to use, what your computer can run, what they cost, and when a paid plan is still better.</span></a>
   <nav class="related" aria-label="Related posts"><h2>Related posts</h2><ul class="posts"><li class="post-row"><a href="../../blog/best-local-llm/index.html">
     <time datetime="2026-12-30">December 30, 2026</time>
@@ -155,21 +157,21 @@
 </section>
 
 </main>
-<script src="../../vendor/scrollcraft.js?v=86e08e8d60" defer></script>
-<script src="../../js/cover.js?v=86e08e8d60" defer></script>
-<script type="module" src="../../js/glass.js?v=86e08e8d60"></script>
-<script src="../../js/analytics.js?v=86e08e8d60" defer></script>
-<script src="../../js/site.js?v=86e08e8d60" defer></script>
-<script src="../../vendor/gsap/gsap.min.js?v=86e08e8d60" defer></script>
-<script src="../../vendor/gsap/ScrollTrigger.min.js?v=86e08e8d60" defer></script>
-<script src="../../vendor/gsap/SplitText.min.js?v=86e08e8d60" defer></script>
-<script src="../../vendor/lenis/lenis.min.js?v=86e08e8d60" defer></script>
-<script src="../../js/smooth.js?v=86e08e8d60" defer></script>
-<script src="../../js/intro.js?v=86e08e8d60" defer></script>
-<script src="../../js/close-lag.js?v=86e08e8d60" defer></script>
-<script src="../../js/nav-hide.js?v=86e08e8d60" defer></script>
-<script type="module" src="../../js/ways.js?v=86e08e8d60"></script>
-<script type="module" src="../../js/help-glass.js?v=86e08e8d60"></script>
+<script src="../../vendor/scrollcraft.js?v=57f5f95710" defer></script>
+<script src="../../js/cover.js?v=57f5f95710" defer></script>
+<script type="module" src="../../js/glass.js?v=57f5f95710"></script>
+<script src="../../js/analytics.js?v=57f5f95710" defer></script>
+<script src="../../js/site.js?v=57f5f95710" defer></script>
+<script src="../../vendor/gsap/gsap.min.js?v=57f5f95710" defer></script>
+<script src="../../vendor/gsap/ScrollTrigger.min.js?v=57f5f95710" defer></script>
+<script src="../../vendor/gsap/SplitText.min.js?v=57f5f95710" defer></script>
+<script src="../../vendor/lenis/lenis.min.js?v=57f5f95710" defer></script>
+<script src="../../js/smooth.js?v=57f5f95710" defer></script>
+<script src="../../js/intro.js?v=57f5f95710" defer></script>
+<script src="../../js/close-lag.js?v=57f5f95710" defer></script>
+<script src="../../js/nav-hide.js?v=57f5f95710" defer></script>
+<script type="module" src="../../js/ways.js?v=57f5f95710"></script>
+<script type="module" src="../../js/help-glass.js?v=57f5f95710"></script>
 
 </body>
 </html>

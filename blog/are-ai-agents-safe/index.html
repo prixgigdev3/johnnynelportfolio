@@ -15,7 +15,7 @@
 <link rel="preload" href="../../assets/fonts/instrumentserif-latin.woff2?v=5eb09b5ac0" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/geist-latin.woff2?v=19f9c92546" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../vendor/scrollcraft.css?v=e19eb3aa73">
-<link rel="stylesheet" href="../../css/site.css?v=cb02694c0c">
+<link rel="stylesheet" href="../../css/site.css?v=49c8234c8f">
 <meta property="og:site_name" content="Johnny Nel">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Is Claude safe? Grok Bot and ChatGPT agents checked">
@@ -34,6 +34,7 @@
 <link rel="alternate" type="application/rss+xml" title="Johnny Nel blog" href="https://johnnynel.com/blog/feed.xml">
 
 <meta property="article:published_time" content="2026-12-30"><meta property="article:modified_time" content="2026-12-30"><meta property="article:author" content="Johnny Nel"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://johnnynel.com/blog/are-ai-agents-safe/#post","headline":"Are AI agents safe? What to check in Claude, Grok Bot and ChatGPT","description":"AI agents are safe enough for small jobs if you control what they can reach. How they go wrong, and what to switch on in Claude, Grok Bot and ChatGPT.","datePublished":"2026-12-30","dateModified":"2026-12-30","mainEntityOfPage":"https://johnnynel.com/blog/are-ai-agents-safe/","inLanguage":"en","author":{"@type":"Person","@id":"https://johnnynel.com/#johnny","name":"Johnny Nel","url":"https://johnnynel.com/","sameAs":["https://www.youtube.com/@johnnynelofficial"]},"publisher":{"@type":"Person","@id":"https://johnnynel.com/#johnny","name":"Johnny Nel","url":"https://johnnynel.com/","sameAs":["https://www.youtube.com/@johnnynelofficial"]},"image":[{"@type":"ImageObject","url":"https://johnnynel.com/assets/blog/are-ai-agents-safe/three-ways.webp","contentUrl":"https://johnnynel.com/assets/blog/are-ai-agents-safe/three-ways.webp","width":1464,"height":732,"description":"Three ways an AI agent goes wrong: it makes its own mistake, somebody hides instructions in something it reads, or it can reach more than it needs","caption":"One example of each follows below."},{"@type":"ImageObject","url":"https://johnnynel.com/assets/blog/are-ai-agents-safe/what-to-give.webp","contentUrl":"https://johnnynel.com/assets/blog/are-ai-agents-safe/what-to-give.webp","width":1464,"height":732,"description":"What to give an AI agent: calendar, one folder and drafts from the start, sending and posting only with your yes, and never your bank, passwords or permanent deleting","caption":"You can always open up more later."}],"wordCount":1534,"articleSection":"AI for beginners","keywords":"is claude safe, is grok bot safe, are ai agents safe, is chatgpt safe with gmail, ai agent security, prompt injection explained, should i give ai access to my email, is claude cowork safe","video":[{"@id":"https://johnnynel.com/blog/are-ai-agents-safe/#video-Z-d9XCL5gZg"}],"isPartOf":{"@type":"Article","@id":"https://johnnynel.com/blog/topic/ai-for-beginners/#post","headline":"AI for beginners: start here","url":"https://johnnynel.com/blog/topic/ai-for-beginners/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://johnnynel.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://johnnynel.com/blog/"},{"@type":"ListItem","position":3,"name":"AI for beginners","item":"https://johnnynel.com/blog/topic/ai-for-beginners/"},{"@type":"ListItem","position":4,"name":"Are AI agents safe? What to check in Claude, Grok Bot and ChatGPT","item":"https://johnnynel.com/blog/are-ai-agents-safe/"}]},{"@type":"VideoObject","@id":"https://johnnynel.com/blog/are-ai-agents-safe/#video-Z-d9XCL5gZg","name":"Before You Give AI Agents More Work, Check What You’ve Already Given Away","description":"What happened at WorkOS, and the four things I check before one of my own agents gets more access.","thumbnailUrl":["https://i.ytimg.com/vi/Z-d9XCL5gZg/maxresdefault.jpg"],"uploadDate":"2026-11-14T12:08:37Z","duration":"PT17M11S","embedUrl":"https://www.youtube.com/embed/Z-d9XCL5gZg","url":"https://www.youtube.com/watch?v=Z-d9XCL5gZg","inLanguage":"en"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is it safe to give AI access to my email?","acceptedAnswer":{"@type":"Answer","text":"To read and to write drafts, yes, with one of the big tools and a strong password on the account. Let it send only after you've seen the message."}},{"@type":"Question","name":"Can an AI agent steal my data?","acceptedAnswer":{"@type":"Answer","text":"Not by itself, but a criminal could trick it into sending something out. The less it can reach, the less can leave."}},{"@type":"Question","name":"What is prompt injection in simple words?","acceptedAnswer":{"@type":"Answer","text":"It's a message hidden in an email, a web page or a file that's written for your AI and not for you. A careless AI may follow it as if you'd asked."}},{"@type":"Question","name":"Is Claude safer than ChatGPT?","acceptedAnswer":{"@type":"Answer","text":"Both ask before important steps, and neither company says that its AI is safe from hidden instructions. How you set them up makes a bigger difference than which one you pick."}},{"@type":"Question","name":"Can AI agents access my bank account?","acceptedAnswer":{"@type":"Answer","text":"Only if you connect it or stay signed in to it in a browser that the agent uses. Sign out of your bank before you let an agent use your browser."}}]}]}</script>
+<!-- Google tag (gtag.js) -->
 </head>
 <body>
 <span data-sc-progress></span>
@@ -47,13 +48,14 @@
 </header>
 
 <main id="main">
-<article class="paper article"><div class="wrap">
+<article class="paper article post post--toc"><div class="wrap">
+  <div class="hub__grid"><header class="post__head">
   <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../../blog/index.html">Blog</a></li><li><a href="../../blog/topic/ai-for-beginners/index.html">AI for beginners</a></li></ol></nav>
   <h1>Are AI agents safe? What to check in Claude, Grok Bot and ChatGPT</h1>
-  <p class="article__meta"><span class="article__by">By <a href="../../index.html" rel="author">Johnny Nel</a></span><time datetime="2026-12-30">December 30, 2026</time><a href="../../blog/topic/ai-for-beginners/index.html">AI for beginners</a><span>7 min read</span></p>
+  <p class="article__meta"><span class="article__by">By <a href="../../index.html" rel="author">Johnny Nel</a></span><time datetime="2026-12-30">December 30, 2026</time><a href="../../blog/topic/ai-for-beginners/index.html">AI for beginners</a><span>7 min read</span></p></header>
   
   <nav class="toc" aria-label="In this post"><p class="toc__title">In this post</p><ol><li><a href="#how-can-an-ai-agent-go-wrong">How can an AI agent go wrong?</a></li><li><a href="#is-claude-safe">Is Claude safe?</a></li><li><a href="#is-grok-bot-safe">Is Grok Bot safe?</a></li><li><a href="#is-chatgpt-safe-with-your-email">Is ChatGPT safe with your email?</a></li><li><a href="#what-should-you-give-an-ai-agent-access-to">What should you give an AI agent access to?</a></li><li><a href="#what-should-you-check-before-you-start">What should you check before you start?</a></li><li><a href="#quick-answers">Quick answers</a></li></ol></nav>
-  <div class="article__body"><p>Claude, Grok Bot and ChatGPT are safe enough for everyday jobs if you decide what they can reach and what has to wait for your yes. They aren't safe with everything switched on, because an AI agent can make mistakes, and it can be tricked by something it reads. So let it read and prepare a lot, and let it send, pay or delete nothing without you.</p>
+  <div class="hub__main"><div class="article__body"><p>Claude, Grok Bot and ChatGPT are safe enough for everyday jobs if you decide what they can reach and what has to wait for your yes. They aren't safe with everything switched on, because an AI agent can make mistakes, and it can be tricked by something it reads. So let it read and prepare a lot, and let it send, pay or delete nothing without you.</p>
 <p>An AI agent is an AI that uses your apps to get a job done, instead of only answering you. That's what makes it useful, and it's also the reason to spend ten minutes on this before you connect your inbox.</p>
 <h2 id="how-can-an-ai-agent-go-wrong">How can an AI agent go wrong?</h2>
 <p>There are three ways, and each one has happened this year.</p>
@@ -105,7 +107,7 @@
   <h2 class="h2">Not sure what to give your agent access to?</h2>
   <p>Describe your setup in the Scale Autonomously community, without the passwords, and ask how others drew the line for theirs.</p>
   <a class="button button--amber" href="https://www.skool.com/scaleautonomously" rel="noopener">Come and ask us</a>
-</aside>
+</aside></div></div>
   <a class="hub-link" href="../../blog/topic/ai-for-beginners/index.html"><span>The full guide</span><b>AI for beginners: start here</b><span>AI for beginners in plain English. What it is, how to use it in a week, how far to trust it, what it means for your job, and where to go after that.</span></a>
   <nav class="related" aria-label="Related posts"><h2>Related posts</h2><ul class="posts"><li class="post-row"><a href="../../blog/ai-business-ideas/index.html">
     <time datetime="2026-12-30">December 30, 2026</time>
@@ -158,21 +160,21 @@
 </section>
 
 </main>
-<script src="../../vendor/scrollcraft.js?v=86e08e8d60" defer></script>
-<script src="../../js/cover.js?v=86e08e8d60" defer></script>
-<script type="module" src="../../js/glass.js?v=86e08e8d60"></script>
-<script src="../../js/analytics.js?v=86e08e8d60" defer></script>
-<script src="../../js/site.js?v=86e08e8d60" defer></script>
-<script src="../../vendor/gsap/gsap.min.js?v=86e08e8d60" defer></script>
-<script src="../../vendor/gsap/ScrollTrigger.min.js?v=86e08e8d60" defer></script>
-<script src="../../vendor/gsap/SplitText.min.js?v=86e08e8d60" defer></script>
-<script src="../../vendor/lenis/lenis.min.js?v=86e08e8d60" defer></script>
-<script src="../../js/smooth.js?v=86e08e8d60" defer></script>
-<script src="../../js/intro.js?v=86e08e8d60" defer></script>
-<script src="../../js/close-lag.js?v=86e08e8d60" defer></script>
-<script src="../../js/nav-hide.js?v=86e08e8d60" defer></script>
-<script type="module" src="../../js/ways.js?v=86e08e8d60"></script>
-<script type="module" src="../../js/help-glass.js?v=86e08e8d60"></script>
+<script src="../../vendor/scrollcraft.js?v=57f5f95710" defer></script>
+<script src="../../js/cover.js?v=57f5f95710" defer></script>
+<script type="module" src="../../js/glass.js?v=57f5f95710"></script>
+<script src="../../js/analytics.js?v=57f5f95710" defer></script>
+<script src="../../js/site.js?v=57f5f95710" defer></script>
+<script src="../../vendor/gsap/gsap.min.js?v=57f5f95710" defer></script>
+<script src="../../vendor/gsap/ScrollTrigger.min.js?v=57f5f95710" defer></script>
+<script src="../../vendor/gsap/SplitText.min.js?v=57f5f95710" defer></script>
+<script src="../../vendor/lenis/lenis.min.js?v=57f5f95710" defer></script>
+<script src="../../js/smooth.js?v=57f5f95710" defer></script>
+<script src="../../js/intro.js?v=57f5f95710" defer></script>
+<script src="../../js/close-lag.js?v=57f5f95710" defer></script>
+<script src="../../js/nav-hide.js?v=57f5f95710" defer></script>
+<script type="module" src="../../js/ways.js?v=57f5f95710"></script>
+<script type="module" src="../../js/help-glass.js?v=57f5f95710"></script>
 
 </body>
 </html>

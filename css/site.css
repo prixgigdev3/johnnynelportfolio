@@ -2204,3 +2204,36 @@ html.lenis, html.lenis body { height: auto; }
   .article__body .post-fig--tall img { width: min(100%, calc(var(--ar) * 86svh)); border-radius: 10px; }
   .article__body .post-read { grid-template-columns: 6.5rem 1fr; gap: .9rem; }
 }
+
+/* ------------------------------------------------- articles at every width --- */
+/* One layout for every article. Up to 1000px the title, contents list, text, invite, guide link
+   and related posts share one column in the middle of the screen. From 1000px the contents list
+   stands beside the title and text and follows along, like in a topic guide (the .hub__grid rules
+   above), and the guide link and related posts run the full width under both. A post too short
+   for a list keeps the one column. */
+.post { --column: 40rem; --edge: max(var(--gutter), calc(50vw - var(--column) / 2)); overflow-x: clip; }
+.post .wrap { max-width: calc(var(--column) + 2 * var(--gutter)); }
+.post .post-fig--hero { max-width: none; }
+@media (max-width: 760px) {
+  /* Pictures and videos still reach both edges of a screen that is wider than the column. */
+  .post .article__body :is(.post-fig, .post-video) { margin-inline: calc(var(--edge) * -1); }
+  .post .article__body :is(.post-fig, .post-video) figcaption { padding-inline: var(--edge); }
+  .post .article__body .post-fig--phone:has(figcaption) figcaption { padding-right: calc(var(--edge) + 2.75rem); }
+  .post .article__body .post-fig--phone:has(figcaption) .post-fig__zoom::after { right: var(--edge); }
+}
+@media (min-width: 1000px) {
+  .post .hub__grid { margin-top: 0; }
+  .post .hub__main { margin-top: clamp(2rem, 5vw, 3.5rem); }
+  .post:not(.post--toc) .hub__grid { display: block; }
+  .post--toc .wrap { max-width: 1240px; }
+  /* The title and text get their full column first, and the list takes what's left, from 15rem up to 22rem. */
+  .post--toc .hub__grid { grid-template: auto auto 1fr / minmax(0, var(--column)) clamp(15rem, 100% - var(--column) - 3rem, 22rem); }
+  .post--toc .hub__grid > :not(.toc) { grid-column: 1; }
+  .post--toc .hub__grid .toc { grid-row: 1 / span 3; }
+  .post--toc .hub__main { grid-row: 3; }
+  .post--toc .hub__grid .toc li { text-wrap: pretty; }
+  /* The marked line turns heavier without getting wider, so it never wraps and moves the lines under it. */
+  .post--toc .hub__grid .toc a[aria-current] { font-weight: inherit; -webkit-text-stroke: .02em; }
+  .post--toc :is(.hub-link, .related) { max-width: none; }
+}
+@media (min-width: 1000px) and (hover: none), (min-width: 1000px) and (pointer: coarse) { .post--toc .hub__grid .toc li { margin: 0; } }

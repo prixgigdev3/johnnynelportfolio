@@ -15,7 +15,7 @@
 <link rel="preload" href="../../assets/fonts/instrumentserif-latin.woff2?v=5eb09b5ac0" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/geist-latin.woff2?v=19f9c92546" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../vendor/scrollcraft.css?v=e19eb3aa73">
-<link rel="stylesheet" href="../../css/site.css?v=cb02694c0c">
+<link rel="stylesheet" href="../../css/site.css?v=49c8234c8f">
 <meta property="og:site_name" content="Johnny Nel">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Mac mini for AI: what it can and can't run | Johnny Nel">
@@ -34,6 +34,7 @@
 <link rel="alternate" type="application/rss+xml" title="Johnny Nel blog" href="https://johnnynel.com/blog/feed.xml">
 
 <meta property="article:published_time" content="2026-12-30"><meta property="article:modified_time" content="2026-12-30"><meta property="article:author" content="Johnny Nel"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://johnnynel.com/blog/mac-mini-for-ai/#post","headline":"Mac mini for AI: what it can and can't run","description":"A Mac mini can run AI agents and small local models. How much memory you need, what it costs compared with a subscription, and when to buy something else.","datePublished":"2026-12-30","dateModified":"2026-12-30","mainEntityOfPage":"https://johnnynel.com/blog/mac-mini-for-ai/","inLanguage":"en","author":{"@type":"Person","@id":"https://johnnynel.com/#johnny","name":"Johnny Nel","url":"https://johnnynel.com/","sameAs":["https://www.youtube.com/@johnnynelofficial"]},"publisher":{"@type":"Person","@id":"https://johnnynel.com/#johnny","name":"Johnny Nel","url":"https://johnnynel.com/","sameAs":["https://www.youtube.com/@johnnynelofficial"]},"image":[{"@type":"ImageObject","url":"https://johnnynel.com/assets/blog/mac-mini-for-ai/two-jobs.webp","contentUrl":"https://johnnynel.com/assets/blog/mac-mini-for-ai/two-jobs.webp","width":1464,"height":732,"description":"Two ways to use a Mac mini for AI: hosting an agent that calls a cloud model, which needs 16GB, and running the model on the Mac itself, which needs 32GB or more","caption":"Decide which of these you want before you choose the memory."},{"@type":"ImageObject","url":"https://johnnynel.com/assets/blog/mac-mini-for-ai/memory-and-models.webp","contentUrl":"https://johnnynel.com/assets/blog/mac-mini-for-ai/memory-and-models.webp","width":1464,"height":732,"description":"Mac mini memory and what fits: 16GB for hosting agents, 32GB for a 30B model at a squeeze, 48GB or 64GB for mid-size models with room to work","caption":"What fits in each amount of memory."},{"@type":"ImageObject","url":"https://johnnynel.com/assets/blog/mac-mini-for-ai/payback.webp","contentUrl":"https://johnnynel.com/assets/blog/mac-mini-for-ai/payback.webp","width":1464,"height":660,"description":"How long a $2,300 Mac mini takes to pay for itself: 46 months if it saves $50 a month, 23 months at $100 and 8 months at $300","caption":"Look at your last bill before you order."},{"@type":"ImageObject","url":"https://johnnynel.com/assets/blog/mac-mini-for-ai/agent-setup.webp","contentUrl":"https://johnnynel.com/assets/blog/mac-mini-for-ai/agent-setup.webp","width":1464,"height":680,"description":"A Mac mini agent setup: phone messages the agent on the Mac, the agent uses a local model for simple jobs and a cloud model for hard ones, and asks before sending","caption":"How the pieces fit together."}],"wordCount":1542,"articleSection":"Open source AI","keywords":"mac mini for ai, local ai models, mac mini ai agent, best mac mini for ai, openclaw mac mini","isPartOf":{"@type":"Article","@id":"https://johnnynel.com/blog/topic/open-source-ai/#post","headline":"Open source AI: the complete guide for business owners","url":"https://johnnynel.com/blog/topic/open-source-ai/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://johnnynel.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://johnnynel.com/blog/"},{"@type":"ListItem","position":3,"name":"Open source AI","item":"https://johnnynel.com/blog/topic/open-source-ai/"},{"@type":"ListItem","position":4,"name":"Mac mini for AI: what it can and can't run","item":"https://johnnynel.com/blog/mac-mini-for-ai/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the Mac mini enough for AI?","acceptedAnswer":{"@type":"Answer","text":"Yes, for running agents that use a cloud model, even with 16GB. To run good models on the Mac itself, get at least 32GB, and 48GB or more if you can."}},{"@type":"Question","name":"What Mac mini should I get for AI?","acceptedAnswer":{"@type":"Answer","text":"The M6 at $899 for hosting an agent. The M5 Pro with 48GB or 64GB if you want to run models locally."}},{"@type":"Question","name":"Why is everyone buying a Mac mini for AI?","acceptedAnswer":{"@type":"Answer","text":"It's small, quiet and cheap to leave on, it works with iMessage, and it keeps your agent off your main computer."}},{"@type":"Question","name":"Can a Mac mini replace ChatGPT?","acceptedAnswer":{"@type":"Answer","text":"For simple jobs, a local model can. For hard questions, long documents and images, the paid services are still better."}},{"@type":"Question","name":"Can I add memory to a Mac mini later?","acceptedAnswer":{"@type":"Answer","text":"No. The memory is part of the chip, so choose it when you order."}}]}]}</script>
+<!-- Google tag (gtag.js) -->
 </head>
 <body>
 <span data-sc-progress></span>
@@ -47,13 +48,14 @@
 </header>
 
 <main id="main">
-<article class="paper article"><div class="wrap">
+<article class="paper article post post--toc"><div class="wrap">
+  <div class="hub__grid"><header class="post__head">
   <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../../blog/index.html">Blog</a></li><li><a href="../../blog/topic/open-source-ai/index.html">Open source AI</a></li></ol></nav>
   <h1>Mac mini for AI: what it can and can't run</h1>
-  <p class="article__meta"><span class="article__by">By <a href="../../index.html" rel="author">Johnny Nel</a></span><time datetime="2026-12-30">December 30, 2026</time><a href="../../blog/topic/open-source-ai/index.html">Open source AI</a><span>7 min read</span></p>
+  <p class="article__meta"><span class="article__by">By <a href="../../index.html" rel="author">Johnny Nel</a></span><time datetime="2026-12-30">December 30, 2026</time><a href="../../blog/topic/open-source-ai/index.html">Open source AI</a><span>7 min read</span></p></header>
   
   <nav class="toc" aria-label="In this post"><p class="toc__title">In this post</p><ol><li><a href="#two-ways-to-use-a-mac-mini-for-ai">Two ways to use a Mac mini for AI</a></li><li><a href="#which-mac-mini-should-you-get-for-ai">Which Mac mini should you get for AI?</a></li><li><a href="#what-are-the-best-local-models-for-a-mac-mini">What are the best local models for a Mac mini?</a></li><li><a href="#is-a-mac-mini-cheaper-than-paying-for-ai">Is a Mac mini cheaper than paying for AI?</a></li><li><a href="#do-you-need-a-mac-mini-at-all">Do you need a Mac mini at all?</a></li><li><a href="#how-to-set-up-a-mac-mini-for-an-ai-agent">How to set up a Mac mini for an AI agent</a></li><li><a href="#when-should-you-buy-something-else">When should you buy something else?</a></li><li><a href="#quick-answers">Quick answers</a></li></ol></nav>
-  <div class="article__body"><p>A Mac mini is a very good machine for running AI agents, and the cheapest one at $899 is enough if the thinking happens in the cloud. If you want the AI model itself to run on the Mac, you need more memory, and I'd call 32GB the starting point and 48GB or 64GB comfortable.</p>
+  <div class="hub__main"><div class="article__body"><p>A Mac mini is a very good machine for running AI agents, and the cheapest one at $899 is enough if the thinking happens in the cloud. If you want the AI model itself to run on the Mac, you need more memory, and I'd call 32GB the starting point and 48GB or 64GB comfortable.</p>
 <p>Those are two different jobs, and people mix them up and spend $1,000 too much. I made a video on this early in 2026, when everybody was buying one for Clawdbot, and a lot has changed since then, so this is the updated version.</p>
 <figure class="post-video" data-video="KNDJzPoXZhg"><div class="yt"><a href="https://www.youtube.com/watch?v=KNDJzPoXZhg" target="_blank" rel="noopener" aria-label="Watch Why Everyone's Buying a Mac Mini for Clawdbot (Watch This First Before Buying &amp; Installing) on YouTube"><img src="https://i.ytimg.com/vi/KNDJzPoXZhg/maxresdefault.jpg" srcset="https://i.ytimg.com/vi/KNDJzPoXZhg/mqdefault.jpg 320w, https://i.ytimg.com/vi/KNDJzPoXZhg/maxresdefault.jpg 1280w" sizes="(max-width: 760px) 100vw, 40rem" alt="Why Everyone's Buying a Mac Mini for Clawdbot (Watch This First Before Buying &amp; Installing)" width="1280" height="720" loading="lazy" decoding="async"><span class="yt__play glass"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2.5v11l9-5.5z"/></svg>Watch on YouTube</span></a></div><figcaption><a href="https://www.youtube.com/watch?v=KNDJzPoXZhg" rel="noopener">Why Everyone's Buying a Mac Mini for Clawdbot (Watch This First Before Buying &amp; Installing)</a><span>21:02, published January 25, 2026</span><p>I explain why people started buying Mac minis for agents, and go through the security checklist before you install one.</p></figcaption></figure>
 <h2 id="two-ways-to-use-a-mac-mini-for-ai">Two ways to use a Mac mini for AI</h2>
@@ -105,7 +107,7 @@
   <h2 class="h2">About to buy a machine for this?</h2>
   <p>Say what you want it to do in the Scale Autonomously community first, and ask who's already running agents on one. You may find out that you can keep your money.</p>
   <a class="button button--amber" href="https://www.skool.com/scaleautonomously" rel="noopener">Come and ask us</a>
-</aside>
+</aside></div></div>
   <a class="hub-link" href="../../blog/topic/open-source-ai/index.html"><span>The full guide</span><b>Open source AI: the complete guide for business owners</b><span>Open source AI models explained for business owners. Which ones to use, what your computer can run, what they cost, and when a paid plan is still better.</span></a>
   <nav class="related" aria-label="Related posts"><h2>Related posts</h2><ul class="posts"><li class="post-row"><a href="../../blog/best-local-llm/index.html">
     <time datetime="2026-12-30">December 30, 2026</time>
@@ -158,21 +160,21 @@
 </section>
 
 </main>
-<script src="../../vendor/scrollcraft.js?v=86e08e8d60" defer></script>
-<script src="../../js/cover.js?v=86e08e8d60" defer></script>
-<script type="module" src="../../js/glass.js?v=86e08e8d60"></script>
-<script src="../../js/analytics.js?v=86e08e8d60" defer></script>
-<script src="../../js/site.js?v=86e08e8d60" defer></script>
-<script src="../../vendor/gsap/gsap.min.js?v=86e08e8d60" defer></script>
-<script src="../../vendor/gsap/ScrollTrigger.min.js?v=86e08e8d60" defer></script>
-<script src="../../vendor/gsap/SplitText.min.js?v=86e08e8d60" defer></script>
-<script src="../../vendor/lenis/lenis.min.js?v=86e08e8d60" defer></script>
-<script src="../../js/smooth.js?v=86e08e8d60" defer></script>
-<script src="../../js/intro.js?v=86e08e8d60" defer></script>
-<script src="../../js/close-lag.js?v=86e08e8d60" defer></script>
-<script src="../../js/nav-hide.js?v=86e08e8d60" defer></script>
-<script type="module" src="../../js/ways.js?v=86e08e8d60"></script>
-<script type="module" src="../../js/help-glass.js?v=86e08e8d60"></script>
+<script src="../../vendor/scrollcraft.js?v=57f5f95710" defer></script>
+<script src="../../js/cover.js?v=57f5f95710" defer></script>
+<script type="module" src="../../js/glass.js?v=57f5f95710"></script>
+<script src="../../js/analytics.js?v=57f5f95710" defer></script>
+<script src="../../js/site.js?v=57f5f95710" defer></script>
+<script src="../../vendor/gsap/gsap.min.js?v=57f5f95710" defer></script>
+<script src="../../vendor/gsap/ScrollTrigger.min.js?v=57f5f95710" defer></script>
+<script src="../../vendor/gsap/SplitText.min.js?v=57f5f95710" defer></script>
+<script src="../../vendor/lenis/lenis.min.js?v=57f5f95710" defer></script>
+<script src="../../js/smooth.js?v=57f5f95710" defer></script>
+<script src="../../js/intro.js?v=57f5f95710" defer></script>
+<script src="../../js/close-lag.js?v=57f5f95710" defer></script>
+<script src="../../js/nav-hide.js?v=57f5f95710" defer></script>
+<script type="module" src="../../js/ways.js?v=57f5f95710"></script>
+<script type="module" src="../../js/help-glass.js?v=57f5f95710"></script>
 
 </body>
 </html>

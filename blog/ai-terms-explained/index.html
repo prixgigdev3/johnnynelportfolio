@@ -15,7 +15,7 @@
 <link rel="preload" href="../../assets/fonts/instrumentserif-latin.woff2?v=5eb09b5ac0" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/geist-latin.woff2?v=19f9c92546" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../vendor/scrollcraft.css?v=e19eb3aa73">
-<link rel="stylesheet" href="../../css/site.css?v=cb02694c0c">
+<link rel="stylesheet" href="../../css/site.css?v=49c8234c8f">
 <meta property="og:site_name" content="Johnny Nel">
 <meta property="og:type" content="article">
 <meta property="og:title" content="AI terms explained: 26 words in plain English | Johnny Nel">
@@ -34,6 +34,7 @@
 <link rel="alternate" type="application/rss+xml" title="Johnny Nel blog" href="https://johnnynel.com/blog/feed.xml">
 
 <meta property="article:published_time" content="2026-12-30"><meta property="article:modified_time" content="2026-12-30"><meta property="article:author" content="Johnny Nel"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://johnnynel.com/blog/ai-terms-explained/#post","headline":"AI terms explained: 26 words in plain English","description":"26 AI terms explained in plain English, from tokens and context windows to agents, MCP and RAG, each with an everyday example and why it matters to you.","datePublished":"2026-12-30","dateModified":"2026-12-30","mainEntityOfPage":"https://johnnynel.com/blog/ai-terms-explained/","inLanguage":"en","author":{"@type":"Person","@id":"https://johnnynel.com/#johnny","name":"Johnny Nel","url":"https://johnnynel.com/","sameAs":["https://www.youtube.com/@johnnynelofficial"]},"publisher":{"@type":"Person","@id":"https://johnnynel.com/#johnny","name":"Johnny Nel","url":"https://johnnynel.com/","sameAs":["https://www.youtube.com/@johnnynelofficial"]},"image":[{"@type":"ImageObject","url":"https://johnnynel.com/assets/blog/ai-terms-explained/what-is-a-token.webp","contentUrl":"https://johnnynel.com/assets/blog/ai-terms-explained/what-is-a-token.webp","width":1464,"height":732,"description":"What a token is: the sentence \"Please book the dentist for Tuesday\" cut into small pieces, with 100 tokens being about 75 words","caption":"The exact cuts differ from one AI to the next."},{"@type":"ImageObject","url":"https://johnnynel.com/assets/blog/ai-terms-explained/context-window.webp","contentUrl":"https://johnnynel.com/assets/blog/ai-terms-explained/context-window.webp","width":1464,"height":732,"description":"A context window is like a desk: your messages, your files and the AI's answers share the space, and when the desk is full the oldest things drop off","caption":"A fresh chat is a clean desk."},{"@type":"ImageObject","url":"https://johnnynel.com/assets/blog/ai-terms-explained/chatbot-or-agent.webp","contentUrl":"https://johnnynel.com/assets/blog/ai-terms-explained/chatbot-or-agent.webp","width":1464,"height":760,"description":"The difference between a chatbot and an AI agent for the same request about late invoices: one gives you words, the other does the steps and waits for your yes","caption":"The same request, given to both."}],"wordCount":1421,"articleSection":"AI for beginners","keywords":"ai terms, ai terms explained, ai buzzwords, ai cheat sheet, ai glossary, ai terminology, what is a token in ai, what is a context window, ai agent vs chatbot, what is mcp in ai, what is rag in ai, ai jargon","video":[{"@id":"https://johnnynel.com/blog/ai-terms-explained/#video-JWsci8M10jQ"}],"isPartOf":{"@type":"Article","@id":"https://johnnynel.com/blog/topic/ai-for-beginners/#post","headline":"AI for beginners: start here","url":"https://johnnynel.com/blog/topic/ai-for-beginners/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://johnnynel.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://johnnynel.com/blog/"},{"@type":"ListItem","position":3,"name":"AI for beginners","item":"https://johnnynel.com/blog/topic/ai-for-beginners/"},{"@type":"ListItem","position":4,"name":"AI terms explained: 26 words in plain English","item":"https://johnnynel.com/blog/ai-terms-explained/"}]},{"@type":"VideoObject","@id":"https://johnnynel.com/blog/ai-terms-explained/#video-JWsci8M10jQ","name":"I Used 9 Billion Tokens on AI Agents. Here’s What Actually Worked (and what didn't...)","description":"What a token is, and what 9 billion of them bought me in one business.","thumbnailUrl":["https://i.ytimg.com/vi/JWsci8M10jQ/maxresdefault.jpg"],"uploadDate":"2026-11-13T11:47:51Z","duration":"PT17M52S","embedUrl":"https://www.youtube.com/embed/JWsci8M10jQ","url":"https://www.youtube.com/watch?v=JWsci8M10jQ","inLanguage":"en"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What are the most common AI terms?","acceptedAnswer":{"@type":"Answer","text":"Model, LLM, prompt, token, context window, hallucination, agent, connector, MCP and RAG. If you know those ten, you can follow most conversations about AI."}},{"@type":"Question","name":"How many words are 1,000 tokens?","acceptedAnswer":{"@type":"Answer","text":"About 750 English words. Other languages usually need more tokens for the same text."}},{"@type":"Question","name":"What does LLM stand for?","acceptedAnswer":{"@type":"Answer","text":"Large language model. It's the kind of AI behind ChatGPT, Claude, Gemini and Grok."}},{"@type":"Question","name":"Is ChatGPT an AI agent?","acceptedAnswer":{"@type":"Answer","text":"ChatGPT is an assistant. It has an agent too, which is called a dot and can keep working on something between your chats."}},{"@type":"Question","name":"What is a prompt example?","acceptedAnswer":{"@type":"Answer","text":"\"Write a short, friendly email to a customer whose order is three days late. Say sorry once, give the new date, Friday, and don't offer a discount.\""}}]}]}</script>
+<!-- Google tag (gtag.js) -->
 </head>
 <body>
 <span data-sc-progress></span>
@@ -47,13 +48,14 @@
 </header>
 
 <main id="main">
-<article class="paper article"><div class="wrap">
+<article class="paper article post post--toc"><div class="wrap">
+  <div class="hub__grid"><header class="post__head">
   <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../../blog/index.html">Blog</a></li><li><a href="../../blog/topic/ai-for-beginners/index.html">AI for beginners</a></li></ol></nav>
   <h1>AI terms explained: 26 words in plain English</h1>
-  <p class="article__meta"><span class="article__by">By <a href="../../index.html" rel="author">Johnny Nel</a></span><time datetime="2026-12-30">December 30, 2026</time><a href="../../blog/topic/ai-for-beginners/index.html">AI for beginners</a><span>6 min read</span></p>
+  <p class="article__meta"><span class="article__by">By <a href="../../index.html" rel="author">Johnny Nel</a></span><time datetime="2026-12-30">December 30, 2026</time><a href="../../blog/topic/ai-for-beginners/index.html">AI for beginners</a><span>6 min read</span></p></header>
   
   <nav class="toc" aria-label="In this post"><p class="toc__title">In this post</p><ol><li><a href="#the-words-for-the-ai-itself">The words for the AI itself</a></li><li><a href="#the-words-for-using-it">The words for using it</a></li><li><a href="#the-words-for-ai-that-does-things">The words for AI that does things</a></li><li><a href="#the-words-people-use-to-sound-clever">The words people use to sound clever</a></li><li><a href="#quick-answers">Quick answers</a></li></ol></nav>
-  <div class="article__body"><p>These are the 26 AI terms you'll meet most often, each explained in a sentence or two without other jargon. If you only learn five of them, learn prompt, token, context window, hallucination and agent, because those five explain most of what goes right and wrong when you use AI.</p>
+  <div class="hub__main"><div class="article__body"><p>These are the 26 AI terms you'll meet most often, each explained in a sentence or two without other jargon. If you only learn five of them, learn prompt, token, context window, hallucination and agent, because those five explain most of what goes right and wrong when you use AI.</p>
 <p>You can read it from top to bottom in about six minutes, or come back when a word turns up in a video and you'd like to know what it means.</p>
 <h2 id="the-words-for-the-ai-itself">The words for the AI itself</h2>
 <div class="table-wrap table-wrap--c2" tabindex="0" role="region" aria-label="Term, In plain English table"><table><thead><tr><th scope="col">Term</th><th scope="col">In plain English</th></tr></thead><tbody><tr><th scope="row">AI (artificial intelligence)</th><td>Software that does things we used to need a person's mind for, like reading, writing or recognising a face</td></tr><tr><th scope="row">Model</th><td>The trained &quot;brain&quot; behind an AI app. Claude Opus 5.6 and GPT-6.3 Astra are models</td></tr><tr><th scope="row">LLM (large language model)</th><td>A model that learned from huge amounts of text, so it can read and write. ChatGPT, Claude, Gemini and Grok run on these</td></tr><tr><th scope="row">Generative AI</th><td>AI that makes something new, such as text, a picture, a voice or a video</td></tr><tr><th scope="row">Chatbot or assistant</th><td>The app you talk to. ChatGPT is the app, and the model is what does the answering inside it</td></tr><tr><th scope="row">Training</th><td>The months in which a model learns from examples, before you ever use it</td></tr><tr><th scope="row">Open model</th><td>A model you can download and run yourself, often called open source or open weight</td></tr></tbody></table></div>
@@ -102,7 +104,7 @@
   <h2 class="h2">Heard one that isn't on this list?</h2>
   <p>Ask what it means in the Scale Autonomously community. Somebody will explain it the way they'd explain it to a friend, and nobody there will mind that you asked.</p>
   <a class="button button--amber" href="https://www.skool.com/scaleautonomously" rel="noopener">Come and ask us</a>
-</aside>
+</aside></div></div>
   <a class="hub-link" href="../../blog/topic/ai-for-beginners/index.html"><span>The full guide</span><b>AI for beginners: start here</b><span>AI for beginners in plain English. What it is, how to use it in a week, how far to trust it, what it means for your job, and where to go after that.</span></a>
   <nav class="related" aria-label="Related posts"><h2>Related posts</h2><ul class="posts"><li class="post-row"><a href="../../blog/ai-business-ideas/index.html">
     <time datetime="2026-12-30">December 30, 2026</time>
@@ -155,21 +157,21 @@
 </section>
 
 </main>
-<script src="../../vendor/scrollcraft.js?v=86e08e8d60" defer></script>
-<script src="../../js/cover.js?v=86e08e8d60" defer></script>
-<script type="module" src="../../js/glass.js?v=86e08e8d60"></script>
-<script src="../../js/analytics.js?v=86e08e8d60" defer></script>
-<script src="../../js/site.js?v=86e08e8d60" defer></script>
-<script src="../../vendor/gsap/gsap.min.js?v=86e08e8d60" defer></script>
-<script src="../../vendor/gsap/ScrollTrigger.min.js?v=86e08e8d60" defer></script>
-<script src="../../vendor/gsap/SplitText.min.js?v=86e08e8d60" defer></script>
-<script src="../../vendor/lenis/lenis.min.js?v=86e08e8d60" defer></script>
-<script src="../../js/smooth.js?v=86e08e8d60" defer></script>
-<script src="../../js/intro.js?v=86e08e8d60" defer></script>
-<script src="../../js/close-lag.js?v=86e08e8d60" defer></script>
-<script src="../../js/nav-hide.js?v=86e08e8d60" defer></script>
-<script type="module" src="../../js/ways.js?v=86e08e8d60"></script>
-<script type="module" src="../../js/help-glass.js?v=86e08e8d60"></script>
+<script src="../../vendor/scrollcraft.js?v=57f5f95710" defer></script>
+<script src="../../js/cover.js?v=57f5f95710" defer></script>
+<script type="module" src="../../js/glass.js?v=57f5f95710"></script>
+<script src="../../js/analytics.js?v=57f5f95710" defer></script>
+<script src="../../js/site.js?v=57f5f95710" defer></script>
+<script src="../../vendor/gsap/gsap.min.js?v=57f5f95710" defer></script>
+<script src="../../vendor/gsap/ScrollTrigger.min.js?v=57f5f95710" defer></script>
+<script src="../../vendor/gsap/SplitText.min.js?v=57f5f95710" defer></script>
+<script src="../../vendor/lenis/lenis.min.js?v=57f5f95710" defer></script>
+<script src="../../js/smooth.js?v=57f5f95710" defer></script>
+<script src="../../js/intro.js?v=57f5f95710" defer></script>
+<script src="../../js/close-lag.js?v=57f5f95710" defer></script>
+<script src="../../js/nav-hide.js?v=57f5f95710" defer></script>
+<script type="module" src="../../js/ways.js?v=57f5f95710"></script>
+<script type="module" src="../../js/help-glass.js?v=57f5f95710"></script>
 
 </body>
 </html>

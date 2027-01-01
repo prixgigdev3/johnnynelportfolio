@@ -200,9 +200,9 @@
   });
 })();
 
-/* A topic's full guide: the contents list beside the text marks the part being read. */
+/* Articles and topic guides: the contents list beside the text marks the part being read. */
 (function () {
-  var list = document.querySelector('.hub .toc');
+  var list = document.querySelector('.hub__grid .toc');
   if (!list) return;
   var links = [].slice.call(list.querySelectorAll('a[href^="#"]'));
   var heads = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
