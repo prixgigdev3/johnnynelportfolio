@@ -1,5 +1,5 @@
 {
- "source": "vidIQ channel read, December 16, 2026 (seed), with 13 videos and 17 publish dates added from YouTube on December 30, 2026. scripts/refresh-youtube.mjs replaces this from YouTube.",
+ "source": "vidIQ channel read, December 16, 2026 (seed), with 13 videos and 17 publish dates added from YouTube on December 30, 2026, and one more video on January 1, 2027. scripts/refresh-youtube.mjs replaces this from YouTube.",
  "updated": "2026-12-16",
  "videos": [
   {
@@ -58,6 +58,14 @@
    "length": "21:19",
    "ageDays": 60,
    "publishedAt": null
+  },
+  {
+   "id": "uH7pRY3jv50",
+   "title": "Grok 5 Just Dropped and It's Absolutely INSANE! (Everything you need to know)",
+   "views": 7700,
+   "length": "17:05",
+   "ageDays": 1,
+   "publishedAt": "2027-01-01T00:32:43Z"
   },
   {
    "id": "i1b4PBWBHmk",
