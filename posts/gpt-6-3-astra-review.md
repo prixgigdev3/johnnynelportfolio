@@ -73,7 +73,7 @@ In ChatGPT you need Plus, Pro, Business, Edu or Enterprise, and Plus is $20 a mo
 
 On the API it's $8 for a million tokens in and $40 for a million out. If you send more than 272,000 tokens in one request, the whole request is charged at $16 and $60, so split long documents where you can.
 
-It can still work out cheap on hard jobs. On OpenAI's version of Terminal-Bench, Astra scored 67.3% at $4.40 for each task, where Fable 5.2 cost $49.98 for a slightly lower score.
+It can still work out cheap on hard jobs. On OpenAI's version of Terminal-Bench, Astra scored 67.3% at $4.40 for each task, where Fable 5.2 cost $49.98 for a slightly lower score. Since then [Grok 5](/blog/grok-5/) has come out in beta, a point behind Astra on the Artificial Analysis index and a lot cheaper for each finished job.
 
 ## What are the weak points?
 

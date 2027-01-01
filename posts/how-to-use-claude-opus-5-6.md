@@ -116,7 +116,7 @@ Opus 5.6 isn't the right choice for everything, and the team's own advice splits
 | Quick back and forth | Opus 5.6 or Sonnet 5.6 at low effort |
 | Large teams of agents running for days | Fable 5.2 |
 
-Sonnet 5.6 costs half as much, at $2 in and $10 out, and it's the default on the free plan. I'd start there for routine work and move up only when the result isn't good enough. If you're choosing between companies as well, I've compared [Opus 5.6 with GPT-6.3 Astra and Gemini 4](/blog/chatgpt-vs-claude-vs-gemini/), and there's a separate [review of GPT-6.3 Astra](/blog/gpt-6-3-astra-review/).
+Sonnet 5.6 costs half as much, at $2 in and $10 out, and it's the default on the free plan. I'd start there for routine work and move up only when the result isn't good enough. If you're choosing between companies as well, I've compared [Opus 5.6 with GPT-6.3 Astra and Gemini 4](/blog/chatgpt-vs-claude-vs-gemini/), and there's a separate [review of GPT-6.3 Astra](/blog/gpt-6-3-astra-review/) and one on [Grok 5](/blog/grok-5/), which came out ten days after Opus 5.6.
 
 ## Try this today
 

@@ -79,9 +79,10 @@ The free plans of Claude, ChatGPT and Gemini are fine for a few questions a day.
 - December 18 | Meta releases Muse Glimmer 1.5, a free model that can run on a 32GB Mac.
 - December 21 | Meta launches Muse Network, where two people's agents can plan together, and Anthropic releases Claude Opus 5.6.
 - December 23 | Hermes Agent 1.1 adds permissions for each tool.
+- December 31 | Grok 5 opens in beta, for Ultra subscribers and accepted requests.
 :::
 
-I've written up most of these for owners and not for developers. Read [the ChatGPT updates](/blog/chatgpt-updates-december-2026/), [the GPT-6.3 Astra review](/blog/gpt-6-3-astra-review/), [how to use Claude Opus 5.6](/blog/how-to-use-claude-opus-5-6/), [OpenAI Skydive](/blog/openai-skydive/), [Hermes Desktop](/blog/hermes-desktop/) or [NVIDIA NOCA](/blog/nvidia-noca/), depending on what you use.
+I've written up most of these for owners and not for developers. Read [the ChatGPT updates](/blog/chatgpt-updates-december-2026/), [the GPT-6.3 Astra review](/blog/gpt-6-3-astra-review/), [how to use Claude Opus 5.6](/blog/how-to-use-claude-opus-5-6/), [Grok 5](/blog/grok-5/), [OpenAI Skydive](/blog/openai-skydive/), [Hermes Desktop](/blog/hermes-desktop/) or [NVIDIA NOCA](/blog/nvidia-noca/), depending on what you use.
 
 :::video 9SRwtle66lE
 Eleven ChatGPT changes from early December, picked for people who run a business.

@@ -25,6 +25,8 @@ On the Artificial Analysis Intelligence Index, version 5.1, the top settings cam
 
 A gap of four points is real and also smaller than it looks, because those are the maximum settings, which are slow and expensive. Turn Opus 5.6 down to high effort and it scores 61 as well, and it gets there for much less money.
 
+Grok 5 opened in beta on December 31 and scored 60, so it's in this group now too. I've written up [its price, its benchmarks and who can use it](/blog/grok-5/).
+
 ## Claude vs ChatGPT: is Opus 5.6 better than GPT-6.3 Astra?
 
 It depends on the job, and the published results split quite cleanly.

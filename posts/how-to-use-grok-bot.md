@@ -93,6 +93,8 @@ The free plan and the $8 plan don't include Grok Bot. For new customers, these a
 
 I pay $300 a month for mine, on an older plan that isn't in this table.
 
+Ultra is also the plan that 9to5Mac says comes with [the Grok 5 beta](/blog/grok-5/), although not every account had it on launch day.
+
 Some accounts are offered [a free trial](https://docs.grok.com/grok-bot/faq) before they pay. It's a set amount of usage that has to be used within seven days, and one big job can use all of it, so start with something small. If you start the trial in the iPhone app it's a different one, and it turns into a paid subscription unless you cancel.
 
 ## What goes wrong?

@@ -83,6 +83,8 @@ There's also a setting that approves purchases automatically. I'd leave it off. 
 
 The updates come with every plan that includes Grok Bot. For new customers those [start at $30 a month](https://grok.com/pricing), with higher plans at $100 and $200. A December [price guide](https://cellcog.ai/blog/grok-bot-pricing/) also reports that weekly limits are doubled until January 4. I only found that in one place, so check your own usage page.
 
+There's been a new model behind Grok since December 31 as well, and I've gone through [who can use Grok 5 and what it costs](/blog/grok-5/).
+
 ## What should you switch on first?
 
 Start with event-based routines, because they save usage and answer faster on the same day. After that, set permissions for each tool, and then look at building pages or web apps.
