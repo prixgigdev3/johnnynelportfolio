@@ -200,6 +200,25 @@
   });
 })();
 
+/* Articles on a computer: what stands beside the text (the contents list, the invite, the way to the
+   guide) always fits the height of the screen. On a lower screen the guide's description goes
+   first, then the guide's card moves to the end of the page, then the invite keeps only its title
+   and button. If that's still too much, the list scrolls inside its box. */
+(function () {
+  var side = document.querySelector('.post__side');
+  if (!side) return;
+  var post = side.closest('.post'), list = side.querySelector('.toc');
+  function full() { return side.scrollHeight > side.clientHeight + 1 || (list && list.scrollHeight > list.clientHeight + 1); }
+  function fit() {
+    post.classList.remove('side-1', 'side-2', 'side-3');
+    for (var i = 1; i < 4 && full(); i++) post.classList.add('side-' + i);
+  }
+  addEventListener('resize', fit);
+  addEventListener('load', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  fit();
+})();
+
 /* Articles and topic guides: the contents list beside the text marks the part being read. */
 (function () {
   var list = document.querySelector('.hub__grid .toc');
